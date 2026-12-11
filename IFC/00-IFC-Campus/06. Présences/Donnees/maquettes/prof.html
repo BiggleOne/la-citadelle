@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IFC Campus · maquette prof (données fictives)</title>
+<!-- Maquette (07/12/2026) : la page IFC Campus d'un prof, avec les VRAIS fichiers de l'extension (campus.css/js, presences.css/js)
+     et un faux site en mémoire (demo.js). ?prof=LEROY%20P. pour changer de prof. Rien n'est envoyé. -->
+<link rel="stylesheet" href="../../../Donnees/assets/design-systeme/design_system_ifc/tokens.css">
+<link rel="stylesheet" href="../../../Donnees/assets/design-systeme/design_system_ifc/composants.css">
+<link rel="stylesheet" href="../../../Donnees/extension/sources/modules/campus/campus.css">
+<link rel="stylesheet" href="../../../Donnees/extension/sources/modules/presences/presences.css">
+<script src="demo.js"></script>
+<script>
+// Le faux site : les appels de presences.js vers https://site.exemple/… sont servis par demo.js.
+(() => {
+  const PROF = new URLSearchParams(location.search).get('prof') || 'DUMONT C.';
+  window.MAQUETTE_PROF = PROF;
+  const vrai = window.fetch.bind(window);
+  window.fetch = async (url, options = {}) => {
+    const u = new URL(String(url), location.href);
+    if (u.hostname !== 'site.exemple') return vrai(url, options);
+    const chemin = u.pathname.replace(/^\/wp-json\/ifc-campus\/v1\//, '').replace(/\/$/, '');
+    const params = Object.fromEntries(u.searchParams);
+    const corps = options.body ? JSON.parse(options.body) : null;
+    try {
+      const d = await window.IFCPresencesDemo.prof(PROF, chemin, params, corps);
+      return new Response(JSON.stringify(d), {status: 200, headers: {'Content-Type': 'application/json'}});
+    } catch (e) {
+      return new Response(JSON.stringify({code: 'ifcp_refus', message: e.message}), {status: e.status || 400, headers: {'Content-Type': 'application/json'}});
+    }
+  };
+})();
+</script>
+<script defer src="../../../Donnees/extension/sources/modules/campus/campus.js"></script>
+<script defer src="../../../Donnees/extension/sources/modules/presences/presences.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-accueil" viewBox="0 0 24 24"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-horaires" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="1"/><path d="M4 10h16M9 3v4M15 3v4"/></symbol>
+  <symbol id="i-evaluations" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></symbol>
+  <symbol id="i-presences" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M8 4v16M4 9h16M12 12v5M15 14.5h3"/></symbol>
+</svg>
+
+<div class="appli" id="ecran-appli" data-vue="accueil" data-client="" data-sortie="#">
+  <nav class="cote-nav" aria-label="Espaces">
+    <span class="ifc-marque">IFC</span>
+    <a href="#accueil" data-vue="accueil"><svg class="ico" aria-hidden="true"><use href="#i-accueil"/></svg>Accueil</a>
+    <a href="#horaires" data-vue="horaires"><svg class="ico" aria-hidden="true"><use href="#i-horaires"/></svg>Horaires</a>
+    <a href="#evaluations" data-vue="evaluations"><svg class="ico" aria-hidden="true"><use href="#i-evaluations"/></svg>Évaluations</a>
+    <a href="#presences" data-vue="presences"><svg class="ico" aria-hidden="true"><use href="#i-presences"/></svg>Présences</a>
+    <div class="bas"><span class="initiales" id="initiales-cote"></span><button type="button" class="btn btn--lien" disabled>Sortir</button></div>
+  </nav>
+
+  <header class="ifc-entete">
+    <span class="ifc-marque">IFC</span><span class="ifc-app">IFC Campus</span>
+    <div class="compte"><span class="initiales" id="initiales-haut"></span><button type="button" class="btn btn--lien" disabled>Se déconnecter</button></div>
+  </header>
+
+  <section class="vue" id="vue-accueil" aria-labelledby="titre-accueil">
+    <div class="accueil">
+      <div class="page-tete">
+        <div><div class="fil">Lundi 7 décembre 2026 · maquette, données fictives</div><h1 class="page-titre" id="titre-accueil">Bonjour</h1></div>
+        <div class="page-actions"><span id="compte-nom"></span></div>
+      </div>
+      <div class="colonnes colonnes--seule"><div class="bloc" id="rappels"></div></div>
+      <div class="colonnes">
+        <div class="bloc"><h2 class="section-titre">Mes cours</h2><p class="vide">(Bloc de l’accueil actuel, inchangé : non reproduit dans la maquette.)</p></div>
+        <div class="cote"><div class="bloc"><h2 class="section-titre">À traiter</h2><p class="vide">(Évaluations, inchangé.)</p></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="vue" id="vue-horaires" hidden aria-label="Mes horaires"><p class="vide" style="padding:24px">Mes horaires : inchangé (non reproduit dans la maquette).</p></section>
+  <section class="vue" id="vue-evaluations" hidden aria-label="Mes évaluations"><p class="vide" style="padding:24px">Mes évaluations : inchangé (non reproduit dans la maquette).</p></section>
+  <section class="vue" id="vue-presences" hidden aria-label="Présences" data-api="https://site.exemple/wp-json/ifc-campus/v1/" data-nonce="maquette"><div class="presences" id="presences-app"><p class="vide">Chargement des présences…</p></div></section>
+
+  <nav class="onglets" aria-label="Espaces" style="--n:4">
+    <a href="#accueil" data-vue="accueil"><svg class="ico" aria-hidden="true"><use href="#i-accueil"/></svg>Accueil</a>
+    <a href="#horaires" data-vue="horaires"><svg class="ico" aria-hidden="true"><use href="#i-horaires"/></svg>Horaires</a>
+    <a href="#evaluations" data-vue="evaluations"><svg class="ico" aria-hidden="true"><use href="#i-evaluations"/></svg>Évaluations</a>
+    <a href="#presences" data-vue="presences"><svg class="ico" aria-hidden="true"><use href="#i-presences"/></svg>Présences</a>
+  </nav>
+</div>
+
+<script>
+// Accueil : même rendu que ifcc_bloc_rappels() et ifcc_compteur() côté site.
+(() => {
+  const PROF = window.MAQUETTE_PROF;
+  const ini = PROF.replace(/[^A-Z]/g, '').slice(0, 2);
+  document.getElementById('initiales-cote').textContent = ini;
+  document.getElementById('initiales-haut').textContent = ini;
+  document.getElementById('compte-nom').textContent = 'Compte : ' + PROF + ' (fictif)';
+  const r = window.IFCPresencesDemo.resumeProf(PROF);
+  const h = v => String(v).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+  const JOURS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+  const n = r.aEncoder.length;
+  for (const a of document.querySelectorAll('a[data-vue="presences"]')) if (n) a.insertAdjacentHTML('beforeend', ' <span class="compteur num" aria-label="' + n + ' à encoder">' + n + '</span>');
+  const duJour = (r.jour || []).filter(s => !s.encodee && !s.etat && !r.aEncoder.some(a => a.cle === s.cle));
+  if (!n && !duJour.length) return;
+  let html = '<div class="rappels" role="region" aria-labelledby="t-rappels"><h2 class="section-titre" id="t-rappels">Présences à encoder <span class="fil num">' + n + '</span></h2>';
+  for (const s of duJour) {
+    html += '<div class="a-traiter a-traiter--jour"><div><div class="titre">Aujourd’hui · <span class="mono">' + h(s.debut + '-' + s.fin) + '</span> · ' + h(s.cours) + '</div>'
+      + '<div class="detail"><span>' + h(s.titre) + '</span><span>' + h(s.sections) + '</span>' + (s.local ? '<span>local <span class="mono">' + h(s.local) + '</span></span>' : '') + '</div></div>'
+      + '<a class="btn btn--primaire" href="#presences" data-vue="presences" data-encoder="' + h(s.groupe) + '" data-seance="' + h(s.cle) + '">Faire l’appel</a></div>';
+  }
+  for (const a of r.aEncoder.slice(0, 6)) {
+    const d = new Date(a.date + 'T12:00:00');
+    const quand = a.date === r.aujourdhui ? 'd’aujourd’hui' : 'du ' + JOURS[d.getDay()] + ' ' + a.date.slice(8, 10) + '/' + a.date.slice(5, 7);
+    const delai = a.verrouillee ? '<span class="badge badge--ko">Verrouillée</span><span>Délai passé : préviens le secrétariat.</span>'
+      : '<span class="badge badge--warn">À encoder</span><span>' + (a.jours <= 0 ? 'Dernier jour pour l’encoder.' : 'Encore <span class="num">' + a.jours + '</span> jour' + (a.jours > 1 ? 's' : '') + ' pour l’encoder.') + '</span>';
+    html += '<div class="a-traiter"><div><div class="titre">Ta liste de présence ' + quand + ' n’est pas encore encodée.</div><div class="detail"><span class="mono">' + h(a.debut) + '</span><span>'
+      + h(a.cours + ' · ' + a.titre) + '</span><span>' + h(a.sections) + '</span></div><div class="detail">' + delai + '</div></div>'
+      + (a.verrouillee ? '' : '<a class="btn btn--primaire" href="#presences" data-vue="presences" data-encoder="' + h(a.groupe) + '" data-seance="' + h(a.cle) + '">Encoder</a>') + '</div>';
+  }
+  document.getElementById('rappels').innerHTML = html + '</div>';
+})();
+</script>
+</body>
+</html>

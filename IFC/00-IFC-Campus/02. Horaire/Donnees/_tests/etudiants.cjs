@@ -1,0 +1,26 @@
+// Étudiants (accessibles à tous) : fiche, horaire limité à ses UE, recherche ; n° national réservé à l'admin
+const path=require('path'),{pathToFileURL}=require('url');
+const {chromium}=require(path.join(process.env.USERPROFILE,'.codex/tools/playwright-audit/node_modules/playwright'));
+const S=process.argv[2]||'.';
+(async()=>{const nav=await chromium.launch({channel:'msedge',headless:true});
+const ctx=await nav.newContext({viewport:{width:1440,height:1000}});await ctx.clock.setFixedTime(new Date('2026-10-06T10:00:00+02:00'));
+const p=await ctx.newPage();const err=[];p.on('pageerror',e=>err.push(e.stack));
+await p.goto(pathToFileURL(path.join(__dirname,'../app/index.html')).href);
+const r=await p.evaluate(()=>{const out={};
+ out.menuVisible=getComputedStyle(document.querySelector('[data-menu="etudiants"]')).display!=='none';
+ etat.page='etudiants';rendre();out.pageSansAdmin=etat.page;out.liste=document.querySelectorAll('.at-ligne.etu').length;
+ const e=ETU.etudiants.find(x=>x.ues.length>=5);out.nom=nomEtu(e);
+ ouvrir('etudiant',e.id);out.nnCache=!document.querySelector('.etu-dl').innerText.includes('national');out.bloc=!!document.querySelector('.etu-bas');out.ues=document.querySelectorAll('.etu-ue').length;
+ const U=uesEtudiant(e.id);const sid=U.sections[0];
+ const tousSec=D.seances.filter(s=>s.sections.includes(sid)).length, siens=D.seances.filter(filtreDe('etudiant',e.id)).length;
+ out.filtre={section:tousSec,etudiant:siens};
+ etat.vue='annee';rendre();out.annee=!!document.querySelector('.annee');
+ etat.vue='parcours';rendre();out.parcours=document.querySelectorAll('.tl-ligne').length;
+ etat.vue='semaine';rendre();
+ etat.admin=true;rendre();out.nnAdmin=document.querySelector('.etu-dl').innerText.includes('national');
+ document.querySelector('#q').value=e.nom.toLowerCase();chercher();out.recherche=trouves.some(t=>t.type==='etudiant'&&t.id===e.id)&&document.querySelector('#res').innerText.includes(nomEtu(e));
+  return out;});
+console.log(JSON.stringify(r,null,1));
+await p.evaluate(()=>{const e=ETU.etudiants.find(x=>x.ues.length>=5);ouvrir('etudiant',e.id);etat.semaine='2026-10-05';rendre();});await p.waitForTimeout(400);
+await p.screenshot({path:S+'/etudiant.png',fullPage:true});
+console.log('erreurs',err);await nav.close();})();

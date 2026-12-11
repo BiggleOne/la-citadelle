@@ -1,0 +1,11 @@
+const path=require('path'),{pathToFileURL}=require('url');
+const {chromium}=require(path.join(process.env.USERPROFILE,'.codex/tools/playwright-audit/node_modules/playwright'));
+(async()=>{const nav=await chromium.launch({channel:'msedge',headless:true});const p=await nav.newPage({viewport:{width:1440,height:900}});
+const err=[];p.on('pageerror',e=>err.push(e.stack));
+await p.goto(pathToFileURL(path.join(__dirname,'../app/index.html')).href);
+await p.evaluate(()=>{ouvrir('prof','PARIS N.');etat.vue='annee';rendre();});
+await p.selectOption('[data-basculer]','PLATEAU N.');let a=await p.evaluate(()=>[etat.id,etat.vue]);
+await p.click('[data-basc][title="Suivant"]');let b=await p.evaluate(()=>etat.id);
+await p.evaluate(()=>ouvrir('section','Educ 1A'));await p.click('[data-basc][title="Précédent"]');let c=await p.evaluate(()=>etat.id);
+await p.evaluate(()=>ouvrir('local','113'));await p.waitForTimeout(400);await p.screenshot({path:process.argv[2]+'/bascule.png',clip:{x:236,y:40,width:1204,height:200}});
+console.log(a,b,c,err);await nav.close();})();

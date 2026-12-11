@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hub IFC</title>
+<!-- Page générée par __DOSSIER__\_scripts\construire_hub.py à partir des pages de __DOSSIER__\_pages. Ne pas modifier à la main. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Expletus+Sans:wght@400;700&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,300&display=swap" rel="stylesheet">
+<script src="__DOSSIER__/assets/xlsx.full.min.js"></script>
+<style>
+:root{
+  --teal:#00928E; --deep:#006B68; --night:#004A47; --pale:#E0F4F3; --paper:#F7F5F2; --ink:#2C2C2C; --gray:#6B6B6B; --sand:#E8DCC8;
+  --card:#fff; --line:#E3DED5; --line2:#EFEBE4; --mute:#8D8A85;
+  --bad:#A8322A; --bad-bg:#FBE9E6; --warn:#8A5A00; --warn-bg:#F6EEDC; --new:#3F4FA0; --new-bg:#E9ECF8;
+  --r:14px; --sh:0 1px 2px rgba(44,44,44,.05),0 4px 16px rgba(44,44,44,.05);
+  --f-t:"Expletus Sans",system-ui,sans-serif; --f-b:Montserrat,"Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:13.5px/1.45 var(--f-b);font-variant-numeric:tabular-nums}
+button,input,select,textarea{font:inherit;color:inherit}
+
+/* Cadre du hub */
+.hub{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}
+.side-nav{background:#0B3B39;color:#CFE6E4;position:sticky;top:0;height:100vh;overflow:auto;display:flex;flex-direction:column;padding:16px 12px}
+.logo{display:flex;align-items:center;gap:10px;font:700 20px/1 var(--f-t);color:#fff;padding:4px 8px 18px}
+.logo i{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--teal);font:700 13px var(--f-b);font-style:normal}
+.side-nav h4{margin:16px 8px 6px;font:600 10.5px/1 var(--f-b);text-transform:uppercase;letter-spacing:.08em;color:#7FB3AF}
+.side-nav a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;color:#DCEDEB;text-decoration:none;font-weight:500;cursor:pointer}
+.side-nav a:hover{background:#12504D}
+.side-nav a[aria-current=page]{background:var(--teal);color:#fff;font-weight:600}
+.side-nav a .ic{width:18px;text-align:center;opacity:.85}
+.side-nav .bas{margin-top:auto;padding:12px 8px 4px;font-size:12px;color:#9CC7C3}
+.side-nav .bas input{width:100%;margin-top:6px;background:#12504D;border:1px solid #2B7471;color:#fff;border-radius:9px;padding:7px 10px}
+.contenu{min-width:0}
+#hubGate{max-width:680px;margin:70px auto;background:#fff;border-radius:20px;box-shadow:var(--sh);padding:36px}
+#hubGate h1{font:700 30px/1.15 var(--f-t);color:var(--deep);margin:0 0 10px}
+#hubGate p,#hubGate li{color:var(--gray)}
+.hbtn{border:1px solid var(--teal);background:var(--teal);color:#fff;border-radius:10px;padding:9px 16px;font-weight:600;cursor:pointer}
+.hbtn:hover{background:var(--deep)}
+.herr{color:var(--bad);font-weight:600;margin-top:12px}
+.hload{color:var(--gray);margin-top:12px}
+
+/* Tableau de bord */
+#hubDash{padding:22px 28px 40px}
+#hubDash h1{font:700 26px/1.2 var(--f-t);color:var(--deep);margin:0 0 4px}
+#hubDash .sous{color:var(--gray);margin:0 0 18px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.dc{background:#fff;border-radius:var(--r);box-shadow:var(--sh);padding:18px 20px;cursor:pointer;transition:transform .12s,box-shadow .12s;border-top:4px solid var(--teal)}
+.dc:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(44,44,44,.06),0 10px 24px rgba(44,44,44,.08)}
+.dc.w{border-top-color:#D9A441}.dc.x{border-top-color:var(--bad)}.dc.n{border-top-color:var(--line)}
+.dc h3{margin:0 0 10px;font:600 12px/1 var(--f-b);text-transform:uppercase;letter-spacing:.06em;color:var(--gray);display:flex;justify-content:space-between}
+.dc h3 span{color:var(--teal);text-transform:none;letter-spacing:0}
+.dc .big{font:700 30px/1 var(--f-t);color:var(--deep)}
+.dc .big.x{color:var(--bad)}
+.dc .big small{font:500 13px var(--f-b);color:var(--mute);margin-left:4px}
+.dc .row{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--gray);padding:2px 0}
+.dc .row b{color:var(--ink);font-weight:600}.dc .row b.w{color:var(--warn)}.dc .row b.x{color:var(--bad)}
+.todo{background:#fff;border-radius:var(--r);box-shadow:var(--sh);padding:18px 20px;margin:16px 0}
+.todo h2{font:700 18px/1.2 var(--f-t);color:var(--deep);margin:0 0 10px}
+.todo ul{list-style:none;margin:0;padding:0}
+.todo li{display:flex;gap:10px;align-items:center;padding:8px 6px;border-bottom:1px solid var(--line2);cursor:pointer;border-radius:8px}
+.todo li:hover{background:#FAF8F5}
+.todo li:last-child{border-bottom:0}
+.todo .pill{font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:99px;white-space:nowrap}
+.pill.w{background:var(--warn-bg);color:var(--warn)}.pill.x{background:var(--bad-bg);color:var(--bad)}.pill.ok{background:var(--pale);color:var(--deep)}
+.todo li .go{margin-left:auto;color:var(--teal);font-weight:600;white-space:nowrap}
+.note{font-size:12.5px;color:var(--gray);margin-top:10px}
+.mod{min-height:100vh}
+/* Hub de test */
+body.test .side-nav{background:#5C3D12}
+body.test .side-nav a[aria-current=page]{background:#C27C0E}
+.testbar{background:#F6EEDC;color:#8A5A00;border-bottom:2px solid #D9A441;padding:8px 20px;font-weight:700;font-size:13px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.dsw{display:inline-flex;gap:4px;align-items:center;font-weight:600}
+.dsw button{border:1px solid #D9A441;background:#fff;color:#8A5A00;border-radius:8px;padding:3px 9px;font-weight:600;font-size:12px;cursor:pointer}
+.dsw button[aria-pressed=true]{background:#C27C0E;border-color:#C27C0E;color:#fff}
+/* Dispositions sans menu latéral : barre du haut */
+body.disp-2 .hub,body.disp-3 .hub{grid-template-columns:1fr}
+body.disp-2 .side-nav,body.disp-3 .side-nav{display:none}
+.topnav{background:#fff;border-bottom:1px solid var(--line);padding:10px 22px;display:flex;flex-direction:column;gap:10px;position:sticky;top:0;z-index:30;box-shadow:0 2px 10px rgba(44,44,44,.04)}
+.tn-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tn-brand{font:700 19px/1 var(--f-t);color:var(--deep);margin-right:14px;display:flex;align-items:center;gap:8px}
+.tn-brand i{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--teal);color:#fff;font:700 12px var(--f-b);font-style:normal}
+body.test .tn-brand i{background:#C27C0E}
+.tn-tab{border:0;background:transparent;padding:9px 15px;border-radius:10px;font-weight:600;cursor:pointer;color:var(--gray);font-size:14px}
+.tn-tab:hover{background:var(--line2);color:var(--ink)}
+.tn-tab[aria-current]{background:var(--deep);color:#fff}
+body.test .tn-tab[aria-current]{background:#C27C0E}
+.tn-tab small{display:block;font-weight:500;font-size:11px;opacity:.8}
+.tn-back{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 13px;font-weight:600;cursor:pointer;color:var(--deep)}
+.tn-titre{font:700 17px/1.2 var(--f-t);color:var(--ink);margin:0 6px}
+.tn-who{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:12px;color:var(--gray)}
+.tn-who input{border:1px solid var(--line);border-radius:9px;padding:6px 9px;width:130px}
+.st-h{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 13px 5px 5px;cursor:pointer;font-weight:600;color:var(--gray)}
+.st-h:hover{border-color:#CFC8BC;color:var(--ink)}
+.st-h b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--line2);color:var(--gray);font-size:12px}
+.st-h[aria-current]{border-color:var(--teal);color:var(--deep);background:var(--pale)}
+.st-h[aria-current] b{background:var(--teal);color:#fff}
+.st-sep{color:#CFC8BC}
+.tn-nav{margin-left:auto;display:flex;gap:6px}
+.tn-nav button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 12px;font-weight:600;cursor:pointer}
+.tn-nav button.pri{background:var(--teal);border-color:var(--teal);color:#fff}
+.tn-nav button:disabled{opacity:.35;cursor:default}
+.taches-t{font:700 26px/1.2 var(--f-t);color:var(--deep);margin:4px 0 14px}
+.taches{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin:0 0 28px}
+.tache{background:#fff;border-radius:16px;box-shadow:var(--sh);padding:22px 22px 18px;cursor:pointer;border-left:6px solid var(--teal);transition:transform .12s}
+.tache:hover{transform:translateY(-2px)}
+.tache h3{font:700 19px/1.25 var(--f-t);color:var(--deep);margin:0 0 8px}
+.tache p{color:var(--gray);margin:0 0 12px}
+.tache .go{color:var(--teal);font-weight:700}
+.tache.sec{border-left-color:#D9A441}
+/* Dans le hub, la navigation interne des pages est remplacée par le menu */
+#mod-ctrl #ctrl-vsw,#mod-prep #prep-tabs{display:none!important}
+@media (max-width:900px){.hub{grid-template-columns:1fr}.side-nav{position:static;height:auto;flex-direction:row;flex-wrap:wrap;gap:4px}.side-nav h4,.side-nav .bas{display:none}.logo{padding:4px 8px}}
+@media print{.side-nav{display:none}.hub{display:block}}
+
+/*STYLES_MODULES*/
+</style>
+</head>
+<body>
+<div class="hub">
+  <nav class="side-nav" id="hubNav">
+    <div class="logo"><i>IFC</i>Hub IFC</div>
+    <div id="hubLinks"></div>
+    <div class="bas">Votre nom<input id="hubWho" placeholder="Prénom"></div>
+  </nav>
+  <div class="contenu">
+    <div class="testbar" id="hubTest" hidden><span>HUB DE TEST : vous pouvez tout essayer ici, rien ne touche le vrai hub ni ses fichiers.</span>
+      <span class="dsw" id="hubDisp">Disposition : <button data-d="0">Actuelle</button><button data-d="1">1 · Menu du parcours</button><button data-d="2">2 · Par tâches</button><button data-d="3">3 · Deux années</button></span></div>
+    <div class="topnav" id="hubTop" hidden></div>
+    <section id="hubGate">
+      <h1>Hub IFC</h1>
+      <p>Tout au même endroit : contrôle de l'année avec Gips, dotation, préparation de l'année suivante (offre de formation, grille horaire, bascule) et suivi du projet.</p>
+      <ol>
+        <li>Pour des données récentes, lancez d'abord <b>__DOSSIER__\Mettre à jour les données.bat</b>.</li>
+        <li>Cliquez sur le bouton et choisissez le dossier <b>T:\Ecole_IFC_Direction\04 - App IFC</b> (celui qui contient ce hub).</li>
+        <li>Acceptez la modification des fichiers (Edge le demande une fois par session).</li>
+      </ol>
+      <button class="hbtn" id="hubOpen">Ouvrir le dossier</button>
+      <div class="hload" id="hubLoad" hidden>Chargement de l'horaire, de Gips et des préparations…</div>
+      <div class="herr" id="hubErr"></div>
+    </section>
+    <section id="hubDash" hidden></section>
+<!--MODULES-->
+  </div>
+</div>
+
+<script>window.HUBX={};</script>
+<script>
+/*SCRIPTS_MODULES*/
+</script>
+<script>
+'use strict';
+(()=>{
+const H$=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=(v,d=0)=>v==null||isNaN(v)?'–':Number(v).toLocaleString('fr-BE',{maximumFractionDigits:d});
+const fdate=s=>s?s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(0,4):'?';
+const HS={prepMod:null,prepCount:null,pret:false};
+const MODE_TEST=__TEST__,REPERE='DOSSIER DE TEST.txt';
+if(MODE_TEST){document.body.classList.add('test');H$('hubTest').hidden=false;document.querySelector('.logo').lastChild.textContent='Hub IFC TEST';
+  document.querySelector('#hubGate h1').textContent='Hub IFC (TEST)';
+  document.querySelector('#hubGate ol li:nth-child(2)').innerHTML='Cliquez sur le bouton et choisissez le dossier <b>T:\\Ecole_IFC_Direction\\04 - App IFC TEST</b>.'}
+
+/* Nom partagé par tous les modules */
+const who=H$('hubWho');who.value=localStorage.getItem('appifc-who')||'';
+function syncWho(){localStorage.setItem('appifc-who',who.value.trim());['ctrl-who','prep-who'].forEach(i=>{const e=H$(i);if(e)e.value=who.value.trim()})}
+who.addEventListener('input',syncWho);syncWho();
+
+/* Dossier : choisi une fois, partagé par les modules */
+const idb=()=>new Promise((ok,ko)=>{const q=indexedDB.open('app-ifc',1);q.onupgradeneeded=()=>q.result.createObjectStore('h');q.onsuccess=()=>ok(q.result);q.onerror=()=>ko(q.error)});
+async function idbGet(k){try{const d=await idb();return await new Promise(ok=>{const q=d.transaction('h').objectStore('h').get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(null)})}catch(e){return null}}
+async function idbSet(k,v){try{const d=await idb();await new Promise(ok=>{const t=d.transaction('h','readwrite');t.objectStore('h').put(v,k);t.oncomplete=ok;t.onerror=ok})}catch(e){}}
+const attendre=async(test,ms=30000)=>{const t0=Date.now();while(Date.now()-t0<ms){const r=test();if(r)return r;await new Promise(r=>setTimeout(r,100))}return null};
+async function ouvrir(){
+  H$('hubErr').textContent='';
+  try{
+    let h=await idbGet('dir');
+    if(h&&(await h.requestPermission({mode:'readwrite'}))!=='granted')h=null;
+    if(!h)h=await window.showDirectoryPicker({id:'app-ifc',mode:'readwrite'});
+    // le dossier choisi peut être celui du hub (on descend dans « __DOSSIER__ ») ou « __DOSSIER__ » lui-même
+    try{await h.getDirectoryHandle('data')}catch(e){
+      let sub=null;try{sub=await h.getDirectoryHandle('__DOSSIER__');await sub.getDirectoryHandle('data')}catch(e2){sub=null}
+      if(!sub)throw new Error("Dossier non reconnu. Choisissez T:\\Ecole_IFC_Direction\\04 - App IFC (celui qui contient Hub IFC.html).");
+      h=sub}
+    // le hub de test ne s'ouvre que sur le dossier de test, et le vrai hub le refuse
+    const estTest=await h.getFileHandle(REPERE).then(()=>true,()=>false);
+    if(MODE_TEST&&!estTest)throw new Error("Ce hub de test s'ouvre seulement sur T:\\Ecole_IFC_Direction\\04 - App IFC TEST.");
+    if(!MODE_TEST&&estTest)throw new Error("Ce dossier est le dossier de test : ouvrez-le avec « Hub IFC (TEST).html ».");
+    await idbSet('dir',h);
+    H$('hubLoad').hidden=false;
+    H$('ctrl-btnOpen').click();H$('prep-btnOpen').click();
+    await attendre(()=>!H$('ctrl-app').hidden||H$('ctrl-gateErr').textContent);
+    await attendre(()=>!H$('prep-tabs').hidden||!H$('prep-vNew').hidden||H$('prep-gateErr').textContent);
+    HS.prepMod=HUBX.prep.S.fileMod;HS.pret=true;
+    H$('hubGate').hidden=true;
+    aller((location.hash||'').slice(1)||localStorage.getItem('hub-vue')||'accueil');
+  }catch(e){if(e.name!=='AbortError')H$('hubErr').textContent=e.message||String(e);H$('hubLoad').hidden=true}
+}
+H$('hubOpen').onclick=ouvrir;
+if(!window.showDirectoryPicker){H$('hubErr').textContent="Ouvrez cette page avec Microsoft Edge ou Google Chrome.";H$('hubOpen').disabled=true}
+
+/* Dispositions (comparaison dans le hub de test ; le vrai hub garde la disposition actuelle) */
+let DISP=MODE_TEST?(+localStorage.getItem('hub-disp')||0):0;
+const PREP=[['annee','Calendrier et sections','▤'],['offre','UE et organisations','☰'],['grille','Horaire','▦'],['encodage','Tableau pour Gips','⬚'],['bascule',"Vers l'outil horaires",'⇄']];
+const COUR=[['controle',"Vérifier l'horaire et Gips",'✓'],['dotation','Suivre la dotation','Σ']];
+const groupe=v=>PREP.some(x=>x[0]===v)?'prep':COUR.some(x=>x[0]===v)?'cour':v;
+const annees=()=>{const a=(HUBX.ctrl.S.Hservice||{}).annee||'',n=parseInt(a,10);return{cur:a,next:(HUBX.prep.S.P||{}).annee||(n?`${n+1}-${n+2}`:'année suivante')}};
+const lien=(v,t,ic)=>`<a data-v="${v}"><span class="ic">${ic}</span>${t}</a>`;
+function renderNav(){
+  const y=annees();
+  H$('hubLinks').innerHTML=DISP===1
+    ?lien('accueil','Tableau de bord','◧')+`<h4>Cette année · ${esc(y.cur)}</h4>`+COUR.map(x=>lien(x[0],x[1],x[2])).join('')+
+      `<h4>Préparer ${esc(y.next)}</h4>`+PREP.map((x,i)=>lien(x[0],`${i+1}. ${x[1]}`,x[2])).join('')+'<h4>Projet</h4>'+lien('suivi','Suivi du projet','◷')
+    :lien('accueil','Tableau de bord','◧')+'<h4>Année en cours</h4>'+lien('controle','Contrôle horaire / Gips','✓')+lien('dotation','Dotation','Σ')+
+      "<h4>Préparer l'année suivante</h4>"+lien('annee','Année et congés','▤')+lien('offre','Offre de formation','☰')+lien('grille','Grille horaire','▦')+lien('bascule','Contrôles et bascule','⇄')+lien('encodage','Encodage Gips','⬚')+
+      '<h4>Projet</h4>'+lien('suivi','Suivi du projet','◷');
+}
+function etapes(liste,v,num){
+  const i=liste.findIndex(x=>x[0]===v);
+  return`<div class="tn-row">${liste.map((x,k)=>`${k?'<span class="st-sep">›</span>':''}<button class="st-h" data-v="${x[0]}"${x[0]===v?' aria-current="step"':''}><b>${num?k+1:x[2]}</b>${x[1]}</button>`).join('')}
+    ${num?`<span class="tn-nav"><button data-v="${i>0?liste[i-1][0]:''}"${i>0?'':' disabled'}>‹ Précédent</button><button class="pri" data-v="${i<liste.length-1?liste[i+1][0]:''}"${i<liste.length-1?'':' disabled'}>Suivant ›</button></span>`:''}</div>`;
+}
+function renderTop(v){
+  const t=H$('hubTop');if(DISP<2||!HS.pret){t.hidden=true;return}
+  t.hidden=false;const y=annees(),g=groupe(v),nom=`<label class="tn-who">Votre nom <input id="hubWho2" value="${esc(who.value)}"></label>`;
+  const marque=`<span class="tn-brand"><i>IFC</i>${MODE_TEST?'Hub IFC TEST':'Hub IFC'}</span>`;
+  if(DISP===2){
+    if(v==='accueil'){t.innerHTML=`<div class="tn-row">${marque}${nom}</div>`;return}
+    const titre=g==='prep'?`Préparer l'année ${y.next}`:g==='cour'?`Année ${y.cur}`:'Suivi du projet';
+    t.innerHTML=`<div class="tn-row"><button class="tn-back" data-v="accueil">‹ Que voulez-vous faire ?</button><span class="tn-titre">${esc(titre)}</span>${nom}</div>`+
+      (g==='prep'?etapes(PREP,v,true):g==='cour'?etapes(COUR,v,false):'');
+  }else{
+    const tab=(val,txt,sub,act)=>`<button class="tn-tab" data-v="${val}"${act?' aria-current="page"':''}>${txt}${sub?`<small>${sub}</small>`:''}</button>`;
+    t.innerHTML=`<div class="tn-row">${marque}${tab('accueil','Tableau de bord','',v==='accueil')}${tab('controle',esc(y.cur),'année en cours',g==='cour')}${tab(premiereEtape(),esc(y.next),'année à préparer',g==='prep')}${tab('suivi','Suivi du projet','',v==='suivi')}${nom}</div>`+
+      (g==='prep'?etapes(PREP,v,true):g==='cour'?etapes(COUR,v,false):'');
+  }
+  const w2=H$('hubWho2');if(w2)w2.oninput=()=>{who.value=w2.value;syncWho()};
+}
+function premiereEtape(){const P=HUBX.prep.S.P;if(!P)return'annee';if(!P.orgs.length)return'offre';if(!P.seances.length)return'grille';return'encodage'}
+function cartesTaches(){
+  const y=annees(),P=HUBX.prep.S.P,etat=!P?"Rien n'est encore préparé.":`${P.orgs.length} organisation(s), ${P.seances.length} séance(s) placée(s).`;
+  const c=(go,titre,txt,cls='')=>`<div class="tache ${cls}" data-go="${go}"><h3>${titre}</h3><p>${txt}</p><span class="go">Commencer ›</span></div>`;
+  return`<h1 class="taches-t">Que voulez-vous faire ?</h1><div class="taches">`+
+    c(premiereEtape(),`Préparer l'année ${esc(y.next)}`,`Calendrier, UE et organisations, horaire, tableau pour Gips. ${etat}`)+
+    c('controle',`Vérifier l'horaire ${esc(y.cur)} avec Gips`,"Voir ce qui ne correspond plus à Gips et ce qu'il reste à encoder.")+
+    c('dotation','Suivre la dotation','Ce qui est utilisé et ce qui reste, par année civile.')+
+    c('suivi','Voir où en est le projet','Ce qui est fait, ce qui reste, les questions ouvertes.','sec')+'</div>';
+}
+function appliquerDisp(){
+  document.body.classList.remove('disp-0','disp-1','disp-2','disp-3');document.body.classList.add('disp-'+DISP);
+  document.querySelectorAll('#hubDisp button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.d===DISP));renderNav();
+}
+H$('hubDisp').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(!b)return;DISP=+b.dataset.d;localStorage.setItem('hub-disp',DISP);appliquerDisp();if(HS.pret)aller(localStorage.getItem('hub-vue')||'accueil')});
+H$('hubTop').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b&&b.dataset.v){e.preventDefault();aller(b.dataset.v)}});
+appliquerDisp();
+
+/* Navigation */
+const titreCtrl=t=>{const b=document.querySelector('#mod-ctrl .brand');if(b)b.textContent=t};
+const prepTab=t=>{if(HUBX.prep.S.P)HUBX.prep.showTab(t)};
+const VUES={
+  accueil:{mod:null},
+  controle:{mod:'ctrl',fn:()=>{titreCtrl("Contrôle horaire / Gips");HUBX.ctrl.setView('ctrl')}},
+  dotation:{mod:'ctrl',fn:()=>{titreCtrl('Dotation');HUBX.ctrl.setView('dot')}},
+  annee:{mod:'prep',fn:()=>prepTab('annee')},offre:{mod:'prep',fn:()=>prepTab('offre')},grille:{mod:'prep',fn:()=>prepTab('grille')},bascule:{mod:'prep',fn:()=>prepTab('bascule')},encodage:{mod:'prep',fn:()=>prepTab('encodage')},
+  suivi:{mod:'suivi'}
+};
+// Si la préparation a été enregistrée depuis le dernier chargement du contrôle, le contrôle la relit
+async function rafraichirCtrl(){
+  const P=HUBX.prep.S,C=HUBX.ctrl.S;
+  if(P.fileMod===HS.prepMod||C.dirty||C.saving)return;
+  HS.prepMod=P.fileMod;
+  await HUBX.ctrl.openDir();
+}
+async function aller(v){
+  if(!HS.pret)return;
+  if(!VUES[v])v='accueil';
+  localStorage.setItem('hub-vue',v);history.replaceState(null,'','#'+v);
+  document.querySelectorAll('#hubNav a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(['accueil','controle','dotation'].includes(v))await rafraichirCtrl();
+  document.querySelectorAll('.mod').forEach(m=>m.hidden=true);H$('hubDash').hidden=true;
+  renderNav();document.querySelectorAll('#hubNav a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});renderTop(v);
+  if(v==='accueil'){H$('hubDash').hidden=false;await tableau();if(DISP===2)H$('hubDash').insertAdjacentHTML('afterbegin',cartesTaches())}
+  else{H$('mod-'+VUES[v].mod).hidden=false;if(VUES[v].fn)VUES[v].fn()}
+  window.scrollTo(0,0);
+}
+H$('hubNav').addEventListener('click',e=>{const a=e.target.closest('a[data-v]');if(a){e.preventDefault();aller(a.dataset.v)}});
+window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(HS.pret&&VUES[v])aller(v)});
+
+/* Tableau de bord */
+async function tableau(){
+  const C=HUBX.ctrl,CS=C.S,P=HUBX.prep.S,d=H$('hubDash'),todo=[];
+  if(!CS.H){d.innerHTML=`<h1>Tableau de bord</h1><p class="herr">${esc(H$('ctrl-gateErr').textContent||'Contrôle non chargé.')}</p>`;return}
+  const N=CS.N,m=CS.G.meta||{},all=CS.orgs.map(o=>({o,c:C.calc(o)})),n=s=>all.filter(x=>x.c.st===s).length;
+  // Dotation : année civile N et N+1, avec l'autre année scolaire quand elle existe
+  const v=C.ventilerTout(),cur=C.sommes(v),prev=await C.partAnnee(`${N-1}-${N}`),next=await C.partAnnee(`${N+1}-${N+2}`);
+  const env=y=>(CS.env[y]&&CS.env[y].dot!=null)?CS.env[y].dot:((CS.envDot||{})[y]??null);
+  const dN=cur.dotN+(prev?prev.dotN1:0),dN1=cur.dotN1+(next?next.dotN:0),rN=env(N)!=null?env(N)-dN:null,rN1=env(N+1)!=null?env(N+1)-dN1:null;
+  const sansFin=v.filter(x=>!x.v.fin&&(x.v.aN||x.v.aN1)).length;
+  // Préparation
+  let prepHtml,prepCls='n',aVoir=0,congesAV=0;
+  let pretes=0,nOrg=0;
+  if(P.P){const cl=HUBX.prep.controles();const eo=P.P.orgs.map(o=>HUBX.prep.calcOrg(o));nOrg=eo.length;pretes=eo.filter(c=>c.etat==='Prête').length;aVoir=(cl.match(/pill w/g)||[]).length;congesAV=P.P.conges.filter(c=>/à vérifier/.test(c.label)).length;
+    prepCls=aVoir?'w':'';
+    prepHtml=`<div class="big">${esc(P.P.annee)}</div><div class="row">Sections · organisations <b>${P.P.sections.length} · ${P.P.orgs.length}</b></div><div class="row">Séances placées <b>${fmt(P.P.seances.length)}</b></div><div class="row">Prêtes pour Gips <b class="${pretes<nOrg?'w':''}">${pretes} / ${nOrg}</b></div><div class="row">Contrôles à voir <b class="${aVoir?'w':''}">${aVoir}</b></div><div class="row">Congés à vérifier <b class="${congesAV?'w':''}">${congesAV}</b></div>`;
+  }else prepHtml=`<div class="big" style="font-size:20px">Aucune préparation</div><div class="row">Créer l'année suivante depuis l'horaire en service.</div>`;
+  // Suivi
+  const qOuvertes=document.querySelectorAll('#mod-suivi .pill.p-q').length,etapes=document.querySelectorAll('#mod-suivi .step').length,faites=document.querySelectorAll('#mod-suivi .step.done').length;
+  // À faire
+  const t=(nb,txt,vue,cls='w')=>{if(nb)todo.push(`<li data-go="${vue}"><span class="pill ${cls}">${nb}</span>${txt}<span class="go">Ouvrir →</span></li>`)};
+  t(n('corriger'),'organisation(s) à corriger dans Gips','controle','x');
+  t(n('revoir'),'organisation(s) où l\'horaire ne correspond plus à Gips','controle');
+  t(n('creer'),'organisation(s) de l\'horaire absentes de Gips (à créer)','controle');
+  t(sansFin,'organisation(s) sans financement interne : non ventilées dans la dotation','dotation');
+  if(rN!=null&&rN<0)t(fmt(rN,2),`dotation ${N} dépassée`,'dotation','x');
+  if(rN1!=null&&rN1<0)t(fmt(rN1,2),`dotation ${N+1} dépassée`,'dotation','x');
+  if(P.P){t(nOrg-pretes,`organisation(s) de ${P.P.annee} pas encore prêtes pour Gips`,'encodage');t(congesAV,`congé(s) de ${P.P.annee} à vérifier`,'annee');t(aVoir,`contrôle(s) de la préparation ${P.P.annee} à voir`,'bascule')}
+  else todo.push(`<li data-go="annee"><span class="pill ok">+</span>Préparer l'année suivante<span class="go">Ouvrir →</span></li>`);
+  t(qOuvertes,'question(s) ouverte(s) dans le suivi du projet','suivi');
+  const carteDot=(y,u,e,r,autre,lab)=>`<div class="row">${y} : utilisée <b>${fmt(u,1)}</b></div><div class="row">enveloppe <b>${e==null?'à saisir':fmt(e,1)}</b> · reste <b class="${r!=null&&r<0?'x':''}">${r==null?'–':fmt(r,1)}</b></div>${autre?'':`<div class="row"><span>${lab} non disponible</span></div>`}`;
+  d.innerHTML=`<h1>Tableau de bord</h1><p class="sous">${esc(CS.prep?'Préparation '+CS.annee:'Année '+CS.annee)} · horaire du ${fdate((CS.H.maj||'').slice(0,10))} · Gips extrait le ${fdate((m.extraitLe||'').slice(0,10))}. Pour actualiser : lancer « __DOSSIER__\\Mettre à jour les données.bat », puis recharger cette page.</p>
+  <div class="dgrid">
+    <div class="dc ${n('corriger')?'x':n('revoir')||n('creer')?'w':''}" data-go="controle"><h3>Contrôle horaire / Gips <span>${esc(CS.annee)}</span></h3><div class="big">${n('revoir')+n('corriger')+n('creer')}<small>à traiter sur ${CS.orgs.length}</small></div>
+      <div class="row">Conformes <b>${n('ok')}</b></div><div class="row">Horaire ≠ Gips <b class="${n('revoir')?'w':''}">${n('revoir')}</b></div><div class="row">À corriger dans Gips <b class="${n('corriger')?'x':''}">${n('corriger')}</b></div><div class="row">Pas dans Gips <b class="${n('creer')?'w':''}">${n('creer')}</b></div></div>
+    <div class="dc ${(rN!=null&&rN<0)||(rN1!=null&&rN1<0)?'x':sansFin?'w':''}" data-go="dotation"><h3>Dotation <span>${N} · ${N+1}</span></h3><div class="big${rN!=null&&rN<0?' x':''}">${rN==null?'–':fmt(rN,1)}<small>p restantes en ${N}</small></div>
+      ${carteDot(N,dN,env(N),rN,prev,`Fin de ${N-1}-${N}`)}${carteDot(N+1,dN1,env(N+1),rN1,next,`Début de ${N+1}-${N+2}`)}<div class="row">Sans financement interne <b class="${sansFin?'w':''}">${sansFin}</b></div></div>
+    <div class="dc ${prepCls}" data-go="${P.P?'grille':'annee'}"><h3>Préparation de l'année suivante</h3>${prepHtml}</div>
+    <div class="dc n" data-go="suivi"><h3>Suivi du projet</h3><div class="big">${faites} / ${etapes}<small>étapes livrées</small></div><div class="row">Questions ouvertes <b class="${qOuvertes?'w':''}">${qOuvertes}</b></div></div>
+  </div>
+  <div class="todo"><h2>À faire</h2><ul>${todo.join('')||'<li>Rien à signaler.</li>'}</ul>
+  <p class="note">Le contrôle et la dotation portent sur la source choisie dans le module Contrôle (horaire en service ou préparation).</p></div>`;
+}
+H$('hubDash').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)aller(g.dataset.go)});
+})();
+</script>
+</body>
+</html>

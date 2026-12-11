@@ -1,0 +1,1 @@
+window.IFC_STATUS={"message":"Actualisation terminee.","at":"2026-12-10T15:49:20.2842305+01:00","state":"ok"};

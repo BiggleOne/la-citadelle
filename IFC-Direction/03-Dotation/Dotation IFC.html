@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dotation IFC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="assets/xlsx.full.min.js"></script>
+<style>
+:root{
+  --paper:#f5f3ee; --card:#fff; --ink:#16202e; --ink2:#4a5566; --mute:#8a93a1; --line:#e4e1d8; --line2:#efede7;
+  --dot:#3b4fd8; --dot-bg:#eceffd; --conv:#b86e00; --conv-bg:#fdf3e2; --fse:#0d8577; --fse-bg:#e2f5f2;
+  --ok:#17803d; --ok-bg:#e5f5ea; --warn:#b45309; --warn-bg:#fdf0e1; --bad:#c0261a; --bad-bg:#fde8e6; --off:#a3a9b3;
+  --r:14px; --sh:0 1px 2px rgba(22,32,46,.05),0 4px 16px rgba(22,32,46,.05);
+  --f-t:"Schibsted Grotesk",system-ui,sans-serif; --f-b:Inter,"Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.45 var(--f-b);font-feature-settings:"tnum" 1,"cv11" 1}
+button,input,select{font:inherit;color:inherit}
+.num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.wrap{max-width:1680px;margin:0 auto;padding:0 24px}
+
+/* En-tete */
+header{background:var(--ink);color:#fff}
+header .wrap{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.brand{font:800 20px/1 var(--f-t);letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+.brand i{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--dot),#7c8cff);font-style:normal;font-size:15px}
+.hsel{display:flex;align-items:center;gap:8px;color:#b9c2d0;font-size:13px}
+.hsel select,.hsel input{background:#243044;border:1px solid #33415a;color:#fff;border-radius:9px;padding:6px 10px}
+.hsel input{width:130px}
+.hsp{flex:1}
+.src{font-size:12px;color:#9aa5b5;text-align:right;line-height:1.35}
+.src b{color:#dfe5ee;font-weight:600}
+.save{font-size:12px;padding:5px 10px;border-radius:99px;background:#243044;color:#b9c2d0;white-space:nowrap}
+.save.ok{background:#173d2a;color:#8fe0ad}.save.busy{background:#3a3217;color:#f2d27a}.save.err{background:#4a1d1a;color:#ffb4ab}
+
+/* Boutons */
+.btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 14px;cursor:pointer;font-weight:600;font-size:13px;display:inline-flex;align-items:center;gap:6px;transition:background .15s,border-color .15s,transform .1s}
+.btn:hover{border-color:#cfcbc0;background:#fbfaf7}.btn:active{transform:translateY(1px)}
+.btn.pri{background:var(--dot);border-color:var(--dot);color:#fff}.btn.pri:hover{background:#2f42c4}
+.btn.ghost{background:transparent;border-color:transparent}.btn.ghost:hover{background:#ebe8e1}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.sm{padding:4px 9px;font-size:12px;border-radius:8px}
+
+/* Accueil (ouverture dossier) */
+#gate{max-width:640px;margin:60px auto;padding:36px;background:var(--card);border-radius:20px;box-shadow:var(--sh)}
+#gate h1{font:800 28px/1.15 var(--f-t);margin:0 0 10px;letter-spacing:-.02em}
+#gate p{color:var(--ink2);margin:0 0 16px}
+#gate ol{color:var(--ink2);padding-left:20px;margin:0 0 22px}
+.err{color:var(--bad);font-weight:600;margin-top:14px}
+
+/* Cartes KPI */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin:22px 0 18px}
+.k{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:18px 20px}
+.k h3{margin:0 0 12px;font:700 13px/1 var(--f-t);text-transform:uppercase;letter-spacing:.06em;color:var(--ink2);display:flex;align-items:center;gap:8px}
+.k h3 .yr{font-size:22px;color:var(--ink);letter-spacing:-.01em;text-transform:none}
+.k .big{font:800 34px/1 var(--f-t);letter-spacing:-.02em}
+.k .big small{font:600 14px var(--f-b);color:var(--mute);margin-left:4px}
+.k .row{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--ink2);padding:3px 0}
+.k .row b{color:var(--ink);font-weight:600}
+.bar{height:10px;border-radius:99px;background:var(--line2);overflow:hidden;margin:12px 0 10px;display:flex}
+.bar span{display:block;height:100%}
+.bar .u{background:var(--dot)}.bar .x{background:var(--bad)}
+.env{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink2);margin-bottom:8px}
+.env input{width:110px;border:1px solid var(--line);border-radius:8px;padding:5px 8px;text-align:right;font-weight:700;font-size:15px}
+.env input:focus{outline:2px solid var(--dot);border-color:transparent}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px}
+.p-ok{background:var(--ok-bg);color:var(--ok)}.p-bad{background:var(--bad-bg);color:var(--bad)}.p-warn{background:var(--warn-bg);color:var(--warn)}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--ink2);margin-top:6px;flex-wrap:wrap}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:0}
+
+/* Filtres */
+.bar2{display:flex;flex-wrap:wrap;gap:10px;align-items:end;background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:14px 16px;margin-bottom:14px}
+.f{display:flex;flex-direction:column;gap:4px;font-size:11px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.f input,.f select{border:1px solid var(--line);border-radius:9px;padding:7px 9px;background:#fff;font-size:13px;text-transform:none;letter-spacing:0;color:var(--ink);font-weight:500}
+.f input[type=search]{width:220px}
+.f input[type=date]{width:140px}
+.f .pair{display:flex;gap:4px;align-items:center;color:var(--mute);text-transform:none}
+.f .tg{display:flex;align-items:center;gap:6px;font-size:13px;text-transform:none;letter-spacing:0;color:var(--ink);font-weight:600;padding:7px 2px;cursor:pointer}
+#fSec{max-width:240px}
+tr.gh td{background:#eef0f6;font-weight:700;border-top:2px solid #d9ddea}
+tr.gh .gt{font:700 13px var(--f-t)}
+tr.gh .gn{font-weight:500;color:var(--ink2);margin-left:8px;font-size:12px}
+td.adm{font-weight:700;font-size:13px;color:var(--ink2);text-align:right}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer;color:var(--ink2)}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip .c{opacity:.6;margin-left:4px;font-weight:500}
+
+/* Tableau */
+.tw{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);overflow:auto;max-height:calc(100vh - 150px)}
+table{border-collapse:separate;border-spacing:0;width:100%;min-width:1380px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line2);vertical-align:middle}
+thead th{position:sticky;background:#faf9f6;font-size:11px;font-weight:700;color:var(--ink2);text-transform:uppercase;letter-spacing:.04em;text-align:left;white-space:nowrap;z-index:2}
+thead tr:first-child th{top:0;height:30px}
+thead tr:nth-child(2) th{top:30px;border-bottom:1px solid var(--line)}
+th.g-dot{background:var(--dot-bg);color:var(--dot);text-align:center}
+th.g-conv{background:var(--conv-bg);color:var(--conv);text-align:center}
+th.g-fse{background:var(--fse-bg);color:var(--fse);text-align:center}
+th.sort{cursor:pointer}th.sort:hover{color:var(--ink)}
+th .ar{opacity:.5;font-size:10px}
+tbody tr:hover td{background:#fbfaf6}
+tbody tr.ex td{color:var(--off)}
+tbody tr.ex td input{opacity:.5}
+td.ue{min-width:260px;max-width:380px}
+td.ue .t{font-weight:600;line-height:1.3}
+td.ue .s{font-size:11.5px;color:var(--mute);margin-top:2px}
+td.d{white-space:nowrap;font-size:13px;color:var(--ink2)}
+.tag{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:5px;margin-left:4px;vertical-align:1px}
+.t-ss{background:#efe9fb;color:#6b3fc4}.t-si{background:#e8f1fb;color:#2563a8}.t-x{background:var(--warn-bg);color:var(--warn)}
+td.p{font-weight:700;font-size:14px}
+td.c{padding:4px 3px;width:74px}
+td.c input{width:70px;border:1px solid transparent;background:transparent;border-radius:7px;padding:6px 6px;text-align:right;font-variant-numeric:tabular-nums;font-weight:600;transition:background .12s,border-color .12s}
+td.c.dot input{background:#f6f7fe}td.c.conv input{background:#fefaf2}td.c.fse input{background:#f2fbf9}
+td.c input:hover{border-color:var(--line)}
+td.c input:focus{outline:none;border-color:var(--dot);background:#fff;box-shadow:0 0 0 3px rgba(59,79,216,.15)}
+td.c input:disabled{background:repeating-linear-gradient(135deg,transparent 0 5px,#f1efea 5px 6px);color:transparent;cursor:not-allowed}
+td.c input::placeholder{color:#c8ccd4;font-weight:500}
+td.sep{border-left:1px solid var(--line)}
+td.r{min-width:86px}
+.st{display:inline-flex;align-items:center;gap:4px;font-weight:700;font-size:12.5px;padding:3px 8px;border-radius:8px}
+.st.ok{background:var(--ok-bg);color:var(--ok)}.st.part{background:var(--warn-bg);color:var(--warn)}.st.bad{background:var(--bad-bg);color:var(--bad)}.st.empty{background:#f1efea;color:var(--ink2)}.st.off{background:transparent;color:var(--off)}
+td.act{white-space:nowrap}
+.ib{border:0;background:transparent;border-radius:7px;width:28px;height:28px;cursor:pointer;color:var(--ink2);font-size:14px}
+.ib:hover{background:#ebe8e1;color:var(--ink)}
+.ib.on{color:var(--bad)}
+tfoot td{position:sticky;bottom:0;background:#f3f1ec;font-weight:700;border-top:1px solid var(--line);z-index:1}
+.hint{font-size:11.5px;color:var(--mute)}
+.empty-state{padding:50px;text-align:center;color:var(--mute)}
+
+/* Panneau confirmation */
+.ov{position:fixed;inset:0;background:rgba(22,32,46,.35);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.ov.on{display:flex}
+.dlg{background:#fff;border-radius:18px;max-width:520px;width:100%;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+.dlg h2{font:800 20px/1.2 var(--f-t);margin:0 0 8px}
+.dlg p{color:var(--ink2);margin:0 0 18px}
+.dlg .b{display:flex;gap:8px;justify-content:flex-end}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:12px;font-weight:600;font-size:13px;opacity:0;transition:.25s;z-index:60;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.toast .u{color:#9fb0ff;margin-left:10px;cursor:pointer;pointer-events:auto;text-decoration:underline}
+
+.notice{background:var(--warn-bg);color:var(--warn);border-radius:12px;padding:10px 14px;font-size:13px;margin:14px 0 0;font-weight:500}
+.tools{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
+details.help{margin:18px 0 40px;background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:14px 18px}
+details.help summary{cursor:pointer;font-weight:700}
+details.help li{margin:4px 0;color:var(--ink2)}
+
+@media print{
+  header .hsel,header .save,.bar2,.tools,td.act,th.act,.ib,details.help,#gate{display:none!important}
+  body{background:#fff}.tw{max-height:none;overflow:visible;box-shadow:none}.k{box-shadow:none;border:1px solid var(--line)}
+  table{min-width:0;font-size:10px}td.c input{width:44px;padding:0;background:transparent!important}
+}
+@media (max-width:700px){.wrap{padding:0 16px}.f input[type=search]{width:100%}.src{text-align:left}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><i>Σ</i>Dotation IFC</div>
+  <label class="hsel">Année scolaire <select id="selYear"></select></label>
+  <label class="hsel">Votre nom <input id="who" placeholder="Prénom"></label>
+  <div class="hsp"></div>
+  <div class="src" id="src"></div>
+  <span class="save" id="saveState">Non connecté</span>
+</div></header>
+
+<main class="wrap">
+  <section id="gate">
+    <h1>Ouvrir le dossier Dotation</h1>
+    <p>La page lit les UE extraites de Gips et enregistre la ventilation dans <b>Dotation_IFC.xlsx</b>, dans le même dossier.</p>
+    <ol>
+      <li>Cliquez sur le bouton ci-dessous.</li>
+      <li>Choisissez le dossier <b>T:\Ecole_IFC_Direction\03 - Dotation</b>.</li>
+      <li>Acceptez la modification des fichiers (Edge le demande une fois par session).</li>
+    </ol>
+    <button class="btn pri" id="btnOpen">Ouvrir le dossier</button>
+    <div class="err" id="gateErr"></div>
+  </section>
+
+  <section id="app" hidden>
+    <div id="notices"></div>
+    <div class="kpis" id="kpis"></div>
+
+    <div class="bar2">
+      <label class="f">Recherche<input type="search" id="q" placeholder="UE, n° admin, groupe"></label>
+      <label class="f">Section<select id="fSec"><option value="">Toutes</option></select></label>
+      <label class="f"><span>Affichage</span><span class="tg"><input type="checkbox" id="grp"> Grouper par section</span></label>
+      <label class="f">Niveau<select id="fNiv"><option value="">Tous</option><option>SS</option><option>SI</option></select></label>
+      <div class="f">Début<div class="pair"><input type="date" id="dDe"> à <input type="date" id="dDa"></div></div>
+      <div class="f">Fin<div class="pair"><input type="date" id="fDe"> à <input type="date" id="fDa"></div></div>
+      <div class="f">Statut<div class="chips" id="chips"></div></div>
+      <div class="tools">
+        <button class="btn" id="btnReset">Effacer les filtres</button>
+        <button class="btn" id="btnFill" title="Remplit la colonne Dotation des UE encore vides, selon les dates">Proposer la ventilation</button>
+        <button class="btn" id="btnExport">Exporter (Excel)</button>
+        <button class="btn" id="btnPrint">Imprimer</button>
+      </div>
+    </div>
+
+    <div class="tw"><table id="tbl"></table></div>
+
+    <details class="help">
+      <summary>Comment ça marche</summary>
+      <ul>
+        <li><b>Périodes à couvrir</b> = (cours + autonomie + encadrement de stage) × 1 en SI, × 1,25 en SS. Le stage étudiant n'est pas compté.</li>
+        <li><b>Dotation 2026 / 2027</b> sont les années civiles. Une UE qui commence et finit la même année ne peut aller que sur cette année : l'autre case est grisée.</li>
+        <li><b>Convention et FSE</b> sont suivis à part. Ils ne consomment pas la dotation.</li>
+        <li><b>Reste</b> = périodes à couvrir moins tout ce qui est réparti. Il doit tomber à 0.</li>
+        <li>Le bouton <b>↹</b> d'une ligne remplit la dotation au prorata des jours avant et après le 1er janvier. Vous pouvez ensuite corriger à la main.</li>
+        <li>La dotation utilisée d'une année civile additionne toutes les années scolaires : 2027 reprend la fin de 2026-2027 et le début de 2027-2028.</li>
+        <li><b>Nouvelle année</b> : double-cliquer sur <i>Mettre à jour depuis Gips.bat</i>, choisir la nouvelle base, puis recharger cette page.</li>
+        <li>Chaque modification est enregistrée dans Dotation_IFC.xlsx. Une copie est gardée dans _archives à chaque ouverture. Fermez l'Excel s'il est ouvert, sinon la page ne peut pas écrire.</li>
+      </ul>
+    </details>
+  </section>
+</main>
+
+<div class="ov" id="ov"><div class="dlg"><h2 id="ovT"></h2><p id="ovP"></p><div class="b"><button class="btn" id="ovNo">Annuler</button><button class="btn pri" id="ovYes">Confirmer</button></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+const FILE='Dotation_IFC.xlsx', COLS=['dotN','dotN1','convN','convN1','fseN','fseN1'];
+const S={dir:null,years:{},year:null,rows:{},env:{},fileMod:0,dirty:false,saving:false,archived:false,filter:{st:'all'},sort:{k:'debut',d:1}};
+const $=id=>document.getElementById(id);
+const fmt=(v,d)=>v==null||v===''||isNaN(v)?'':Number(v).toLocaleString('fr-BE',{maximumFractionDigits:d==null?2:d});
+const fdate=s=>s?s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(0,4):'';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const r2=v=>Math.round(v*100)/100;
+const num=v=>{if(v==null||v==='')return null;const n=typeof v==='number'?v:parseFloat(String(v).replace(',','.'));return isNaN(n)?null:n};
+
+/* ---------- Regles metier ---------- */
+function periodes(u){const b=(u.cours||0)+(u.autonomie||0)+(u.encadrement||0);return r2(u.niveau==='SS'?b*1.25:b)}
+function y0(annee){return parseInt(annee,10)}
+function days(a,b){return Math.round((Date.UTC(+b.slice(0,4),+b.slice(5,7)-1,+b.slice(8,10))-Date.UTC(+a.slice(0,4),+a.slice(5,7)-1,+a.slice(8,10)))/864e5)+1}
+function span(u,annee){ // 'N' | 'N1' | 'both'
+  const N=y0(annee),sy=+u.debut.slice(0,4),ey=+u.fin.slice(0,4);
+  if(ey<=N)return'N'; if(sy>N)return'N1'; return'both';
+}
+function proposal(u,annee){
+  const P=periodes(u),sp=span(u,annee),N=y0(annee);
+  if(sp==='N')return{dotN:P,dotN1:null}; if(sp==='N1')return{dotN:null,dotN1:P};
+  const a=days(u.debut,N+'-12-31'),t=days(u.debut,u.fin),n=Math.round(P*a/t);
+  return{dotN:n,dotN1:r2(P-n)};
+}
+function rowOf(u){const k=S.year+'|'+u.id;return S.rows[k]||(S.rows[k]={key:k,annee:S.year,id:u.id})}
+function sumRow(r){return COLS.reduce((s,c)=>s+(num(r[c])||0),0)}
+function status(u,r){
+  if(r.exclue)return'off'; const P=periodes(u),s=sumRow(r),any=COLS.some(c=>num(r[c])!=null);
+  if(!any)return P?'empty':'ok'; const d=r2(P-s); return d===0?'ok':d>0?'part':'bad';
+}
+
+/* ---------- Fichiers ---------- */
+const idb=()=>new Promise((ok,ko)=>{const q=indexedDB.open('dotation-ifc',1);q.onupgradeneeded=()=>q.result.createObjectStore('h');q.onsuccess=()=>ok(q.result);q.onerror=()=>ko(q.error)});
+async function idbGet(k){try{const d=await idb();return await new Promise(ok=>{const q=d.transaction('h').objectStore('h').get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(null)})}catch(e){return null}}
+async function idbSet(k,v){try{const d=await idb();d.transaction('h','readwrite').objectStore('h').put(v,k)}catch(e){}}
+async function sub(dir,name,create){return dir.getDirectoryHandle(name,{create:!!create})}
+
+async function openDir(){
+  $('gateErr').textContent='';
+  try{
+    let h=await idbGet('dir');
+    if(h&&(await h.requestPermission({mode:'readwrite'}))!=='granted')h=null;
+    if(!h)h=await window.showDirectoryPicker({id:'dotation-ifc',mode:'readwrite'});
+    let data; try{data=await sub(h,'data')}catch(e){throw new Error("Ce dossier ne contient pas de sous-dossier « data ». Choisissez T:\\Ecole_IFC_Direction\\03 - Dotation.")}
+    S.dir=h; await idbSet('dir',h);
+    S.years={};
+    for await(const [n,f] of data.entries()){const m=/^gips_(\d{4}-\d{4})\.json$/.exec(n);if(m&&f.kind==='file')S.years[m[1]]=JSON.parse(await (await f.getFile()).text())}
+    const ys=Object.keys(S.years).sort();
+    if(!ys.length)throw new Error("Aucune extraction Gips trouvée. Lancez d'abord « Mettre à jour depuis Gips.bat ».");
+    await loadBook();
+    const pref=localStorage.getItem('dot-year');S.year=ys.includes(pref)?pref:ys[ys.length-1];
+    $('selYear').innerHTML=ys.map(y=>`<option${y===S.year?' selected':''}>${y}</option>`).join('');
+    $('gate').hidden=true;$('app').hidden=false;setSave('ok','Enregistré');
+    render();
+  }catch(e){if(e.name!=='AbortError')$('gateErr').textContent=e.message||String(e)}
+}
+
+async function loadBook(){
+  S.rows={};S.env={};S.fileMod=0;
+  let fh;try{fh=await S.dir.getFileHandle(FILE)}catch(e){return}
+  const f=await fh.getFile();S.fileMod=f.lastModified;
+  const wb=XLSX.read(await f.arrayBuffer(),{type:'array',cellDates:true});
+  const iso=d=>d instanceof Date?new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10):d;
+  const v=wb.Sheets['Ventilation'];
+  if(v)for(const x of XLSX.utils.sheet_to_json(v,{defval:null})){
+    const annee=x['Année scolaire'],id=x['Groupe'];if(!annee||!id)continue;const k=annee+'|'+id;
+    S.rows[k]={key:k,annee,id,dotN:num(x['Dotation N']),dotN1:num(x['Dotation N+1']),convN:num(x['Convention N']),convN1:num(x['Convention N+1']),fseN:num(x['FSE N']),fseN1:num(x['FSE N+1']),exclue:/^oui$/i.test(x['Exclue']||''),note:x['Note']||'',par:x['Modifié par']||'',le:x['Modifié le']||'',snap:{admin:x['N° admin'],intitule:x['Intitulé'],niveau:x['Niveau'],debut:iso(x['Début']),fin:iso(x['Fin']),P:x['Périodes à couvrir']}};
+  }
+  const e=wb.Sheets['Enveloppes'];
+  if(e)for(const x of XLSX.utils.sheet_to_json(e,{defval:null})){const y=num(x['Année civile']);if(y)S.env[y]=num(x['Dotation (périodes)'])}
+}
+
+function buildBook(){
+  const wb=XLSX.utils.book_new();
+  const H=['Année scolaire','Groupe','N° admin','Intitulé','Niveau','Début','Fin','Périodes à couvrir','N','Dotation N','Dotation N+1','Convention N','Convention N+1','FSE N','FSE N+1','Reste','Exclue','Note','Modifié par','Modifié le'];
+  const aoa=[H];
+  const keys=Object.keys(S.rows).sort();
+  for(const k of keys){
+    const r=S.rows[k],u=(S.years[r.annee]?.ue||[]).find(x=>x.id===r.id),sn=r.snap||{};
+    const P=u?periodes(u):sn.P;
+    const dt=x=>x?new Date(x+'T00:00:00'):null;
+    aoa.push([r.annee,r.id,u?u.admin:sn.admin,u?u.intitule:sn.intitule,u?u.niveau:sn.niveau,dt(u?u.debut:sn.debut),dt(u?u.fin:sn.fin),P,y0(r.annee),...COLS.map(c=>num(r[c])),null,r.exclue?'oui':'',r.note||'',r.par||'',r.le||'']);
+  }
+  const ws=XLSX.utils.aoa_to_sheet(aoa,{cellDates:true});ws['!ref']='A1:T'+aoa.length;
+  for(let i=2;i<=aoa.length;i++){for(const c of 'FG')if(ws[c+i])ws[c+i].z='dd/mm/yyyy';ws['P'+i]={t:'n',f:`IF(Q${i}="oui",0,H${i}-SUM(J${i}:O${i}))`};for(const c of 'HJKLMNO'){const cell=ws[c+i];if(cell&&cell.t==='n')cell.z='#,##0.00'}}
+  ws['!cols']=[10,11,9,48,7,11,11,11,6,11,11,11,11,9,9,9,7,30,14,18].map(w=>({wch:w}));
+  ws['!autofilter']={ref:'A1:T'+aoa.length};
+  XLSX.utils.book_append_sheet(wb,ws,'Ventilation');
+  const ys=new Set(Object.keys(S.env).map(Number));for(const a of Object.keys(S.years)){ys.add(y0(a));ys.add(y0(a)+1)}
+  const ya=[...ys].sort();const ea=[['Année civile','Dotation (périodes)','Utilisée','Reste']];
+  ya.forEach((y,i)=>{const n=i+2;ea.push([y,S.env[y]??null,null,null])});
+  const we=XLSX.utils.aoa_to_sheet(ea);
+  ya.forEach((y,i)=>{const n=i+2;we['C'+n]={t:'n',z:'#,##0.00',f:`SUMIFS(Ventilation!J:J,Ventilation!I:I,A${n},Ventilation!Q:Q,"<>oui")+SUMIFS(Ventilation!K:K,Ventilation!I:I,A${n}-1,Ventilation!Q:Q,"<>oui")`};we['D'+n]={t:'n',z:'#,##0.00',f:`B${n}-C${n}`}});
+  we['!ref']='A1:D'+ea.length;we['!cols']=[{wch:13},{wch:20},{wch:12},{wch:12}];
+  XLSX.utils.book_append_sheet(wb,we,'Enveloppes');
+  const info=XLSX.utils.aoa_to_sheet([['Fichier écrit par la page « Dotation IFC.html ». Saisir de préférence dans la page.'],['N = première année civile de l\'année scolaire (2026 pour 2026-2027). N+1 = la suivante.'],['Périodes à couvrir = (cours + autonomie + encadrement de stage) x 1 en SI, x 1,25 en SS.'],['Convention et FSE ne consomment pas la dotation.'],['Reste = périodes à couvrir - (dotation + convention + FSE). Doit valoir 0.']]);
+  info['!cols']=[{wch:100}];XLSX.utils.book_append_sheet(wb,info,'Lisez-moi');
+  return XLSX.write(wb,{type:'array',bookType:'xlsx'});
+}
+
+let saveTimer=null;
+function queueSave(){S.dirty=true;setSave('busy','Modifications…');clearTimeout(saveTimer);saveTimer=setTimeout(save,900)}
+async function save(){
+  if(S.saving){queueSave();return}
+  S.saving=true;S.dirty=false;setSave('busy','Enregistrement…');
+  try{
+    let fh=null;try{fh=await S.dir.getFileHandle(FILE)}catch(e){}
+    if(fh){
+      const f=await fh.getFile();
+      if(S.fileMod&&f.lastModified!==S.fileMod){ // modifie ailleurs : on fusionne
+        const mine=S.rows,myEnv=S.env;await loadBook();
+        for(const k in mine)if(mine[k]._t)S.rows[k]=mine[k];
+        for(const y in myEnv)if(S._envT&&S._envT[y])S.env[y]=myEnv[y];
+        toast('Le fichier avait été modifié ailleurs : vos changements ont été ajoutés.');
+      }
+      if(!S.archived){
+        const a=await sub(S.dir,'_archives',true);const st=new Date().toISOString().slice(0,16).replace(/[-:]/g,'').replace('T','_');
+        const w=await (await a.getFileHandle(`Dotation_IFC_${st}.xlsx`,{create:true})).createWritable();await w.write(await f.arrayBuffer());await w.close();S.archived=true;
+      }
+    }else fh=await S.dir.getFileHandle(FILE,{create:true});
+    const w=await fh.createWritable();await w.write(buildBook());await w.close();
+    S.fileMod=(await fh.getFile()).lastModified;
+    setSave('ok','Enregistré '+new Date().toLocaleTimeString('fr-BE',{hour:'2-digit',minute:'2-digit'}));
+  }catch(e){
+    S.dirty=true;
+    setSave('err','Non enregistré');
+    toast(/lock|busy|NoModification|InvalidState|denied/i.test(e.name+e.message)?'Impossible d\'écrire : fermez Dotation_IFC.xlsx dans Excel, puis modifiez une case.':'Erreur d\'enregistrement : '+e.message);
+  }finally{S.saving=false}
+}
+function setSave(c,t){const e=$('saveState');e.className='save '+c;e.textContent=t}
+window.addEventListener('beforeunload',e=>{if(S.dirty){e.preventDefault();e.returnValue=''}});
+
+/* ---------- Calculs globaux ---------- */
+function used(year){ // dotation utilisee sur une annee civile, toutes annees scolaires
+  let d=0,c=0,f=0;
+  for(const k in S.rows){const r=S.rows[k];if(r.exclue)continue;const N=y0(r.annee);
+    if(N===year){d+=num(r.dotN)||0;c+=num(r.convN)||0;f+=num(r.fseN)||0}
+    if(N+1===year){d+=num(r.dotN1)||0;c+=num(r.convN1)||0;f+=num(r.fseN1)||0}}
+  return{d:r2(d),c:r2(c),f:r2(f)};
+}
+function ues(){return S.years[S.year]?.ue||[]}
+
+/* ---------- Rendu ---------- */
+const ST={all:'Toutes',empty:'À ventiler',part:'Incomplètes',bad:'Dépassement',ok:'Ventilées',both:'À cheval',off:'Exclues'};
+function filtered(){
+  const F=S.filter,q=(F.q||'').toLowerCase();
+  let l=ues().filter(u=>{
+    const r=rowOf(u),st=status(u,r);
+    if(F.sec&&!(F.sec==='-'?!secs(u).length:secs(u).includes(F.sec)))return false;
+    if(F.st==='both'){if(span(u,S.year)!=='both'||r.exclue)return false}
+    else if(F.st!=='all'&&st!==F.st)return false;
+    if(F.niv&&u.niveau!==F.niv)return false;
+    if(F.dDe&&u.debut<F.dDe)return false;if(F.dDa&&u.debut>F.dDa)return false;
+    if(F.fDe&&u.fin<F.fDe)return false;if(F.fDa&&u.fin>F.fDa)return false;
+    if(q&&!(u.intitule+' '+u.admin+' '+u.id+' '+u.code+' '+u.classe).toLowerCase().includes(q))return false;
+    return true;
+  });
+  const{k,d}=S.sort;
+  const val=u=>k==='admin'?(parseInt(u.admin,10)||1e9):k==='P'?periodes(u):k==='reste'?(r2(periodes(u)-sumRow(rowOf(u)))):(u[k]??'');
+  l.sort((a,b)=>{const x=val(a),y=val(b);return(x<y?-1:x>y?1:0)*d||(a.id<b.id?-1:1)});
+  return l;
+}
+
+function renderKpis(){
+  const N=y0(S.year),out=[];
+  for(const y of[N,N+1]){
+    const u=used(y),env=S.env[y],rest=env!=null?r2(env-u.d):null,pct=env?Math.min(100,u.d/env*100):0,over=env!=null&&u.d>env;
+    out.push(`<div class="k"><h3><span class="yr">${y}</span> Dotation année civile</h3>
+      <div class="env">Enveloppe <input data-env="${y}" value="${env??''}" inputmode="decimal" placeholder="à saisir"> périodes</div>
+      <div class="big">${rest==null?'–':fmt(rest)}<small>p restantes</small></div>
+      <div class="bar"><span class="${over?'x':'u'}" style="width:${over?100:pct}%"></span></div>
+      <div class="row">Utilisée <b>${fmt(u.d)} p${env?` · ${fmt(u.d/env*100,1)} %`:''}</b></div>
+      <div class="row">Hors dotation <b><span style="color:var(--conv)">Conv. ${fmt(u.c)||0}</span> · <span style="color:var(--fse)">FSE ${fmt(u.f)||0}</span></b></div>
+      ${over?'<span class="pill p-bad">Enveloppe dépassée</span>':''}</div>`);
+  }
+  let n=0,p=0,bad=0,part=0,tot=0;
+  for(const u of ues()){const r=rowOf(u),st=status(u,r);if(st==='off')continue;tot+=periodes(u);if(st==='empty'){n++;p+=periodes(u)}else if(st==='part'){part++;p+=r2(periodes(u)-sumRow(r))}else if(st==='bad')bad++}
+  out.push(`<div class="k"><h3>${esc(S.year)} · État de la ventilation</h3>
+    <div class="big">${fmt(r2(p))}<small>p à répartir</small></div>
+    <div class="bar"><span class="u" style="width:${tot?Math.max(0,(tot-p)/tot*100):0}%"></span></div>
+    <div class="row">UE à ventiler <b>${n}</b></div>
+    <div class="row">UE incomplètes <b>${part}</b></div>
+    <div class="row">UE en dépassement <b style="color:${bad?'var(--bad)':'inherit'}">${bad}</b></div>
+    <div class="row">Total à couvrir <b>${fmt(r2(tot))} p</b></div></div>`);
+  $('kpis').innerHTML=out.join('');
+}
+
+function renderChips(){
+  const c={};for(const u of ues()){const r=rowOf(u),s=status(u,r);c[s]=(c[s]||0)+1;if(span(u,S.year)==='both'&&!r.exclue)c.both=(c.both||0)+1}
+  c.all=ues().length;
+  $('chips').innerHTML=Object.keys(ST).map(k=>`<button class="chip" data-st="${k}" aria-pressed="${S.filter.st===k}">${ST[k]}<span class="c">${c[k]||0}</span></button>`).join('');
+}
+
+function stHtml(u,r){
+  const s=status(u,r),d=r2(periodes(u)-sumRow(r));
+  return s==='off'?'<span class="st off">Exclue</span>':s==='ok'?'<span class="st ok">✓ 0</span>':s==='empty'?`<span class="st empty">${fmt(d)}</span>`:s==='part'?`<span class="st part">${fmt(d)}</span>`:`<span class="st bad">${fmt(d)}</span>`;
+}
+
+function renderTable(){
+  const N=y0(S.year),l=filtered(),ar=k=>S.sort.k===k?`<span class="ar">${S.sort.d>0?'▲':'▼'}</span>`:'';
+  const th=(k,t,cl='')=>`<th class="sort ${cl}" data-k="${k}" rowspan="2">${t} ${ar(k)}</th>`;
+  let h=`<thead><tr>${th('admin','N° admin','num')}${th('intitule','UE')}${th('debut','Début')}${th('fin','Fin')}${th('P','À couvrir','num')}
+    <th class="g-dot" colspan="2">Dotation</th><th class="g-conv" colspan="2">Convention</th><th class="g-fse" colspan="2">FSE</th>${th('reste','Reste','num')}<th class="act" rowspan="2"></th></tr>
+    <tr><th class="g-dot num">${N}</th><th class="g-dot num">${N+1}</th><th class="g-conv num">${N}</th><th class="g-conv num">${N+1}</th><th class="g-fse num">${N}</th><th class="g-fse num">${N+1}</th></tr></thead><tbody>`;
+  const tot=totals(l);
+  if(S.group){for(const [g,list] of groups(l))h+=`<tr class="gh" data-g="${esc(g)}">${ghCells(g,list)}</tr>`+list.map(u=>rowHtml(u,g)).join('')}
+  else h+=l.map(u=>rowHtml(u)).join('');
+  if(!l.length)h+=`<tr><td colspan="13" class="empty-state">Aucune UE ne correspond aux filtres.</td></tr>`;
+  h+=`</tbody><tfoot><tr><td colspan="4">${l.length} UE affichées${S.group?' (une UE de deux sections apparaît deux fois, comptée une fois ici)':''}</td><td class="num">${fmt(r2(tot.P))}</td>${COLS.map(c=>`<td class="num">${fmt(r2(tot[c]))}</td>`).join('')}<td class="num">${fmt(r2(tot.P-COLS.reduce((s,c)=>s+tot[c],0)))}</td><td></td></tr></tfoot>`;
+  $('tbl').innerHTML=h;
+}
+function rowHtml(u,cur){
+  {
+    const r=rowOf(u),sp=span(u,S.year),P=periodes(u),N=y0(S.year);
+    const other=secs(u).filter(x=>x!==cur);
+    const det=[u.cours?`${fmt(u.cours)} cours`:'',u.autonomie?`${fmt(u.autonomie)} auto.`:'',u.encadrement?`${fmt(u.encadrement)} encadr.`:''].filter(Boolean).join(' + ')||'0 p';
+    const coef=u.niveau==='SS'?' × 1,25':'';
+    const cell=(c,cls)=>{const isN=c.endsWith('N'),dis=!r.exclue&&((sp==='N'&&!isN)||(sp==='N1'&&isN))&&num(r[c])==null;
+      return`<td class="c ${cls}${c==='dotN'?' sep':''}"><input data-id="${esc(u.id)}" data-c="${c}" value="${num(r[c])??''}" inputmode="decimal"${dis?' disabled title="Hors de l\'année"':''}${r.exclue?' disabled':''}></td>`};
+    return `<tr class="${r.exclue?'ex':''}" data-id="${esc(u.id)}">
+      <td class="adm">${esc(u.admin)||'?'}</td><td class="ue"><div class="t">${esc(u.intitule)||'<i>Sans fiche catalogue</i>'}</div>
+        <div class="s">${esc(u.id)} ${u.niveau?`<span class="tag t-${u.niveau.toLowerCase()}">${u.niveau}</span>`:'<span class="tag t-x">niveau ?</span>'}${sp==='both'?'<span class="tag t-x">à cheval</span>':''}${u.stageEtudiant?` · stage étudiant ${fmt(u.stageEtudiant)} p non compté`:''}${S.group&&other.length?` · aussi dans : ${esc(other.map(short).join(', '))}`:''}${!S.group&&secs(u).length?` · ${esc(secs(u).map(short).join(', '))}`:''}</div></td>
+      <td class="d">${fdate(u.debut)}</td><td class="d">${fdate(u.fin)}</td>
+      <td class="num p" title="${det}${coef}">${fmt(P)}<div class="hint">${det}${coef}</div></td>
+      ${cell('dotN','dot')}${cell('dotN1','dot')}${cell('convN','conv sep')}${cell('convN1','conv')}${cell('fseN','fse sep')}${cell('fseN1','fse')}
+      <td class="num r sep">${stHtml(u,r)}</td>
+      <td class="act"><button class="ib" data-a="prop" data-id="${esc(u.id)}" title="Proposer : dotation au prorata des dates">↹</button><button class="ib" data-a="clear" data-id="${esc(u.id)}" title="Vider la ligne">⌫</button><button class="ib${r.exclue?' on':''}" data-a="excl" data-id="${esc(u.id)}" title="${r.exclue?'Réintégrer dans le calcul':'Exclure du calcul (la ligne reste visible)'}">⊘</button></td></tr>`;
+  }
+}
+const NOSEC='Sans section';
+function secs(u){return [].concat(u.sections||[]).filter(Boolean)}
+function short(x){return x.length>48?x.slice(0,46)+'…':x}
+function totals(l){const t={P:0};COLS.forEach(c=>t[c]=0);for(const u of l){const r=rowOf(u);if(r.exclue)continue;t.P+=periodes(u);COLS.forEach(c=>t[c]+=num(r[c])||0)}return t}
+function groups(l){const m=new Map();for(const u of l){const ss=secs(u).length?secs(u):[NOSEC];for(const g of ss){if(S.filter.sec&&S.filter.sec!=='-'&&g!==S.filter.sec)continue;if(!m.has(g))m.set(g,[]);m.get(g).push(u)}}
+  return [...m.entries()].sort((a,b)=>a[0]===NOSEC?1:b[0]===NOSEC?-1:a[0].localeCompare(b[0],'fr'))}
+function ghCells(g,list){const t=totals(list),rest=r2(t.P-COLS.reduce((s,c)=>s+t[c],0));
+  return `<td colspan="4"><span class="gt">${esc(g)}</span><span class="gn">${list.length} UE</span></td><td class="num">${fmt(r2(t.P))}</td>${COLS.map(c=>`<td class="num">${fmt(r2(t[c]))}</td>`).join('')}<td class="num">${rest===0?'<span class="st ok">✓ 0</span>':fmt(rest)}</td><td></td>`}
+
+function renderNotices(){
+  const out=[],cur=ues(),ids=new Set(cur.map(u=>u.id));
+  const gone=Object.values(S.rows).filter(r=>r.annee===S.year&&!ids.has(r.id)&&COLS.some(c=>num(r[c])!=null));
+  if(gone.length)out.push(`<div class="notice">${gone.length} ligne(s) ventilée(s) ne sont plus dans Gips : ${gone.map(r=>esc(r.id)).join(', ')}. Elles restent comptées dans les totaux. Vérifiez puis videz-les dans Dotation_IFC.xlsx si elles doivent disparaître.</div>`);
+  const noniv=cur.filter(u=>!u.niveau);if(noniv.length)out.push(`<div class="notice">${noniv.length} groupe(s) sans niveau ni fiche catalogue dans Gips (${noniv.map(u=>esc(u.id)).join(', ')}) : périodes à 0, à vérifier dans Gips.</div>`);
+  $('notices').innerHTML=out.join('');
+}
+function render(){
+  const m=S.years[S.year]?.meta||{};
+  $('src').innerHTML=`Base <b>${esc(m.base||'')}</b><br>extraite le ${m.extraitLe?fdate(m.extraitLe.slice(0,10))+' à '+m.extraitLe.slice(11,16):'?'}`;
+  const all=[...new Set(ues().flatMap(secs))].sort((a,b)=>a.localeCompare(b,'fr')),cur=S.filter.sec||'';
+  $('fSec').innerHTML='<option value="">Toutes</option>'+all.map(x=>`<option value="${esc(x)}"${x===cur?' selected':''}>${esc(short(x))}</option>`).join('')+`<option value="-"${cur==='-'?' selected':''}>Sans section</option>`;
+  renderNotices();renderKpis();renderChips();renderTable();
+}
+function soft(){renderKpis();renderChips();const tf=filtered();/* garde le focus : met a jour statut + pied */
+  document.querySelectorAll('#tbl tbody tr[data-id]').forEach(tr=>{const u=ues().find(x=>x.id===tr.dataset.id);if(u)tr.querySelector('td.r').innerHTML=stHtml(u,rowOf(u))});
+  if(S.group){const gm=new Map(groups(tf));document.querySelectorAll('#tbl tr.gh').forEach(tr=>{const l=gm.get(tr.dataset.g);if(l)tr.innerHTML=ghCells(tr.dataset.g,l)})}
+  const tot=totals(tf);
+  const tds=document.querySelectorAll('#tbl tfoot td');if(tds.length){COLS.forEach((c,i)=>tds[2+i].textContent=fmt(r2(tot[c])));tds[8].textContent=fmt(r2(tot.P-COLS.reduce((s,c)=>s+tot[c],0)))}
+}
+
+/* ---------- Actions ---------- */
+function who(){return $('who').value.trim()||'?'}
+function touch(r){r._t=1;r.par=who();r.le=new Date().toLocaleString('fr-BE');}
+let undo=null;
+function toast(t,canUndo){const e=$('toast');e.innerHTML=esc(t)+(canUndo?'<span class="u" id="tu">Annuler</span>':'');e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),canUndo?6000:3500);if(canUndo)$('tu').onclick=()=>{if(undo){undo();undo=null;render();queueSave();e.classList.remove('on')}}}
+function snapshot(list){const b=list.map(r=>({r,v:JSON.stringify(r)}));return()=>b.forEach(({r,v})=>{const o=JSON.parse(v);for(const k of Object.keys(r))delete r[k];Object.assign(r,o);r._t=1})}
+function ask(t,p,yes){$('ovT').textContent=t;$('ovP').textContent=p;$('ov').classList.add('on');$('ovYes').onclick=()=>{$('ov').classList.remove('on');yes()};}
+$('ovNo').onclick=()=>$('ov').classList.remove('on');
+
+$('btnOpen').onclick=openDir;
+$('selYear').onchange=e=>{S.year=e.target.value;localStorage.setItem('dot-year',S.year);render()};
+$('who').value=localStorage.getItem('dot-who')||'';$('who').onchange=e=>localStorage.setItem('dot-who',e.target.value.trim());
+
+$('tbl').addEventListener('change',e=>{
+  const i=e.target;if(!i.dataset.c)return;const u=ues().find(x=>x.id===i.dataset.id),r=rowOf(u);
+  const v=num(i.value);if(i.value.trim()!==''&&v==null){i.value=num(r[i.dataset.c])??'';toast('Nombre attendu');return}
+  if(v!=null&&v<0){i.value=num(r[i.dataset.c])??'';toast('Pas de valeur négative');return}
+  r[i.dataset.c]=v;document.querySelectorAll(`#tbl input[data-c="${i.dataset.c}"]`).forEach(x=>{if(x.dataset.id===i.dataset.id)x.value=v??''});touch(r);soft();queueSave();
+});
+$('tbl').addEventListener('keydown',e=>{ // Entree / fleches pour naviguer comme dans Excel
+  const i=e.target;if(!i.dataset||!i.dataset.c)return;
+  const move=(dr,dc)=>{const tr=i.closest('tr'),ins=[...tr.querySelectorAll('input')],ci=ins.indexOf(i);let t=tr;
+    if(dc){const n=ins[ci+dc];if(n){n.focus();n.select()}return}
+    do{t=dr>0?t.nextElementSibling:t.previousElementSibling}while(t&&t.querySelectorAll('input')[ci]?.disabled);
+    const n=t&&t.querySelectorAll('input')[ci];if(n){n.focus();n.select()}};
+  if(e.key==='Enter'||e.key==='ArrowDown'){e.preventDefault();i.dispatchEvent(new Event('change',{bubbles:true}));move(1,0)}
+  else if(e.key==='ArrowUp'){e.preventDefault();i.dispatchEvent(new Event('change',{bubbles:true}));move(-1,0)}
+});
+$('tbl').addEventListener('click',e=>{
+  const th=e.target.closest('th.sort');if(th){const k=th.dataset.k;S.sort=S.sort.k===k?{k,d:-S.sort.d}:{k,d:1};renderTable();return}
+  const b=e.target.closest('button.ib');if(!b)return;const u=ues().find(x=>x.id===b.dataset.id),r=rowOf(u);
+  undo=snapshot([r]);
+  if(b.dataset.a==='prop'){Object.assign(r,proposal(u,S.year));touch(r);toast('Dotation proposée au prorata des dates',true)}
+  if(b.dataset.a==='clear'){COLS.forEach(c=>r[c]=null);touch(r);toast('Ligne vidée',true)}
+  if(b.dataset.a==='excl'){r.exclue=!r.exclue;touch(r);toast(r.exclue?'UE exclue du calcul':'UE réintégrée dans le calcul',true)}
+  render();queueSave();
+});
+$('kpis').addEventListener('change',e=>{const y=e.target.dataset.env;if(!y)return;const v=num(e.target.value);S.env[y]=v;(S._envT=S._envT||{})[y]=1;render();queueSave()});
+$('chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;S.filter.st=c.dataset.st;renderChips();renderTable()});
+$('grp').checked=localStorage.getItem('dot-grp')==='1';S.group=$('grp').checked;
+$('grp').onchange=e=>{S.group=e.target.checked;localStorage.setItem('dot-grp',S.group?'1':'0');renderTable()};
+for(const [id,k] of[['fSec','sec'],['q','q'],['fNiv','niv'],['dDe','dDe'],['dDa','dDa'],['fDe','fDe'],['fDa','fDa']])$(id).addEventListener('input',e=>{S.filter[k]=e.target.value;renderChips();renderTable()});
+$('btnReset').onclick=()=>{S.filter={st:'all'};['fSec','q','fNiv','dDe','dDa','fDe','fDa'].forEach(i=>$(i).value='');renderChips();renderTable()};
+$('btnFill').onclick=()=>{
+  const l=filtered().filter(u=>{const r=rowOf(u);return!r.exclue&&!COLS.some(c=>num(r[c])!=null)&&periodes(u)>0});
+  if(!l.length){toast('Aucune UE vide dans la sélection');return}
+  ask('Proposer la ventilation',`${l.length} UE affichées sont encore vides. Leur colonne Dotation sera remplie selon les dates (prorata pour les UE à cheval). Les lignes déjà commencées ne sont pas touchées.`,()=>{
+    const rs=l.map(rowOf);undo=snapshot(rs);l.forEach(u=>{const r=rowOf(u);Object.assign(r,proposal(u,S.year));touch(r)});render();queueSave();toast(`${l.length} UE remplies`,true)});
+};
+$('btnPrint').onclick=()=>window.print();
+$('btnExport').onclick=()=>{
+  const N=y0(S.year),l=filtered();
+  const aoa=[['N° admin','Groupe','UE','Section(s)','Niveau','Début','Fin','Cours','Autonomie','Encadrement','À couvrir','Dotation '+N,'Dotation '+(N+1),'Convention '+N,'Convention '+(N+1),'FSE '+N,'FSE '+(N+1),'Reste','Statut']];
+  for(const u of l){const r=rowOf(u);aoa.push([u.admin,u.id,u.intitule,secs(u).join(' / '),u.niveau,u.debut?new Date(u.debut+'T00:00'):null,u.fin?new Date(u.fin+'T00:00'):null,u.cours,u.autonomie,u.encadrement,periodes(u),...COLS.map(c=>num(r[c])),null,ST[status(u,r)]||''])}
+  const ws=XLSX.utils.aoa_to_sheet(aoa,{cellDates:true});ws['!ref']='A1:S'+aoa.length;
+  for(let i=2;i<=aoa.length;i++){ws['R'+i]={t:'n',z:'#,##0.00',f:`IF(S${i}="Exclues",0,K${i}-SUM(L${i}:Q${i}))`};['F','G'].forEach(c=>{if(ws[c+i])ws[c+i].z='dd/mm/yyyy'})}
+  const n=aoa.length+1;ws['C'+n]={t:'s',v:'Total'};'KLMNOPQR'.split('').forEach(c=>ws[c+n]={t:'n',z:'#,##0.00',f:`SUBTOTAL(9,${c}2:${c}${n-1})`});ws['!ref']='A1:S'+n;
+  ws['!cols']=[8,11,50,40,7,11,11,8,9,10,10,11,11,12,12,9,9,9,12].map(w=>({wch:w}));ws['!autofilter']={ref:'A1:S'+(n-1)};
+  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Dotation '+S.year);
+  XLSX.writeFile(wb,`Dotation_${S.year}_${new Date().toISOString().slice(0,10)}.xlsx`);
+};
+if(!window.showDirectoryPicker){$('gateErr').textContent="Ce navigateur ne permet pas d'enregistrer sur T:. Ouvrez la page avec Microsoft Edge ou Google Chrome.";$('btnOpen').disabled=true}
+</script>
+</body>
+</html>

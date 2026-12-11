@@ -1,0 +1,10 @@
+﻿const fs=require('fs');let p='_import/index-frise-v4.js',s=fs.readFileSync(p,'utf8');
+s=s.replace("const rows=today.filter(s=>momentDe(s)===k).sort", "const raw=today.filter(s=>momentDe(s)===k),merged=new Map();raw.forEach(s=>{const key=[s.ue||s.code||s.type,s.sections.join('|'),s.profs.join('|'),s.local,s.type,ixStatut(s)?.label||''].join('~');if(!merged.has(key))merged.set(key,{...s,plages:[]});merged.get(key).plages.push(plage(s))});const rows=[...merged.values()].sort");
+s=s.replace('<span class="v4-room" style="background:${sec(s.sections[0]).bord}">','<span class="v4-room ${String(s.local||\'\').length>4?\'long\':\'\'}" title="${esc(s.local||\'Sans local\')}" style="background:${sec(s.sections[0]).bord}">');s=s.replace('title="${esc(nomCours(s))}"','title="${esc(nomCours(s)+\' · \'+(s.plages||[plage(s)]).join(\' / \'))}"');
+s=s.replace("'seance-'+s.id","(s.code||s.type)+'|'+(s.objet||'')");s=s.replace('data-cours="${esc(g.ue)}|${esc(g.section)}"','${g.ue?`data-cours="${esc(g.ue)}|${esc(g.section)}"`:`data-ix-seance="${g.ss[0].id}"`}');
+s=s.replace('<div><strong>${esc(days.join', '<div><b class="v4-path-name">${esc(g.code+\' \'+g.name)}</b><strong>${esc(days.join');
+s=s.replace("return v4Menu().replace(new RegExp", "return v4Menu().replace('data-ix-menu-encode','data-v4-encode-menu').replace(new RegExp");
+s=s.replace('[data-ix-parcours]\');if(!b)return;', '[data-ix-parcours],[data-v4-encode-menu]\');if(!b)return;');
+s=s.replace("e.stopImmediatePropagation();if(b.hasAttribute('data-ix-parcours'))", "e.stopImmediatePropagation();if(b.hasAttribute('data-v4-encode-menu')){if(!etat.admin||PUBLIC)return;const id=etat.type==='section'?etat.id:D.sections[0]?.id;if(!id)return;etat.v4Legacy=false;etat.vue='encode';ixToggleTools(false);ixOpen('section',id);return}if(b.hasAttribute('data-ix-parcours'))");
+fs.writeFileSync(p,s);
+p='_tests/index-frise-v4.cjs';s=fs.readFileSync(p,'utf8').replace("const shot=async n=>{await p.waitForTimeout(180);", "const shot=async n=>{await p.evaluate(()=>window.scrollTo(0,0));await p.waitForTimeout(180);");fs.writeFileSync(p,s);

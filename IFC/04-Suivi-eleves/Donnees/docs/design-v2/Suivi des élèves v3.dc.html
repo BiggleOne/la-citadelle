@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F2EC;color:#191C28}
+*{box-sizing:border-box}
+a{color:#191C28}a:hover{color:#6D5CE8}
+button{font:inherit;color:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="min-height:100vh;background:#F4F2EC radial-gradient(circle at 1px 1px,#1B1F2E12 1px,transparent 1.4px) 0 0/24px 24px;font:15px/1.5 'Bricolage Grotesque',Georgia,serif;color:#191C28">
+
+<header style="position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:12px 28px;background:#F4F2ECEE;backdrop-filter:blur(10px);border-bottom:1px solid #DAD5CA">
+  <div style="display:flex;align-items:center;gap:12px">
+    <span style="width:34px;height:34px;position:relative;flex:none">
+      <i style="position:absolute;inset:0;border-radius:50%;border:3px solid #0B8A6B"></i>
+      <i style="position:absolute;inset:7px;border-radius:50%;border:3px solid #1F6FB2"></i>
+      <i style="position:absolute;inset:13px;border-radius:50%;background:#C27A00"></i>
+    </span>
+    <div><div style="font:800 17px/1 'Bricolage Grotesque';letter-spacing:-.01em">Suivi des élèves</div><div style="font-size:12px;color:#4B5266;margin-top:3px">IFC Ixelles · données Gips</div></div>
+  </div>
+  <div style="margin-left:auto;display:flex;gap:8px;align-items:center">
+    <button onClick="{{ ouvrirPal }}" style="display:flex;align-items:center;justify-content:space-between;gap:30px;min-width:260px;border:1px solid #DAD5CA;background:#fff;border-radius:999px;padding:7px 8px 7px 16px;font-size:13px;color:#4B5266" style-hover="border-color:#191C28">
+      <span>Rechercher un étudiant</span><span style="font:600 11px 'JetBrains Mono';background:#EFECE5;border-radius:6px;padding:2px 7px;white-space:nowrap">Ctrl K</span>
+    </button>
+    <button style="border:1px solid #DAD5CA;background:#fff;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600" style-hover="border-color:#191C28">Imprimer</button>
+  </div>
+</header>
+
+<main style="max-width:1280px;margin:0 auto;padding:28px 28px 80px">
+
+  <div style="display:flex;flex-wrap:wrap;gap:20px 32px;align-items:flex-end;justify-content:space-between">
+    <div>
+      <div style="font:600 11px 'JetBrains Mono';text-transform:uppercase;letter-spacing:.14em;color:#4B5266">N° {{ el.no }} · né(e) le {{ el.naissance }} · à l'IFC depuis {{ el.depuis }}</div>
+      <h1 style="font:800 clamp(32px,4vw,48px)/1.02 'Bricolage Grotesque';letter-spacing:-.035em;margin:8px 0 0">{{ el.nom }}</h1>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #DAD5CA;border-radius:999px;padding:6px 16px 6px 6px">
+      <span style="width:30px;height:30px;border-radius:50%;background:#6D5CE8;color:#fff;display:grid;place-items:center;font:800 11px 'JetBrains Mono'">TC</span>
+      <span style="font-size:13px;color:#4B5266">Ligne principale <b style="color:#191C28;font-weight:700">Technicien en comptabilité</b></span>
+    </div>
+  </div>
+
+  <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-top:24px">
+    <div style="background:#fff;border:1px solid #DAD5CA;border-radius:20px;padding:18px 20px">
+      <div style="font:600 11px 'JetBrains Mono';text-transform:uppercase;letter-spacing:.14em;color:#4B5266">Progression</div>
+      <div style="display:flex;align-items:baseline;gap:8px;margin-top:6px"><span style="font:800 52px/1 'Bricolage Grotesque';letter-spacing:-.04em;color:#0B8A6B">{{ n.valide }}</span><span style="font:700 22px 'Bricolage Grotesque';color:#6E7489">/ {{ n.total }}</span><span style="font-size:13px;color:#4B5266;margin-left:4px">UE réussies</span></div>
+      <div style="display:flex;gap:3px;height:12px;border-radius:999px;overflow:hidden;background:#EFECE5;margin:14px 0 10px">
+        <sc-for list="{{ segs }}" as="g" hint-placeholder-count="4"><i style="display:block;height:100%;width:{{ g.w }};background:{{ g.bg }}"></i></sc-for>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:#4B5266">
+        <sc-for list="{{ segs }}" as="g" hint-placeholder-count="4"><span style="display:inline-flex;align-items:center;gap:6px"><i style="width:9px;height:9px;border-radius:50%;background:{{ g.dot }}"></i><b style="color:#191C28">{{ g.n }}</b> {{ g.lib }}</span></sc-for>
+      </div>
+    </div>
+    <div style="background:#fff;border:1px solid #DAD5CA;border-radius:20px;padding:18px 20px;border-top:4px solid #1F6FB2">
+      <div style="font:600 11px 'JetBrains Mono';text-transform:uppercase;letter-spacing:.14em;color:#1F6FB2">En ce moment</div>
+      <div style="display:grid;gap:10px;margin-top:10px">
+        <sc-for list="{{ encours }}" as="u" hint-placeholder-count="2">
+          <button onClick="{{ u.ouvrir }}" style="display:block;text-align:left;border:0;background:none;padding:0">
+            <div style="font-weight:700;font-size:15px;line-height:1.25" style-hover="text-decoration:underline">{{ u.nom }}</div>
+            <div style="font:11.5px 'JetBrains Mono';color:#4B5266;margin-top:2px">{{ u.detail }}</div>
+          </button>
+        </sc-for>
+        <sc-if value="{{ aucunEncours }}" hint-placeholder-val="{{ false }}"><div style="font-size:14px;color:#4B5266">Aucune inscription en cours.</div></sc-if>
+      </div>
+    </div>
+    <div style="background:#fff;border:1px solid #DAD5CA;border-radius:20px;padding:18px 20px;border-top:4px solid #C27A00">
+      <div style="font:600 11px 'JetBrains Mono';text-transform:uppercase;letter-spacing:.14em;color:#9A6200">Prochaines étapes</div>
+      <div style="display:grid;gap:8px;margin-top:10px">
+        <sc-for list="{{ etapes }}" as="u" hint-placeholder-count="3">
+          <button onClick="{{ u.ouvrir }}" style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;text-align:left;border:0;background:none;padding:0">
+            <i style="width:10px;height:10px;margin-top:6px;border-radius:50%;border:2.5px solid {{ u.col }};background:{{ u.fond }}"></i>
+            <span><b style="font-weight:700;font-size:14px" style-hover="text-decoration:underline">{{ u.nom }}</b><span style="display:block;font-size:12.5px;color:#4B5266">{{ u.detail }}</span></span>
+          </button>
+        </sc-for>
+      </div>
+      <div style="margin-top:12px;padding-top:10px;border-top:1px solid #EFECE5;font-size:13px;color:#4B5266">Épreuve intégrée : <b style="color:#191C28">{{ eiTexte }}</b></div>
+    </div>
+  </section>
+
+  <sc-if value="{{ aDesNotes }}" hint-placeholder-val="{{ true }}">
+    <div style="margin-top:12px;background:#fff;border:1px solid #DAD5CA;border-radius:16px">
+      <button onClick="{{ basculeNotes }}" style="display:flex;width:100%;align-items:center;gap:10px;border:0;background:none;padding:12px 16px;font-weight:700;font-size:14px;text-align:left">
+        <span style="font:600 11px 'JetBrains Mono';background:#9A6200;color:#fff;border-radius:999px;padding:1px 8px">{{ notes.length }}</span>
+        Points à vérifier dans Gips
+        <span style="margin-left:auto;font-size:12px;font-weight:600;color:#6E7489">{{ notesBouton }}</span>
+      </button>
+      <sc-if value="{{ notesOuvertes }}" hint-placeholder-val="{{ true }}">
+        <div style="display:grid;gap:8px;padding:0 16px 14px">
+          <sc-for list="{{ notes }}" as="x" hint-placeholder-count="2">
+            <div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;font-size:13.5px;color:#4B5266">
+              <span style="font:600 10px 'JetBrains Mono';text-transform:uppercase;letter-spacing:.08em;border-radius:6px;padding:2px 7px;height:fit-content;background:{{ x.bg }};color:{{ x.col }}">{{ x.niv }}</span>
+              <span><b style="color:#191C28">{{ x.titre }}</b> · {{ x.texte }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+    </div>
+  </sc-if>
+
+  <h2 style="font:700 18px 'Bricolage Grotesque';margin:32px 0 10px">Plan de ligne</h2>
+  <sc-if value="{{ vueParcours }}" hint-placeholder-val="{{ true }}">
+    <section style="border:1px solid #DAD5CA;border-radius:24px;background:#fff;overflow:hidden">
+      <div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;padding:18px 22px;border-bottom:1px solid #EFECE5">
+        <span style="width:44px;height:44px;border-radius:50%;background:#6D5CE8;color:#fff;display:grid;place-items:center;font:800 14px 'JetBrains Mono';box-shadow:0 0 0 4px #fff,0 0 0 6px #6D5CE8">TC</span>
+        <div style="flex:1;min-width:220px">
+          <div style="font:600 11px 'JetBrains Mono';text-transform:uppercase;letter-spacing:.14em;color:#4B5266">Économie · 724100S20D1</div>
+          <h3 style="font:800 22px/1.15 'Bricolage Grotesque';letter-spacing:-.015em;margin:2px 0 0">Technicien en comptabilité</h3>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:#4B5266;align-items:center">
+          <span style="display:inline-flex;align-items:center;gap:6px"><i style="width:14px;height:14px;border-radius:50%;background:#0B8A6B"></i>réussie</span>
+          <span style="display:inline-flex;align-items:center;gap:6px"><i style="width:14px;height:14px;border-radius:50%;background:#D9480F"></i>en échec</span>
+          <span style="display:inline-flex;align-items:center;gap:6px"><i style="width:14px;height:14px;border-radius:50%;background:#1F6FB2;box-shadow:0 0 0 3px #1F6FB22E"></i>inscrite cette année</span>
+          <span style="display:inline-flex;align-items:center;gap:6px"><i style="width:14px;height:14px;border-radius:50%;background:#D9480F;border:3px solid #1F6FB2;box-shadow:0 0 0 3px #1F6FB22E"></i>réinscrite après échec</span>
+          <span style="display:inline-flex;align-items:center;gap:6px"><i style="width:14px;height:14px;border-radius:50%;border:2.5px dashed #A3A7B4;background:#fff"></i>jamais inscrite</span>
+          <span style="display:inline-flex;align-items:center;gap:6px"><i style="width:22px;height:6px;border-radius:3px;background:#0B8A6B"></i>prérequis réussi</span>
+          <span style="display:inline-flex;align-items:center;gap:6px"><i style="width:22px;height:6px;border-radius:3px;background:#D9D5CB"></i>prérequis à faire</span>
+        </div>
+      </div>
+      <sc-if value="{{ etroit }}" hint-placeholder-val="{{ false }}">
+        <div style="position:relative;padding:18px 18px 4px;background:#FAF9F5">
+          <i style="position:absolute;left:34px;top:30px;bottom:30px;width:6px;border-radius:3px;background:#D9D5CB"></i>
+          <sc-for list="{{ liste }}" as="s" hint-placeholder-count="6">
+            <button onClick="{{ s.ouvrir }}" style="position:relative;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;width:100%;text-align:left;border:0;background:none;padding:0 0 18px;opacity:{{ s.op }}">
+              <span style="justify-self:center;width:26px;height:26px;border-radius:{{ s.rad }};display:grid;place-items:center;font:800 12px/1 'Bricolage Grotesque';background:{{ s.bg }};border:{{ s.bord }};color:{{ s.gc }};box-shadow:{{ s.ombre }}">{{ s.glyphe }}</span>
+              <span>
+                <sc-if value="{{ s.cetteAnnee }}" hint-placeholder-val="{{ false }}"><span style="display:inline-block;font:700 9.5px 'JetBrains Mono';letter-spacing:.1em;background:#1F6FB2;color:#fff;border-radius:999px;padding:1px 7px;margin-bottom:3px">CETTE ANNÉE</span></sc-if>
+                <span style="display:block;font:700 14px/1.25 'Bricolage Grotesque';color:#191C28">{{ s.nom }}</span>
+                <span style="display:block;font:600 11.5px/1.4 'JetBrains Mono';margin-top:2px;color:{{ s.sc }}">{{ s.statut }}</span>
+              </span>
+            </button>
+          </sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{ large }}" hint-placeholder-val="{{ true }}">
+      <div style="overflow-x:auto;overflow-y:hidden;background:#FAF9F5 radial-gradient(circle at 1px 1px,#1B1F2E10 1px,transparent 1.4px) 0 0/22px 22px">
+        <div style="position:relative;margin:0 auto;width:{{ W }}px;height:{{ H }}px">
+          <svg width="{{ W }}" height="{{ H }}" style="position:absolute;inset:0;display:block">
+            <sc-for list="{{ voies }}" as="v" hint-placeholder-count="0"><path d="{{ v.d }}" fill="none" stroke="{{ v.col }}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="{{ v.op }}" stroke-dasharray="{{ v.dash }}"></path></sc-for>
+          </svg>
+          <div style="position:absolute;left:{{ caps.x }}px;top:{{ caps.y }}px;width:{{ caps.w }}px;height:{{ caps.h }}px;border:2px dashed #6D5CE8;border-radius:22px;background:#6D5CE80A"></div>
+          <div style="position:absolute;left:{{ caps.lx }}px;top:{{ caps.ly }}px;font:700 10px 'JetBrains Mono';letter-spacing:.1em;color:#6D5CE8;background:#FAF9F5;padding:0 6px">AU CHOIX · 1 SUR 2</div>
+          <sc-for list="{{ stations }}" as="s" hint-placeholder-count="12">
+            <button onClick="{{ s.ouvrir }}" title="{{ s.nom }}" style="position:absolute;left:{{ s.left }}px;top:{{ s.top }}px;width:{{ s.size }}px;height:{{ s.size }}px;border-radius:{{ s.rad }};padding:0;display:grid;place-items:center;font:800 14px/1 'Bricolage Grotesque';background:{{ s.bg }};border:{{ s.bord }};color:{{ s.gc }};box-shadow:{{ s.ombre }};opacity:{{ s.op }}" style-hover="transform:scale(1.15)">{{ s.glyphe }}</button>
+            <sc-if value="{{ s.cetteAnnee }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;left:{{ s.tx }}px;top:{{ s.ty }}px;font:700 9.5px 'JetBrains Mono';letter-spacing:.1em;background:#1F6FB2;color:#fff;border-radius:999px;padding:1px 7px;white-space:nowrap;pointer-events:none">CETTE ANNÉE</span></sc-if>
+            <button onClick="{{ s.ouvrir }}" style="position:absolute;left:{{ s.lx }}px;top:{{ s.ly }}px;width:145px;text-align:left;border:0;background:none;padding:0;opacity:{{ s.op }}">
+              <span style="display:block;font:700 13px/16px 'Bricolage Grotesque';color:#191C28;outline:{{ s.sel }};outline-offset:3px;border-radius:4px" style-hover="text-decoration:underline">{{ s.nom }}</span>
+              <span style="display:block;font:600 11px/14px 'JetBrains Mono';margin-top:3px;color:{{ s.sc }}">{{ s.statut }}</span>
+              <sc-if value="{{ s.voirMeta }}" hint-placeholder-val="{{ true }}"><span style="display:block;font:11px/14px 'JetBrains Mono';color:#6E7489">{{ s.meta }}</span></sc-if>
+            </button>
+          </sc-for>
+        </div>
+      </div>
+      </sc-if>
+    </section>
+
+    <sc-if value="{{ aSecondaires }}" hint-placeholder-val="{{ true }}">
+      <h2 style="font:700 18px 'Bricolage Grotesque';margin:32px 0 4px">Autres lignes touchées</h2>
+      <p style="margin:0 0 10px;font-size:13.5px;color:#4B5266">Trop peu d'UE suivies pour parler d'un parcours de section.</p>
+      <div style="display:grid;gap:8px">
+        <sc-for list="{{ secondaires }}" as="l" hint-placeholder-count="1">
+          <div style="display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;background:#fff;border:1px solid #DAD5CA;border-radius:18px;padding:12px 16px">
+            <span style="width:30px;height:30px;border-radius:50%;background:{{ l.col }};color:#fff;display:grid;place-items:center;font:800 10px 'JetBrains Mono'">{{ l.sigle }}</span>
+            <div><b style="font-size:14.5px">{{ l.nom }}</b><span style="display:block;font-size:12px;color:#4B5266">{{ l.resume }}</span></div>
+            <div style="position:relative;display:flex;gap:16px;align-items:center;padding:0 4px">
+              <i style="position:absolute;left:8px;right:8px;top:50%;height:4px;margin-top:-2px;border-radius:2px;background:{{ l.col }};opacity:.3"></i>
+              <sc-for list="{{ l.points }}" as="p" hint-placeholder-count="6"><i title="{{ p.nom }}" style="position:relative;width:14px;height:14px;border-radius:50%;background:{{ p.bg }};border:{{ p.bord }}"></i></sc-for>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+  </sc-if>
+
+
+  <section style="margin-top:36px">
+    <h2 style="font:700 18px 'Bricolage Grotesque';margin:0 0 10px">Récap par année scolaire</h2>
+    <div style="display:grid;gap:1px;background:#EFECE5;border:1px solid #DAD5CA;border-radius:20px;overflow:hidden">
+      <sc-for list="{{ recap }}" as="r" hint-placeholder-count="4">
+        <div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;background:#fff;padding:14px 20px">
+          <div style="flex:0 0 120px">
+            <div style="font:800 20px/1 'Bricolage Grotesque';letter-spacing:-.02em">{{ r.an }}</div>
+            <div style="font:11px 'JetBrains Mono';color:#6E7489;margin-top:4px">{{ r.note }}</div>
+          </div>
+          <div style="flex:1 1 320px;display:flex;flex-wrap:wrap;gap:6px">
+            <sc-for list="{{ r.items }}" as="p" hint-placeholder-count="3">
+              <button onClick="{{ p.ouvrir }}" title="{{ p.nom }} · {{ p.res }}" style="display:inline-flex;align-items:center;gap:7px;border:1px solid #DAD5CA;background:#FAF9F5;border-radius:999px;padding:3px 11px 3px 5px;font-size:12.5px;font-weight:600;white-space:nowrap;text-align:left" style-hover="border-color:#191C28">
+                <i style="width:12px;height:12px;border-radius:50%;flex:none;background:{{ p.pbg }};border:2.5px solid {{ p.pbord }}"></i>{{ p.court }}
+              </button>
+            </sc-for>
+          </div>
+          <div style="flex:0 1 240px;min-width:200px">
+            <div style="display:flex;flex-wrap:wrap;gap:2px 12px;font-size:12.5px">
+              <sc-for list="{{ r.stats }}" as="s" hint-placeholder-count="2"><span style="font-weight:700;color:{{ s.col }}">{{ s.n }} {{ s.lib }}</span></sc-for>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;margin-top:6px;font:11px 'JetBrains Mono';color:#4B5266">
+              <span style="flex:1;height:6px;border-radius:3px;background:#EFECE5;overflow:hidden"><i style="display:block;height:100%;width:{{ r.cumulW }};background:#0B8A6B"></i></span>
+              <span>{{ r.cumul }}/{{ n.total }} UE section</span>
+            </div>
+            <div style="font:11px 'JetBrains Mono';color:#6E7489;margin-top:2px">{{ r.periodes }}</div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <p style="margin-top:46px;color:#6E7489;font-size:12.5px;border-top:1px solid #DAD5CA;padding-top:14px">Données Gips extraites le 17/11/2026, en lecture seule. Codes : F, S, D, GD, LPGD = réussite ; Aj = ajournée ; R = refus ; Ab = abandon.</p>
+</main>
+
+<sc-if value="{{ ficheOuverte }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ fermer }}" style="position:fixed;inset:0;background:#05070D55;z-index:40"></div>
+  <aside style="position:fixed;top:0;right:0;bottom:0;width:min(480px,100vw);z-index:41;background:#fff;border-left:1px solid #DAD5CA;overflow:auto;box-shadow:-30px 0 60px #1B1F2E26">
+    <div style="position:sticky;top:0;background:#fff;padding:18px 24px 10px;display:flex;justify-content:space-between;align-items:center;gap:12px">
+      <span style="font:600 11px 'JetBrains Mono';letter-spacing:.1em;color:#4B5266">{{ f.code }} · {{ f.periodes }} PÉRIODES</span>
+      <button onClick="{{ fermer }}" style="width:34px;height:34px;border-radius:50%;border:1px solid #DAD5CA;background:#EFECE5;font-size:18px">×</button>
+    </div>
+    <div style="padding:0 24px 40px">
+      <h3 style="font:800 26px/1.1 'Bricolage Grotesque';letter-spacing:-.02em;margin:4px 0 12px">{{ f.nom }}</h3>
+      <span style="display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:5px 14px;font-weight:700;font-size:13.5px;background:{{ f.pillBg }};color:{{ f.pillCol }}">{{ f.statut }}</span>
+      <div style="font:600 11px 'JetBrains Mono';text-transform:uppercase;letter-spacing:.14em;color:#6E7489;margin:26px 0 10px">Accès</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+        <sc-for list="{{ f.prereq }}" as="r" hint-placeholder-count="2">
+          <span style="display:block;border:1px solid #DAD5CA;border-left:4px solid {{ r.col }};background:#FAF9F5;border-radius:10px;padding:5px 10px;font-size:13px;line-height:1.25"><span style="display:block;font:10.5px 'JetBrains Mono';color:{{ r.col }}">{{ r.etat }}</span>{{ r.nom }}</span>
+        </sc-for>
+        <span style="font-size:13px;color:#4B5266">{{ f.acces }}</span>
+      </div>
+      <div style="font:600 11px 'JetBrains Mono';text-transform:uppercase;letter-spacing:.14em;color:#6E7489;margin:26px 0 10px">Inscriptions et résultats ({{ f.tents.length }})</div>
+      <sc-for list="{{ f.tents }}" as="t" hint-placeholder-count="1">
+        <div style="border:1px solid #DAD5CA;border-left:5px solid {{ t.col }};border-radius:14px;padding:12px 14px;margin-top:10px;background:#FAF9F5">
+          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px"><b>{{ t.an }} · {{ t.grp }}</b><span style="font-weight:700;font-size:13px;color:{{ t.col }}">{{ t.res }}</span></div>
+          <div style="display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px 12px;font-size:13px;color:#4B5266">
+            <span style="color:#6E7489;font-weight:600">Organisation</span><span>{{ t.dates }}</span>
+            <span style="color:#6E7489;font-weight:600">1re session</span><span>{{ t.s1 }}</span>
+            <span style="color:#6E7489;font-weight:600">2e session</span><span>{{ t.s2 }}</span>
+          </div>
+        </div>
+      </sc-for>
+      <sc-if value="{{ f.jamais }}" hint-placeholder-val="{{ false }}"><p style="font-size:14px;color:#4B5266;margin:0">Jamais inscrit(e) à cette UE dans les bases Gips lues.</p></sc-if>
+    </div>
+  </aside>
+</sc-if>
+
+<sc-if value="{{ palOuverte }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ fermerPal }}" style="position:fixed;inset:0;z-index:50;background:#05070DA0;display:grid;place-items:start center;padding-top:12vh">
+    <div style="width:min(560px,92vw);background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 40px 80px #1B1F2E40">
+      <div style="padding:16px 20px;border-bottom:1px solid #DAD5CA;font-size:17px;color:#6E7489">Nom, prénom ou n° de première inscription…</div>
+      <div style="padding:6px">
+        <sc-for list="{{ eleves }}" as="e" hint-placeholder-count="2">
+          <button onClick="{{ e.choisir }}" style="display:flex;gap:12px;align-items:center;width:100%;border:0;background:none;text-align:left;padding:10px 12px;border-radius:12px" style-hover="background:#EFECE5">
+            <span style="width:30px;height:30px;border-radius:50%;background:#191C28;color:#fff;display:grid;place-items:center;font:800 11px 'JetBrains Mono'">{{ e.ini }}</span>
+            <span><b>{{ e.nom }}</b><span style="display:block;font-size:12px;color:#4B5266">n° {{ e.no }} · {{ e.n }}</span></span>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;eleve&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;amina&quot;,&quot;lucas&quot;],&quot;default&quot;:&quot;amina&quot;,&quot;tsType&quot;:&quot;'amina'|'lucas'&quot;},&quot;details&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
+class Component extends DCLogic {
+  state = { eleve: null, tab: 'parcours', sel: null, pal: false, notes: true, etroit: false };
+  componentDidMount() { this._r = () => { const e = Math.min(window.innerWidth, 1280) - 58 < 1040; if (e !== this.state.etroit) this.setState({etroit: e}); }; this._r(); window.addEventListener('resize', this._r); }
+  componentWillUnmount() { window.removeEventListener('resize', this._r); }
+
+  data() {
+    if (this._d) return this._d;
+    const UE = [
+      {code:'CG1', nom:'Comptabilité générale : niveau élémentaire', p:120, col:0, row:1, req:[]},
+      {code:'TAB', nom:'Tableur : niveau élémentaire', p:40, col:0, row:2, req:[]},
+      {code:'DRT', nom:'Éléments de droit civil et commercial', p:60, col:0, row:3, req:[]},
+      {code:'CG2', nom:'Comptabilité générale : niveau moyen', p:120, col:1, row:1, req:[['CG1']]},
+      {code:'TAB2', nom:'Tableur : niveau avancé', p:40, col:1, row:2, req:[['TAB']]},
+      {code:'CG3', nom:'Comptabilité générale : niveau supérieur', p:120, col:2, row:1, req:[['CG2']]},
+      {code:'LOG', nom:'Logiciel de comptabilité', p:60, col:2, row:2, req:[['CG2'],['TAB2']]},
+      {code:'FISC', nom:'Fiscalité des personnes physiques', p:80, col:2, row:3, req:[['CG2'],['DRT']]},
+      {code:'CAN', nom:'Comptabilité analytique', p:60, col:3, row:0, req:[['CG3']], alt:'A'},
+      {code:'ANA', nom:'Analyse financière', p:60, col:3, row:1, req:[['CG3']], alt:'A'},
+      {code:'STG', nom:'Stage : technicien en comptabilité', p:120, col:3, row:3, req:[['CG3'],['FISC']]},
+      {code:'EI', nom:'Épreuve intégrée', p:80, col:4, row:1, req:[['ANA','CAN'],['LOG'],['STG']], ei:true}
+    ];
+    const t = (an, grp, dates, s1, s2, etat, res) => ({an, grp, dates, s1, s2, etat, res});
+    const ELEVES = {
+      amina: {nom:'Amina El Idrissi', ini:'AE', no:'2023-0457', naissance:'03/02/1994', depuis:'2023-24',
+        t:{
+          CG1:[t('2023-24','CG1-A','18/09/2023 → 26/01/2024','S · 74 %','—','valide','74 %')],
+          TAB:[t('2023-24','TAB-S','02/10/2023 → 18/12/2023','D · 81 %','—','valide','81 %')],
+          DRT:[t('2023-24','DRT-A','05/02/2024 → 17/06/2024','S · 65 %','—','valide','65 %')],
+          CG2:[t('2024-25','CG2-A','16/09/2024 → 31/01/2025','Aj','S · 58 %','valide','58 % · 2e session')],
+          TAB2:[t('2024-25','TAB2-S','30/09/2024 → 16/12/2024','Ab','—','echec','abandon le 12/11/2024'), t('2026-27','TAB2-S','28/09/2026 → 29/01/2027','—','—','encours','en cours · jusqu\'au 29/01/27')],
+          FISC:[t('2025-26','FISC-B','03/02/2026 → 20/06/2026','Aj','R','echec','refus en 2e session')],
+          CG3:[t('2026-27','CG3-A','14/09/2026 → 18/06/2027','—','—','encours','en cours · jusqu\'au 18/06/27')]
+        },
+        sec:[{nom:'Néerlandais : unités 1 à 6', sigle:'NL', col:'#0E9F95', etats:['valide','encours','afaire','afaire','afaire','afaire'], resume:'2 UE suivies sur 6 · 1 réussie (autre établissement)'}],
+        hors:[{an:'2025-26', nom:'Néerlandais UE1', etat:'valide', res:'71 % · autre établissement'}, {an:'2026-27', nom:'Néerlandais UE2', etat:'encours', res:'en cours'}],
+        notes:[
+          {niv:'moyen', titre:'Comptabilité générale : niveau moyen', texte:'réussie dans une autre version du dossier (724102U21D2) que celle de la section. Équivalence à confirmer.'},
+          {niv:'info', titre:'Néerlandais UE1 (2025-26)', texte:'résultat obtenu dans un autre établissement.'}
+        ]},
+      lucas: {nom:'Lucas Verbeke', ini:'LV', no:'2022-0112', naissance:'21/11/1988', depuis:'2022-23',
+        t:{
+          CG1:[t('2022-23','CG1-B','19/09/2022 → 27/01/2023','D · 82 %','—','valide','82 %')],
+          TAB:[t('2022-23','TAB-S','03/10/2022 → 19/12/2022','S · 70 %','—','valide','70 %')],
+          DRT:[t('2022-23','DRT-A','06/02/2023 → 16/06/2023','S · 68 %','—','valide','68 %')],
+          CG2:[t('2023-24','CG2-A','18/09/2023 → 26/01/2024','S · 66 %','—','valide','66 %')],
+          TAB2:[t('2023-24','TAB2-S','02/10/2023 → 18/12/2023','D · 79 %','—','valide','79 %')],
+          CG3:[t('2024-25','CG3-A','16/09/2024 → 20/06/2025','S · 61 %','—','valide','61 %')],
+          LOG:[t('2024-25','—','—','—','—','valide','réussie · valorisation VA2')],
+          FISC:[t('2024-25','FISC-A','03/02/2025 → 19/06/2025','S · 64 %','—','valide','64 %')],
+          ANA:[t('2025-26','ANA-S','15/09/2025 → 19/12/2025','D · 77 %','—','valide','77 %')],
+          STG:[t('2026-27','STG-A','05/10/2026 → 26/03/2027','—','—','encours','en cours · jusqu\'au 26/03/27')]
+        },
+        sec:[{nom:'Anglais : unités 1 à 4', sigle:'EN', col:'#D63F8C', etats:['valide','echec','afaire','afaire'], resume:'2 UE suivies sur 4 · 1 réussie'}],
+        hors:[{an:'2023-24', nom:'Anglais UE1', etat:'valide', res:'72 %'}, {an:'2024-25', nom:'Anglais UE2', etat:'echec', res:'abandon'}],
+        notes:[
+          {niv:'fort', titre:'Tableur : niveau avancé', texte:'réinscrit en 2026-27 (groupe TAB2-S) alors que l\'UE est réussie depuis 2023-24. Doublon ou erreur d\'encodage.'},
+          {niv:'info', titre:'Logiciel de comptabilité (2024-25)', texte:'réussite sans inscription, code de valorisation VA2. Probablement une valorisation des acquis.'}
+        ]}
+    };
+    return this._d = {UE, ELEVES};
+  }
+
+  renderVals() {
+    const {UE, ELEVES} = this.data();
+    const id = this.state.eleve || this.props.eleve || 'amina';
+    const el = ELEVES[id] || ELEVES.amina;
+    const details = this.props.details ?? true;
+    const byCode = {}; UE.forEach(u => byCode[u.code] = u);
+    const COL = {valide:'#0B8A6B', encours:'#1F6FB2', reinscrit:'#1F6FB2', echec:'#D9480F', jamais:'#8A8F9E', nonrequis:'#8A8F9E'};
+    const ouvrir = code => () => this.setState({sel: code});
+
+    const base = c => { const ts = el.t[c] || []; if (!ts.length) return 'jamais'; if (ts.some(x => x.etat === 'valide')) return 'valide'; if (ts.some(x => x.etat === 'encours')) return ts.some(x => x.etat === 'echec') ? 'reinscrit' : 'encours'; return 'echec'; };
+    const st = {}; UE.forEach(u => st[u.code] = base(u.code));
+    UE.filter(u => u.alt).forEach(u => { if (st[u.code] === 'jamais' && UE.some(v => v.alt === u.alt && v !== u && st[v.code] !== 'jamais')) st[u.code] = 'nonrequis'; });
+    const ok = c => st[c] === 'valide';
+    const units = []; const vusAlt = {};
+    UE.forEach(u => { if (u.alt) { if (vusAlt[u.alt]) return; vusAlt[u.alt] = 1; const m = UE.filter(v => v.alt === u.alt); const r = {valide:0, reinscrit:1, encours:1, echec:2, jamais:3, nonrequis:4}; units.push(m.map(v => v.code).sort((a, b) => r[st[a]] - r[st[b]])[0]); } else units.push(u.code); });
+    const restantes = units.filter(c => c !== 'EI' && !ok(c));
+    const manque = c => { const u = byCode[c]; if (u.ei) return restantes; return u.req.filter(g => !g.some(ok)).map(g => g[0]); };
+    const etatVis = c => st[c];
+    const acc = c => !manque(c).length;
+
+    const n = {valide:0, echec:0, reinscrit:0, encours:0, jamais:0, total:units.length};
+    units.forEach(c => n[st[c] === 'nonrequis' ? 'jamais' : st[c]]++);
+    const LIB = {valide:'réussies', echec:'en échec', reinscrit:'réinscrites après échec', encours:'inscrites cette année', jamais:'jamais inscrites'};
+    const SEGBG = {reinscrit:'repeating-linear-gradient(135deg,#1F6FB2 0 4px,#D9480F 4px 8px)', jamais:'#D9D5CB'};
+    const DOT = {reinscrit:'linear-gradient(90deg,#D9480F 50%,#1F6FB2 50%)', jamais:'#fff;border:1.5px dashed #8A8F9E'};
+    const segs = ['valide', 'echec', 'reinscrit', 'encours', 'jamais'].filter(k => n[k]).map(k => ({n:n[k], lib:LIB[k], w:(n[k] / n.total * 100) + '%', dot: k === 'jamais' ? '#D9D5CB' : (DOT[k] || COL[k]), bg: SEGBG[k] || COL[k]}));
+
+    const dernier = c => { const ts = el.t[c] || []; return ts[ts.length - 1]; };
+    const encours = UE.filter(u => st[u.code] === 'encours' || st[u.code] === 'reinscrit').map(u => ({nom:u.nom, detail:(st[u.code] === 'reinscrit' ? '↻ réinscrite après échec · ' : '') + dernier(u.code).an + ' · ' + dernier(u.code).grp + ' · ' + dernier(u.code).res.replace('en cours · ', ''), ouvrir:ouvrir(u.code)}));
+    const nomCourt = c => byCode[c].nom.replace('Comptabilité générale : niveau ', 'Compta. gén. ').replace('Tableur : niveau ', 'Tableur ');
+    const etapes = [];
+    units.forEach(c => {
+      const u = byCode[c]; if (u.ei) return;
+      const alt = u.alt ? UE.filter(v => v.alt === u.alt).map(v => v.nom).join(' ou ') : u.nom;
+      if (st[c] === 'echec') etapes.push({nom:u.nom, detail: manque(c).length ? 'à reprendre' : 'à reprendre · accessible maintenant', col:COL.echec, fond:'#FCEBE3', o:0, ouvrir:ouvrir(c)});
+      else if (st[c] === 'jamais' || st[c] === 'nonrequis') {
+        const m = manque(c);
+        etapes.push(m.length ? {nom:alt, detail:'jamais inscrite · après ' + m.map(nomCourt).join(' + '), col:'#C9C3B6', fond:'#fff', o:2, ouvrir:ouvrir(c)} : {nom:alt, detail:'jamais inscrite · accessible maintenant', col:'#191C28', fond:'#fff', o:1, ouvrir:ouvrir(c)});
+      }
+    });
+    etapes.sort((a, b) => a.o - b.o);
+    const eiTexte = st.EI === 'valide' ? 'réussie' : restantes.length ? 'encore ' + restantes.length + ' UE à réussir' : 'accessible';
+
+    // plan
+    const AN = '2026-27';
+    const X = c => 60 + c * 205, Y = r => 56 + r * 130;
+    const voies = [];
+    UE.forEach(u => {
+      const srcs = u.ei ? ['ANA', 'CAN', 'LOG', 'STG'] : u.req.flat();
+      srcs.forEach(s => {
+        const a = byCode[s], x1 = X(a.col), y1 = Y(a.row), x2 = X(u.col), y2 = Y(u.row);
+        let d;
+        if (y1 === y2) d = 'M' + x1 + ',' + y1 + ' H' + x2;
+        else { const k = Math.min(Math.abs(y2 - y1), 80); d = 'M' + x1 + ',' + y1 + ' H' + (x2 - 25 - k) + ' L' + (x2 - 25) + ',' + y2 + ' H' + x2; }
+        const fait = ok(s);
+        voies.push({d, col: fait ? '#0B8A6B' : '#D9D5CB', op: st[s] === 'nonrequis' ? .4 : 1, dash:'none', f: fait ? 1 : 0});
+      });
+    });
+    voies.sort((a, b) => a.f - b.f);
+    const STY = {
+      valide:{bg:'#0B8A6B', bord:'3px solid #0B8A6B', gc:'#fff', g:'✓', ombre:'none'},
+      encours:{bg:'#1F6FB2', bord:'4px solid #1F6FB2', gc:'#fff', g:'●', ombre:'0 0 0 6px #1F6FB22E'},
+      reinscrit:{bg:'#D9480F', bord:'4px solid #1F6FB2', gc:'#fff', g:'↻', ombre:'0 0 0 6px #1F6FB22E'},
+      echec:{bg:'#D9480F', bord:'3px solid #D9480F', gc:'#fff', g:'✕', ombre:'none'},
+      jamais:{bg:'#fff', bord:'3px dashed #A3A7B4', gc:'#8A8F9E', g:'', ombre:'none'},
+      nonrequis:{bg:'#F4F2EC', bord:'3px dashed #C9C3B6', gc:'#9AA0B2', g:'', ombre:'none'}
+    };
+    const statutTxt = c => {
+      const e = etatVis(c), t = dernier(c);
+      if (e === 'valide') return '✓ ' + t.res;
+      if (e === 'encours') return '● ' + t.res;
+      if (e === 'reinscrit') return '↻ réinscrite · ' + t.res.replace('en cours · ', '');
+      if (e === 'echec') return '✕ ' + t.res;
+      if (e === 'nonrequis') return 'non choisie';
+      if (byCode[c].ei) return 'jamais inscrite · ' + manque(c).length + ' UE manquantes';
+      return acc(c) ? 'jamais inscrite · accessible' : 'jamais inscrite · bloquée';
+    };
+    const stations = UE.map(u => {
+      const e = etatVis(u.code), s = STY[e], size = u.ei ? 40 : 30, x = X(u.col), y = Y(u.row), t = dernier(u.code);
+      const ring = u.ei ? '0 0 0 4px #FAF9F5, 0 0 0 7px ' + (e === 'valide' ? '#0B8A6B' : '#191C28') : s.ombre;
+      return {code:u.code, nom:u.nom, left:x - size / 2, top:y - size / 2, size, rad: u.code === 'STG' ? '8px' : '50%', bg:s.bg, bord:s.bord, gc:s.gc, glyphe:s.g, ombre:ring,
+        op: e === 'nonrequis' ? .55 : 1, lx:x - 14, ly:y + size / 2 + 8, statut:statutTxt(u.code), sc: COL[e] === '#8A8F9E' ? '#6E7489' : COL[e],
+        meta: (t && (e === 'valide' || e === 'echec') ? t.an + ' · ' : e === 'reinscrit' ? 'échec en ' + (el.t[u.code].find(x => x.etat === 'echec') || {}).an + ' · ' : '') + u.p + ' p.', voirMeta: details, sel: this.state.sel === u.code ? '2px solid #191C28' : 'none', ouvrir:ouvrir(u.code),
+        cetteAnnee: !!(t && t.an === AN), tx:x - 38, ty:y - size / 2 - 22, col:u.col, row:u.row};
+    });
+    const liste = stations.slice().sort((a, b) => a.col - b.col || a.row - b.row);
+    const caps = {x:X(3) - 34, y:Y(0) - 32, w:200, h:Y(1) - Y(0) + 32 + 108, lx:X(3) + 46, ly:Y(0) - 39};
+
+    const secondaires = el.sec.map(l => ({...l, points:l.etats.map((e, i) => ({nom:'UE ' + (i + 1), bg: e === 'afaire' ? '#fff' : COL[e], bord: e === 'afaire' ? '3px dashed #A3A7B4' : '3px solid ' + COL[e]}))}));
+
+    // chronologie + récap annuel
+    const PT = {valide:{bg:'#0B8A6B', bord:'#0B8A6B'}, echec:{bg:'#D9480F', bord:'#D9480F'}, encours:{bg:'#1F6FB2', bord:'#1F6FB2'}, reinscrit:{bg:'#D9480F', bord:'#1F6FB2'}};
+    const parAn = {};
+    const add = (an, o) => (parAn[an] = parAn[an] || []).push({...o, res: o.etat === 'reinscrit' ? '↻ réinscrite après échec · ' + o.res.replace('en cours · ', '') : o.res, col: o.etat === 'reinscrit' ? '#D9480F' : COL[o.etat], pbg:PT[o.etat].bg, pbord:PT[o.etat].bord});
+    UE.forEach(u => (el.t[u.code] || []).forEach((t, i, arr) => add(t.an, {nom:u.nom, court:nomCourt(u.code), res:t.res, p:u.p, sec:true, etat: t.etat === 'encours' && arr.slice(0, i).some(x => x.etat === 'echec') ? 'reinscrit' : t.etat, ouvrir:ouvrir(u.code)})));
+    el.hors.forEach(h => add(h.an, {nom:h.nom, court:h.nom, res:h.res, p:0, sec:false, etat:h.etat, ouvrir:() => {}}));
+    const anCourant = AN;
+    const annees = Object.keys(parAn).sort().reverse().map(an => ({an, items:parAn[an], resume: parAn[an].length + ' UE · ' + parAn[an].filter(i => i.etat === 'valide').length + ' réussie(s)' + (an === anCourant ? ' · année en cours' : '')}));
+    const premValide = c => { const v = (el.t[c] || []).find(x => x.etat === 'valide'); return v ? v.an : null; };
+    const membres = c => byCode[c].alt ? UE.filter(v => v.alt === byCode[c].alt).map(v => v.code) : [c];
+    const RLIB = {valide:'réussie(s)', echec:'en échec', reinscrit:'réinscrite(s)', encours:'en cours'};
+    const recap = Object.keys(parAn).sort().map(an => {
+      const it = parAn[an];
+      const cumul = units.filter(c => membres(c).some(m => premValide(m) && premValide(m) <= an)).length;
+      const pReussies = it.filter(i => i.etat === 'valide').reduce((s, i) => s + i.p, 0);
+      return {an, items:it, courant: an === anCourant, note: an === anCourant ? 'année en cours' : it.length + ' inscription(s)',
+        stats:['valide', 'echec', 'reinscrit', 'encours'].map(k => ({n:it.filter(i => i.etat === k).length, lib:RLIB[k], col:COL[k]})).filter(s => s.n),
+        cumul, cumulW:(cumul / units.length * 100) + '%', periodes: pReussies ? pReussies + ' périodes réussies' : 'aucune période réussie'};
+    });
+
+    // fiche
+    let f = {code:'', nom:'', periodes:'', statut:'', pillBg:'', pillCol:'', prereq:[], acces:'', tents:[], jamais:false};
+    const sel = this.state.sel && byCode[this.state.sel];
+    if (sel) {
+      const e = etatVis(sel.code), LIBF = {valide:'Réussie', encours:'Inscrite cette année', reinscrit:'Réinscrite cette année après échec', echec:'En échec · à reprendre', jamais: acc(sel.code) ? 'Jamais inscrite · accessible' : 'Jamais inscrite · bloquée', nonrequis:'Au choix · non retenue'};
+      const t = dernier(sel.code);
+      const pr = sel.ei ? UE.filter(u => !u.ei && !(u.alt && st[u.code] === 'nonrequis')).map(u => u.code) : sel.req.flat();
+      const LIBE = {valide:'réussie', encours:'en cours', reinscrit:'réinscrite', echec:'en échec', jamais:'jamais inscrite', nonrequis:'non choisie'};
+      f = {code:sel.code, nom:sel.nom, periodes:sel.p, statut:LIBF[e] + (t && e !== 'jamais' ? ' · ' + t.res : ''), pillBg:COL[e] + '1F', pillCol: COL[e] === '#8A8F9E' ? '#4B5266' : COL[e],
+        prereq: pr.map(c => ({nom:byCode[c].nom, etat:LIBE[etatVis(c)], col: COL[etatVis(c)]})),
+        acces: !pr.length ? 'Accès libre ou sur titre' : manque(sel.code).length ? '→ prérequis pas encore réussis' : '→ prérequis réussis',
+        tents:(el.t[sel.code] || []).slice().reverse().map(x => ({...x, col:COL[x.etat]})), jamais:!(el.t[sel.code] || []).length};
+      if (sel.req.some(g => g.length > 1) && !sel.ei) f.acces = 'une seule suffit ' + f.acces;
+    }
+    const actif = {bg:'#191C28', col:'#fff'}, inactif = {bg:'transparent', col:'#4B5266'};
+    const NIV = {fort:{bg:'#D9480F1A', col:'#D9480F', niv:'À corriger'}, moyen:{bg:'#C27A001F', col:'#9A6200', niv:'À vérifier'}, info:{bg:'#1F6FB21A', col:'#1F6FB2', niv:'Info'}};
+
+    return {
+      el, n, segs, encours, aucunEncours:!encours.length, etapes, eiTexte,
+      notes: el.notes.map(x => ({...x, ...NIV[x.niv]})), aDesNotes: el.notes.length > 0, notesOuvertes:this.state.notes, notesBouton: this.state.notes ? 'Masquer' : 'Afficher',
+      basculeNotes: () => this.setState(s => ({notes:!s.notes})),
+      tabP: this.state.tab === 'parcours' ? actif : inactif, tabC: this.state.tab === 'chrono' ? actif : inactif,
+      ongletParcours: () => this.setState({tab:'parcours'}), ongletChrono: () => this.setState({tab:'chrono'}),
+      vueParcours: true, etroit: !!this.state.etroit, large: !this.state.etroit, liste,
+      W:1040, H:Y(3) + 110, voies, stations, caps, secondaires, aSecondaires: secondaires.length > 0, annees, recap,
+      ficheOuverte: !!sel, f, fermer: () => this.setState({sel:null}),
+      palOuverte: this.state.pal, ouvrirPal: () => this.setState({pal:true}), fermerPal: () => this.setState({pal:false}),
+      eleves: Object.entries(ELEVES).map(([k, e]) => ({nom:e.nom, ini:e.ini, no:e.no, n:'depuis ' + e.depuis, choisir: () => this.setState({eleve:k, pal:false, sel:null})}))
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PIA - Accès rapide · Maquette</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Newsreader:opsz,wght@6..72,500;6..72,650&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --salle: #b74a31;
+      --salle-deep: #78301f;
+      --salle-text: #fff4ea;
+      --salle-soft: #f3d9cb;
+      --salle-pale: #faeee7;
+      --salle-ink: #652716;
+      --paper: #f5efdf;
+      --paper-2: #fbf7ec;
+      --ink: #201b16;
+      --muted: #746b5e;
+      --line: #ddd2bd;
+      --coral: #dd6242;
+      --green: #347d5b;
+      --green-soft: #dcebe1;
+      --yellow: #e6b83d;
+      --shadow: 0 18px 50px rgba(54, 41, 27, .12);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { min-height: 100%; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Public Sans", sans-serif;
+      background:
+        radial-gradient(circle at 82% 10%, rgba(230,184,61,.12), transparent 28%),
+        var(--paper);
+    }
+
+    button, input, select { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+
+    .app {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 244px minmax(0, 1fr);
+      gap: 18px;
+      padding: 16px 18px 16px 14px;
+    }
+
+    .sidebar {
+      position: relative;
+      min-height: calc(100vh - 32px);
+      padding: 24px 18px 18px;
+      overflow: hidden;
+      color: var(--salle-text);
+      border-radius: 22px;
+      background: var(--salle-deep);
+      box-shadow: var(--shadow);
+    }
+
+    .sidebar::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: .17;
+      background-image: radial-gradient(circle, #fff 1px, transparent 1.2px);
+      background-size: 13px 13px;
+      mask-image: linear-gradient(to bottom, #000, transparent 72%);
+      pointer-events: none;
+    }
+
+    .brand, .side-copy, .app-switcher, .side-footer { position: relative; z-index: 1; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 54px; height: 54px;
+      display: grid; place-items: center;
+      border-radius: 16px;
+      color: white;
+      font-family: "Big Shoulders Display", sans-serif;
+      font-size: 23px; font-weight: 800;
+      letter-spacing: .04em;
+      background: var(--coral);
+      box-shadow: 0 9px 0 rgba(29, 16, 10, .18);
+      transform: rotate(-4deg);
+    }
+    .brand small { display: block; opacity: .72; font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .brand strong { display: block; margin-top: 3px; font-family: "Newsreader", serif; font-size: 20px; font-weight: 650; }
+
+    .side-copy { margin: 42px 4px 28px; }
+    .side-copy .eyebrow { margin-bottom: 9px; color: #f2bb9f; font-size: 10px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+    .side-copy h2 { max-width: 170px; margin: 0; font-family: "Newsreader", serif; font-size: 30px; font-weight: 500; line-height: .98; }
+    .side-copy p { margin: 14px 0 0; color: rgba(255,244,234,.72); font-size: 12px; line-height: 1.55; }
+
+    .app-switcher-label { margin: 0 4px 7px; color: rgba(255,244,234,.62); font-size: 9px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .app-switcher { color: var(--salle-text); }
+    .app-switcher summary {
+      min-height: 46px; padding: 0 13px;
+      display: flex; align-items: center; gap: 10px;
+      color: inherit; border: 1px solid rgba(255,255,255,.14); border-radius: 13px;
+      background: rgba(255,255,255,.08); font-size: 13px; font-weight: 700;
+      cursor: pointer; list-style: none; user-select: none;
+    }
+    .app-switcher summary::-webkit-details-marker { display: none; }
+    .app-switcher summary span { white-space: nowrap; }
+    .app-switcher summary svg { width: 18px; height: 18px; flex: 0 0 auto; }
+    .app-switcher summary .switcher-chevron { margin-left: auto; transition: transform .2s ease; }
+    .app-switcher[open] summary { background: rgba(255,255,255,.14); }
+    .app-switcher[open] summary .switcher-chevron { transform: rotate(180deg); }
+    .app-switcher-menu { display: grid; gap: 4px; margin-top: 7px; padding: 7px; border: 1px solid rgba(255,255,255,.14); border-radius: 13px; background: rgba(34,13,8,.34); }
+    .switcher-item {
+      min-height: 42px; padding: 0 10px;
+      display: grid; grid-template-columns: 9px minmax(0,1fr) auto; align-items: center; gap: 9px;
+      color: rgba(255,244,234,.86); border-radius: 9px; text-decoration: none;
+      font-size: 11px; font-weight: 650;
+    }
+    .switcher-item:hover { color: #fff; background: rgba(255,255,255,.09); }
+    .switcher-item:focus-visible, .app-switcher summary:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+    .switcher-dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,.34); }
+    .switcher-item.current { color: #fff; background: rgba(255,255,255,.13); cursor: default; }
+    .switcher-item.current .switcher-dot { background: var(--coral); box-shadow: 0 0 0 3px rgba(221,98,66,.18); }
+    .switcher-state { color: #f2bb9f; font-size: 8px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .side-footer { position: absolute; right: 18px; bottom: 20px; left: 18px; color: rgba(255,244,234,.55); font-size: 10px; line-height: 1.5; }
+
+    .main {
+      position: relative;
+      min-width: 0;
+      padding: 40px 44px 48px 58px;
+      overflow: hidden;
+      border: 1px solid rgba(128, 103, 72, .15);
+      border-radius: 22px;
+      background:
+        linear-gradient(90deg, transparent 29px, rgba(221,98,66,.58) 30px, rgba(221,98,66,.58) 31px, transparent 32px),
+        repeating-linear-gradient(to bottom, transparent 0, transparent 37px, rgba(87,106,146,.08) 38px, transparent 39px),
+        var(--paper-2);
+      box-shadow: var(--shadow);
+    }
+
+    .topbar { display: flex; justify-content: space-between; gap: 24px; align-items: flex-start; }
+    .kicker { margin: 0 0 8px; color: var(--salle); font-size: 11px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+    h1 { margin: 0; font-family: "Newsreader", serif; font-size: clamp(38px, 5vw, 66px); font-weight: 500; line-height: .94; letter-spacing: -.035em; }
+    .intro { max-width: 620px; margin: 14px 0 0; color: var(--muted); font-size: 14px; line-height: 1.65; }
+    .sync {
+      flex: 0 0 auto;
+      display: flex; align-items: center; gap: 8px;
+      margin-top: 4px; padding: 10px 13px;
+      color: var(--green); border: 1px solid #bbd7c5; border-radius: 999px;
+      background: rgba(239,248,241,.82);
+      font-size: 11px; font-weight: 750;
+    }
+    .sync::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px rgba(52,125,91,.12); }
+
+    .summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 30px 0 18px; }
+    .stat {
+      min-height: 104px; padding: 18px 20px;
+      border: 1px solid var(--line); border-radius: 17px;
+      background: rgba(255,253,247,.86);
+      box-shadow: 0 8px 24px rgba(63,49,32,.06);
+    }
+    .stat strong { display: block; font-family: "Big Shoulders Display", sans-serif; font-size: 36px; line-height: 1; }
+    .stat span { display: block; margin-top: 8px; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .stat.available strong { color: var(--green); }
+    .stat.missing strong { color: var(--coral); }
+
+    .controls {
+      display: grid; grid-template-columns: minmax(230px, 1fr) 210px auto;
+      gap: 12px; align-items: end;
+      margin-bottom: 18px; padding: 16px;
+      border: 1px solid var(--line); border-radius: 18px;
+      background: rgba(246,239,223,.88);
+    }
+    .field label { display: block; margin: 0 0 7px 3px; color: var(--salle-ink); font-family: "Big Shoulders Display", sans-serif; font-size: 12px; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; }
+    .input-wrap { position: relative; }
+    .input-wrap svg { position: absolute; top: 50%; left: 14px; width: 18px; height: 18px; color: var(--muted); transform: translateY(-50%); pointer-events: none; }
+    input, select {
+      width: 100%; height: 46px;
+      color: var(--ink); outline: none;
+      border: 1px solid #d8cdb8; border-radius: 13px;
+      background: #fffaf0;
+      transition: border .2s ease, box-shadow .2s ease;
+    }
+    input { padding: 0 42px; }
+    select { padding: 0 38px 0 13px; cursor: pointer; }
+    input:focus, select:focus { border-color: var(--salle); box-shadow: 0 0 0 4px rgba(183,74,49,.12); }
+    .clear {
+      position: absolute; top: 50%; right: 8px;
+      width: 30px; height: 30px; display: none; place-items: center;
+      color: var(--muted); border: 0; border-radius: 9px; background: transparent;
+      transform: translateY(-50%); cursor: pointer;
+    }
+    .clear.visible { display: grid; }
+    .refresh {
+      height: 46px; padding: 0 16px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      color: var(--salle-ink); border: 1px solid #d6c7ad; border-radius: 13px;
+      background: transparent; font-size: 12px; font-weight: 750; cursor: pointer;
+      transition: transform .2s ease, background .2s ease;
+    }
+    .refresh:hover { transform: translateY(-2px); background: #fffaf0; }
+
+    .list-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin: 24px 2px 12px; }
+    .list-head h2 { margin: 0; font-family: "Newsreader", serif; font-size: 26px; font-weight: 650; }
+    .list-head p { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+    .legend { display: flex; gap: 12px; color: var(--muted); font-size: 10px; font-weight: 700; text-transform: uppercase; }
+    .legend span { display: flex; align-items: center; gap: 6px; }
+    .legend i { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+    .legend .off i { background: #b6ac9c; }
+
+    .students { display: grid; gap: 9px; }
+    .student {
+      display: grid; grid-template-columns: minmax(210px, 1.35fr) minmax(100px, .7fr) minmax(110px, .8fr) auto;
+      align-items: center; gap: 16px;
+      min-height: 74px; padding: 12px 14px 12px 18px;
+      border: 1px solid var(--line); border-radius: 16px;
+      background: rgba(255,253,247,.9);
+      box-shadow: 0 5px 15px rgba(61,47,30,.045);
+      animation: rise .45s both;
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+    .student:hover { transform: translateY(-2px); border-color: #cabda5; box-shadow: 0 12px 24px rgba(61,47,30,.09); }
+    .student:nth-child(2) { animation-delay: .05s; }
+    .student:nth-child(3) { animation-delay: .1s; }
+    .student:nth-child(4) { animation-delay: .15s; }
+    .student:nth-child(5) { animation-delay: .2s; }
+    .identity { display: flex; align-items: center; gap: 13px; min-width: 0; }
+    .index {
+      flex: 0 0 34px; height: 34px; display: grid; place-items: center;
+      color: var(--salle); border: 1px solid var(--salle-soft); border-radius: 11px;
+      background: var(--salle-pale); font-family: "Big Shoulders Display", sans-serif; font-size: 15px; font-weight: 800;
+    }
+    .name { min-width: 0; }
+    .name strong { display: block; overflow: hidden; font-size: 14px; text-overflow: ellipsis; white-space: nowrap; }
+    .name span { display: block; margin-top: 4px; color: var(--muted); font-size: 11px; }
+    .meta { min-width: 0; }
+    .meta small { display: block; color: var(--muted); font-size: 9px; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
+    .meta strong { display: block; margin-top: 4px; overflow: hidden; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+    .pia-btn {
+      min-width: 150px; height: 44px; padding: 0 15px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      color: white; text-decoration: none;
+      border: 0; border-radius: 13px;
+      background: var(--coral);
+      box-shadow: 0 6px 0 #a83f29;
+      font-size: 12px; font-weight: 800;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .pia-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 0 #a83f29; }
+    .pia-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #a83f29; }
+    .pia-btn svg { width: 17px; height: 17px; }
+    .pia-btn.missing { color: #7b7469; background: #ebe5d9; box-shadow: none; cursor: default; }
+    .empty { display: none; padding: 42px 20px; text-align: center; border: 1px dashed #cfc2aa; border-radius: 16px; background: rgba(255,253,247,.7); }
+    .empty strong { display: block; font-family: "Newsreader", serif; font-size: 24px; }
+    .empty span { display: block; margin-top: 7px; color: var(--muted); font-size: 12px; }
+
+    .privacy { margin: 20px 2px 0; color: var(--muted); font-size: 10px; line-height: 1.55; }
+    .privacy strong { color: var(--ink); }
+    .demo-ribbon { position: fixed; z-index: 10; right: -47px; top: 24px; width: 180px; padding: 7px 0; color: #40270b; background: var(--yellow); box-shadow: 0 5px 18px rgba(54,41,27,.15); font-size: 9px; font-weight: 850; letter-spacing: .12em; text-align: center; text-transform: uppercase; transform: rotate(35deg); }
+
+    @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+    @media (max-width: 980px) {
+      .app { grid-template-columns: 190px minmax(0, 1fr); }
+      .sidebar { padding-inline: 15px; }
+      .side-copy h2 { font-size: 25px; }
+      .main { padding: 34px 28px 42px 48px; }
+      .controls { grid-template-columns: 1fr 170px; }
+      .refresh { grid-column: 1 / -1; }
+      .student { grid-template-columns: minmax(190px, 1.2fr) 90px auto; }
+      .student .group { display: none; }
+    }
+
+    @media (max-width: 720px) {
+      .app { display: block; padding: 10px; }
+      .sidebar { min-height: auto; padding: 14px; border-radius: 18px; }
+      .brand { padding-right: 110px; }
+      .logo { width: 44px; height: 44px; border-radius: 13px; font-size: 19px; }
+      .side-copy { display: none; }
+      .sidebar { overflow: visible; z-index: 20; }
+      .app-switcher-label { display: none; }
+      .app-switcher { position: absolute; top: 14px; right: 14px; width: 138px; z-index: 4; }
+      .app-switcher summary { min-height: 44px; padding: 0 10px; }
+      .app-switcher-menu { position: absolute; top: 48px; right: 0; width: calc(100vw - 48px); padding: 8px; background: var(--salle-deep); box-shadow: 0 12px 28px rgba(32,16,10,.28); }
+      .switcher-item { min-height: 44px; font-size: 12px; }
+      .side-footer { display: none; }
+      .main { margin-top: 10px; padding: 30px 18px 36px 38px; border-radius: 18px; }
+      .topbar { display: block; }
+      .sync { width: fit-content; margin-top: 18px; }
+      h1 { font-size: 44px; }
+      .summary { grid-template-columns: repeat(3, 1fr); gap: 7px; }
+      .stat { min-height: 84px; padding: 13px 10px; }
+      .stat strong { font-size: 29px; }
+      .stat span { font-size: 8px; }
+      .controls { grid-template-columns: 1fr; padding: 12px; }
+      .refresh { grid-column: auto; }
+      .legend { display: none; }
+      .student { grid-template-columns: minmax(0, 1fr) auto; gap: 10px; padding: 12px; }
+      .student .class, .student .group { display: none; }
+      .pia-btn { min-width: 47px; width: 47px; padding: 0; }
+      .pia-btn span { display: none; }
+      .pia-btn.missing { width: 47px; }
+      .index { display: none; }
+      .name span { font-size: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-ribbon">Maquette locale</div>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">EPEP</div>
+        <div><small>Le Hub</small><strong>PIA</strong></div>
+      </div>
+      <div class="side-copy">
+        <div class="eyebrow">Accès rapide</div>
+        <h2>Un élève.<br>Un clic.<br>Son PIA.</h2>
+        <p>Retrouvez le dossier utile sans parcourir les répertoires SharePoint.</p>
+      </div>
+      <div class="app-switcher-label">Navigation EPEP</div>
+      <details class="app-switcher" id="appSwitcher">
+        <summary aria-label="Choisir une application EPEP">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Aller à…</span>
+          <svg class="switcher-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <nav class="app-switcher-menu" aria-label="Applications EPEP">
+          <a class="switcher-item" href="https://epep.ixelles.be/connexion/le-hub-epep/"><i class="switcher-dot"></i><span>Le Hub</span></a>
+          <a class="switcher-item" href="https://epep.ixelles.be/connexion/le-hub-epep/plateforme-epep-2/"><i class="switcher-dot"></i><span>Plateforme EPEP</span></a>
+          <a class="switcher-item" href="https://epep.ixelles.be/connexion/le-hub-epep/decisions-cc/"><i class="switcher-dot"></i><span>Conseil de classe</span></a>
+          <a class="switcher-item" href="https://epep.ixelles.be/connexion/le-hub-epep/epep-rapports-visites-de-stage/"><i class="switcher-dot"></i><span>Stages</span></a>
+          <span class="switcher-item current" aria-current="page"><i class="switcher-dot"></i><span>PIA — Accès rapide</span><small class="switcher-state">Actuel</small></span>
+        </nav>
+      </details>
+      <div class="side-footer">EPEP Ixelles<br>Accès réservé au personnel autorisé</div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="kicker">Parcours individualisé</p>
+          <h1>PIA — Accès rapide</h1>
+          <p class="intro">Recherchez un élève puis ouvrez directement son fichier dans Excel Online. La liste affichée reste synchronisée avec la Plateforme EPEP.</p>
+        </div>
+        <div class="sync">Source SharePoint à jour</div>
+      </header>
+
+      <section class="summary" aria-label="Résumé">
+        <article class="stat"><strong id="countVisible">6</strong><span>Élèves affichés</span></article>
+        <article class="stat available"><strong id="countAvailable">4</strong><span>PIA disponibles</span></article>
+        <article class="stat missing"><strong id="countMissing">2</strong><span>Fichiers à vérifier</span></article>
+      </section>
+
+      <section class="controls" aria-label="Filtres">
+        <div class="field">
+          <label for="search">Rechercher un élève</label>
+          <div class="input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="search" type="search" placeholder="Nom, prénom, classe ou groupe PP…" autocomplete="off">
+            <button class="clear" id="clearSearch" type="button" aria-label="Effacer la recherche">×</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="classFilter">Classe</label>
+          <select id="classFilter">
+            <option value="">Toutes les classes</option>
+            <option>1-2 DIFF</option>
+            <option>3 P BOIS</option>
+            <option>4 P VENTE</option>
+            <option>5 P ALMSC</option>
+          </select>
+        </div>
+        <button class="refresh" type="button" id="refreshBtn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 11a8 8 0 1 0-2.3 5.7L20 14"/><path d="M20 6v5h-5"/></svg>
+          Actualiser
+        </button>
+      </section>
+
+      <div class="list-head">
+        <div><h2>Liste des élèves</h2><p id="resultText">6 résultats · données fictives pour validation visuelle</p></div>
+        <div class="legend"><span><i></i> PIA disponible</span><span class="off"><i></i> À vérifier</span></div>
+      </div>
+
+      <section class="students" id="students">
+        <article class="student" data-search="adam louise 1-2 diff adaptation" data-class="1-2 DIFF" data-pia="true">
+          <div class="identity"><div class="index">01</div><div class="name"><strong>ADAM Louise</strong><span>Enseignement adapté</span></div></div>
+          <div class="meta class"><small>Classe</small><strong>1-2 DIFF</strong></div>
+          <div class="meta group"><small>Groupe PP</small><strong>Adaptation</strong></div>
+          <a class="pia-btn" href="#" onclick="return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6M9 18h4"/></svg><span>Ouvrir le PIA</span></a>
+        </article>
+        <article class="student" data-search="benali yanis 3 p bois bois" data-class="3 P BOIS" data-pia="true">
+          <div class="identity"><div class="index">02</div><div class="name"><strong>BENALI Yanis</strong><span>Enseignement professionnel</span></div></div>
+          <div class="meta class"><small>Classe</small><strong>3 P BOIS</strong></div>
+          <div class="meta group"><small>Groupe PP</small><strong>Bois</strong></div>
+          <a class="pia-btn" href="#" onclick="return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6M9 18h4"/></svg><span>Ouvrir le PIA</span></a>
+        </article>
+        <article class="student" data-search="collard inès 4 p vente vente" data-class="4 P VENTE" data-pia="false">
+          <div class="identity"><div class="index">03</div><div class="name"><strong>COLLARD Inès</strong><span>Enseignement professionnel</span></div></div>
+          <div class="meta class"><small>Classe</small><strong>4 P VENTE</strong></div>
+          <div class="meta group"><small>Groupe PP</small><strong>Vente</strong></div>
+          <span class="pia-btn missing" aria-label="PIA non trouvé"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 6 3M15 15l-6 3"/></svg><span>PIA non trouvé</span></span>
+        </article>
+        <article class="student" data-search="diallo malick 5 p almsc almsc" data-class="5 P ALMSC" data-pia="true">
+          <div class="identity"><div class="index">04</div><div class="name"><strong>DIALLO Malick</strong><span>Enseignement professionnel</span></div></div>
+          <div class="meta class"><small>Classe</small><strong>5 P ALMSC</strong></div>
+          <div class="meta group"><small>Groupe PP</small><strong>ALMSC</strong></div>
+          <a class="pia-btn" href="#" onclick="return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6M9 18h4"/></svg><span>Ouvrir le PIA</span></a>
+        </article>
+        <article class="student" data-search="haddad mila 1-2 diff adaptation" data-class="1-2 DIFF" data-pia="false">
+          <div class="identity"><div class="index">05</div><div class="name"><strong>HADDAD Mila</strong><span>Enseignement adapté</span></div></div>
+          <div class="meta class"><small>Classe</small><strong>1-2 DIFF</strong></div>
+          <div class="meta group"><small>Groupe PP</small><strong>Adaptation</strong></div>
+          <span class="pia-btn missing" aria-label="PIA non trouvé"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 6 3M15 15l-6 3"/></svg><span>PIA non trouvé</span></span>
+        </article>
+        <article class="student" data-search="martin noah 3 p bois bois" data-class="3 P BOIS" data-pia="true">
+          <div class="identity"><div class="index">06</div><div class="name"><strong>MARTIN Noah</strong><span>Enseignement professionnel</span></div></div>
+          <div class="meta class"><small>Classe</small><strong>3 P BOIS</strong></div>
+          <div class="meta group"><small>Groupe PP</small><strong>Bois</strong></div>
+          <a class="pia-btn" href="#" onclick="return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6M9 18h4"/></svg><span>Ouvrir le PIA</span></a>
+        </article>
+      </section>
+
+      <div class="empty" id="empty"><strong>Aucun élève trouvé</strong><span>Essayez un autre nom ou sélectionnez une autre classe.</span></div>
+      <p class="privacy"><strong>Confidentialité :</strong> cette maquette n’utilise que des noms fictifs. Dans l’application finale, les données seront lues à la demande depuis SharePoint et ne seront pas intégrées au fichier HTML.</p>
+    </main>
+  </div>
+
+  <script>
+    const normalize = value => String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+    const search = document.getElementById("search");
+    const classFilter = document.getElementById("classFilter");
+    const clearSearch = document.getElementById("clearSearch");
+    const rows = [...document.querySelectorAll(".student")];
+
+    function applyFilters() {
+      const query = normalize(search.value);
+      const selectedClass = classFilter.value;
+      let visible = 0;
+      let available = 0;
+      rows.forEach(row => {
+        const matchesSearch = !query || normalize(row.dataset.search).includes(query);
+        const matchesClass = !selectedClass || row.dataset.class === selectedClass;
+        const show = matchesSearch && matchesClass;
+        row.hidden = !show;
+        if (show) {
+          visible += 1;
+          if (row.dataset.pia === "true") available += 1;
+        }
+      });
+      document.getElementById("countVisible").textContent = visible;
+      document.getElementById("countAvailable").textContent = available;
+      document.getElementById("countMissing").textContent = visible - available;
+      document.getElementById("resultText").textContent = `${visible} résultat${visible > 1 ? "s" : ""} · données fictives pour validation visuelle`;
+      document.getElementById("empty").style.display = visible ? "none" : "block";
+      clearSearch.classList.toggle("visible", Boolean(search.value));
+    }
+
+    search.addEventListener("input", applyFilters);
+    classFilter.addEventListener("change", applyFilters);
+    clearSearch.addEventListener("click", () => { search.value = ""; search.focus(); applyFilters(); });
+    document.getElementById("refreshBtn").addEventListener("click", event => {
+      event.currentTarget.firstElementChild.animate([{ transform: "rotate(0deg)" }, { transform: "rotate(360deg)" }], { duration: 550, easing: "ease-out" });
+    });
+
+    const appSwitcher = document.getElementById("appSwitcher");
+    document.addEventListener("click", event => {
+      if (appSwitcher.open && !appSwitcher.contains(event.target)) appSwitcher.removeAttribute("open");
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && appSwitcher.open) {
+        appSwitcher.removeAttribute("open");
+        appSwitcher.querySelector("summary").focus();
+      }
+    });
+  </script>
+</body>
+</html>

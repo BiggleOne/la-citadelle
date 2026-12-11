@@ -1,0 +1,12 @@
+﻿const fs=require('fs'),path=require('path');
+const out='output/preview-index-frise';fs.mkdirSync(out,{recursive:true});
+let h=fs.readFileSync('app/index.html','utf8');
+h=h.replaceAll('horaires-theme','horaires-index-frise-theme').replaceAll('horaires-admin','horaires-index-frise-admin');
+h=h.replace('family=Instrument+Serif&family=Inter:wght@400;500;600','family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500');
+h=h.replace(/D.sections.forEach\(\(s, i\) => s.bord = \[[^\n]+\);/,"D.sections.forEach((s,i)=>s.bord=`oklch(0.8 0.13 ${(45+i*360/D.sections.length)%360})`);");
+h=h.replaceAll("new BroadcastChannel('horaires-ifc')","new BroadcastChannel('horaires-ifc-preview-index')").replaceAll("indexedDB.open('horaires-ifc'","indexedDB.open('horaires-ifc-preview-index'").replaceAll('horaires-ifc-moi','horaires-ifc-preview-moi');
+h=h.replace('</head>','<style>'+(fs.readFileSync('_import/index-frise.css','utf8')+fs.readFileSync('_import/index-frise-menu.css','utf8')+fs.readFileSync('_import/index-frise-v4.css','utf8')+fs.readFileSync('_import/index-frise-stabilisation.css','utf8'))+'</style></head>');
+const end=h.lastIndexOf('</script>');h=h.slice(0,end)+(fs.readFileSync('_import/index-frise.js','utf8')+fs.readFileSync('_import/index-frise-menu.js','utf8')+fs.readFileSync('_import/index-frise-v4.js','utf8')+fs.readFileSync('_import/index-frise-stabilisation.js','utf8'))+h.slice(end);
+fs.writeFileSync(out+'/index.html',h);for(const f of ['donnees.js','etudiants.js'])fs.copyFileSync('app/'+f,out+'/'+f);
+fs.writeFileSync(out+'/LISEZ-MOI.txt','Maquette Index + frise, basée sur le moteur existant. Données locales de travail (pas les données actualisées de T:). Aucun déploiement. Encodage en mémoire uniquement, recharger annule les essais. Publication et accès aux dossiers bloqués. Outils et accès admin en bas de page. Statuts fiables : annulation, absence, remplacement. Dates de modification non disponibles de façon fiable dans le journal libre.');
+console.log(path.resolve(out+'/index.html'));

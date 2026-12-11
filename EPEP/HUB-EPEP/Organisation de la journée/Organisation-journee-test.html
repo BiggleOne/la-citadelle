@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Organisation de la journée — Prototype EPEP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --paper:#f1ebdf;--card:#fffdf9;--field:#fbf7ef;--line:#e5ddce;
+      --ink:#26302e;--muted:#716c62;--faint:#9b9387;--coral:#f64b33;--yellow:#ffc42e;
+      --salle:#237b72;--salle-deep:#13544f;--salle-ink:#155f58;
+      --salle-tintbg:#e2f2ef;--salle-tintbd:#acd4ce;--salle-text:#edf8f6;
+      --blue:#416b9b;--blue-bg:#e8f0f8;--blue-bd:#bdcfe1;
+      --green:#39765a;--green-bg:#e9f3ed;--green-bd:#bed6c8;
+      --amber:#9a6815;--amber-bg:#fff2d7;--amber-bd:#e8cf96;
+      --red:#a4473b;--red-bg:#f9e9e6;--red-bd:#e1bbb5;
+      --violet:#75558d;--violet-bg:#f1eaf5;--violet-bd:#d6c3df;
+      --ease:cubic-bezier(.23,1,.32,1);--r-lg:22px;--r-md:16px;--r-sm:12px;
+    }
+    *{box-sizing:border-box}html,body{margin:0;min-height:100%}
+    body{font-family:'Public Sans',sans-serif;color:var(--ink);background:var(--paper)}
+    button,input,select,textarea{font:inherit}button{cursor:pointer}
+    .app{min-height:100vh;display:grid;grid-template-columns:248px minmax(0,1fr);gap:16px;padding:16px}
+    .sidebar{position:sticky;top:16px;height:calc(100vh - 32px);padding:20px 15px;display:flex;flex-direction:column;color:var(--salle-text);border-radius:var(--r-lg);overflow:hidden;background:linear-gradient(165deg,var(--salle),var(--salle-deep));box-shadow:0 15px 40px rgba(19,84,79,.25)}
+    .sidebar:before{content:"";position:absolute;inset:0;opacity:.13;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:14px 14px;pointer-events:none}
+    .sidebar>*{position:relative}.brand{display:flex;align-items:center;gap:12px;padding:2px 4px 24px}
+    .logo{width:43px;height:43px;display:grid;place-items:center;border-radius:13px;background:var(--yellow);color:#40320a;font-family:'Big Shoulders Display';font-weight:900;font-size:19px;transform:rotate(-4deg);box-shadow:0 6px 14px rgba(0,0,0,.15)}
+    .brand strong{display:block;font-family:'Newsreader';font-size:18px;line-height:1}.brand span{display:block;margin-top:5px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+    .nav-label{padding:0 10px 8px;font-size:10px;text-transform:uppercase;letter-spacing:.12em;font-weight:700;opacity:.55}
+    .nav{display:grid;gap:5px}.nav button{display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;color:inherit;border:0;border-radius:12px;background:transparent;text-align:left;font-size:13px;font-weight:650;transition:.18s var(--ease)}
+    .nav button:hover{background:rgba(255,255,255,.1)}.nav button.active{background:rgba(255,255,255,.17);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+    .nav button.active:after{content:"";width:7px;height:7px;margin-left:auto;border-radius:50%;background:var(--yellow)}
+    .nav svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8}
+    .side-foot{margin-top:auto;padding:14px;border-radius:15px;background:rgba(0,0,0,.14);border:1px solid rgba(255,255,255,.1)}
+    .side-foot small{display:block;opacity:.65}.side-foot strong{display:block;margin-top:4px;font-family:'Newsreader';font-size:15px}.side-foot a{display:inline-block;margin-top:12px;color:inherit;font-size:11px;font-weight:700;text-decoration:none}
+    main{position:relative;min-width:0;overflow:hidden;border-radius:var(--r-lg);background-color:#f8f4eb;background-image:repeating-linear-gradient(0deg,transparent 0,transparent 31px,rgba(71,113,145,.08) 31px,rgba(71,113,145,.08) 32px);box-shadow:0 8px 30px rgba(54,46,34,.08)}
+    main:before,main:after{content:"";position:absolute;top:0;bottom:0;width:1px;background:rgba(246,75,51,.28);left:46px}main:after{left:50px}
+    .main-inner{position:relative;z-index:1;padding:28px 30px 45px 72px}
+    .topbar{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;margin-bottom:23px}
+    .eyebrow{display:flex;align-items:center;gap:8px;margin-bottom:7px;color:var(--salle-ink);font-family:'Big Shoulders Display';font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.eyebrow:before{content:"";width:22px;height:3px;border-radius:9px;background:var(--coral);transform:rotate(-3deg)}
+    h1{margin:0;font-family:'Newsreader';font-size:clamp(36px,4vw,54px);font-weight:500;letter-spacing:-.025em;line-height:.98}h1 em{color:var(--salle);font-style:normal}
+    .date-line{margin-top:10px;color:var(--muted);font-size:13px}.actions{display:flex;gap:9px;flex-wrap:wrap;justify-content:flex-end}
+    .btn{border:0;border-radius:13px;padding:11px 16px;font-weight:700;font-size:12px;transition:.18s var(--ease)}.btn:hover{transform:translateY(-2px)}
+    .btn-primary{color:white;background:var(--coral);box-shadow:0 7px 18px rgba(246,75,51,.22)}.btn-primary:hover{box-shadow:0 10px 24px rgba(246,75,51,.3)}
+    .btn-soft{color:var(--salle-ink);background:var(--card);border:1px solid #d9d0c0}.btn-icon{display:inline-flex;align-items:center;gap:7px}.btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
+    .stats{display:grid;grid-template-columns:repeat(4,minmax(120px,1fr));gap:11px;margin-bottom:16px}.stat{position:relative;padding:15px 17px;border-radius:var(--r-md);background:rgba(255,253,249,.92);border:1px solid rgba(225,216,201,.9);box-shadow:0 4px 16px rgba(42,38,32,.05);overflow:hidden}.stat:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--salle)}.stat:nth-child(2):before{background:var(--coral)}.stat:nth-child(3):before{background:var(--blue)}.stat:nth-child(4):before{background:var(--amber)}
+    .stat b{display:block;font-family:'Big Shoulders Display';font-size:35px;line-height:1}.stat span{font-size:11px;color:var(--muted);font-weight:600}
+    .toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;padding:9px;border-radius:14px;background:rgba(255,253,249,.7);border:1px solid rgba(225,216,201,.8)}
+    .chips{display:flex;gap:6px;flex-wrap:wrap}.chip{padding:7px 11px;border:1px solid #d8cebd;border-radius:999px;background:var(--card);color:var(--muted);font-size:11px;font-weight:700}.chip.active{border-color:var(--salle);background:var(--salle);color:white}
+    .search{display:flex;align-items:center;gap:8px;min-width:210px;padding:7px 11px;border-radius:11px;background:var(--field);border:1px solid var(--line)}.search svg{width:16px;stroke:var(--muted);fill:none}.search input{width:100%;border:0;outline:0;background:transparent;color:var(--ink);font-size:12px}
+    .panel{border-radius:var(--r-md);background:rgba(255,253,249,.95);border:1px solid rgba(225,216,201,.92);box-shadow:0 5px 18px rgba(42,38,32,.06);overflow:hidden}
+    .panel-head{display:flex;align-items:center;justify-content:space-between;padding:15px 18px;border-bottom:1px solid var(--line)}.panel-head h2{margin:0;font-family:'Newsreader';font-size:20px;font-weight:600}.panel-head span{font-size:11px;color:var(--muted)}
+    .table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:760px}th{padding:10px 14px;text-align:left;color:var(--faint);font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;background:#faf6ee}td{padding:12px 14px;border-top:1px solid #eee7db;font-size:12px;vertical-align:middle}tbody tr{transition:.15s var(--ease)}tbody tr:hover{background:#fffaf0}
+    .period{display:inline-grid;place-items:center;width:35px;height:29px;border-radius:10px;background:var(--salle-tintbg);color:var(--salle-ink);font-family:'Big Shoulders Display';font-weight:900;font-size:15px}.teacher strong,.class-name{font-weight:700}.teacher small{display:block;margin-top:2px;color:var(--faint);font-size:10px}
+    .badge{display:inline-flex;align-items:center;gap:6px;padding:5px 8px;border-radius:999px;border:1px solid;font-size:10px;font-weight:700;white-space:nowrap}.badge:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}.absence{color:var(--red);background:var(--red-bg);border-color:var(--red-bd)}.sortie{color:var(--green);background:var(--green-bg);border-color:var(--green-bd)}.formation{color:var(--blue);background:var(--blue-bg);border-color:var(--blue-bd)}.reunion{color:var(--amber);background:var(--amber-bg);border-color:var(--amber-bd)}.action-badge{color:var(--salle-ink);background:var(--salle-tintbg);border-color:var(--salle-tintbd)}.coenseignement{color:var(--violet);background:var(--violet-bg);border-color:var(--violet-bd)}
+    .note{color:var(--muted)}.row-menu{width:30px;height:30px;border:0;border-radius:9px;background:transparent;color:var(--muted);font-weight:900}.row-menu:hover{background:var(--field)}
+    .cards-view,.periods-view,.classes-view{display:none}.teacher-grid{display:grid;grid-template-columns:repeat(2,minmax(260px,1fr));gap:12px}.teacher-card{padding:17px;border-radius:var(--r-md);background:rgba(255,253,249,.95);border:1px solid var(--line);box-shadow:0 4px 15px rgba(42,38,32,.05)}.teacher-card header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}.teacher-card h3{margin:0;font-family:'Newsreader';font-size:20px}.teacher-card p{margin:4px 0 0;color:var(--muted);font-size:11px}.mini-row{display:grid;grid-template-columns:38px 50px 1fr;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #eee6d9;font-size:11px}.mini-row b{font-family:'Big Shoulders Display';font-size:14px;color:var(--salle)}
+    .empty{padding:36px;text-align:center;color:var(--muted)}
+    dialog{width:min(920px,calc(100vw - 30px));max-height:calc(100vh - 32px);padding:0;border:0;border-radius:20px;background:var(--card);color:var(--ink);box-shadow:0 30px 90px rgba(21,41,38,.3);overflow:hidden}dialog::backdrop{background:rgba(25,35,33,.58);backdrop-filter:blur(4px)}
+    .modal-head{display:flex;align-items:flex-start;justify-content:space-between;padding:20px 22px 16px;border-bottom:1px solid var(--line);background:#faf6ee}.modal-head h2{margin:0;font-family:'Newsreader';font-size:27px}.modal-head p{margin:5px 0 0;color:var(--muted);font-size:12px}.close{width:35px;height:35px;border:0;border-radius:11px;background:white;color:var(--muted);font-size:20px}
+    .modal-body{max-height:calc(100vh - 190px);padding:18px 22px;overflow:auto}.identity{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:12px;margin-bottom:17px}.field label{display:block;margin-bottom:6px;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.06em;font-weight:700}.field input,.field select,.field textarea{width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:11px;outline:0;background:var(--field);color:var(--ink);font-size:12px}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--salle);box-shadow:0 0 0 3px rgba(35,123,114,.13)}
+    .encoding{border:1px solid var(--line);border-radius:15px;overflow:hidden}.encoding-head,.encoding-row{display:grid;grid-template-columns:70px 1fr 1.35fr 1.3fr;gap:9px;align-items:center}.encoding-head{padding:9px 12px;background:#f7f1e6;color:var(--faint);font-size:9px;text-transform:uppercase;letter-spacing:.08em;font-weight:700}.encoding-row{padding:9px 12px;border-top:1px solid #eee6d9}.encoding-row:hover{background:#fffcf5}.p-label{font-family:'Big Shoulders Display';font-size:16px;font-weight:900;color:var(--salle)}.encoding-row input,.encoding-row select{width:100%;padding:9px;border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink);font-size:11px;outline:0}.encoding-row select.filled{border-color:var(--salle-tintbd);background:var(--salle-tintbg);color:var(--salle-ink);font-weight:700}
+    .modal-foot{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;border-top:1px solid var(--line);background:#faf6ee}.modal-foot small{color:var(--muted);font-size:10px}
+    .view{animation:reveal .28s var(--ease)}@keyframes reveal{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+    .toast{position:fixed;right:26px;bottom:24px;z-index:20;padding:12px 16px;border-radius:13px;background:#223b37;color:white;font-size:12px;font-weight:650;box-shadow:0 10px 30px rgba(0,0,0,.2);transform:translateY(30px);opacity:0;pointer-events:none;transition:.25s var(--ease)}.toast.show{transform:none;opacity:1}
+    @media(max-width:980px){.app{grid-template-columns:78px 1fr}.sidebar{padding:16px 10px}.brand{justify-content:center}.brand>div:last-child,.nav-label,.nav button span,.nav button.active:after,.side-foot{display:none}.nav button{justify-content:center}.stats{grid-template-columns:repeat(2,1fr)}.main-inner{padding-left:66px}.teacher-grid{grid-template-columns:1fr}}
+    @media(max-width:700px){.app{display:block;padding:0}.sidebar{position:relative;top:0;width:100%;height:auto;border-radius:0;display:flex;flex-direction:row;align-items:center}.brand{padding:0}.nav{display:flex;margin-left:auto}.nav button{padding:10px}.nav button:nth-child(n+4){display:none}main{border-radius:0}.main-inner{padding:25px 15px 40px 32px}main:before{left:15px}main:after{left:19px}.topbar{display:block}.actions{justify-content:flex-start;margin-top:16px}.stats{grid-template-columns:repeat(2,1fr)}.toolbar{align-items:flex-start;flex-direction:column}.search{width:100%}.identity{grid-template-columns:1fr}.encoding-head{display:none}.encoding-row{grid-template-columns:42px 1fr}.encoding-row>*:nth-child(n+3){grid-column:2}.teacher-grid{grid-template-columns:1fr}}
+    @media print{body{background:white}.app{display:block;padding:0}.sidebar,.actions,.toolbar,.stats,.row-menu{display:none!important}main{box-shadow:none;background:white;border-radius:0}main:before,main:after{display:none}.main-inner{padding:12mm}h1{font-size:28pt}.panel{box-shadow:none;border:1px solid #bbb}.panel-head{padding:10px}td,th{padding:8px}.badge{color:#222!important;background:white!important;border-color:#999!important}.view:not(.active-view){display:none!important}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo">EPEP</div><div><strong>Organisation<br>de la journée</strong><span>Ixelles</span></div></div>
+    <div class="nav-label">Aujourd’hui</div>
+    <nav class="nav" aria-label="Vues de l’application">
+      <button class="active" data-view="global"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg><span>Vue globale</span></button>
+      <button data-view="teachers"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c.5-4 2.5-6 6-6s5.5 2 6 6M17 5v6M14 8h6"/></svg><span>Par professeur</span></button>
+      <button data-view="periods"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Par période</span></button>
+      <button data-view="classes"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H4zM8 21h8M12 17v4"/></svg><span>Par classe</span></button>
+    </nav>
+    <div class="side-foot"><small>Dernière mise à jour</small><strong id="updatedAt">Aujourd’hui · 07:42</strong><a href="#">← Retour au Hub</a></div>
+  </aside>
+
+  <main>
+    <div class="main-inner">
+      <header class="topbar">
+        <div><div class="eyebrow">Organisation publiée</div><h1>La journée, <em>en un regard.</em></h1><div class="date-line">Mardi 1 septembre 2026 · 8 périodes · Données fictives</div></div>
+        <div class="actions">
+          <button class="btn btn-soft btn-icon" id="printBtn"><svg viewBox="0 0 24 24"><path d="M7 9V4h10v5M7 18H4V10h16v8h-3M7 14h10v6H7z"/></svg>Générer le document</button>
+          <button class="btn btn-primary btn-icon" id="openModal"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Ajouter un professeur</button>
+        </div>
+      </header>
+
+      <section class="stats" aria-label="Résumé de la journée">
+        <div class="stat"><b id="statTeachers">4</b><span>professeurs indisponibles</span></div>
+        <div class="stat"><b id="statChanges">11</b><span>changements de cours</span></div>
+        <div class="stat"><b>2</b><span>activités et sorties</span></div>
+        <div class="stat"><b id="statCo">2</b><span>co-enseignements</span></div>
+      </section>
+
+      <div class="toolbar">
+        <div class="chips" id="periodFilters"><button class="chip active" data-period="all">Toute la journée</button><button class="chip" data-period="P1">P1</button><button class="chip" data-period="P2">P2</button><button class="chip" data-period="P3">P3</button><button class="chip" data-period="P4">P4</button><button class="chip" data-period="P5">P5</button><button class="chip" data-period="P6">P6</button><button class="chip" data-period="P7">P7</button><button class="chip" data-period="P8">P8</button></div>
+        <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg><input id="search" type="search" placeholder="Professeur ou classe…" aria-label="Rechercher"></label>
+      </div>
+
+      <section class="view global-view active-view" data-view-panel="global">
+        <div class="panel"><div class="panel-head"><div><h2>Tableau global</h2><span>Tous les changements prévus aujourd’hui</span></div><span id="resultCount">11 lignes</span></div><div class="table-wrap"><table><thead><tr><th>Période</th><th>Professeur</th><th>Motif</th><th>Classe</th><th>Situation de la classe</th><th>Précision</th><th></th></tr></thead><tbody id="globalRows"></tbody></table></div></div>
+      </section>
+      <section class="view cards-view" data-view-panel="teachers"><div class="teacher-grid" id="teacherCards"></div></section>
+      <section class="view periods-view" data-view-panel="periods"><div class="panel"><div class="panel-head"><h2>Organisation par période</h2><span>Lecture chronologique</span></div><div class="table-wrap"><table><thead><tr><th>Période</th><th>Classe</th><th>Professeur concerné</th><th>Organisation</th><th>Précision</th></tr></thead><tbody id="periodRows"></tbody></table></div></div></section>
+      <section class="view classes-view" data-view-panel="classes"><div class="panel"><div class="panel-head"><h2>Organisation par classe</h2><span>Regroupée pour l’information des élèves</span></div><div class="table-wrap"><table><thead><tr><th>Classe</th><th>Période</th><th>Professeur</th><th>Motif</th><th>Organisation</th></tr></thead><tbody id="classRows"></tbody></table></div></div></section>
+    </div>
+  </main>
+</div>
+
+<dialog id="teacherDialog">
+  <form method="dialog" id="teacherForm">
+    <div class="modal-head"><div><h2>Ajouter un professeur indisponible</h2><p>Encodez uniquement les périodes où une classe est concernée.</p></div><button class="close" value="cancel" aria-label="Fermer">×</button></div>
+    <div class="modal-body">
+      <div class="identity">
+        <div class="field"><label for="teacherName">Nom du professeur</label><input id="teacherName" required placeholder="Ex. Mme Fontaine"></div>
+        <div class="field"><label for="reason">Motif</label><select id="reason"><option>Absent</option><option>Sortie</option><option>Formation</option><option>Réunion</option><option>Mission</option><option>Congé</option><option>Autre</option></select></div>
+        <div class="field"><label for="duration">Disponibilité</label><select id="duration"><option>Journée complète</option><option>Matin</option><option>Après-midi</option><option>Périodes précises</option></select></div>
+      </div>
+      <div class="encoding"><div class="encoding-head"><span>Période</span><span>Classe</span><span>Situation de la classe</span><span>Précision</span></div><div id="periodInputs"></div></div>
+    </div>
+    <div class="modal-foot"><small>Les périodes laissées vides ne seront pas ajoutées au tableau.</small><div><button class="btn btn-soft" value="cancel">Annuler</button> <button class="btn btn-primary" id="saveTeacher" value="default">Enregistrer</button></div></div>
+  </form>
+</dialog>
+<div class="toast" id="toast">La fiche a été ajoutée au tableau.</div>
+
+<script>
+  const rows = [
+    {p:'P1',teacher:'Mme Dupont',reason:'Absent',class:'3A',action:'Salle d’étude',note:'Local 105'},
+    {p:'P1',teacher:'M. Martin',reason:'Sortie',class:'5B',action:'Activité extérieure',note:'Musée d’Ixelles'},
+    {p:'P2',teacher:'Mme Dupont',reason:'Absent',class:'4B',action:'Classe licenciée',note:'Autorisation vérifiée'},
+    {p:'P2',teacher:'Mme Leroy',reason:'Formation',class:'6A',action:'Co-enseignement',note:'Avec M. Bernard'},
+    {p:'P3',teacher:'M. Martin',reason:'Sortie',class:'5B',action:'Activité extérieure',note:'Musée d’Ixelles'},
+    {p:'P3',teacher:'M. Benali',reason:'Réunion',class:'2C',action:'Salle d’étude',note:'Local 011'},
+    {p:'P4',teacher:'Mme Dupont',reason:'Absent',class:'5C',action:'Remplacement',note:'Mme Martin'},
+    {p:'P5',teacher:'Mme Leroy',reason:'Formation',class:'6A',action:'Travail autonome',note:'Consignes sur Teams'},
+    {p:'P6',teacher:'Mme Dupont',reason:'Absent',class:'3B',action:'Co-enseignement',note:'Avec Mme Simon'},
+    {p:'P7',teacher:'M. Benali',reason:'Réunion',class:'2A',action:'Prise en charge',note:'Éducateur référent'},
+    {p:'P8',teacher:'Mme Dupont',reason:'Absent',class:'6A',action:'Classe licenciée',note:'Fin de journée'}
+  ];
+  const actionOptions=['','Salle d’étude','Classe licenciée','Remplacement','Prise en charge','Travail autonome','Activité extérieure','Co-enseignement','Arrivée retardée','Autre'];
+  const reasonClass=r=>({Absent:'absence',Sortie:'sortie',Formation:'formation',Réunion:'reunion'}[r]||'reunion');
+  const actionClass=a=>a==='Co-enseignement'?'coenseignement':'action-badge';
+  const badge=(text,cls)=>`<span class="badge ${cls}">${text}</span>`;
+  function filteredRows(){const period=document.querySelector('#periodFilters .active').dataset.period;const q=document.querySelector('#search').value.trim().toLowerCase();return rows.filter(r=>(period==='all'||r.p===period)&&(!q||`${r.teacher} ${r.class} ${r.reason} ${r.action} ${r.note}`.toLowerCase().includes(q)))}
+  function render(){
+    const data=filteredRows();
+    document.querySelector('#globalRows').innerHTML=data.map(r=>`<tr><td><span class="period">${r.p}</span></td><td class="teacher"><strong>${r.teacher}</strong><small>indisponible</small></td><td>${badge(r.reason,reasonClass(r.reason))}</td><td class="class-name">${r.class}</td><td>${badge(r.action,actionClass(r.action))}</td><td class="note">${r.note||'—'}</td><td><button class="row-menu" title="Options">•••</button></td></tr>`).join('')||`<tr><td colspan="7" class="empty">Aucun changement ne correspond à cette recherche.</td></tr>`;
+    document.querySelector('#periodRows').innerHTML=[...data].sort((a,b)=>a.p.localeCompare(b.p)).map(r=>`<tr><td><span class="period">${r.p}</span></td><td class="class-name">${r.class}</td><td>${r.teacher}<br>${badge(r.reason,reasonClass(r.reason))}</td><td>${badge(r.action,actionClass(r.action))}</td><td class="note">${r.note||'—'}</td></tr>`).join('');
+    document.querySelector('#classRows').innerHTML=[...data].sort((a,b)=>a.class.localeCompare(b.class)||a.p.localeCompare(b.p)).map(r=>`<tr><td class="class-name">${r.class}</td><td><span class="period">${r.p}</span></td><td>${r.teacher}</td><td>${badge(r.reason,reasonClass(r.reason))}</td><td>${badge(r.action,actionClass(r.action))}</td></tr>`).join('');
+    const grouped=Object.groupBy?Object.groupBy(data,r=>r.teacher):data.reduce((a,r)=>((a[r.teacher]??=[]).push(r),a),{});
+    document.querySelector('#teacherCards').innerHTML=Object.entries(grouped).map(([name,items])=>`<article class="teacher-card"><header><div><h3>${name}</h3><p>${items.length} période${items.length>1?'s':''} concernée${items.length>1?'s':''}</p></div>${badge(items[0].reason,reasonClass(items[0].reason))}</header>${items.map(r=>`<div class="mini-row"><b>${r.p}</b><strong>${r.class}</strong><span>${r.action}${r.note?` · ${r.note}`:''}</span></div>`).join('')}</article>`).join('')||'<div class="empty">Aucun professeur à afficher.</div>';
+    document.querySelector('#resultCount').textContent=`${data.length} ligne${data.length>1?'s':''}`;
+    document.querySelector('#statTeachers').textContent=new Set(rows.map(r=>r.teacher)).size;document.querySelector('#statChanges').textContent=rows.length;document.querySelector('#statCo').textContent=rows.filter(r=>r.action==='Co-enseignement').length;
+  }
+  document.querySelectorAll('.nav button').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b===btn));document.querySelectorAll('[data-view-panel]').forEach(p=>{const show=p.dataset.viewPanel===btn.dataset.view;p.style.display=show?'block':'none';p.classList.toggle('active-view',show)});}));
+  document.querySelectorAll('#periodFilters .chip').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('#periodFilters .chip').forEach(b=>b.classList.toggle('active',b===btn));render()}));
+  document.querySelector('#search').addEventListener('input',render);
+  function generateDocument(){
+    const ordered=[...rows].sort((a,b)=>a.p.localeCompare(b.p)||a.class.localeCompare(b.class));
+    const teachers=new Set(rows.map(r=>r.teacher)).size;
+    const html=`<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Organisation de la journée — 01-09-2026</title><style>
+      @page{size:A4 landscape;margin:10mm}*{box-sizing:border-box}body{margin:0;color:#25302e;font-family:Arial,sans-serif;font-size:9.5pt;background:white}.sheet{width:100%}
+      header{display:flex;align-items:flex-start;justify-content:space-between;padding-bottom:5mm;border-bottom:3px solid #237b72}.identity{display:flex;align-items:center;gap:4mm}.logo{width:16mm;height:16mm;display:grid;place-items:center;border-radius:4mm;background:#ffc42e;color:#40320a;font-size:15pt;font-weight:900;transform:rotate(-3deg)}h1{margin:0;font-family:Georgia,serif;font-size:23pt;font-weight:normal}.subtitle{margin-top:1.5mm;color:#666;font-size:9pt}.date{text-align:right}.date strong{display:block;color:#155f58;font-size:14pt}.date span{display:block;margin-top:1mm;color:#666;font-size:8pt}
+      .summary{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin:4mm 0}.sum{padding:2.5mm 3mm;border:1px solid #d9d1c2;border-left:3px solid #237b72;border-radius:2mm}.sum b{font-size:15pt}.sum span{display:block;color:#666;font-size:7.5pt}
+      table{width:100%;border-collapse:collapse;table-layout:fixed}th{padding:2.5mm 2mm;color:#155f58;background:#e2f2ef;border:1px solid #acd4ce;text-align:left;font-size:7.5pt;text-transform:uppercase;letter-spacing:.04em}td{padding:2.3mm 2mm;border:1px solid #dcd5c9;vertical-align:top}tbody tr:nth-child(even){background:#faf7f0}.p{font-weight:bold;color:#155f58}.motif{font-weight:bold}.action{font-weight:bold}.co{color:#75558d}.note{color:#59564f}.period-break td{border-top:2px solid #237b72}
+      .footer{display:flex;justify-content:space-between;align-items:flex-end;margin-top:4mm;padding-top:2.5mm;border-top:1px solid #ccc;color:#666;font-size:7.5pt}.legend{display:flex;gap:4mm}.legend b{color:#25302e}.controls{position:fixed;right:10px;bottom:10px;display:flex;gap:8px}.controls button{padding:10px 14px;border:0;border-radius:8px;color:white;background:#237b72;font-weight:bold;cursor:pointer}.controls .close{background:#666}
+      @media print{.controls{display:none}.sheet{width:auto}}
+    </style></head><body><div class="sheet">
+      <header><div class="identity"><div class="logo">EPEP</div><div><h1>Organisation de la journée</h1><div class="subtitle">École professionnelle Edmond Peeters — Document destiné à la salle des professeurs</div></div></div><div class="date"><strong>Mardi 1 septembre 2026</strong><span>Édité à ${new Date().toLocaleTimeString('fr-BE',{hour:'2-digit',minute:'2-digit'})}</span></div></header>
+      <section class="summary"><div class="sum"><b>${teachers}</b><span>professeurs indisponibles</span></div><div class="sum"><b>${rows.length}</b><span>changements de cours</span></div><div class="sum"><b>2</b><span>activités et sorties</span></div><div class="sum"><b>${rows.filter(r=>r.action==='Co-enseignement').length}</b><span>co-enseignements</span></div></section>
+      <table><colgroup><col style="width:8%"><col style="width:18%"><col style="width:12%"><col style="width:9%"><col style="width:22%"><col style="width:31%"></colgroup><thead><tr><th>Période</th><th>Professeur</th><th>Motif</th><th>Classe</th><th>Situation de la classe</th><th>Précision / consigne</th></tr></thead><tbody>${ordered.map((r,i)=>`<tr class="${i&&ordered[i-1].p!==r.p?'period-break':''}"><td class="p">${r.p}</td><td><b>${r.teacher}</b></td><td class="motif">${r.reason}</td><td><b>${r.class}</b></td><td class="action ${r.action==='Co-enseignement'?'co':''}">${r.action}</td><td class="note">${r.note||'—'}</td></tr>`).join('')}</tbody></table>
+      <div class="footer"><div class="legend"><span><b>Absence :</b> professeur indisponible</span><span><b>Co-enseignement :</b> classe prise en charge avec un collègue</span></div><span>Organisation susceptible d’être actualisée en cours de journée.</span></div>
+    </div><div class="controls"><button onclick="window.print()">Enregistrer en PDF / Imprimer</button><button class="close" onclick="window.close()">Fermer</button></div></body></html>`;
+    const docWindow=window.open('','_blank');
+    if(!docWindow){alert('Autorisez les fenêtres surgissantes pour générer le document.');return}
+    docWindow.document.open();docWindow.document.write(html);docWindow.document.close();
+  }
+  document.querySelector('#printBtn').addEventListener('click',generateDocument);
+  const inputs=document.querySelector('#periodInputs');
+  for(let i=1;i<=8;i++){inputs.insertAdjacentHTML('beforeend',`<div class="encoding-row"><span class="p-label">P${i}</span><input class="class-input" placeholder="Ex. 4B" aria-label="Classe en période ${i}"><select class="action-input" aria-label="Situation en période ${i}">${actionOptions.map(o=>`<option value="${o}">${o||'Choisir…'}</option>`).join('')}</select><input class="note-input" placeholder="Local, collègue, consigne…" aria-label="Précision en période ${i}"></div>`)}
+  inputs.addEventListener('change',e=>{if(e.target.matches('select'))e.target.classList.toggle('filled',!!e.target.value)});
+  const dialog=document.querySelector('#teacherDialog');document.querySelector('#openModal').addEventListener('click',()=>dialog.showModal());
+  document.querySelector('#saveTeacher').addEventListener('click',e=>{e.preventDefault();const name=document.querySelector('#teacherName').value.trim();if(!name){document.querySelector('#teacherName').focus();return}let added=0;document.querySelectorAll('.encoding-row').forEach((line,i)=>{const c=line.querySelector('.class-input').value.trim(),a=line.querySelector('.action-input').value,n=line.querySelector('.note-input').value.trim();if(c&&a){rows.push({p:`P${i+1}`,teacher:name,reason:document.querySelector('#reason').value,class:c,action:a,note:n});added++}});if(!added){document.querySelector('.class-input').focus();return}dialog.close();document.querySelector('#teacherForm').reset();document.querySelectorAll('.action-input').forEach(s=>s.classList.remove('filled'));document.querySelector('#updatedAt').textContent='À l’instant';render();const toast=document.querySelector('#toast');toast.textContent=`${name} : ${added} période${added>1?'s':''} ajoutée${added>1?'s':''}.`;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2600)});
+  render();
+</script>
+</body>
+</html>

@@ -1,0 +1,1050 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<base href="../../">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suivi des élèves</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Design v2 (maquette Claude Design, 18/11/2026) - voir Donnees/docs/design-v2/README.md */
+:root{
+  --encre:#191C28; --texte2:#4B5266; --texte3:#6E7489;
+  --page:#F4F2EC; --carte:#FFFFFF; --surface:#FAF9F5; --neutre:#EFECE5; --bord:#DAD5CA;
+  --valide:#0B8A6B; --echec:#D9480F; --echec-fond:#FCEBE3; --encours:#1F6FB2; --halo:#1F6FB22E;
+  --jamais:#A3A7B4; --jamais-txt:#8A8F9E; --voie-afaire:#D9D5CB; --bloque:#C9C3B6;
+  --accent:#6D5CE8; --ambre:#C27A00; --ambre-txt:#9A6200;
+  --display:'Bricolage Grotesque',Georgia,serif; --mono:'JetBrains Mono',Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{min-height:100vh;background:var(--page) radial-gradient(circle at 1px 1px,#1B1F2E12 1px,transparent 1.4px) 0 0/24px 24px;font:15px/1.5 var(--display);color:var(--encre)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--encre);outline-offset:2px;border-radius:6px}
+.surtitre{font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.14em;color:var(--texte2)}
+
+/* A. En-tête */
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:12px 28px;background:#F4F2ECEE;backdrop-filter:blur(10px);border-bottom:1px solid var(--bord)}
+.marque{display:flex;align-items:center;gap:12px;border:0;background:none;padding:0;text-align:left}
+.logo{width:34px;height:34px;position:relative;flex:none}
+.logo i{position:absolute;border-radius:50%}
+.marque b{display:block;font:800 17px/1 var(--display);letter-spacing:-.01em}
+.marque small{display:block;font-size:12px;color:var(--texte2);margin-top:3px}
+.outils{margin-left:auto;display:flex;gap:8px;align-items:center}
+.cherche{display:flex;align-items:center;justify-content:space-between;gap:30px;min-width:260px;border:1px solid var(--bord);background:#fff;border-radius:999px;padding:7px 8px 7px 16px;font-size:13px;color:var(--texte2)}
+.cherche kbd{font:600 11px var(--mono);background:var(--neutre);border-radius:6px;padding:2px 7px;white-space:nowrap}
+.btn{border:1px solid var(--bord);background:#fff;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600}
+.cherche:hover,.btn:hover{border-color:var(--encre)}
+main{max-width:1280px;margin:0 auto;padding:28px 28px 80px}
+
+/* B. Identité */
+.identite{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:flex-end;justify-content:space-between}
+h1{font:800 clamp(32px,4vw,48px)/1.02 var(--display);letter-spacing:-.035em;margin:8px 0 0}
+.ligne-pp{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--bord);border-radius:999px;padding:6px 16px 6px 6px;font-size:13px;color:var(--texte2)}
+.ligne-pp b{color:var(--encre);font-weight:700}
+.sigle{flex:none;border-radius:50%;color:#fff;display:grid;place-items:center;font:800 11px var(--mono);background:var(--lc)}
+
+/* C. Cartes de synthèse */
+.cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-top:24px}
+.carte{background:#fff;border:1px solid var(--bord);border-radius:20px;padding:18px 20px}
+.gros{display:flex;align-items:baseline;gap:8px;margin-top:6px}
+.gros b{font:800 52px/1 var(--display);letter-spacing:-.04em;color:var(--valide)}
+.gros em{font:700 22px var(--display);font-style:normal;color:var(--texte3)}
+.gros span{font-size:13px;color:var(--texte2);margin-left:4px}
+.segs{display:flex;gap:3px;height:12px;border-radius:999px;overflow:hidden;background:var(--neutre);margin:14px 0 10px}
+.segs i{display:block;height:100%}
+.cles{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--texte2)}
+.cles span{display:inline-flex;align-items:center;gap:6px}
+.cles i{width:9px;height:9px;border-radius:50%}
+.cles b{color:var(--encre)}
+.liste-c{display:grid;gap:10px;margin-top:10px}
+.lien{display:block;text-align:left;border:0;background:none;padding:0}
+.lien b{display:block;font-weight:700;font-size:15px;line-height:1.25}
+.lien:hover b,.etape:hover b{text-decoration:underline}
+.lien small{display:block;font:11.5px var(--mono);color:var(--texte2);margin-top:2px}
+.etape{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;text-align:left;border:0;background:none;padding:0}
+.etape i{width:10px;height:10px;margin-top:6px;border-radius:50%;border:2.5px solid var(--k);background:var(--f)}
+.etape b{font-weight:700;font-size:14px}
+.etape span span{display:block;font-size:12.5px;color:var(--texte2)}
+.pied-carte{margin-top:12px;padding-top:10px;border-top:1px solid var(--neutre);font-size:13px;color:var(--texte2)}
+.pied-carte b{color:var(--encre)}
+
+/* D. Points à vérifier */
+.notes{margin-top:12px;background:#fff;border:1px solid var(--bord);border-radius:16px}
+.notes>button{display:flex;width:100%;align-items:center;gap:10px;border:0;background:none;padding:12px 16px;font-weight:700;font-size:14px;text-align:left}
+.notes .n{font:600 11px var(--mono);background:var(--ambre-txt);color:#fff;border-radius:999px;padding:1px 8px}
+.notes .bascule{margin-left:auto;font-size:12px;font-weight:600;color:var(--texte3)}
+.notes ul{list-style:none;margin:0;padding:0 16px 14px;display:grid;gap:8px}
+.notes li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;font-size:13.5px;color:var(--texte2)}
+.notes li .niv{font:600 10px var(--mono);text-transform:uppercase;letter-spacing:.08em;border-radius:6px;padding:2px 7px;height:fit-content;white-space:nowrap}
+.niv.fort{background:#D9480F1A;color:var(--echec)} .niv.moyen{background:#C27A001F;color:var(--ambre-txt)} .niv.info{background:#1F6FB21A;color:var(--encours)}
+.notes li b{color:var(--encre)}
+
+/* E. Plan de ligne */
+h2{font:700 18px var(--display);margin:32px 0 10px}
+.chapo{margin:-6px 0 10px;font-size:13.5px;color:var(--texte2)}
+.plan-carte{border:1px solid var(--bord);border-radius:24px;background:#fff;overflow:hidden;margin-bottom:14px}
+.plan-tete{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;padding:18px 22px;border-bottom:1px solid var(--neutre)}
+.plan-tete .sigle{width:44px;height:44px;font-size:14px;box-shadow:0 0 0 4px #fff,0 0 0 6px var(--lc)}
+.plan-tete h3{font:800 22px/1.15 var(--display);letter-spacing:-.015em;margin:2px 0 0}
+.legende{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--texte2);align-items:center}
+.legende span{display:inline-flex;align-items:center;gap:6px}
+.legende i{width:14px;height:14px;border-radius:50%;flex:none}
+.plan{overflow:auto;background:var(--surface) radial-gradient(circle at 1px 1px,#1B1F2E10 1px,transparent 1.4px) 0 0/22px 22px;cursor:grab}
+.plan.glisse{cursor:grabbing;user-select:none}
+.plan svg{display:block;margin:0 auto}
+.voie{fill:none;stroke-width:8;stroke-linecap:round;stroke-linejoin:round;stroke:var(--voie-afaire)}
+.voie.fait{stroke:var(--valide)}
+.voie.ext{stroke-dasharray:3 10;stroke-width:5}
+.voie.estompe{opacity:.4}
+.capsule{fill:#6D5CE80A;stroke:var(--accent);stroke-width:2;stroke-dasharray:6 5}
+.capsule-txt{font:700 10px var(--mono);letter-spacing:.1em;fill:var(--accent)}
+.capsule-fond{fill:var(--surface)}
+.mot-ou{font:700 10px var(--mono);fill:var(--texte3)}
+.jonction rect{fill:#fff;stroke:var(--texte3);stroke-width:2}
+.jonction.fait rect{stroke:var(--valide)}
+.jonction text{font:700 10px var(--mono);fill:var(--encre)}
+.st{cursor:pointer;outline:none}
+.st .rond{transition:transform .15s;transform-box:fill-box;transform-origin:center}
+.st:hover .rond,.st:focus-visible .rond{transform:scale(1.15)}
+.st .glyphe{font:800 14px var(--display);fill:#fff;pointer-events:none}
+.st.e-nonrequis{opacity:.55}
+.etq{height:100%;display:flex;flex-direction:column;justify-content:center;font-family:var(--display)}
+.etq .badge{align-self:flex-start;margin-bottom:3px}
+.etq b{display:block;font:700 13px/16px var(--display);color:var(--encre);border-radius:4px}
+.st:hover .etq b{text-decoration:underline}
+.st.sel .etq b{outline:2px solid var(--encre);outline-offset:3px}
+.etq .statut{display:block;font:600 11px/14px var(--mono);margin-top:3px}
+.etq .meta{display:block;font:11px/14px var(--mono);color:var(--texte3)}
+.badge{display:inline-block;font:700 9.5px var(--mono);letter-spacing:.1em;background:var(--encours);color:#fff;border-radius:999px;padding:1px 7px;white-space:nowrap}
+.c-valide{color:var(--valide)} .c-echec{color:var(--echec)} .c-encours,.c-reinscrit{color:var(--encours)} .c-jamais,.c-nonrequis{color:var(--texte3)}
+/* vue étroite */
+.vertical{position:relative;padding:18px 18px 4px;background:var(--surface)}
+.vertical>i{position:absolute;left:34px;top:30px;bottom:30px;width:6px;border-radius:3px;background:var(--voie-afaire)}
+.vertical button{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;width:100%;text-align:left;border:0;background:none;padding:0 0 18px}
+.vertical .pt{justify-self:center;width:26px;height:26px;display:grid;place-items:center;font:800 12px/1 var(--display)}
+.vertical b{display:block;font:700 14px/1.25 var(--display)}
+.vertical .statut{display:block;font:600 11.5px/1.4 var(--mono);margin-top:2px}
+/* pastilles d'état (HTML) */
+.pt{border-radius:50%;flex:none}
+.pt.valide{background:var(--valide);border:3px solid var(--valide);color:#fff}
+.pt.echec{background:var(--echec);border:3px solid var(--echec);color:#fff}
+.pt.encours{background:var(--encours);border:4px solid var(--encours);color:#fff;box-shadow:0 0 0 6px var(--halo)}
+.pt.reinscrit{background:var(--echec);border:4px solid var(--encours);color:#fff;box-shadow:0 0 0 6px var(--halo)}
+.pt.jamais{background:#fff;border:3px dashed var(--jamais)}
+.pt.nonrequis{background:var(--page);border:3px dashed var(--bloque);opacity:.55}
+.pt.carre{border-radius:8px}
+
+/* F. Autres lignes */
+.autres{display:grid;gap:8px}
+.autre{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;background:#fff;border:1px solid var(--bord);border-radius:18px;padding:12px 16px}
+.autre .sigle{width:30px;height:30px;font-size:10px}
+.autre b{font-size:14.5px}
+.autre small{display:block;font-size:12px;color:var(--texte2)}
+.mini{position:relative;display:flex;gap:16px;align-items:center;padding:0 4px}
+.mini::before{content:'';position:absolute;left:8px;right:8px;top:50%;height:4px;margin-top:-2px;border-radius:2px;background:var(--lc);opacity:.3}
+.mini .pt{position:relative;width:14px;height:14px;border-width:3px;box-shadow:none;padding:0}
+
+/* G. Récap par année */
+.recap{display:grid;gap:1px;background:var(--neutre);border:1px solid var(--bord);border-radius:20px;overflow:hidden}
+.an{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;background:#fff;padding:14px 20px}
+.an .a{flex:0 0 120px}
+.an .a b{display:block;font:800 20px/1 var(--display);letter-spacing:-.02em}
+.an .a small{display:block;font:11px var(--mono);color:var(--texte3);margin-top:4px}
+.an .ues{flex:1 1 320px;display:flex;flex-wrap:wrap;gap:6px}
+.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--bord);background:var(--surface);border-radius:999px;padding:3px 11px 3px 5px;font-size:12.5px;font-weight:600;text-align:left;max-width:100%}
+.pill:hover{border-color:var(--encre)}
+.pill .pt{width:12px;height:12px;border-width:2.5px;box-shadow:none}
+.an .st2{flex:0 1 240px;min-width:200px}
+.an .stats{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:12.5px;font-weight:700}
+.cumul{display:flex;align-items:center;gap:8px;margin-top:6px;font:11px var(--mono);color:var(--texte2)}
+.cumul span{flex:1;height:6px;border-radius:3px;background:var(--neutre);overflow:hidden}
+.cumul i{display:block;height:100%;background:var(--valide)}
+.per{font:11px var(--mono);color:var(--texte3);margin-top:2px}
+.tag{display:inline-block;margin-top:10px;font:700 11px var(--mono);letter-spacing:.06em;border-radius:999px;padding:3px 10px}
+.tag.actuel{background:#1F6FB21A;color:var(--encours)} .tag.ancien{background:var(--neutre);color:var(--texte2)} .tag.archive{background:#C27A001F;color:var(--ambre-txt)}
+.retour{display:inline-block;border:0;background:none;padding:0;margin-bottom:14px;font:600 13px var(--display);color:var(--texte2)}
+.retour:hover{color:var(--encre);text-decoration:underline}
+.filtres{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:18px}
+.filtres input{flex:1 1 320px;border:1px solid var(--bord);border-radius:999px;padding:9px 16px;font:15px var(--display);background:#fff;color:var(--encre)}
+.chip{border:1px solid var(--bord);background:#fff;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600}
+.chip:hover{border-color:var(--encre)}
+.chip.actif{background:var(--encre);color:#fff;border-color:var(--encre)}
+.chip b{font-family:var(--mono);font-size:11.5px;margin-left:6px;opacity:.8}
+.personnes{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px;margin-top:14px}
+.personne{display:flex;gap:12px;align-items:center;text-align:left;background:#fff;border:1px solid var(--bord);border-radius:16px;padding:10px 14px}
+.personne:hover{border-color:var(--encre)}
+.personne .sigle{width:32px;height:32px;font-size:10.5px}
+.personne b{display:block;font-size:14.5px;line-height:1.25}
+.personne small{display:block;font-size:12px;color:var(--texte2)}
+.archive-aide{margin-top:14px;background:#C27A0014;border:1px solid #C27A0040;border-radius:14px;padding:12px 16px;font-size:13.5px;color:var(--encre)}
+.pied{margin-top:46px;color:var(--texte3);font-size:12.5px;border-top:1px solid var(--bord);padding-top:14px}
+
+/* Fiche UE */
+.voile{position:fixed;inset:0;background:#05070D55;z-index:40;display:none}
+.voile.ouvert{display:block}
+.tiroir{position:fixed;top:0;right:0;bottom:0;width:min(480px,100vw);z-index:41;background:#fff;border-left:1px solid var(--bord);overflow:auto;box-shadow:-30px 0 60px #1B1F2E26;transform:translateX(102%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.tiroir.ouvert{transform:none}
+.tiroir .tete{position:sticky;top:0;background:#fff;padding:18px 24px 10px;display:flex;justify-content:space-between;align-items:center;gap:12px;font:600 11px var(--mono);letter-spacing:.1em;color:var(--texte2);z-index:1}
+.tiroir .fermer{width:34px;height:34px;border-radius:50%;border:1px solid var(--bord);background:var(--neutre);font-size:18px;flex:none}
+.tiroir .corps{padding:0 24px 40px}
+.tiroir h3{font:800 26px/1.1 var(--display);letter-spacing:-.02em;margin:4px 0 12px}
+.statut-pill{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:5px 14px;font-weight:700;font-size:13.5px}
+.sp-valide{background:#0B8A6B1F;color:var(--valide)} .sp-echec{background:#D9480F1F;color:var(--echec)} .sp-encours,.sp-reinscrit{background:#1F6FB21F;color:var(--encours)} .sp-jamais,.sp-nonrequis{background:#8A8F9E1F;color:var(--texte2)}
+.tiroir h4{font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.14em;color:var(--texte3);margin:26px 0 10px}
+.acces{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--texte2)}
+.pre{display:block;border:1px solid var(--bord);border-left:4px solid var(--k);background:var(--surface);border-radius:10px;padding:5px 10px;font-size:13px;line-height:1.25;color:var(--encre);text-align:left}
+.pre small{display:block;font:10.5px var(--mono);color:var(--k)}
+.tent{border:1px solid var(--bord);border-left:5px solid var(--k);border-radius:14px;padding:12px 14px;margin-top:10px;background:var(--surface)}
+.tent .t1{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.tent .t1 span{font-weight:700;font-size:13px;color:var(--k)}
+.tent dl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px 12px;font-size:13px;color:var(--texte2);margin:0}
+.tent dt{color:var(--texte3);font-weight:600}
+.tent dd{margin:0}
+.avert{margin-top:8px;border-radius:10px;padding:8px 10px;font-size:12.5px;background:#C27A001F;color:var(--encre)}
+
+/* Palette */
+.palette{position:fixed;inset:0;z-index:50;background:#05070DA0;display:none;place-items:start center;padding-top:12vh}
+.palette.ouvert{display:grid}
+.pal{width:min(560px,92vw);background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 40px 80px #1B1F2E40}
+.pal input{width:100%;border:0;border-bottom:1px solid var(--bord);padding:16px 20px;font:17px var(--display);color:var(--encre);outline:none}
+.pal input::placeholder{color:var(--texte3)}
+.pal .res{padding:6px;max-height:55vh;overflow:auto}
+.pal .r{display:flex;gap:12px;align-items:center;width:100%;border:0;background:none;text-align:left;padding:10px 12px;border-radius:12px}
+.pal .r:hover,.pal .r.vise{background:var(--neutre)}
+.pal .r .sigle{width:30px;height:30px;background:var(--encre)}
+.pal .r small{display:block;font-size:12px;color:var(--texte2)}
+.pal .vide{padding:16px;color:var(--texte2);font-size:14px}
+
+@media (max-width:760px){
+  header{padding:10px 16px;flex-wrap:wrap}
+  .outils{margin-left:0;width:100%}
+  .cherche{flex:1;min-width:0}
+  main{padding:20px 16px 60px}
+  .tent dl{grid-template-columns:1fr}
+  .autre{grid-template-columns:auto minmax(0,1fr)}
+  .mini{grid-column:1/-1;flex-wrap:wrap;gap:10px}
+  .mini::before{display:none}
+  .an .a,.an .st2{flex-basis:100%}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{
+  @page{size:A4 landscape;margin:10mm}
+  body{background:#fff}
+  header,.voile,.tiroir,.palette,.notes .bascule{display:none!important}
+  main{max-width:none;padding:0}
+  .plan{overflow:visible}
+  .plan svg{width:100%!important;max-width:100%!important}
+  .recap-section{break-before:page}
+}
+.st.e-incertain .rond>*{fill:white;stroke:#C27A00}.st.e-incertain .glyphe{fill:#C27A00}.pt.incertain{background:white;border:2px solid #C27A00;color:#C27A00}
+.admin-fiche{margin:20px 0;padding:18px;border:1px solid var(--voie-afaire);border-radius:12px}.admin-fiche summary{cursor:pointer;font-weight:700}.admin-grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}.admin-grille dt{font-size:12px;color:var(--texte2)}.admin-grille dd{margin:4px 0;overflow-wrap:anywhere}.admin-fiche h3{margin-top:20px}
+
+/* Corrections du handoff : alignements et fiche administrative */
+header{display:block;padding:0}
+.entete-interieur{max-width:1280px;margin:0 auto;padding:12px 28px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.outils{margin-left:auto;min-width:0;max-width:100%}.cherche{margin-left:auto;min-width:260px}.outils .btn{flex:none;white-space:nowrap}
+.identite{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px}.identite>div{min-width:0}.ligne-pp{max-width:100%;align-self:flex-end}.ligne-pp b{overflow-wrap:anywhere}
+.tag{margin-top:10px;white-space:nowrap}.retour{font:600 13px var(--display);color:#4B5266;margin-bottom:14px}.retour:hover{text-decoration:underline}
+.admin-fiche{background:#fff;border:1px solid #DAD5CA;border-radius:16px;padding:0;overflow:hidden;margin:16px 0 0}
+.admin-bascule{width:100%;padding:12px 18px;display:flex;align-items:center;gap:10px;border:0;background:none;text-align:left;font:700 14.5px var(--display)}
+.admin-action{margin-left:auto;flex:none;font:400 12.5px var(--display);color:#4B5266}
+.admin-source{font:400 11px var(--mono);color:#6E7489;margin:0;padding:0 18px 12px;overflow-wrap:anywhere}
+#admin-corps{padding:4px 18px 18px;border-top:1px solid #EFECE5}#admin-corps[hidden]{display:none}
+.admin-grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px 24px;margin:14px 0 0}
+.admin-grille dt{font:600 10.5px var(--mono);text-transform:uppercase;letter-spacing:.12em;color:#6E7489}
+.admin-grille dd{font:500 14.5px/1.5 var(--display);color:#191C28;margin:4px 0 0;overflow-wrap:anywhere}
+.admin-grille dd.non-renseigne{color:#A3A7B4;font-style:italic}.admin-adresse{grid-column:span 2}
+.admin-soustitre{font:600 11px var(--mono);text-transform:uppercase;color:#4B5266;margin:18px 0 6px}.admin-note{font-size:13px;color:#4B5266}
+@media(max-width:640px){.entete-interieur{padding:12px 16px}.outils{width:100%;margin-left:0}.cherche{min-width:0;flex:1;gap:8px}.admin-grille{grid-template-columns:minmax(0,1fr)}.admin-adresse{grid-column:auto}}
+
+
+.etq b,.vertical b,.etape b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:16px;max-height:32px}.section-repliee{margin:14px 0;border:1px solid var(--bord);border-radius:16px;background:white}.section-repliee>summary{display:flex;align-items:center;gap:12px;padding:14px;cursor:pointer}.section-repliee .sigle{width:30px;height:30px}.section-repliee progress{width:80px;accent-color:var(--lc)}.dates-bouton{display:block;border:0;background:none;padding:6px 0;font-size:12.5px;font-weight:600;color:#4B5266}.dates-bouton:hover{text-decoration:underline}.an.vide-annee{opacity:.5}.recap-section .pill{max-width:100%;white-space:normal}.section-point{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}.recap-section .ues details{width:100%}
+.cumul-section{display:inline-flex;align-items:center;gap:5px;margin:3px 8px 3px 0}
+.etq b{line-height:16px!important;max-height:32px!important}.etq .statut,.etq .meta{font-size:10px;line-height:12px}.etape b,.lien b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.section-repliee>summary{flex-wrap:wrap}
+.voie-separation{fill:none;stroke:var(--surface);stroke-width:11;stroke-linecap:round;stroke-linejoin:round}.etq:has(b[title^="?preuve"]){text-align:center}
+</style>
+</head>
+<body>
+<header><div class="entete-interieur">
+  <button class="marque" id="maison" title="Liste des étudiants">
+    <span class="logo" aria-hidden="true"><i style="inset:0;border:3px solid #0B8A6B"></i><i style="inset:7px;border:3px solid #1F6FB2"></i><i style="inset:13px;background:#C27A00"></i></span>
+    <span><b>Suivi des élèves</b><small>IFC Ixelles · données Gips</small></span>
+  </button>
+  <div class="outils">
+    <button class="cherche" id="ouvrirRecherche"><span>Rechercher un étudiant</span><kbd>Ctrl K</kbd></button>
+    <button class="btn" onclick="window.print()">Imprimer</button>
+  </div>
+</div></header>
+<main id="main"></main>
+<div class="voile" id="voile"></div>
+<aside class="tiroir" id="tiroir" aria-hidden="true" role="dialog" aria-label="Fiche de l'UE"></aside>
+<div class="palette" id="palette"><div class="pal" role="dialog" aria-label="Rechercher un étudiant"><input id="q" type="search" placeholder="Nom, prénom ou n° de première inscription..." autocomplete="off"><div class="res" id="palRes"></div></div></div>
+
+<script src="Donnees/carto/chargeur.js"></script>
+<script src="Donnees/data/eleves.js"></script>
+<script src="Donnees/data/actualisation.js"></script>
+<script>
+'use strict';
+const C = window.CARTO, G = window.GIPS || {bases: []};
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sansAccent = t => String(t).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const norm = t => sansAccent(t || '').replace(/[^a-z0-9]+/g, ' ').trim();
+const LIGNES = ['#E8492A', '#0E9F95', '#6D5CE8', '#D18F00', '#D63F8C', '#3C9A2E', '#1E7FD0', '#DB7414', '#8A8D10', '#5A6378']; // couleurs de la cartographie
+const couleur = s => s.couleur || LIGNES[C.sections.indexOf(s) % LIGNES.length];
+const sigle = s => s.sigle || s.id.replace(/[^A-Z]/g, '').slice(0, 2);
+const adm = code => (window.CARTO_ADM && window.CARTO_ADM.n && window.CARTO_ADM.n[code]) || null;
+const somme = (l, i) => (l || []).reduce((t, r) => t + (Number(r[i]) || 0), 0);
+function chiffres(ue) {
+  if (!ue) return {etu:0};
+  if (ue.type === 'stage' || ue.type === 'ei') return {etu:ue.etudiant || 0};
+  return {etu:somme(ue.cours, 3) + (ue.autonomie || 0)};
+}
+function unitesS(s) { const vus = {}, out = []; s.ue.forEach(e => { if (e.alternative) { if (vus[e.alternative]) return; vus[e.alternative] = 1; } out.push(e); }); return out; }
+const pad2 = n => String(n == null ? '' : n).padStart(2, '0');
+const fr = d => d ? d.slice(8, 10) + '/' + d.slice(5, 7) + '/' + d.slice(0, 4) : '';
+const frc = d => d ? d.slice(8, 10) + '/' + d.slice(5, 7) + '/' + d.slice(2, 4) : '';
+const AUJ = (d => d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()))(new Date());
+const an = a => /^\d{4}-\d{4}$/.test(a || '') ? a.slice(0, 5) + a.slice(7, 9) : (a || '?');   // 2025-2026 -> 2025-26
+
+/* ================= Données Gips : personnes et tentatives ================= */
+const SUCCES = new Set(['F', 'S', 'D', 'GD', 'LPGD']);
+// Sources : les bases des 5 dernières années (tous les étudiants) + les anciens ajoutés depuis les archives
+const parAnnee = (a, b) => String(a.b.annee).localeCompare(String(b.b.annee));
+const SOURCES = G.bases.filter(b => !b.erreur && b.annee).map(b => ({b, archive:false}))
+  .concat((G.archives || []).flatMap(a => (a.bases || []).filter(b => !b.erreur && b.annee).map(b => ({b, archive:true, ajoutee:a.ajoutee})))).sort(parAnnee);
+const BASES = SOURCES.filter(x => !x.archive).map(x => x.b);
+const ILLISIBLES = G.bases.filter(b => b.erreur);
+const ANNEE = BASES.length ? BASES[BASES.length - 1].annee : '';   // année active = base Gips la plus récente
+const CAT = {};
+SOURCES.forEach(({b}) => (b.classes || []).forEach(c => CAT[c.id] = Object.assign({}, CAT[c.id], c)));
+
+function resultat(t) {
+  const ea = t.ea;
+  const connu = c => SUCCES.has(c) || ['Aj', 'R', 'Ab'].includes(c);
+  const brut = t.s2 || t.s1 || '', session = t.s2 ? 2 : 1;
+  const delibere = session === 2 ? t.d2 : t.d1;
+  const hc = ea && (ea.s2 || ea.s1) || '';
+  const categorie = c => SUCCES.has(c) ? 'reussie' : c === 'Ab' ? 'abandon' : c === 'R' ? 'refus' : 'ajournee';
+  let code = delibere && connu(brut) ? brut : '';
+  if (t.source === 'inscription' && code && connu(hc) && hc !== 'Aj' && categorie(code) !== categorie(hc)) return {etat:'verification'};
+  if (t.source === 'inscription' && brut && !delibere) code = '';
+  else if (!brut && connu(hc)) code = hc;
+  const inconnu = !!((brut && !connu(brut)) || (hc && !connu(hc)));
+  if (SUCCES.has(code)) return {etat:'reussie', session:brut ? session : ea && ea.s2 ? 2 : 1, mention:code, p:(brut ? (session === 2 ? t.p2 : t.p1) : ea && ea.p) ?? null, va:t.source === 'historique' && !!t.valorisation, inconnu};
+  if (code === 'Ab') return {etat:'abandon', inconnu};
+  if (code === 'R') return {etat:'refus', aj:t.s1 === 'Aj', inconnu};
+  if (code === 'Aj') return t.annee === ANNEE ? {etat:'ajournee', inconnu} : {etat:'refus', aj:true, sans2:true, inconnu};
+  if ((!brut || inconnu) && !connu(hc) && ea && typeof ea.reussite === 'boolean') return {etat:ea.reussite ? 'reussie' : 'refus', session:ea.s2 ? 2 : 1, p:ea.p ?? null, inconnu, va:t.source === 'historique' && !!t.valorisation};
+  if ((t.sortie && t.sortie <= AUJ) || t.motif || (t.acquis && t.acquis.abandon)) return {etat:'abandon', sansCode:true, inconnu};
+  if (t.source === 'inscription' && (t.annee === ANNEE || (t.fin && t.fin >= AUJ))) return {etat:t.debut && t.debut > AUJ ? 'avenir' : 'encours', inconnu};
+  return {etat:'sans', inconnu};
+}
+function construire() {
+  const P = new Map(), alias = new Map();
+  SOURCES.forEach(({b, archive, ajoutee}) => {
+    const parId = {}, grp = {}, acq = {}, mot = {}, cls = {};
+    (b.etudiants || []).forEach(e => {
+      const id2 = norm((e.nom || '') + ' ' + (e.prenom || '')) + '|' + (e.naissance || '');
+      let k = e.noInit ? 'n:' + e.noInit : null;
+      if (!(k && P.has(k))) k = alias.get(id2) || k || 'i:' + id2;
+      if (!P.has(k)) P.set(k, {cle:k, noInit:'', fiches:[], tentatives:[], hist:new Map(), parNom:false});
+      const p = P.get(k);
+      if (e.noInit && p.noInit && e.noInit !== p.noInit) p.parNom = true;
+      alias.set(id2, k);
+      Object.assign(p, {nom:e.nom || '', prenom:e.prenom || '', naissance:e.naissance || p.naissance});
+      if (e.noInit && !p.noInit) p.noInit = e.noInit;
+      p.fiches.push({base:b.fichier, annee:b.annee, id:e.id, archive});
+      p.admin = {base:b.fichier, annee:b.annee, ...e};
+      if (archive && ajoutee) p.ajoutee = ajoutee;
+      parId[e.id] = p;
+    });
+    (b.groupes || []).forEach(g => grp[g.id] = g);
+    (b.acquis || []).forEach(a => acq[a.etudiant + '|' + a.groupe] = a);
+    (b.motifs || []).forEach(m => mot[m.id] = m.libelle);
+    (b.classes || []).forEach(c => cls[c.id] = c);
+    (b.inscriptions || []).forEach(i => {
+      const p = parId[i.etudiant]; if (!p) return;
+      const g = grp[i.groupe] || {}, c = cls[g.classe] || CAT[g.classe] || {};
+      p.tentatives.push({source:'inscription', annee:b.annee, base:b.fichier, groupe:i.groupe, classe:g.classe || '', nomGips:c.nom || g.classe || i.groupe, code:c.code || '', admGips:c.adm,
+        diplomeSignale:i.diplomeSignale, titreCode:i.titreCode, debut:g.debut, fin:g.fin, inscrit:i.inscrit, sortie:i.sortie, s1:i.s1, p1:i.p1, d1:!!i.d1, s2:i.s2, p2:i.p2, d2:!!i.d2,
+        valorisation:i.valorisation, motif:i.motif != null ? (mot[i.motif] || 'motif ' + i.motif) : null, acquis:acq[i.etudiant + '|' + i.groupe] || null});
+    });
+    (b.anterieures || []).forEach(a => {
+      const p = parId[a.etudiant]; if (!p) return;
+      const c = cls[a.classe] || CAT[a.classe] || {};
+      p.hist.set(a.annee + '|' + a.classe + '|' + a.org + '|' + a.grp, Object.assign({base:b.fichier, nomGips:c.nom, code:c.code, admGips:c.adm}, a));
+    });
+  });
+  P.forEach(p => {
+    p.hist.forEach(a => {
+      const gid = pad2(a.org) + a.classe + (a.grp || '');
+      const t = p.tentatives.find(x => x.source === 'inscription' && x.annee === a.annee && x.groupe === gid) ||
+                p.tentatives.find(x => x.source === 'inscription' && x.annee === a.annee && x.classe === a.classe && !x.ea);
+      if (t) t.ea = a;
+      else p.tentatives.push({source:'historique', annee:a.annee, base:a.base, groupe:gid, classe:a.classe, nomGips:a.nomGips || a.classe, code:a.code || '', admGips:a.admGips,
+        s1:a.s1, p1:a.s2 ? null : a.p, d1:true, s2:a.s2, p2:a.s2 ? a.p : null, d2:!!a.s2, valorisation:a.valorisation, ici:a.ici, ea:a});
+    });
+    p.tentatives.forEach(t => t.r = resultat(t));
+    p.tentatives.sort((x, y) => String(x.annee).localeCompare(String(y.annee)) || String(x.debut || '').localeCompare(String(y.debut || '')));
+    // statut dans l'école : actuel (inscrit cette année), ancien (5 dernières années), archives (retrouvé dans les anciennes bases)
+    p.derniere = [...p.tentatives.map(t => t.annee), ...p.fiches.map(f => f.annee)].filter(a => /^\d{4}-\d{4}$/.test(a)).sort().pop() || '';
+    p.statut = p.fiches.every(f => f.archive) ? 'archive' : p.tentatives.some(t => t.source === 'inscription' && t.annee === ANNEE) ? 'actuel' : 'ancien';
+    p.cherche = norm(p.nom + ' ' + (p.prenom || '')) + ' ' + p.noInit + ' ' + p.fiches.map(f => f.id).join(' ');
+    delete p.hist;
+  });
+  return [...P.values()].sort((a, b) => (a.nom + a.prenom).localeCompare(b.nom + b.prenom));
+}
+const PERSONNES = construire();
+
+/* ================= Règles métier ================= */
+// Lien Gips -> grille officielle : même code (exact), même racine dans une autre version (version), dossier de langue 73XX (langue)
+const racine = c => String(c || '').slice(0, 9);
+const generique = c => c && c.length > 4 ? c.slice(0, 2) + 'XX' + c.slice(4) : c;
+function lien(code, t) {
+  if (!t.code) return null;
+  if (t.code === code) return 'exact';
+  if (code.includes('XX')) return generique(t.code) === code ? 'langue' : racine(generique(t.code)) === racine(code) ? 'version' : null;
+  return racine(t.code) === racine(code) ? 'version' : null;
+}
+const VIVANT = ['encours', 'ajournee', 'avenir'], RATE = ['refus', 'abandon'];
+// état normalisé d'une tentative : valide / echec / encours
+const etatT = t => t.r.etat === 'reussie' ? 'valide' : VIVANT.includes(t.r.etat) ? 'encours' : ['sans', 'verification'].includes(t.r.etat) ? 'incertain' : 'echec';
+// état d'une UE (règle 1 du design) : jamais, valide, reinscrit, encours, echec
+function statut(p, code) {
+  const ts = p.tentatives.filter(t => lien(code, t));
+  if (!ts.length) return {etat:'jamais', ts};
+  const ok = ts.filter(t => t.r.etat === 'reussie'), viv = ts.filter(t => VIVANT.includes(t.r.etat));
+  if (ok.length) return {etat:'valide', t:ok[ok.length - 1], ts, reinscrite:viv.filter(v => String(v.annee) > String(ok[0].annee))};
+  if (viv.length) { const t = viv[viv.length - 1]; return {etat:ts.some(x => RATE.includes(x.r.etat) && x !== t) ? 'reinscrit' : 'encours', t, ts}; }
+  return {etat:['sans', 'verification'].includes(ts[ts.length - 1].r.etat) ? 'incertain' : 'echec', t:ts[ts.length - 1], ts};
+}
+const RANG = {valide:0, reinscrit:1, encours:1, echec:2, incertain:2, jamais:3, nonrequis:4};
+function etatSection(p, s) {
+  const st = {}, alts = {};
+  s.ue.forEach(e => st[e.code] = statut(p, e.code));
+  s.ue.filter(e => e.alternative).forEach(e => (alts[e.alternative] = alts[e.alternative] || []).push(e.code));
+  Object.values(alts).forEach(l => { if (l.some(c => st[c].etat !== 'jamais')) l.forEach(c => { if (st[c].etat === 'jamais') st[c] = {etat:'nonrequis', ts:[]}; }); });
+  const membres = c => { const e = s.ue.find(x => x.code === c); return e && e.alternative ? alts[e.alternative] : [c]; };
+  const u = unitesS(s).map(e => e.alternative ? alts[e.alternative].slice().sort((a, b) => RANG[st[a].etat] - RANG[st[b].etat])[0] : e.code);
+  const n = {valide:0, incertain:0, echec:0, reinscrit:0, encours:0, jamais:0};
+  u.forEach(c => n[st[c].etat === 'nonrequis' ? 'jamais' : st[c].etat]++);
+  const touchees = u.filter(c => st[c].ts.length).length;
+  const ei = s.ue.filter(e => C.ue[e.code] && C.ue[e.code].type === 'ei').map(e => e.code);
+  const restantes = u.filter(c => !ei.includes(c) && st[c].etat !== 'valide');
+  return {s, st, u, n, total:u.length, touchees, ei, restantes, membres,
+    principale:!s.isolees && (touchees >= 3 || (touchees >= 2 && touchees / u.length >= .5) || touchees === u.length)};
+}
+// accessibilité d'une UE (règle 2) : groupes de prérequis dont aucune UE n'est réussie
+function manque(p, E, code) {
+  const ue = C.ue[code]; if (!ue) return [];
+  if (ue.type === 'ei') return E.restantes.map(c => [c]);
+  const val = c => (E.st[c] || statut(p, c)).etat === 'valide';
+  return (ue.prerequis || []).filter(g => !g.some(val));
+}
+const lignesDe = p => C.sections.map(s => etatSection(p, s)).filter(E => E.touchees).sort((a, b) => b.principale - a.principale || b.n.valide - a.n.valide || b.touchees - a.touchees);
+
+/* ================= Textes ================= */
+const nomCode = c => C.ue[c] ? C.ue[c].nom : c;
+const nomT = t => { const s = C.sections.find(x => x.ue.some(e => lien(e.code, t) === 'exact')); return s && !t.code.includes('XX') ? nomCode(t.code) : t.nomGips; };
+function res(t) {
+  const r = t.r;
+  if (r.etat === 'reussie') return (r.p ? r.p + ' %' : 'réussie') + (r.session === 2 ? ' · 2e session' : '') + (r.va ? ' · valorisation' : '') + (t.ici === false ? ' · autre établissement' : '');
+  if (r.etat === 'verification') return 'à vérifier : inscription et historique contradictoires';
+  if (r.etat === 'refus') return r.sans2 ? 'ajournée, pas de 2e session' : r.aj ? 'refus en 2e session' : 'refus';
+  if (r.etat === 'abandon') return 'abandon' + (t.sortie ? ' le ' + frc(t.sortie) : '');
+  if (r.etat === 'ajournee') return 'ajournée · 2e session à venir';
+  if (r.etat === 'avenir') return 'à venir · dès le ' + frc(t.debut);
+  if (r.etat === 'encours') return 'en cours' + (t.fin ? ' · jusqu\'au ' + frc(t.fin) : '');
+  return 'pas de résultat encodé';
+}
+const session = (s, p, d) => s ? s + (d && p ? ' · ' + p + ' %' : '') + (d ? '' : ' · pas encore délibéré') : '-';
+const LIBE = {incertain:'à vérifier',valide:'réussie', encours:'en cours', reinscrit:'réinscrite', echec:'en échec', jamais:'jamais inscrite', nonrequis:'non choisie'};
+const COUL = {incertain:'var(--ambre)',valide:'var(--valide)', echec:'var(--echec)', encours:'var(--encours)', reinscrit:'var(--encours)', jamais:'var(--jamais-txt)', nonrequis:'var(--jamais-txt)'};
+function statutStation(p, E, c) {
+  const x = E.st[c] || statut(p, c), ue = C.ue[c];
+  if (x.etat === 'incertain') return '? ' + res(x.t);
+  if (x.etat === 'valide') return '✓ ' + res(x.t);
+  if (x.etat === 'encours') return '● ' + res(x.t);
+  if (x.etat === 'reinscrit') return '↻ réinscrite · ' + res(x.t).replace('en cours · ', '');
+  if (x.etat === 'echec') return '✕ ' + res(x.t);
+  if (x.etat === 'nonrequis') return 'non choisie';
+  if (ue && ue.type === 'ei') return 'jamais inscrite · ' + E.restantes.length + ' UE manquantes';
+  return 'jamais inscrite · ' + (manque(p, E, c).length ? 'bloquée' : 'accessible');
+}
+function metaStation(p, E, c) {
+  const x = E.st[c] || statut(p, c), per = chiffres(C.ue[c]).etu + ' p.', num = adm(c) ? 'n° ' + adm(c) + ' · ' : '';
+  if (x.etat === 'valide' || x.etat === 'echec') return an(x.t.annee) + ' · ' + num + per;
+  if (x.etat === 'reinscrit') { const e = x.ts.find(t => RATE.includes(t.r.etat)); return 'échec en ' + an(e && e.annee) + ' · ' + num + per; }
+  return num + per;
+}
+const cetteAnnee = x => !!(x.t && x.t.annee === ANNEE);
+
+/* ================= Points à vérifier ================= */
+function points(p, lignes) {
+  const out = [], vus = new Set(), fam = {};
+  p.tentatives.forEach(t => (fam[racine(t.code) || t.classe] = fam[racine(t.code) || t.classe] || []).push(t));
+  Object.values(fam).forEach(ts => {
+    const ok = ts.filter(t => t.r.etat === 'reussie'); if (!ok.length) return;
+    ts.filter(t => VIVANT.includes(t.r.etat) && String(t.annee) > String(ok[0].annee)).forEach(t =>
+      out.push({niv:'fort', titre:nomT(t), texte:'réinscrite en ' + an(t.annee) + ' (groupe ' + t.groupe + (t.debut ? ', début le ' + fr(t.debut) : '') + ') alors que l\'UE est réussie depuis ' + an(ok[0].annee) + (ok[0].r.p ? ' (' + ok[0].r.p + ' %)' : '') + '. Doublon ou erreur d\'encodage.'}));
+  });
+  lignes.filter(E => E.principale).forEach(E => E.s.ue.forEach(e => {
+    const x = E.st[e.code]; if (!x.t || lien(e.code, x.t) !== 'version' || vus.has(e.code)) return; vus.add(e.code);
+    out.push({niv:'moyen', titre:nomCode(e.code), texte:(x.etat === 'valide' ? 'réussie' : 'suivie') + ' dans une autre version du dossier (' + x.t.code + ') que celle de la section (' + e.code + '). Équivalence à confirmer.'});
+  }));
+  p.tentatives.filter(t => t.r.etat === 'sans').forEach(t => out.push({niv:'moyen', titre:nomT(t), texte:an(t.annee) + ', groupe ' + t.groupe + ' : aucun résultat encodé.'}));
+  p.tentatives.filter(t => ['encours', 'avenir'].includes(t.r.etat) && t.fin && t.fin < AUJ).forEach(t => out.push({niv:'moyen', titre:nomT(t), texte:'groupe terminé le ' + fr(t.fin) + ', pas encore de délibération encodée.'}));
+  p.tentatives.filter(t => t.r.va).forEach(t => out.push({niv:'info', titre:nomT(t) + ' (' + an(t.annee) + ')', texte:'réussite sans inscription au cours, code de valorisation ' + t.valorisation + '. Probablement une valorisation des acquis.'}));
+  p.tentatives.filter(t => t.source === 'historique' && t.ici === false).forEach(t => out.push({niv:'info', titre:nomT(t) + ' (' + an(t.annee) + ')', texte:'résultat obtenu dans un autre établissement.'}));
+  if (p.parNom) out.push({niv:'moyen', titre:'Identité', texte:'plusieurs numéros de première inscription réunis sur le nom et la date de naissance.'});
+  p.tentatives.filter(t => t.r.etat === 'verification' || t.r.inconnu || t.r.sansCode).forEach(t => out.push({niv:'moyen', titre:nomT(t), texte:an(t.annee) + ' : ' + (t.r.etat === 'verification' ? 'inscription et historique contradictoires.' : t.r.inconnu ? 'code de résultat inconnu, ignoré.' : 'abandon sans code Ab.')}));
+  const ordre = {fort:0, moyen:1, info:2};
+  return out.sort((a, b) => ordre[a.niv] - ordre[b.niv]);
+}
+
+/* ================= Plan : moteur de la cartographie (aucune voie sur un texte, aucune voie superposée) ================= */
+const PX = 40, PY = 50, LW = 170, LANE = 12;
+const rayon = ue => ue && ue.type === 'ei' ? 20 : 15;   // stations 30 px, épreuve intégrée 40 px (design v2)
+function calculPlan(s, etiquette, E) {
+  const dedans = new Set(s.ue.map(e => e.code));
+  const U = [], deCode = {};
+  s.ue.forEach(e => {
+    if (e.alternative) {
+      let u = U.find(x => x.alt === e.alternative);
+      if (!u) { u = {id:'alt:' + e.alternative, alt:e.alternative, membres:[]}; U.push(u); }
+      u.membres.push(e.code); deCode[e.code] = u;
+    } else { const u = {id:e.code, membres:[e.code]}; U.push(u); deCode[e.code] = u; }
+  });
+  s.ue.forEach(e => { const ue = C.ue[e.code]; (ue && ue.prerequis || []).flat().forEach(c => { if (!dedans.has(c) && !deCode[c]) { const u = {id:c, membres:[c], ext:true}; U.unshift(u); deCode[c] = u; } }); });
+  if (E) U.forEach(u => {
+    if (!u.alt || etat.options && etat.options[E.s.id + '|' + u.alt]) return;
+    const suivies = u.membres.filter(c => E.st[c] && E.st[c].ts.length);
+    u.membres = suivies.length ? suivies : u.membres.slice(0,1);
+  });
+  U.forEach(u => {
+    const ue = C.ue[u.membres[0]];
+    u.ei = !!(ue && ue.type === 'ei');
+    u.groupes = [];
+    if (!u.ext) u.membres.forEach(m => { const x = C.ue[m]; (x && x.prerequis || []).forEach(g => { const k = g.join(); if (!u.groupes.some(y => y.join() === k)) u.groupes.push(g); }); });
+    u.parents = [...new Set(u.groupes.flat().map(c => deCode[c]).filter(p => p && p !== u))];
+    u.rang = Math.max(0, ...u.membres.map(m => (s.ue.find(e => e.code === m) || {}).rang || 0));
+  });
+  const niv = u => { if (u.niv != null) return u.niv; u.niv = 0; if (u.ext || u.ei) return 0; return u.niv = Math.max(u.rang, u.parents.length ? 1 + Math.max(...u.parents.map(niv)) : 0); };
+  U.forEach(niv);
+  const finales = U.filter(u => !u.ext && !u.ei && !U.some(v => !v.ei && v.parents.includes(u)));
+  const max = Math.max(0, ...U.filter(u => !u.ei).map(u => u.niv));
+  finales.filter(u => !u.parents.length).forEach(u => u.niv = max);
+  U.filter(u => u.ei).forEach(u => { u.niv = max + 1; u.parents = finales.slice(-1); u.groupes = finales.slice(-1).map(f => f.membres); });
+  const J = [];
+  const rangs = [];
+  U.forEach(u => (rangs[u.niv] = rangs[u.niv] || []).push(u));
+  for (let i = 0; i < rangs.length; i++) rangs[i] = rangs[i] || [];
+  const nb = rangs.length;
+  const horiz = true;
+  const hEtq = c => etiquette(c, deCode[c] && deCode[c].ext).h;
+  U.forEach(u => {
+    const m = u.membres.length, hMax = Math.max(...u.membres.map(hEtq));
+    u.rm = Math.max(...u.membres.map(c => rayon(C.ue[c])));
+    u.esp = Math.max(62, hMax) + 10;
+    if (horiz) { const d = m > 1 ? m * u.esp / 2 + 10 : Math.max(u.rm + 8, hMax / 2); u.cr0 = d + 4; u.cr1 = d + 4; }
+    else { u.cr0 = u.rm + (m > 1 ? 8 : 0) + 8; u.cr1 = 30 + LW + 6; u.fl = (m - 1) * u.esp / 2 + Math.max(u.rm + (m > 1 ? 8 : 0) + 8, hMax / 2); }
+  });
+  const ECART = horiz ? 22 : 44;
+  const ordre = u => s.ue.findIndex(e => e.code === u.membres[0]);
+  const enfants = u => U.filter(v => !v.ei && v.parents.includes(u));
+  const moy = l => l.length ? l.reduce((a, x) => a + x.c, 0) / l.length : null;
+  const disposer = (r, voulu) => {
+    r.forEach(u => u.v = voulu(u));
+    r.sort((a, b) => ((a.v == null) - (b.v == null)) || ((a.v != null && a.v !== b.v) ? a.v - b.v : ordre(a) - ordre(b)));
+    const cs = [];
+    r.forEach((u, j) => { const mini = j ? cs[j - 1] + r[j - 1].cr1 + ECART + u.cr0 : -Infinity; cs.push(u.v != null ? Math.max(u.v, mini) : (j ? mini : 0)); });
+    const k = r.map((u, j) => [u.v, cs[j]]).filter(x => x[0] != null);
+    const d = k.length ? k.reduce((a, x) => a + x[0] - x[1], 0) / k.length : 0;
+    r.forEach((u, j) => u.c = cs[j] + d);
+  };
+  const versLeBas = () => rangs.forEach((r, i) => { if (i > 0 && r.length) disposer(r, u => moy(u.parents.filter(x => x.c != null)) ?? u.c ?? null); });
+  if (rangs[0].length) disposer(rangs[0], () => 0);
+  versLeBas();
+  for (let i = nb - 2; i >= 0; i--) if (rangs[i].length) disposer(rangs[i], u => moy(enfants(u)));
+  versLeBas();
+  rangs.forEach(r => r.forEach((u,i) => u.c = 40 + i * 110));
+  J.forEach(j => j.c = Math.round(j.par.reduce((a, p) => a + p.c, 0) / j.par.length));
+  const occupe = b => (rangs[b] || []).map(u => [u.c - u.cr0 - 4, u.c + u.cr1 + 4]);
+  const passages = [], segs = [], voies = [];
+  const libre = (x, b0, b1, k0, k1, cle) => {
+    for (let b = b0; b <= b1; b++) if (occupe(b).some(([a, z]) => x > a && x < z)) return false;
+    if (J.some(j => j.k >= k0 && j.k <= k1 && Math.abs(j.c - x) < 24)) return false;
+    return !passages.some(p => p.cle !== cle && Math.abs(p.x - x) < 13 && p.b0 <= b1 && b0 <= p.b1);
+  };
+  const chercherX = (A, B, b0, b1, k0, k1, cle) => {
+    const cible = (A.c + B.c) / 2, cand = [];
+    for (let b = b0; b <= b1; b++) occupe(b).forEach(([a, z]) => { for (let i = 0; i < 4; i++) cand.push(a - 14 - i * 14, z + 14 + i * 14); });
+    const tout = U.flatMap(u => [u.c - u.cr0, u.c + u.cr1]), lo = Math.min(...tout), hi = Math.max(...tout);
+    for (let i = 0; i < 6; i++) cand.push(lo - 24 - i * 14, hi + 24 + i * 14);
+    cand.sort((p, q) => Math.abs(p - cible) - Math.abs(q - cible));
+    return cand.find(x => libre(x, b0, b1, k0, k1, cle)) ?? lo - 24;
+  };
+  const seg = (k, cote, x1, x2, cle) => { const g = {k, cote, lo:Math.min(x1, x2), hi:Math.max(x1, x2), cle}; segs.push(g); return g; };
+  const file = g => ({t:'file', g});
+  const router = (A, kA, coteA, B, kB, coteB, cle) => {
+    const pts = [A];
+    if (kA === kB) {
+      if (A.c !== B.c) { const g = seg(kA, coteA === 'out' ? 'out' : (coteB === 'in' ? 'in' : 'mid'), A.c, B.c, cle); pts.push({c:A.c, f:file(g)}, {c:B.c, f:file(g)}); }
+    } else {
+      const b0 = kA + 1, b1 = kB;
+      const X = libre(A.c, b0, b1, kA + 1, kB - 1, cle) ? A.c : libre(B.c, b0, b1, kA + 1, kB - 1, cle) ? B.c : chercherX(A, B, b0, b1, kA + 1, kB - 1, cle);
+      passages.push({x:X, b0, b1, cle});
+      if (X !== A.c) { const g = seg(kA, coteA, A.c, X, cle); pts.push({c:A.c, f:file(g)}, {c:X, f:file(g)}); }
+      if (X !== B.c) { const g = seg(kB, coteB, X, B.c, cle); pts.push({c:X, f:file(g)}, {c:B.c, f:file(g)}); }
+    }
+    pts.push(B);
+    return pts;
+  };
+  const sortie = u => ({c:u.c, f:{t:'sortie', u}}), entree = u => ({c:u.c, f:{t:'entree', u}});
+  J.forEach(j => {
+    const vers = j.enf.flatMap(c => c.membres), de = j.par.flatMap(p => p.membres);
+    j.par.forEach(p => voies.push({pts:router(sortie(p), p.niv, 'mid', {c:j.c, f:{t:'pil', j, d:-11}}, j.k, 'in', 'Jin:' + j.id), de:p.membres, vers, cls:''}));
+    j.enf.forEach(c => voies.push({pts:router({c:j.c, f:{t:'pil', j, d:11}}, j.k, 'out', entree(c), c.niv - 1, 'mid', 'Jout:' + j.id), de, vers:c.membres, cls:'', j}));
+  });
+  U.forEach(u => {
+    if (u.ext || u.jonction) return;
+    const faits = new Set();
+    u.groupes.forEach(g => {
+      const ps = [...new Set(g.map(c => deCode[c]).filter(Boolean))];
+      ps.forEach(p => {
+        if (faits.has(p.id)) return; faits.add(p.id);
+        voies.push({pts:router(sortie(p), p.niv, 'mid', entree(u), u.niv - 1, 'mid', 'u:' + p.id + ':' + u.id), de:p.membres, vers:u.membres, cls:p.ext ? 'ext' : ''});
+      });
+    });
+  });
+  const nbFiles = {}, groupesSeg = {};
+  segs.forEach(g => (groupesSeg[g.k + '|' + g.cote] = groupesSeg[g.k + '|' + g.cote] || []).push(g));
+  Object.entries(groupesSeg).forEach(([cle, l]) => {
+    const files = [];
+    l.sort((a, b) => (b.hi - b.lo) - (a.hi - a.lo)).forEach(g => {
+      let i = files.findIndex(f => f.every(h => h.cle === g.cle || h.hi + 12 < g.lo || g.hi + 12 < h.lo));
+      if (i < 0) { files.push([]); i = files.length - 1; }
+      files[i].push(g); g.idx = i;
+    });
+    nbFiles[cle] = files.length;
+  });
+  const nf = (k, c) => nbFiles[k + '|' + c] || 0;
+  const epBande = b => horiz ? 2 * 21 + 30 + LW + 12 : 2 * Math.max(20, ...rangs[b].map(u => u.fl));
+  const couloir = [];
+  for (let k = 0; k < nb - 1; k++) {
+    const m = nf(k, 'mid'), i = nf(k, 'in'), o = nf(k, 'out'), aJ = J.some(j => j.k === k);
+    couloir[k] = {m, i, o, aJ, ep:Math.max(horiz ? 56 : 44, 18 + (m + i) * LANE + (aJ ? 26 : 0) + o * LANE + 18)};
+  }
+  const debut = [];
+  let pos = horiz ? PX : PY;
+  for (let b = 0; b < nb; b++) { debut[b] = pos; pos += epBande(b); if (b < nb - 1) { couloir[b].d = pos; pos += couloir[b].ep; } }
+  const longueur = pos + (horiz ? PX : PY);
+  const centreSt = u => horiz ? debut[u.niv] + 21 + 8 : debut[u.niv] + epBande(u.niv) / 2;
+  const fileF = g => {
+    const K = couloir[g.k], base = K.d + 18 + LANE / 2;
+    if (g.cote === 'mid') return base + g.idx * LANE;
+    if (g.cote === 'in') return base + (K.m + g.idx) * LANE;
+    return base + (K.m + K.i) * LANE + (K.aJ ? 26 : 0) + g.idx * LANE;
+  };
+  const pilF = j => { const K = couloir[j.k]; return K.d + 18 + (K.m + K.i) * LANE + 13; };
+  const resoudre = f => {
+    if (f.t === 'file') return fileF(f.g);
+    if (f.t === 'pil') return pilF(f.j) + f.d;
+    const u = f.u, m = u.membres.length, y = centreSt(u);
+    if (horiz) return f.t === 'sortie' ? y + 30 + LW + (m > 1 ? 12 : 4) : y - u.rm - (m > 1 ? 8 : 2);
+    const d = m > 1 ? (m - 1) * u.esp / 2 + u.rm + 8 : u.rm;
+    return f.t === 'sortie' ? y + d : y - d;
+  };
+  const xy = (c, f) => horiz ? {x:f, y:c} : {x:c, y:f};
+  U.forEach(u => {
+    const F = centreSt(u), m = u.membres.length;
+    u.st = u.membres.map((code, j) => { const o = (j - (m - 1) / 2) * u.esp; const p = horiz ? {x:F, y:u.c + o} : {x:u.c, y:F + o}; const e = etiquette(code, u.ext); return {code, ue:C.ue[code], r:rayon(C.ue[code]), h:e.h, html:e.html, x:p.x, y:p.y}; });
+    const a = u.st[0], z = u.st[m - 1];
+    u.caps = m > 1 ? (horiz ? {x:F - u.rm - 10, y:a.y - u.esp / 2, w:u.rm + 10 + 30 + LW + 12, h:z.y - a.y + u.esp, rx:22}
+                            : {x:u.c - u.rm - 10, y:a.y - u.rm - 10, w:(u.rm + 10) * 2, h:z.y - a.y + 2 * (u.rm + 10), rx:u.rm + 10}) : null;
+  });
+  voies.forEach(v => v.xy = v.pts.map(p => xy(p.c, resoudre(p.f))));
+  J.forEach(j => j.xy = xy(j.c, pilF(j)));
+  const crs = U.flatMap(u => [u.c - u.cr0, u.c + u.cr1]).concat(passages.map(p => p.x - 10), passages.map(p => p.x + 10));
+  const decal = 0;
+  const travers = Math.max(...crs) + decal + (horiz ? PY : PX);
+  return {U, J, voies, horiz, decal, largeur:horiz ? longueur : travers, hauteur:horiz ? travers : longueur};
+}
+function chemin(pts, R) {
+  const p = pts.filter((q, i) => i === 0 || Math.abs(q.x - pts[i - 1].x) > .5 || Math.abs(q.y - pts[i - 1].y) > .5);
+  const q = p.filter((pt, i) => i === 0 || i === p.length - 1 || !((p[i - 1].x === pt.x && pt.x === p[i + 1].x) || (p[i - 1].y === pt.y && pt.y === p[i + 1].y)));
+  let d = 'M' + q[0].x + ',' + q[0].y;
+  for (let i = 1; i < q.length - 1; i++) {
+    const a = q[i - 1], b = q[i], c = q[i + 1];
+    const l1 = Math.hypot(b.x - a.x, b.y - a.y), l2 = Math.hypot(c.x - b.x, c.y - b.y), r = Math.min(R, l1 / 2, l2 / 2);
+    const p1 = {x:b.x - (b.x - a.x) / l1 * r, y:b.y - (b.y - a.y) / l1 * r}, p2 = {x:b.x + (c.x - b.x) / l2 * r, y:b.y + (c.y - b.y) / l2 * r};
+    d += ' L' + p1.x.toFixed(1) + ',' + p1.y.toFixed(1) + ' Q' + b.x + ',' + b.y + ' ' + p2.x.toFixed(1) + ',' + p2.y.toFixed(1);
+  }
+  const z = q[q.length - 1];
+  return d + ' L' + z.x + ',' + z.y;
+}
+
+/* ================= Vues ================= */
+const etat = {cle:null, fiche:null, notes:true, etroit:false};
+let PERS = null, LIG = [];
+const nomComplet = p => (p.nom + ' ' + (p.prenom || '')).trim();
+const initiales = p => nomComplet(p).split(/\s+/).map(m => m[0]).join('').slice(0, 2).toUpperCase();
+function lireHash() { const h = decodeURIComponent(location.hash.slice(1)); etat.cle = PERSONNES.some(p => p.cle === h) ? h : null; }
+window.addEventListener('hashchange', () => { lireHash(); etat.fiche = null; rendre(); });
+const pastille = e => '<i class="pt ' + e + '"></i>';
+// nom d'une étape : un groupe au choix pas encore entamé s'écrit « A ou B ou C »
+const nomUnite = (E, c) => E.membres(c).length > 1 && !E.st[c].ts.length ? E.membres(c).map(nomCode).join(' ou ') : (c.includes('XX') && E.st[c].t ? E.st[c].t.nomGips : nomCode(c));
+
+function ficheAdministrative(p) {
+  const a = p.admin || {}, vide = 'Non renseigné';
+  const ligne = (label, valeur) => '<div' + (label === 'Adresse postale' ? ' class="admin-adresse"' : '') + '><dt>' + label + '</dt><dd' + (!valeur ? ' class="non-renseigne"' : '') + '>' + esc(valeur || vide) + '</dd></div>';
+  const adresse = [a.rue, a.numero, a.boite ? 'boîte ' + a.boite : a.numeroBoite, [a.cp, a.localite].filter(Boolean).join(' ')].filter(Boolean).join(', ');
+  const diplomes = p.tentatives.filter(t => t.diplomeSignale === true);
+  return '<section class="admin-fiche"><button type="button" class="admin-bascule" aria-expanded="false" aria-controls="admin-corps"><span>Coordonnées administratives et diplômes</span><span class="admin-action">Afficher</span></button><p class="admin-source">Fiche Gips ' + esc(a.annee || '') + ' : ' + esc(a.base || '') + '. Champs vides conservés comme non renseignés.</p><div id="admin-corps" hidden><dl class="admin-grille">' + ligne('Nom',p.nom) + ligne('Prénom',p.prenom) + ligne('GSM',a.gsm) + ligne('Téléphone',a.telephone) + ligne('Courriel privé',a.emailPrive) + ligne('Courriel scolaire',a.emailEcole) + ligne('Adresse postale',adresse) + '</dl><p class="admin-soustitre">Diplôme ou titre déclaré à l’entrée</p><p>' + esc(a.diplomeEntree || vide) + '</p><p class="admin-soustitre">Diplômes signalés dans les inscriptions IFC</p>' + (diplomes.length ? '<ul>' + diplomes.map(t => '<li>' + esc(t.nomGips) + ' (' + esc(an(t.annee)) + ')' + (t.titreCode ? ' : code ' + esc(t.titreCode) : '') + '.</li>').join('') + '</ul>' : '<p class="admin-note">Aucun diplôme signalé dans les inscriptions chargées. Cela ne prouve pas l’absence de diplôme obtenu.</p>') + '</div></section>';
+}
+
+function nomCourt(ue, section) {
+  let n=typeof ue==='string'?ue:(ue&&ue.nom||'');
+  if (/^\s*[EÉ]preuve int[eé]gr[eé]e/i.test(n)) return 'Épreuve intégrée';
+  n=n.replace(/^(?:(?:Compl[eé]ment de formation g[eé]n[eé]rale|Formation g[eé]n[eé]rale|[EÉ]ducateur|Langue)\s*:\s*)+/gi,'');
+  if(section&&section.nom)n=n.split(section.nom).join('');
+  n=n.replace(/Niveau [eé]l[eé]mentaire/gi,'élém.').replace(/Niveau moyen/gi,'moyen');
+  return n.replace(/\s*-\s*(UE\s*\d+)/gi,' $1').replace(/\s+/g,' ').trim();
+}
+function vuePersonne(p) {
+  const lignes = lignesDe(p), princ = lignes.filter(E => E.principale), autres = lignes.filter(E => !E.principale), E = princ[0];
+  PERS = p; LIG = lignes;
+  const annees = [...new Set(p.tentatives.map(t => t.annee))].sort();
+  let h = '<button class="retour" id="retour">← Tous les étudiants</button><div class="identite"><div><div class="surtitre">N° ' + esc(p.noInit || '?') + (p.naissance ? ' · né(e) le ' + fr(p.naissance) : '') + (annees.length ? ' · à l\'IFC depuis ' + an(annees[0]) : '') + '</div><h1>' + esc(nomComplet(p)) + '</h1>' + etiquette(p) + '</div>' +
+    (E ? '<div class="ligne-pp"><span class="sigle" style="--lc:' + couleur(E.s) + ';width:30px;height:30px">' + esc(sigle(E.s)) + '</span><span>Ligne principale <b>' + esc(E.s.nom) + '</b></span></div>' : '') + '</div>';
+  h += '<section class="cartes">' + carteProgression(E) + carteEnCours(p) + carteEtapes(p, E) + '</section>';
+  const pts = points(p, lignes);
+  if (pts.length) h += '<div class="notes"><button id="basculeNotes" aria-expanded="' + etat.notes + '"><span class="n">' + pts.length + '</span>Points à vérifier dans Gips<span class="bascule">' + (etat.notes ? 'Masquer' : 'Afficher') + '</span></button>' +
+    (etat.notes ? '<ul>' + pts.map(x => '<li><span class="niv ' + x.niv + '">' + {fort:'À corriger', moyen:'À vérifier', info:'Info'}[x.niv] + '</span><span><b>' + esc(x.titre) + '</b> · ' + esc(x.texte) + '</span></li>').join('') + '</ul>' : '') + '</div>';
+  h += ficheAdministrative(p);
+  h += '<h2>Plan de ligne</h2>';
+  if (!princ.length) h += '<div class="plan-carte" style="padding:20px 22px;color:var(--texte2)">Pas encore de parcours de section (moins de 3 UE suivies dans une même section) : voir les autres lignes touchées et le récap.</div>';
+  if (princ.length) h += legende();
+  const derniereSection = e => Math.max(0, ...p.tentatives.filter(t => e.s.ue.some(u => lien(u.code,t))).map(t => Number((t.inscrit || t.debut || t.annee || '').replace(/[^0-9]/g,'').slice(0,8))));
+  const suivantes = princ.slice(1).sort((a,b)=>derniereSection(b)-derniereSection(a));
+  if (princ.length) h += cartePlan(p,princ[0]);
+  suivantes.forEach(E2 => h += '<details class="section-repliee" style="--lc:' + couleur(E2.s) + '"><summary><span class="sigle" style="--lc:' + couleur(E2.s) + '">' + esc(sigle(E2.s)) + '</span>' + esc(E2.s.nom) + '<span>' + E2.n.valide + '/' + E2.total + ' UE</span><progress value="' + E2.n.valide + '" max="' + E2.total + '"></progress></summary>' + cartePlan(p,E2) + '</details>');
+  if (autres.length) {
+    h += '<h2>Autres lignes touchées</h2><p class="chapo">Trop peu d\'UE suivies pour parler d\'un parcours de section.</p><div class="autres">' + autres.map(E2 =>
+      '<div class="autre" style="--lc:' + couleur(E2.s) + '"><span class="sigle">' + esc(sigle(E2.s)) + '</span><div><b>' + esc(E2.s.nom) + '</b><small>' + E2.touchees + ' UE suivie(s) sur ' + E2.total + ' · ' + E2.n.valide + ' réussie(s)</small></div>' +
+      '<div class="mini">' + E2.u.map(c => { const e = E2.st[c].etat; return '<button class="pt ' + (e === 'nonrequis' ? 'jamais' : e) + '" title="' + esc(nomUnite(E2, c) + ' : ' + LIBE[e]) + '" aria-label="' + esc(nomUnite(E2, c) + ' : ' + LIBE[e]) + '" data-ouvre="' + esc(c) + '" data-sid="' + esc(E2.s.id) + '"></button>'; }).join('') + '</div></div>').join('') + '</div>';
+  }
+  h += vueRecap(p, E);
+  return h + pied();
+}
+function carteProgression(E) {
+  if (!E) return '<div class="carte"><div class="surtitre">Progression</div><p style="color:var(--texte2);font-size:14px">Pas encore de ligne principale.</p></div>';
+  const n = E.n, LIB = {incertain:'à vérifier', valide:'réussies', echec:'en échec', reinscrit:'réinscrites après échec', encours:'inscrites cette année', jamais:'jamais inscrites'};
+  const BG = {incertain:'var(--ambre)',valide:'var(--valide)', echec:'var(--echec)', reinscrit:'repeating-linear-gradient(135deg,#1F6FB2 0 4px,#D9480F 4px 8px)', encours:'var(--encours)', jamais:'var(--voie-afaire)'};
+  const DOT = {incertain:'var(--ambre)',valide:'var(--valide)', echec:'var(--echec)', reinscrit:'linear-gradient(90deg,#D9480F 50%,#1F6FB2 50%)', encours:'var(--encours)', jamais:'var(--voie-afaire)'};
+  const k = ['valide', 'incertain', 'echec', 'reinscrit', 'encours', 'jamais'].filter(x => n[x]);
+  return '<div class="carte"><div class="surtitre">Progression</div><div class="gros"><b>' + n.valide + '</b><em>/ ' + E.total + '</em><span>UE réussies</span></div>' +
+    '<div class="segs">' + k.map(x => '<i style="width:' + (n[x] / E.total * 100) + '%;background:' + BG[x] + '"></i>').join('') + '</div>' +
+    '<div class="cles">' + k.map(x => '<span><i style="background:' + DOT[x] + '"></i><b>' + n[x] + '</b> ' + LIB[x] + '</span>').join('') + '</div></div>';
+}
+const apresEchec = (p, t) => p.tentatives.some(x => x !== t && racine(x.code || x.classe) === racine(t.code || t.classe) && RATE.includes(x.r.etat) && String(x.annee) <= String(t.annee));
+function carteEnCours(p) {
+  // toutes les inscriptions vivantes, toutes lignes confondues
+  const viv = p.tentatives.filter(t => VIVANT.includes(t.r.etat));
+  return '<div class="carte" style="border-top:4px solid var(--encours)"><div class="surtitre" style="color:var(--encours)">En ce moment</div><div class="liste-c">' +
+    (viv.length ? viv.map(t => '<button class="lien" data-tent="' + p.tentatives.indexOf(t) + '"><b>' + esc(nomCourt(nomT(t),C.sections.find(s=>s.ue.some(u=>lien(u.code,t))))) + '</b><small>' + (apresEchec(p, t) ? '↻ réinscrite après échec · ' : '') + esc(an(t.annee) + ' · ' + t.groupe + ' · ' + res(t).replace('en cours · ', '')) + '</small></button>').join('')
+      : '<div style="font-size:14px;color:var(--texte2)">Aucune inscription en cours.</div>') + '</div></div>';
+}
+function carteEtapes(p, E) {
+  let h = '<div class="carte" style="border-top:4px solid var(--ambre)"><div class="surtitre" style="color:var(--ambre-txt)">Prochaines étapes</div><div class="liste-c" style="gap:8px">';
+  if (!E) return h + '</div></div>';
+  const et = [];
+  E.u.forEach(c => {
+    const ue = C.ue[c], x = E.st[c]; if (!ue || ue.type === 'ei') return;
+    const m = manque(p, E, c);
+    if (x.etat === 'echec') et.push({o:0, c, nom:nomUnite(E, c), d:m.length ? 'à reprendre' : 'à reprendre · accessible maintenant', k:'var(--echec)', f:'var(--echec-fond)'});
+    else if (x.etat === 'jamais' || x.etat === 'nonrequis') et.push(m.length
+      ? {o:2, c, nom:nomUnite(E, c), d:'jamais inscrite · après ' + m.map(g => g.map(nomCode).join(' ou ')).join(' + '), k:'var(--bloque)', f:'#fff'}
+      : {o:1, c, nom:nomUnite(E, c), d:'jamais inscrite · accessible maintenant', k:'var(--encre)', f:'#fff'});
+  });
+  et.sort((a, b) => a.o - b.o);
+  h += et.length ? et.map(x => '<button class="etape" title="' + esc(x.nom) + '" data-ouvre="' + esc(x.c) + '" data-sid="' + esc(E.s.id) + '" style="--k:' + x.k + ';--f:' + x.f + '"><i></i><span><b>' + esc(nomCourt(x.nom,E.s)) + '</b><span>' + esc(x.d) + '</span></span></button>').join('') : '<div style="font-size:14px;color:var(--texte2)">Rien à reprendre ni à commencer.</div>';
+  const eiE = E.ei.length ? E.st[E.ei[0]].etat : null;
+  return h + '</div>' + (E.ei.length ? '<div class="pied-carte">Épreuve intégrée : <b>' + (eiE === 'valide' ? 'réussie' : E.restantes.length ? 'encore ' + E.restantes.length + ' UE à réussir' : 'accessible') + '</b></div>' : '') + '</div>';
+}
+function legende() {
+  return '<div class="legende"><span><i style="background:var(--valide)"></i>réussie</span><span><i style="background:var(--echec)"></i>en échec</span>' +
+    '<span><i style="background:var(--encours);box-shadow:0 0 0 3px var(--halo)"></i>inscrite cette année</span><span><i style="background:var(--echec);border:3px solid var(--encours);box-shadow:0 0 0 3px var(--halo)"></i>réinscrite après échec</span>' +
+    '<span><i style="border:2.5px dashed var(--jamais);background:#fff"></i>jamais inscrite</span><span><i style="width:22px;height:6px;border-radius:3px;background:var(--valide)"></i>prérequis réussi</span><span><i style="width:22px;height:6px;border-radius:3px;background:var(--voie-afaire)"></i>prérequis à faire</span></div>';
+}
+function cartePlan(p, E) {
+  const s = E.s;
+  const groupes = [...new Set(s.ue.map(u=>u.alternative).filter(Boolean))];
+  const choix = groupes.map(g=>{const membres=s.ue.filter(u=>u.alternative===g),suivies=membres.filter(u=>E.st[u.code].ts.length),n=membres.length-Math.max(1,suivies.length),key=s.id+'|'+g;if(!n)return '';return '<button class="dates-bouton" data-options="'+esc(key)+'">'+(etat.options && etat.options[key]?'Replier les options':'+ '+n+' autres options')+' ('+esc(g)+')</button>';}).join('');
+  return '<section class="plan-carte" style="--lc:' + couleur(s) + '"><div class="plan-tete"><span class="sigle">' + esc(sigle(s)) + '</span><div style="flex:1;min-width:220px"><div class="surtitre">' + esc(s.famille) + (s.code ? ' · ' + esc(s.code) : '') + '</div><h3>' + esc(s.nom) + '</h3></div>' + '</div>' +
+    choix + (etat.etroit ? planVertical(p, E) : planLarge(p, E)) + '</section>';
+}
+const GLYPHE = {incertain:'?',valide:'✓', echec:'✕', encours:'●', reinscrit:'↻'};
+function nomPlan(E,c,complet) {
+  const e=E.s.ue.find(u=>u.code===c);
+  if(e && e.alternative && !(etat.options && etat.options[E.s.id+'|'+e.alternative])) {
+    const membres=E.s.ue.filter(u=>u.alternative===e.alternative);
+    if(membres.every(u=>!E.st[u.code].ts.length)) {
+      const noms=membres.map(u=>nomCourt(nomCode(u.code),E.s));
+      const langues=noms.map(n=>/néerlandais/i.test(n)?'NL':/anglais/i.test(n)?'EN':/allemand/i.test(n)?'DE':n);
+      if(langues.some(n=>['NL','EN','DE'].includes(n))) return 'Langue '+((noms.join(' ').match(/UE\s*\d+/i)||[''])[0])+' (au choix : '+langues.join(' / ')+')';
+      return noms.join(' / ')+' (au choix)';
+    }
+  }
+  return nomCourt(complet,E.s);
+}
+function planLarge(p, E) {
+  const s = E.s, etatDe = c => (E.st[c] || statut(p, c)).etat;
+  const etiquette = (c, ext) => {
+    const x = E.st[c] || statut(p, c), nom = c.includes('XX') && x.t ? x.t.nomGips : nomCode(c), st = C.ue[c] && C.ue[c].type === 'ei' ? 'Toutes les UE requises ? ' + E.restantes.length + ' UE manquantes' : ext ? 'autre ligne · ' + LIBE[x.etat] : statutStation(p, E, c), meta = ext ? '' : metaStation(p, E, c), badge = !ext && cetteAnnee(x);
+    const h = (badge ? 17 : 0) + 32 + 3 + Math.ceil(st.length / 25) * 14 + (meta ? Math.ceil(meta.length / 25) * 14 : 0) + 6;
+    return {h, html:(badge ? '<span class="badge">CETTE ANNÉE</span>' : '') + '<b title="' + esc(nom) + '">' + esc(nomPlan(E,c,nom)).replace(/\//g, '/&#8203;') + '</b><span class="statut c-' + x.etat + '">' + esc(st) + '</span>' + (meta ? '<span class="meta">' + esc(meta) + '</span>' : '')};
+  };
+  const P = calculPlan(s, etiquette, E);
+  let gris = '', verts = '', capsules = '', stations = '', jonctions = '';
+  P.voies.forEach((v, vi) => {
+    const fait = v.de.every(c => etatDe(c) === 'valide'), estompe = v.de.every(c => etatDe(c) === 'nonrequis');
+    const d = '<path class="voie' + (v.cls ? ' ' + v.cls : '') + (fait ? ' fait' : '') + (estompe ? ' estompe' : '') + '" d="' + (() => { const a=v.xy[0], b=v.xy.at(-1), dx=b.x-a.x, f=.3+(vi%7)*.06; if(v.vers.some(c=>C.ue[c] && C.ue[c].type==='ei')){const z=P.U.flatMap(u=>u.st).find(x=>v.vers.includes(x.code));const xx=z.x+150;return 'M'+a.x+','+a.y+' H'+xx+' V'+z.y+' H'+(z.x+z.r);} return 'M'+a.x+','+a.y+' C'+(a.x+dx*f)+','+a.y+' '+(b.x-dx*(1-f))+','+b.y+' '+b.x+','+b.y; })() + '"/>';
+    const isole = d.replace('class="voie', 'class="voie-separation').replace(/class="[^"]*"/, 'class="voie-separation"');
+    if (fait) verts += isole + d; else gris += isole + d;   // voies grises d'abord, vertes par-dessus
+  });
+  P.J.forEach(j => { const fait = j.par.every(x => x.membres.some(c => etatDe(c) === 'valide'));
+    jonctions += '<g class="jonction' + (fait ? ' fait' : '') + '"><title>' + (j.ou ? 'Une seule des UE qui arrivent ici suffit' : 'Il faut toutes les UE qui arrivent ici') + '</title><rect x="' + (j.xy.x - 18) + '" y="' + (j.xy.y - 11) + '" width="36" height="22" rx="11"' + (j.ou ? ' stroke-dasharray="4 3"' : '') + '/><text x="' + j.xy.x + '" y="' + (j.xy.y + 4) + '" text-anchor="middle">' + (j.ou ? 'OU' : 'ET') + '</text></g>'; });
+  P.U.forEach(u => {
+    if (u.caps) {
+      const k = u.caps, t = 'AU CHOIX · 1 SUR ' + u.membres.length, lt = t.length * 6.6 + 12;
+      capsules += '<rect class="capsule" x="' + k.x + '" y="' + k.y + '" width="' + k.w + '" height="' + k.h + '" rx="' + k.rx + '"/><rect class="capsule-fond" x="' + (k.x + 18) + '" y="' + (k.y - 7) + '" width="' + lt + '" height="14"/><text class="capsule-txt" x="' + (k.x + 24) + '" y="' + (k.y + 4) + '">' + t + '</text>';
+      u.st.slice(1).forEach((x, j) => { const yOu = P.horiz ? (u.st[j].y + x.y) / 2 + 3.5 : (u.st[j].y + u.st[j].r + x.y - x.r) / 2 + 3.5; capsules += '<text class="mot-ou" x="' + x.x + '" y="' + yOu + '" text-anchor="middle">OU</text>'; });
+    }
+    u.st.forEach(x => {
+      const ue = x.ue, e = etatDe(x.code), r = x.r, cx = x.x, cy = x.y;
+      const halo = e === 'encours' || e === 'reinscrit' ? '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r + 6) + '" fill="#1F6FB22E"/>' : '';
+      const fond = {valide:'var(--valide)', echec:'var(--echec)', encours:'var(--encours)', reinscrit:'var(--echec)', jamais:'#fff', nonrequis:'var(--page)'}[e];
+      const trait = {valide:'var(--valide)', echec:'var(--echec)', encours:'var(--encours)', reinscrit:'var(--encours)', jamais:'var(--jamais)', nonrequis:'var(--bloque)'}[e];
+      const ep = e === 'encours' || e === 'reinscrit' ? 4 : 3, tiret = e === 'jamais' || e === 'nonrequis' ? ' stroke-dasharray="5 4"' : '';
+      const ei = ue && ue.type === 'ei' ? '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r + 5.5) + '" fill="none" stroke="var(--surface)" stroke-width="4"/><circle cx="' + cx + '" cy="' + cy + '" r="' + (r + 7) + '" fill="none" stroke="' + (e === 'valide' ? 'var(--valide)' : 'var(--encre)') + '" stroke-width="3"/>' : '';
+      const forme = ue && ue.type === 'stage' ? '<rect x="' + (cx - r + ep / 2) + '" y="' + (cy - r + ep / 2) + '" width="' + (2 * r - ep) + '" height="' + (2 * r - ep) + '" rx="8" fill="' + fond + '" stroke="' + trait + '" stroke-width="' + ep + '"' + tiret + '/>'
+        : '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r - ep / 2) + '" fill="' + fond + '" stroke="' + trait + '" stroke-width="' + ep + '"' + tiret + '/>';
+      const g = GLYPHE[e] ? '<text class="glyphe" x="' + cx + '" y="' + (cy + 5) + '" text-anchor="middle"' + (e === 'encours' ? ' style="font-size:11px"' : '') + '>' + GLYPHE[e] + '</text>' : '';
+      const sel = etat.fiche && etat.fiche.code === x.code && etat.fiche.sid === s.id;
+      stations += '<g class="st e-' + e + (sel ? ' sel' : '') + '" role="button" tabindex="0" aria-label="' + esc((ue ? ue.nom : x.code) + ' : ' + LIBE[e]) + '" data-ouvre="' + esc(x.code) + '" data-sid="' + esc(s.id) + '"><g class="rond">' + halo + ei + forme + g + '</g>' +
+        '<foreignObject x="' + (ue && ue.type === 'ei' ? cx - 80 : cx + r + 12) + '" y="' + Math.round(ue && ue.type === 'ei' ? cy + 32 : cy - x.h / 2) + '" width="' + (ue && ue.type === 'ei' ? 160 : LW) + '" height="' + x.h + '"><div xmlns="http://www.w3.org/1999/xhtml" class="etq">' + x.html + '</div></foreignObject></g>';
+    });
+  });
+  const L = Math.ceil(Math.max(P.largeur,...P.U.flatMap(u=>u.st.map(x=>x.x+180)))), H = Math.ceil(P.hauteur), tr = P.horiz ? 'translate(0,' + P.decal + ')' : 'translate(' + P.decal + ',0)';
+  return '<div class="plan"><svg data-l="' + L + '" style="width:' + L + 'px;max-width:none;height:auto" viewBox="0 0 ' + L + ' ' + H + '"><g transform="' + tr + '">' + gris + verts + capsules + jonctions + stations + '</g></svg></div>';
+}
+function planVertical(p, E) {
+  const P = calculPlan(E.s, () => ({h:60, html:''}), E);
+  const ordre = P.U.slice().sort((a, b) => a.niv - b.niv || a.c - b.c).flatMap(u => u.membres.map(c => ({c, ext:u.ext}))).filter(x => !x.ext);
+  return '<div class="vertical"><i></i>' + ordre.map(({c}) => {
+    const x = E.st[c], e = x.etat, ue = C.ue[c], nom = c.includes('XX') && x.t ? x.t.nomGips : nomCode(c);
+    return '<button data-ouvre="' + esc(c) + '" data-sid="' + esc(E.s.id) + '" aria-label="' + esc(nom + ' : ' + LIBE[e]) + '"><span class="pt ' + e + (ue && ue.type === 'stage' ? ' carre' : '') + '">' + (GLYPHE[e] || '') + '</span><span>' + (cetteAnnee(x) ? '<span class="badge" style="margin-bottom:3px">CETTE ANNÉE</span>' : '') +
+      '<b title="' + esc(nom) + '">' + esc(nomPlan(E,c,nom)) + '</b><span class="statut c-' + e + '">' + esc(statutStation(p, E, c)) + '</span></span></button>';
+  }).join('') + '</div>';
+}
+function vueRecap(p, E) {
+  const parAn = {};
+  p.tentatives.forEach(t => (parAn[t.annee] ||= []).push(t));
+  const connues = Object.keys(parAn).filter(a=>/^\d{4}-\d{4}$/.test(a)).sort();
+  if (!connues.length) return '';
+  const ans=[]; for(let y=+connues[0].slice(0,4);y<=+connues.at(-1).slice(0,4);y++) ans.push(y+'-'+(y+1));
+  const sections = lignesDe(p), ordre={echec:0,incertain:1,reinscrit:2,encours:3,valide:4};
+  return '<section class="recap-section"><h2>Récap par année scolaire</h2><div class="recap">' + ans.map(a=>{
+    const ts=parAn[a]||[];
+    if(!ts.length)return '<div class="an vide-annee"><div class="a"><b>'+esc(an(a))+'</b></div><div>aucune inscription</div></div>';
+    const items=ts.map(t=>({t,e:etatT(t)==='encours'&&apresEchec(p,t)?'reinscrit':etatT(t)})).sort((a,b)=>ordre[a.e]-ordre[b.e]);
+    const past=i=>{const sec=sections.find(e=>e.s.ue.some(u=>lien(u.code,i.t)));return '<button class="pill" data-tent="'+p.tentatives.indexOf(i.t)+'" title="'+esc(nomT(i.t)+' · '+res(i.t))+'">'+pastille(i.e)+(sec?'<span title="'+esc(sec.s.nom)+'"><i class="section-point" style="background:'+couleur(sec.s)+'"></i>'+esc(sigle(sec.s))+'</span> ':'')+esc(nomCourt(nomT(i.t),sec&&sec.s))+'</button>';};
+    const cumuls=sections.filter(e=>ts.some(t=>e.s.ue.some(u=>lien(u.code,t)))).map(e=>{const n=e.u.filter(c=>e.membres(c).some(m=>e.st[m].ts.some(t=>t.r.etat==='reussie'&&t.annee<=a))).length;return '<span class="cumul-section"><span class="sigle" style="--lc:'+couleur(e.s)+';width:25px;height:25px">'+esc(sigle(e.s))+'</span> '+n+'/'+e.total+' UE</span>';}).join(' ');
+    return '<div class="an"><div class="a"><b>'+esc(an(a))+'</b><small>'+ts.length+' inscription(s)</small></div><div class="ues">'+items.slice(0,10).map(past).join('')+(items.length>10?'<details><summary>+ '+(items.length-10)+'</summary>'+items.slice(10).map(past).join('')+'</details>':'')+'</div><div class="st2">'+cumuls+'</div></div>';
+  }).join('')+'</div></section>';
+}
+function pied() {
+  const date=d=>d ? fr(d.slice(0,10))+' à '+d.slice(11,16):'date inconnue';
+  const echecs=G.actualisation && G.actualisation.echecs || [], incident=window.GIPS_ECHEC;
+  const attendues=G.fenetre || BASES.map(b=>b.fichier);
+  const partielle=!!incident || echecs.length>0 || attendues.some(f=>!BASES.some(b=>b.fichier===f));
+  const titre=incident ? 'Actualisation interrompue : dernières données conservées' : partielle ? 'Actualisation partielle' : G.actualisation && G.actualisation.terminee ? 'Mis à jour le '+date(G.genere) : 'Bilan de la dernière actualisation non disponible';
+  const lignes=attendues.map(f=>{const b=BASES.find(x=>x.fichier===f),e=echecs.some(x=>x.fichier===f);return '<li>'+esc(b?b.annee:f)+' : '+(b?'extraction du '+esc(date(b.extraite)):'données indisponibles')+(e?' ; échec de lecture, données précédentes conservées':'')+'</li>';}).join('');
+  return '<section class="pied"><strong>'+esc(titre)+'</strong>'+(incident?'<p>'+esc(date(incident.date)+' : '+incident.erreur)+'</p>':'')+'<button class="dates-bouton" data-dates aria-controls="dates-donnees" aria-expanded="'+partielle+'">'+(partielle?'Masquer':'Afficher')+' les dates des données</button><ul id="dates-donnees"'+(partielle?'':' hidden')+'>'+lignes+'</ul><p>Données Gips en lecture seule. Grille officielle : '+esc(window.CARTO_SYNCHRO || '?')+'.</p></section>';
+}
+const COUL_STATUT = {actuel:'var(--encours)', ancien:'var(--texte3)', archive:'var(--ambre)'};
+function etiquette(p) {
+  if (p.statut === 'actuel') return '<span class="tag actuel">Inscrit(e) en ' + an(ANNEE) + '</span>';
+  if (p.statut === 'ancien') return '<span class="tag ancien">Ancien · dernière inscription en ' + an(p.derniere) + '</span>';
+  return '<span class="tag archive">Archives · dernière inscription en ' + an(p.derniere) + (p.ajoutee ? ' · retrouvé le ' + fr(p.ajoutee.slice(0, 10)) : '') + '</span>';
+}
+const resumeStatut = p => p.statut === 'actuel' ? 'inscrit(e) en ' + an(ANNEE) : (p.statut === 'archive' ? 'archives · ' : 'ancien · ') + (p.derniere ? 'dernière inscription ' + an(p.derniere) : 'aucune inscription encodée');
+// recherche : tous les mots doivent figurer (accents et casse ignorés), ou le n° tel quel
+const cacheAlertes = new Map();
+function nbAlertes(p) {
+  if (!cacheAlertes.has(p.cle)) cacheAlertes.set(p.cle, points(p, lignesDe(p)).filter(x => x.niv !== 'info').length);
+  return cacheAlertes.get(p.cle);
+}
+function filtrer(q, f) {
+  const mots = norm(q).split(' ').filter(Boolean), brut = q.trim();
+  return PERSONNES.filter(p => (f === 'tous' || (f === 'verification' ? nbAlertes(p) > 0 : p.statut === f)) && (mots.every(w => p.cherche.includes(w)) || (brut && p.cherche.includes(brut))));
+}
+const aideArchives = () => '<div class="archive-aide">Pas trouvé dans les ' + BASES.length + ' dernières années (' + an(BASES[0].annee) + ' à ' + an(ANNEE) + ') ni dans les archives déjà consultées. Pour un étudiant plus ancien : double-cliquer sur <b>Donnees\\scripts\\Rechercher un ancien étudiant.bat</b>, taper son nom, puis recharger cette page (touche F5). Il apparaîtra dans « Archives ».</div>';
+const carteP = p => '<button class="personne" data-cle="' + esc(p.cle) + '"><span class="sigle" style="--lc:' + COUL_STATUT[p.statut] + '">' + esc(initiales(p)) + '</span><span><b>' + esc(nomComplet(p)) + '</b><small>n° ' + esc(p.noInit || '?') + ' · ' + esc(resumeStatut(p)) + '</small>' + (etatListe.f === 'verification' ? '<small>' + nbAlertes(p) + ' point(s) à vérifier</small>' : '') + '</span></button>';
+const etatListe = {f:'actuel', q:''};
+function vueListe() {
+  const n = {actuel:0, ancien:0, archive:0, verification:PERSONNES.filter(p => nbAlertes(p) > 0).length};
+  PERSONNES.forEach(p => n[p.statut]++);
+  return '<div class="surtitre">IFC Ixelles · ' + esc(an(BASES[0].annee)) + ' à ' + esc(an(ANNEE)) + '</div><h1>Étudiants</h1>' +
+    '<div class="filtres"><input id="filtreQ" type="search" placeholder="Nom, prénom ou n° de première inscription..." autocomplete="off" value="' + esc(etatListe.q) + '">' +
+    [['actuel', 'Inscrits cette année'], ['ancien', 'Anciens (5 ans)'], ['archive', 'Archives'], ['tous', 'Tous'], ['verification', 'Dossiers à vérifier']].map(([k, l]) => '<button class="chip' + (etatListe.f === k ? ' actif' : '') + '" data-f="' + k + '">' + l + '<b>' + (k === 'tous' ? PERSONNES.length : n[k]) + '</b></button>').join('') +
+    '</div><div id="listeRes"></div>' + pied();
+}
+function majListe() {
+  const r = filtrer(etatListe.q, etatListe.f), MAX = 150;
+  let h = r.length ? '<div class="personnes">' + r.slice(0, MAX).map(carteP).join('') + '</div>' + (r.length > MAX ? '<p class="chapo" style="margin-top:12px">Et ' + (r.length - MAX) + ' autres : affiner la recherche.</p>' : '')
+    : '<p class="chapo" style="margin-top:14px">Aucun étudiant ne correspond' + (etatListe.f !== 'tous' && filtrer(etatListe.q, 'tous').length ? ' dans ce filtre. Essayer « Tous ».' : '.') + '</p>';
+  if (etatListe.f === 'archive' || (etatListe.q.trim() && !filtrer(etatListe.q, 'tous').length)) h += aideArchives();
+  if (etatListe.f === 'verification') h = '<p class="chapo">' + r.length + ' dossier(s) avec des points à corriger ou à vérifier, toutes années confondues. Les simples informations sont exclues.</p>' + h;
+  $('#listeRes').innerHTML = h;
+  $('#listeRes').querySelectorAll('[data-cle]').forEach(b => b.onclick = () => { if (etatListe.f === 'verification') etat.notes = true; location.hash = encodeURIComponent(b.dataset.cle); });
+}
+
+/* ================= Fiche UE ================= */
+function ficheUE(p, sid, code) {
+  const s = C.sections.find(x => x.id === sid), E = s ? etatSection(p, s) : null, ue = C.ue[code];
+  const x = E ? (E.st[code] || statut(p, code)) : statut(p, code);
+  const ts = x.ts.length ? x.ts : p.tentatives.filter(t => t.classe === code);
+  const nom = (code.includes('XX') || !ue) && ts[0] ? ts[0].nomGips : nomCode(code);
+  const m = E ? manque(p, E, code) : [];
+  const LIBF = {incertain:'À vérifier',valide:'Réussie', encours:'Inscrite cette année', reinscrit:'Réinscrite cette année après échec', echec:'En échec · à reprendre', jamais:'Jamais inscrite · ' + (m.length ? 'bloquée' : 'accessible'), nonrequis:'Au choix · non retenue'};
+  let h = '<div class="tete"><span>' + esc(code) + (adm(code) ? ' · N° ' + adm(code) : '') + (ue ? ' · ' + chiffres(ue).etu + ' PÉRIODES' : '') + '</span><button class="fermer" id="fermer" aria-label="Fermer">×</button></div><div class="corps">' +
+    '<h3>' + esc(nom) + '</h3><span class="statut-pill sp-' + x.etat + '">' + LIBF[x.etat] + (x.t && x.etat !== 'jamais' ? ' · ' + esc(res(x.t)) : '') + '</span>';
+  if (x.reinscrite && x.reinscrite.length) h += '<div class="avert">Réinscrite en ' + x.reinscrite.map(t => esc(an(t.annee)) + ' (' + esc(t.groupe) + ')').join(', ') + ' alors que l\'UE est déjà réussie.</div>';
+  if (ue && E) {
+    const pr = ue.type === 'ei' ? E.u.filter(c => !E.ei.includes(c)).map(c => [c]) : (ue.prerequis || []);
+    const puce = c => { const y = E.st[c] || statut(p, c); return '<button class="pre" style="--k:' + COUL[y.etat] + '" data-ouvre="' + esc(c) + '" data-sid="' + esc(sid) + '"><small>' + LIBE[y.etat] + '</small>' + esc(nomCode(c)) + '</button>'; };
+    h += '<h4>Accès</h4><div class="acces">' + pr.flat().map(puce).join('') +
+      '<span>' + (!pr.length ? 'Accès libre ou sur titre' : (pr.some(g => g.length > 1) && ue.type !== 'ei' ? 'une seule suffit ' : '') + (m.length ? '→ prérequis pas encore réussis' : '→ prérequis réussis')) + '</span></div>';
+  }
+  h += '<h4>Inscriptions et résultats (' + ts.length + ')</h4>';
+  if (!ts.length) h += '<p style="font-size:14px;color:var(--texte2);margin:0">Jamais inscrit(e) à cette UE dans les bases Gips lues.</p>';
+  ts.slice().reverse().forEach(t => {
+    const e = etatT(t);
+    h += '<div class="tent" style="--k:' + COUL[e] + '"><div class="t1"><b>' + esc(an(t.annee)) + ' · ' + esc(t.source === 'historique' && t.valorisation ? '-' : t.groupe) + '</b><span>' + esc(res(t)) + '</span></div><dl>' +
+      '<dt>Organisation</dt><dd>' + (t.debut ? fr(t.debut) + ' → ' + fr(t.fin) : '-') + '</dd><dt>1re session</dt><dd>' + esc(session(t.s1, t.p1, t.d1)) + '</dd><dt>2e session</dt><dd>' + esc(session(t.s2, t.p2, t.d2)) + '</dd>' +
+      (t.valorisation ? '<dt>Valorisation</dt><dd>code ' + esc(t.valorisation) + '</dd>' : '') +
+      (t.motif ? '<dt>Motif</dt><dd>' + esc(t.motif) + '</dd>' : '') +
+      '<dt>Dans Gips</dt><dd>' + esc(t.classe) + ' · ' + esc(t.code || '?') + (t.admGips ? ' · n° ' + esc(t.admGips) : '') + '</dd></dl>' +
+      (lien(code, t) === 'version' ? '<div class="avert">Autre version du dossier (' + esc(t.code) + ') que la section (' + esc(code) + '). Équivalence à confirmer.</div>' : '') + '</div>';
+  });
+  return h + '</div>';
+}
+let retourFocus = null;
+function ouvrirFiche(sid, code) { retourFocus = document.activeElement; etat.fiche = {sid, code}; majFiche(); }
+function fermerFiche() { etat.fiche = null; majFiche(); if (retourFocus && document.body.contains(retourFocus)) retourFocus.focus(); }
+function majFiche() {
+  const t = $('#tiroir'), v = $('#voile');
+  document.querySelectorAll('.st.sel').forEach(g => g.classList.remove('sel'));
+  if (PERS && etat.fiche) {
+    t.innerHTML = ficheUE(PERS, etat.fiche.sid, etat.fiche.code); t.classList.add('ouvert'); v.classList.add('ouvert'); t.setAttribute('aria-hidden', 'false'); t.scrollTop = 0;
+    document.querySelectorAll('.st[data-ouvre="' + CSS.escape(etat.fiche.code) + '"][data-sid="' + CSS.escape(etat.fiche.sid || '') + '"]').forEach(g => g.classList.add('sel'));
+    $('#fermer').onclick = fermerFiche; $('#fermer').focus();
+    t.querySelectorAll('[data-ouvre]').forEach(b => b.onclick = () => { etat.fiche = {sid:b.dataset.sid, code:b.dataset.ouvre}; majFiche(); });
+  } else { t.classList.remove('ouvert'); v.classList.remove('ouvert'); t.setAttribute('aria-hidden', 'true'); }
+}
+// ouvrir la fiche d'une tentative (récap, « en ce moment ») : dans sa ligne si possible
+function ouvrirTentative(t) {
+  const E = LIG.find(x => x.s.ue.some(e => lien(e.code, t))), e = E && E.s.ue.find(y => lien(y.code, t));
+  if (E) ouvrirFiche(E.s.id, e.code); else ouvrirFiche(null, t.classe);
+}
+$('#voile').onclick = fermerFiche;
+
+/* ================= Recherche ================= */
+let resultats = [], vise = 0;
+let retourRecherche = null;
+function ouvrirRecherche() {
+  if (!$('#palette').classList.contains('ouvert')) retourRecherche = document.activeElement;
+  $('#palette').classList.add('ouvert'); $('#q').value = ''; chercher(''); $('#q').focus();
+}
+function fermerRecherche() {
+  $('#palette').classList.remove('ouvert');
+  const cible = retourRecherche && retourRecherche.isConnected && retourRecherche.getClientRects().length ? retourRecherche : $('#ouvrirRecherche');
+  cible.focus(); retourRecherche = null;
+}
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Tab') return;
+  const panneau = $('#palette').classList.contains('ouvert') ? $('#palette .pal') : $('#tiroir').classList.contains('ouvert') ? $('#tiroir') : null;
+  if (!panneau) return;
+  const items = [...panneau.querySelectorAll('button, input, select, textarea, a[href], [tabindex]')].filter(x => !x.disabled && x.tabIndex >= 0 && x.getClientRects().length);
+  if (!items.length) { e.preventDefault(); return; }
+  const index = items.indexOf(document.activeElement);
+  if (index < 0 || (e.shiftKey ? index === 0 : index === items.length - 1)) {
+    e.preventDefault(); items[e.shiftKey ? items.length - 1 : 0].focus();
+  }
+});
+function chercher(q) {
+  resultats = filtrer(q, 'tous').sort((a, b) => (a.statut !== 'actuel') - (b.statut !== 'actuel')).slice(0, 40); vise = 0;
+  $('#palRes').innerHTML = resultats.length ? resultats.map((p, i) => { const a = [...new Set(p.tentatives.map(t => t.annee))].sort()[0];
+    return '<button class="r' + (i === vise ? ' vise' : '') + '" data-i="' + i + '"><span class="sigle">' + esc(initiales(p)) + '</span><span><b>' + esc(nomComplet(p)) + '</b><small>n° ' + esc(p.noInit || '?') + (a ? ' · depuis ' + an(a) : '') + ' · ' + esc(resumeStatut(p)) + '</small></span></button>'; }).join('') : '<div class="vide">Aucun étudiant ne correspond.' + aideArchives() + '</div>';
+  $('#palRes').querySelectorAll('.r').forEach(b => b.onclick = () => choisir(+b.dataset.i));
+}
+function choisir(i) { const p = resultats[i]; if (!p) return; fermerRecherche(); etat.fiche = null; if (etat.cle === p.cle) rendre(); else location.hash = encodeURIComponent(p.cle); }
+$('#q').addEventListener('input', e => chercher(e.target.value));
+$('#q').addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); vise = Math.max(0, Math.min(resultats.length - 1, vise + (e.key === 'ArrowDown' ? 1 : -1))); $('#palRes').querySelectorAll('.r').forEach((b, i) => b.classList.toggle('vise', i === vise)); }
+  if (e.key === 'Enter') choisir(vise);
+});
+$('#palette').addEventListener('click', e => { if (e.target.id === 'palette') fermerRecherche(); });
+$('#ouvrirRecherche').onclick = ouvrirRecherche;
+function versListe() { etat.fiche = null; if (location.hash.length > 1) location.hash = ''; else { lireHash(); rendre(); } }
+$('#maison').onclick = versListe;
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); ouvrirRecherche(); }
+  else if (e.key === 'Escape') { if ($('#palette').classList.contains('ouvert')) fermerRecherche(); else if (etat.fiche) fermerFiche(); }
+  else if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('st')) { e.preventDefault(); ouvrirFiche(e.target.dataset.sid, e.target.dataset.ouvre); }
+});
+
+document.addEventListener('click', e=>{const b=e.target.closest('[data-dates]');if(!b)return;const x=$('#dates-donnees');x.hidden=!x.hidden;b.setAttribute('aria-expanded',String(!x.hidden));b.textContent=(x.hidden?'Afficher':'Masquer')+' les dates des données';});
+/* ================= Rendu ================= */
+let glisse = null, aBouge = false;
+window.addEventListener('pointermove', e => {
+  if (!glisse) return;
+  const dx = e.clientX - glisse.x, dy = e.clientY - glisse.y;
+  if (Math.abs(dx) + Math.abs(dy) > 4) { aBouge = true; glisse.el.classList.add('glisse'); }
+  glisse.el.scrollLeft = glisse.l - dx; glisse.el.scrollTop = glisse.t - dy;
+});
+window.addEventListener('pointerup', () => { if (glisse) glisse.el.classList.remove('glisse'); glisse = null; });
+const LARGEUR_MIN = 1040;   // en dessous : ligne verticale (design v2)
+const estEtroit = () => $('#main').clientWidth - 56 < LARGEUR_MIN;
+function rendre() {
+  const main = $('#main'), p = PERSONNES.find(x => x.cle === etat.cle);
+  etat.etroit = estEtroit();
+  if (!G.bases.length) { main.innerHTML = '<h1>Pas encore de données</h1><p>Lancer <b>Donnees\\scripts\\Actualiser.bat</b>.</p>'; return; }
+  if (!p) {
+    PERS = null; main.innerHTML = vueListe(); majListe(); document.title = 'Suivi des élèves'; majFiche();
+    const q = $('#filtreQ'); q.oninput = () => { etatListe.q = q.value; majListe(); };
+    main.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { etatListe.f = b.dataset.f; rendre(); const q2 = $('#filtreQ'); q2.focus(); q2.setSelectionRange(q2.value.length, q2.value.length); });
+    return;
+  }
+  main.innerHTML = vuePersonne(p);
+  document.title = nomComplet(p) + ' · Suivi des élèves';
+  $('#retour').onclick = versListe;
+  const ab = main.querySelector('.admin-bascule');
+  if (ab) ab.onclick = () => { const ouvert = ab.getAttribute('aria-expanded') !== 'true'; ab.setAttribute('aria-expanded', String(ouvert)); $('#admin-corps').hidden = !ouvert; ab.querySelector('.admin-action').textContent = ouvert ? 'Masquer' : 'Afficher'; };
+  const bn = $('#basculeNotes'); if (bn) bn.onclick = () => { etat.notes = !etat.notes; const y = scrollY; rendre(); scrollTo({top:y}); };
+  main.querySelectorAll('[data-options]').forEach(b => b.onclick = () => { etat.options ||= {}; etat.options[b.dataset.options] = !etat.options[b.dataset.options]; rendre(); });
+  main.querySelectorAll('[data-tent]').forEach(b => b.onclick = () => ouvrirTentative(p.tentatives[+b.dataset.tent]));
+  main.querySelectorAll('.plan').forEach(plan => plan.addEventListener('pointerdown', e => { if (e.target.closest('.st')) return; glisse = {el:plan, x:e.clientX, y:e.clientY, l:plan.scrollLeft, t:plan.scrollTop}; aBouge = false; }));
+  main.querySelectorAll('[data-ouvre]').forEach(b => b.addEventListener('click', () => { if (aBouge) { aBouge = false; return; } ouvrirFiche(b.dataset.sid, b.dataset.ouvre); }));
+  majFiche();
+}
+new ResizeObserver(() => { if (estEtroit() !== etat.etroit) rendre(); }).observe($('#main'));
+lireHash(); rendre();
+</script>
+</body>
+</html>

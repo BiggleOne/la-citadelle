@@ -1,0 +1,9 @@
+const path=require('path'),{pathToFileURL}=require('url');const {chromium}=require(path.join(process.env.USERPROFILE,'.codex/tools/playwright-audit/node_modules/playwright'));
+(async()=>{const b=await chromium.launch({channel:'msedge',headless:true});
+for(const [f,nom] of [['site/Prive/index.html','ANCIENNE'],['site/Prive/_previews/Index-frise/preview-scroll.html','NOUVELLE']]){
+const ctx=await b.newContext({viewport:{width:1366,height:768}});await ctx.addInitScript(()=>{try{sessionStorage.setItem('horaires-admin','1');sessionStorage.setItem('horaires-index-frise-admin','1')}catch(e){}});const p=await ctx.newPage();
+const t0=Date.now();await p.goto(pathToFileURL(path.resolve(f)).href,{waitUntil:'load'});const charge=Date.now()-t0;
+const r=await p.evaluate(()=>{const S=D.sections[0].id;const P=profsNoms()[0];const pages=[['accueil',{page:'accueil'}],['index',{page:'index'}],['ecole',{page:'ecole'}],['locaux',{page:'locaux'}],['section semaine',{page:'entite',type:'section',id:S,vue:'semaine',v4Legacy:false}],['section année',{page:'entite',type:'section',id:S,vue:'annee',v4Legacy:false}],['prof année',{page:'entite',type:'prof',id:P,vue:'annee',v4Legacy:false}],['attributions',{page:'attributions'}],['donnees',{page:'donnees'}]];const o={};
+for(const [n,e] of pages){if(!PAGES[e.page]){o[n]='-';continue}Object.assign(etat,e);const t=[];for(let i=0;i<3;i++){const a=performance.now();rendre();document.body.offsetHeight;t.push(performance.now()-a)}o[n]=Math.round(Math.min(...t))+' ms / '+document.querySelectorAll('#app *').length+' noeuds'}
+const s=D.seances.find(x=>x.ue);let a=performance.now();ouvrirFicheCours(s.ue,s.sections[0]);document.body.offsetHeight;o['fiche cours']=Math.round(performance.now()-a)+' ms';return o});
+console.log('== '+nom+' chargement '+charge+' ms');for(const [k,v] of Object.entries(r))console.log('  '+k.padEnd(16)+v);await ctx.close()}await b.close()})();

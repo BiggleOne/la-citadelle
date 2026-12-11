@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Répertoire GIPS · IFC Évaluations</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="interface.css">
+<link rel="stylesheet" href="catalogue-gips.css">
+<script defer src="catalogue-gips.js"></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="app-header catalogue-header">
+  <div class="top">
+    <a class="brand" href="../IFC%20Evaluations.html"><b aria-hidden="true">IFC</b> Évaluations</a>
+    <span>Institut Fernand Cocq</span>
+  </div>
+</header>
+<main id="contenu">
+  <div class="page-title">
+    <div><div class="edition">Institut Fernand Cocq</div><h1>Répertoire GIPS</h1><p>Groupes, cours, étudiants et enseignants de l’année scolaire.</p></div>
+  </div>
+  <section class="panel catalogue-source">
+    <label>Fichier annuel GIPS <input id="source" type="file" accept=".json,application/json"></label>
+    <p id="source-etat" class="message" role="status">Choisissez l’extrait annuel. Il reste dans ce navigateur pendant la consultation.</p>
+  </section>
+  <div id="catalogue" hidden>
+    <div id="synthese"></div>
+    <div class="controls catalogue-controls">
+      <div class="catalogue-modes" role="group" aria-label="Parcourir le répertoire">
+        <button type="button" class="btn" data-mode="groupes">Groupes</button>
+        <button type="button" class="btn" data-mode="etudiants">Étudiants</button>
+        <button type="button" class="btn" data-mode="enseignants">Enseignants</button>
+      </div>
+      <label class="picker">Rechercher<input id="requete" type="search" placeholder="Nom, code ou identifiant…"></label>
+    </div>
+    <p class="sr-only" id="resultat-etat" aria-live="polite"></p>
+    <div id="resultats"></div>
+  </div>
+</main>
+</body>
+</html>

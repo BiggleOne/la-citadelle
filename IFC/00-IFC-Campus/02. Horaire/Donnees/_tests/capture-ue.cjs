@@ -1,0 +1,14 @@
+const path=require('path'),{pathToFileURL}=require('url');
+const {chromium}=require(path.join(process.env.USERPROFILE,'.codex/tools/playwright-audit/node_modules/playwright'));
+const sp='C:/Users/bbenissa/AppData/Local/Temp/claude/C--Users-bbenissa/012f4bd3-b034-453d-8f40-362588d47473/scratchpad/';
+(async()=>{const b=await chromium.launch({channel:'msedge',headless:true});const c=await b.newContext({viewport:{width:1440,height:960}});await c.clock.setFixedTime(new Date('2026-10-01T10:00:00+02:00'));
+const p=await c.newPage();const err=[];p.on('pageerror',e=>err.push(e.message));
+await p.goto(pathToFileURL(path.join(__dirname,'../app/index.html')).href);
+await p.fill('#q','sociol');await p.waitForTimeout(300);await p.screenshot({path:sp+'ue_recherche.png'});
+console.log('resultats:',await p.locator('#res .item').allTextContents());
+await p.fill('#q','4EAM1');await p.waitForTimeout(200);await p.keyboard.press('Enter');await p.waitForTimeout(700);await p.screenshot({path:sp+'ue_parcours.png'});
+console.log('apres recherche:',await p.evaluate(()=>etat.page+' '+etat.type+' '+etat.id+' '+etat.vue));
+await p.evaluate(()=>{etat.admin=true;etat.vue='semaine';rendre();window.scrollTo(0,99999);});await p.waitForTimeout(300);await p.screenshot({path:sp+'ue_avancement.png'});
+await p.evaluate(()=>{etat.encodage=true;rendre();ouvrirAjout(null,null);});await p.waitForTimeout(300);
+console.log('options:',await p.evaluate(()=>[...document.querySelectorAll('[data-f=ueId] optgroup, [data-f=ueId] > option')].slice(0,6).map(o=>o.label||o.textContent).join(' | ')));
+console.log('erreurs:',err);await b.close();})();

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suivi du projet App IFC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Expletus+Sans:wght@400;700&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,300&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#00928E;--deep:#006B68;--night:#004A47;--pale:#E0F4F3;--paper:#F7F5F2;--ink:#2C2C2C;--gray:#6B6B6B;--sand:#E8DCC8;--line:#E3DED5;--line2:#EFEBE4;--warn:#8A5A00;--warn-bg:#F6EEDC;--new:#3F4FA0;--new-bg:#E9ECF8;
+  --sh:0 1px 2px rgba(44,44,44,.05),0 4px 16px rgba(44,44,44,.05);--f-t:"Expletus Sans",system-ui,sans-serif;--f-b:Montserrat,"Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.55 var(--f-b)}
+header{background:var(--night);color:#fff;padding:28px 0 30px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+h1{font:700 30px/1.15 var(--f-t);margin:0 0 6px}
+header p{margin:0;color:#BFDCDA}
+h2{font:700 21px/1.2 var(--f-t);color:var(--deep);margin:38px 0 14px}
+.card{background:#fff;border-radius:14px;box-shadow:var(--sh);padding:18px 22px}
+.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.step{background:#fff;border-radius:14px;box-shadow:var(--sh);padding:14px 14px 16px;border-top:5px solid var(--line)}
+.step.done{border-top-color:var(--teal)}.step.cours{border-top-color:#D9A441}.step.todo{border-top-color:var(--line)}
+.step .n{font:700 12px var(--f-b);color:var(--gray);text-transform:uppercase;letter-spacing:.06em}
+.step .t{font-weight:700;margin:4px 0 6px;line-height:1.3}
+.step .s{font-size:12.5px;color:var(--gray)}
+.pill{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:99px;margin-bottom:6px}
+.p-ok{background:var(--pale);color:var(--deep)}.p-cours{background:var(--warn-bg);color:var(--warn)}.p-todo{background:var(--line2);color:var(--gray)}.p-q{background:var(--new-bg);color:var(--new)}
+.tl{position:relative;margin:0;padding:0;list-style:none}
+.tl:before{content:"";position:absolute;left:92px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl li{display:grid;grid-template-columns:80px 1fr;gap:28px;margin-bottom:16px;position:relative}
+.tl li:after{content:"";position:absolute;left:86px;top:8px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--teal)}
+.tl .d{font-weight:700;color:var(--deep);text-align:right;font-size:13px;padding-top:4px}
+.tl .c{background:#fff;border-radius:12px;box-shadow:var(--sh);padding:14px 18px}
+.tl .c h3{margin:0 0 6px;font-size:15px}
+.tl .c p{margin:0 0 6px;color:var(--gray)}
+.tl .c ul{margin:4px 0 0;padding-left:18px;color:var(--gray)}
+.tl .c li{display:list-item;margin:2px 0}
+.tl .c li:after{display:none}
+.tl .c .f{font-size:12.5px;color:var(--deep);margin-top:6px}
+code{background:var(--line2);padding:1px 5px;border-radius:5px;font-size:12.5px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;box-shadow:var(--sh)}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line2);vertical-align:top;font-size:13.5px}
+th{background:#FAF8F5;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--gray)}
+td.k{white-space:nowrap;font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.who{font-weight:700;color:var(--deep);margin:0 0 6px}
+.card ul{margin:0;padding-left:18px}.card li{margin:4px 0}
+footer{margin:40px 0 50px;color:var(--gray);font-size:12.5px}
+@media (max-width:860px){td.k{white-space:normal}code{word-break:break-word}th,td{padding:8px}.card{padding:14px}.steps{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.tl:before{left:8px}.tl li{grid-template-columns:1fr;gap:4px;padding-left:28px}.tl li:after{left:2px}.tl .d{text-align:left}}
+@media print{body{background:#fff}.card,.step,.tl .c,table{box-shadow:none;border:1px solid var(--line)}header{background:#fff;color:var(--ink)}header p{color:var(--gray)}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Suivi du projet App IFC</h1>
+  <p>Mon objectif : relier l'offre de l'IFC de bout en bout, des UE à l'encodage dans Gips, en passant par les organisations, l'horaire, les périodes par année civile et la dotation. Mis à jour le 16/11/2026.</p>
+</div></header>
+
+<main class="wrap">
+  <h2 style="margin-top:34px">Où j'en suis</h2>
+  <div class="steps">
+    <div class="step done"><span class="pill p-ok">Fait</span><div class="n">Étape 0</div><div class="t">Analyse et pilote</div><div class="s">J'ai analysé l'existant et testé mes règles sur TBJ1A et TBJ2.</div></div>
+    <div class="step done"><span class="pill p-ok">En service</span><div class="n">Étape 1</div><div class="t">Contrôle de l'année</div><div class="s">L'horaire comparé à Gips, organisation par organisation, avec le tableau d'encodage.</div></div>
+    <div class="step done"><span class="pill p-ok">En service</span><div class="n">Étape 2</div><div class="t">Offre de formation</div><div class="s">Je choisis les UE dans le catalogue et je crée mes organisations, section par section.</div></div>
+    <div class="step done"><span class="pill p-ok">En service</span><div class="n">Étape 3</div><div class="t">Grille horaire</div><div class="s">Je construis l'horaire de l'année dans une grille, comme dans l'Excel, avec des compteurs.</div></div>
+    <div class="step done"><span class="pill p-ok">En service</span><div class="n">Dotation</div><div class="t">Ventilation</div><div class="s">Dotation, convention, FSE et heures cabinet, par année civile.</div></div>
+    <div class="step cours"><span class="pill p-cours">Prête</span><div class="n">Étape 4</div><div class="t">Bascule</div><div class="s">Le fichier pour l'outil horaires est prêt. Je l'installerai à la main, après validation.</div></div>
+  </div>
+
+  <h2>Ce que j'ai fait, étape par étape</h2>
+  <ol class="tl">
+    <li><div class="d">10/11</div><div class="c"><h3>Analyse de l'existant</h3>
+      <p>Je suis parti de ce qui existe, sans rien modifier.</p>
+      <ul><li>Outil horaires : 29 sections, 248 lignes de cours, 5 429 séances datées.</li>
+      <li>Gips : catalogue, organisations, financement, périodes par cours et par année civile (VPSD, VPJJ, VPASD, VPAJJ).</li>
+      <li>Excel de l'éducateur : une grille par section, un compteur « nombre de cases × 2,2 » et les feuilles Dot.</li>
+      <li>Mes outils Dotation, Pilotage et Suivi IFC.</li>
+      <li>J'ai trouvé la clé qui relie tout : le code école <code>4EAC1-2-A</code> correspond au groupe Gips <code>024EAC1A</code>.</li></ul></div></li>
+    <li><div class="d">10/11</div><div class="c"><h3>Mes premières décisions</h3>
+      <ul><li>Je déclare les périodes officielles. L'horaire sert à les répartir entre les deux années civiles.</li>
+      <li>FSE 50 % : moitié FSE, moitié dotation. K = heures cabinet, hors Gips.</li>
+      <li>La 2e session est organisée, mais elle ne compte pas dans mes périodes.</li>
+      <li>Je commence par l'horaire ; Gips vient à la fin (en début d'année, la base ne contient que le catalogue).</li>
+      <li>Pas de semaine type : chaque semaine est différente. D'une semaine à l'autre, 75 à 98 % des créneaux gardent pourtant le même cours.</li></ul></div></li>
+    <li><div class="d">10/11</div><div class="c"><h3>Audit externe</h3>
+      <p>J'ai intégré les remarques d'un audit extérieur et séparé clairement les décisions, les constats, les hypothèses et les questions.</p>
+      <ul><li>Deux jeux de dates : celles que propose l'horaire et celles que je retiens pour Gips.</li>
+      <li>Deux financements : interne (D, C, F, K) et code Gips (D, C, F, E).</li>
+      <li>Lien avec l'outil horaires : je prépare l'année à part, puis je la verse dans l'outil horaires.</li></ul></div></li>
+    <li><div class="d">12/11</div><div class="c"><h3>Pilote sur TBJ1A et TBJ2</h3>
+      <ul><li>Les chiffres 2026 / 2027 encodés dans Gips viennent de l'Excel, où ils sont saisis à la main.</li>
+      <li>Le calcul depuis l'horaire tombe juste, ou à une période près, pour 18 UE sur 22. Les 4 autres sont des choix différents : 4BCAS, 2LN1, 4EB1, 4EITB.</li>
+      <li>J'ai donc gardé deux valeurs : la répartition proposée par l'horaire et celle que je retiens, comme pour les dates.</li></ul></div></li>
+    <li><div class="d">12/11</div><div class="c"><h3>Épreuve intégrée</h3>
+      <p>20 périodes au catalogue, mais j'en déclare 40 parce qu'elle est confiée à 2 professeurs. C'est le champ « nombre d'encadrants ».</p></div></li>
+    <li><div class="d">12/11</div><div class="c"><h3>Mon plan en 4 étapes</h3>
+      <p>Contrôle de l'année, offre de formation, grille horaire, bascule. Chaque étape est utilisable seule.</p></div></li>
+    <li><div class="d">12/11</div><div class="c"><h3>Contrôle de l'année</h3>
+      <ul><li>156 organisations comparées : 79 conformes, 45 où l'horaire ne correspond plus à Gips, 20 pas encore dans Gips, 11 sans séance, 1 à encoder.</li>
+      <li>Mes choix (périodes retenues, dates, encadrants, financement interne, notes) sont enregistrés, avec une copie à chaque session.</li>
+      <li>Je peux exporter le tableau d'encodage Gips, cours par cours.</li>
+      <li>Au passage, j'ai repéré des stages Educ et Auxi à 30 périodes d'encadrement pour 20 au catalogue, et quelques codes à corriger dans l'horaire.</li></ul></div></li>
+    <li><div class="d">12/11</div><div class="c"><h3>Préparation de l'année suivante</h3>
+      <ul><li><b>Année et congés</b> : rentrée, fin, congés, sections et créneaux.</li>
+      <li><b>Offre de formation</b> : mes organisations (code école, groupe Gips, financement, encadrants, périodes officielles et planifiées).</li>
+      <li><b>Grille horaire</b> : une ligne par jour, une colonne par créneau. Maj + clic prolonge un cours semaine après semaine jusqu'à son volume, en sautant les congés. Je vois tout de suite si un professeur est déjà pris dans une autre section.</li>
+      <li><b>Contrôles et bascule</b> : cours sans séance, volumes, conflits, séances un jour de congé, financement manquant. Puis le fichier pour l'outil horaires, sans toucher à l'outil en service.</li>
+      <li>Une seule personne à la fois enregistre : si quelqu'un d'autre a modifié la préparation entre-temps, rien n'est écrasé.</li></ul></div></li>
+    <li><div class="d">15/11</div><div class="c"><h3>Ventilation de la dotation</h3>
+      <ul><li>Pour chaque organisation : périodes retenues × 1,25 en SS (× 1 en SI), réparties entre dotation, convention, FSE et heures cabinet selon le financement.</li>
+      <li>La dotation d'une année civile additionne la fin de l'année scolaire précédente et le début de la suivante.</li>
+      <li>Les enveloppes sont reprises de mon outil Dotation (2026 : 4 485, 2027 : 10 065), sans double saisie.</li>
+      <li>J'ai comparé avec l'outil Dotation : les écarts viennent tous de mes décisions (FSE 50 % partagé, épreuve intégrée à 2 professeurs, répartition retenue au lieu du prorata des jours).</li></ul></div></li>
+    <li><div class="d">16/11</div><div class="c"><h3>Un seul hub pour tout</h3>
+      <ul><li><b>Hub IFC.html</b> réunit tout dans une seule fenêtre, avec un menu à gauche et un tableau de bord.</li>
+      <li>Je choisis le dossier une seule fois et je saisis mon nom une seule fois.</li>
+      <li>Le tableau de bord résume le contrôle, la dotation, la préparation et ce suivi, avec une liste « À faire » cliquable.</li></ul></div></li>
+    <li><div class="d">16/11</div><div class="c"><h3>Mon parcours pour une nouvelle année</h3>
+      <ul><li>La base Gips actuelle me sert seulement de catalogue.</li>
+      <li>Je crée moi-même les organisations : une UE ajoutée dans une section devient l'organisation 1 ; la même UE dans une deuxième section devient l'organisation 2.</li>
+      <li>Je fais ensuite l'horaire, et tout se calcule : dates, périodes, répartition entre les deux années civiles.</li>
+      <li>L'onglet <b>Encodage Gips</b> me donne le tableau général à encoder dans Gips : n° admin, UE, n° d'organisation, groupe Gips, dates, périodes, détail par cours.</li></ul></div></li>
+    <li><div class="d">16/11</div><div class="c"><h3>Un dossier simple et un bac à sable</h3>
+      <ul><li>Dans <code>04 - App IFC</code>, il n'y a plus que <b>Hub IFC.html</b> et le dossier <b>Fichiers du hub</b>.</li>
+      <li>Ce qui ne sert plus est archivé, jamais supprimé.</li>
+      <li>Le dossier <b>04 - App IFC TEST</b> me permet d'essayer librement avec <b>Hub IFC (TEST).html</b>. Rien de ce que j'y fais ne touche le vrai dossier.</li></ul></div></li>
+    <li><div class="d">16/11</div><div class="c"><h3>Trois dispositions à comparer</h3>
+      <p>Pour rendre le hub le plus intuitif possible, je peux comparer quatre dispositions dans le hub de test, avec le sélecteur du bandeau TEST :</p>
+      <ul><li><b>Actuelle</b> : le menu à gauche tel qu'il est aujourd'hui.</li>
+      <li><b>1. Menu du parcours</b> : le même menu, rangé dans l'ordre du travail, avec des étapes numérotées et des libellés simples (Calendrier et sections, UE et organisations, Horaire, Tableau pour Gips, Vers l'outil horaires).</li>
+      <li><b>2. Par tâches</b> : l'accueil demande « Que voulez-vous faire ? » avec de grandes cartes ; dans une tâche, une barre d'étapes avec Précédent et Suivant.</li>
+      <li><b>3. Deux années</b> : pas de menu à gauche, deux grands onglets en haut (année en cours, année à préparer), chacun avec ses étapes.</li></ul>
+      <p>Le vrai hub garde la disposition actuelle tant que je n'ai pas choisi.</p></div></li>
+  </ol>
+
+  <h2>Prochaines actions</h2>
+  <div class="two">
+    <div class="card"><p class="who">De mon côté</p><ul>
+      <li>Choisir la disposition du hub : essayer les quatre dans le hub de test, avec l'éducateur, puis garder la plus intuitive.</li>
+      <li>Essayer le parcours complet dans le hub de test.</li>
+      <li>Compléter le financement interne des 11 organisations qui n'en ont pas (surtout Actiris, pas encore dans Gips).</li>
+      <li>Créer 2027-2028 avec « mes sections, sans organisation », puis ajouter les UE section par section.</li>
+      <li>Saisir les vrais congés 2027-2028.</li>
+      <li>Faire corriger dans l'outil horaires : <code>2-IFE-1-A</code>, <code>4AEDM 1-A</code>, les 3 « Aide à la réussite » sans code.</li></ul></div>
+    <div class="card"><p class="who">Avec l'éducateur</p><ul>
+      <li>La grille lui convient-elle pour construire 2027-2028 ? Que manque-t-il ?</li>
+      <li>Pourquoi 4BCAS, 2LN1, 4EB1 et 4EITB ont-ils été répartis autrement que l'horaire ?</li>
+      <li>Pourquoi certains stages ont-ils 30 périodes d'encadrement ?</li></ul></div>
+  </div>
+  <div class="card" style="margin-top:16px"><p class="who">À décider avant la bascule de 2027-2028</p><ul>
+    <li>Qui prépare l'année et qui valide.</li>
+    <li>La date de la bascule : avant la rentrée, quand l'année en cours n'a plus besoin de l'outil horaires.</li>
+    <li>L'installation se fait à la main, avec sauvegarde, selon le mode d'emploi fourni avec le fichier.</li></ul></div>
+
+  <h2>Questions ouvertes</h2>
+  <table>
+    <tr><th>Sujet</th><th>Question</th><th>État</th></tr>
+    <tr><td class="k">Outil horaires</td><td>Préparer l'année à part puis la verser dans l'outil horaires : est-ce la bonne façon de faire ?</td><td><span class="pill p-q">À confirmer à l'usage</span></td></tr>
+    <tr><td class="k">Utilisateurs</td><td>Qui encode, qui enregistre, et comment je m'organise avec l'éducateur pour ne pas écraser le travail de l'autre ?</td><td><span class="pill p-q">Ouverte</span></td></tr>
+    <tr><td class="k">Heures cabinet (K)</td><td>Sont-elles liées à des UE précises ou forment-elles une enveloppe globale ? Sous quel code dans Gips ?</td><td><span class="pill p-q">Ouverte</span></td></tr>
+    <tr><td class="k">Pourcentages Gips</td><td>Que signifient D 50 %, D 100 % et C 50 % ?</td><td><span class="pill p-q">Ouverte</span></td></tr>
+    <tr><td class="k">Outil Dotation</td><td>Est-ce que je garde l'outil Dotation, ou est-ce que je passe à la vue Dotation du hub ?</td><td><span class="pill p-q">Ouverte</span></td></tr>
+    <tr><td class="k">Répartitions</td><td>Pourquoi 4 UE de TBJ ont-elles été réparties autrement que l'horaire ?</td><td><span class="pill p-q">Éducateur</span></td></tr>
+    <tr><td class="k">Encadrants</td><td>Le dédoublement vaut-il aussi pour les stages à 30 périodes ?</td><td><span class="pill p-q">Ouverte</span></td></tr>
+    <tr><td class="k">Calendrier</td><td>Quand est-ce que je commence l'horaire 2027-2028 ? Quels sont les congés officiels ?</td><td><span class="pill p-q">Éducateur</span></td></tr>
+    <tr><td class="k">Ergonomie</td><td>Quelle disposition rend le hub le plus intuitif possible ? Ordre du menu, point d'entrée, nombre d'onglets, libellés.</td><td><span class="pill p-q">4 dispositions à essayer</span></td></tr>
+    <tr><td class="k">Détails</td><td>Arrondi, partage de 4EB1 entre ses 2 cours Gips, mois d'août et de juillet, autonomie planifiée en classe.</td><td><span class="pill p-q">Ouverte</span></td></tr>
+    <tr><td class="k">Épreuve intégrée</td><td>Pourquoi 40 périodes pour 20 au catalogue ?</td><td><span class="pill p-ok">Réglé le 12/11 : 2 professeurs</span></td></tr>
+    <tr><td class="k">FSE, K, 2e session</td><td>Règles de base</td><td><span class="pill p-ok">Réglé le 10/11</span></td></tr>
+  </table>
+
+  <h2>Où trouver quoi</h2>
+  <table>
+    <tr><th>Élément</th><th>À quoi il sert</th></tr>
+    <tr><td class="k">Hub IFC.html</td><td>La page à ouvrir : tout le projet dans une seule fenêtre.</td></tr>
+    <tr><td class="k">Fichiers du hub</td><td>Tout ce dont le hub a besoin : données, préparations, archives, documentation. Il n'y a pas à y toucher.</td></tr>
+    <tr><td class="k">Fichiers du hub\Mettre à jour les données.bat</td><td>Reprend l'horaire en service, les enveloppes de l'outil Dotation et la base Gips, en lecture seule.</td></tr>
+    <tr><td class="k">04 - App IFC TEST</td><td>Mon bac à sable, avec Hub IFC (TEST).html.</td></tr>
+  </table>
+
+  <footer>Je n'ai rien modifié dans l'outil horaires, dans Gips ni dans l'Excel de l'éducateur : toutes les lectures se font sur des copies.</footer>
+</main>
+</body>
+</html>

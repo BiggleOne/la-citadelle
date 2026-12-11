@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&family=Big+Shoulders+Display:wght@700;800;900&display=swap" rel="stylesheet" />
+<style>
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;height:100%;}
+  body{font-family:'Public Sans',system-ui,sans-serif;color:#1F1B16;overflow:hidden;}
+  ::selection{background:#119C92;color:#fff;}
+  ::-webkit-scrollbar{width:10px;}
+  ::-webkit-scrollbar-thumb{background:#D8CFBC;border-radius:0;}
+  ::-webkit-scrollbar-track{background:#EDE6D4;}
+</style>
+</helmet>
+
+<div style="display:grid;grid-template-columns:248px 1fr;height:100vh;background:#F5EFDD;">
+
+  <!-- grain -->
+  <div style="position:fixed;inset:0;z-index:60;pointer-events:none;opacity:0.04;mix-blend-mode:multiply;background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E&quot;);"></div>
+
+  <!-- ═══════ SIDEBAR (salle teal) ═══════ -->
+  <aside style="background:linear-gradient(178deg,#0F8C84 0%,#0B6A64 100%);color:#EAF6F4;display:flex;flex-direction:column;padding:22px 16px 16px;position:relative;overflow:hidden;">
+    <div style="position:absolute;inset:0;background-image:radial-gradient(rgba(234,246,244,0.5) 1.2px,transparent 1.5px);background-size:9px 9px;opacity:0.10;pointer-events:none;"></div>
+    <div style="display:flex;align-items:center;gap:12px;position:relative;padding-bottom:18px;border-bottom:1px solid rgba(234,246,244,0.18);">
+      <div style="width:44px;height:44px;background:#FFC42E;border:2px solid #0A4F4A;display:grid;place-items:center;font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:17px;color:#0A4F4A;transform:rotate(-4deg);box-shadow:3px 3px 0 rgba(10,79,74,0.5);">CC</div>
+      <div>
+        <div style="font-family:'Newsreader',serif;font-weight:600;font-size:18px;line-height:1;">Décisions</div>
+        <div style="font-size:10.5px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:rgba(234,246,244,0.7);margin-top:3px;">Conseil de classe</div>
+      </div>
+    </div>
+
+    <div style="font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:rgba(234,246,244,0.55);margin:20px 0 8px 4px;position:relative;">Navigation</div>
+    <nav style="display:flex;flex-direction:column;gap:2px;position:relative;">
+      <a style="display:flex;align-items:center;gap:11px;font-family:'Public Sans',sans-serif;font-weight:700;font-size:13.5px;background:rgba(234,246,244,0.16);color:#fff;padding:10px 12px;border-radius:8px;text-decoration:none;cursor:pointer;"><span style="width:7px;height:7px;border-radius:50%;background:#FFC42E;flex-shrink:0;"></span>Délibérations</a>
+      <a style="display:flex;align-items:center;gap:11px;font-size:13.5px;color:rgba(234,246,244,0.82);padding:10px 12px;border-radius:8px;text-decoration:none;cursor:pointer;transition:background-color .2s cubic-bezier(.23,1,.32,1);" style-hover="background:rgba(234,246,244,0.10);">Mes classes</a>
+      <a style="display:flex;align-items:center;gap:11px;font-size:13.5px;color:rgba(234,246,244,0.82);padding:10px 12px;border-radius:8px;text-decoration:none;cursor:pointer;transition:background-color .2s cubic-bezier(.23,1,.32,1);" style-hover="background:rgba(234,246,244,0.10);">Historique élève</a>
+      <a style="display:flex;align-items:center;gap:11px;font-size:13.5px;color:rgba(234,246,244,0.82);padding:10px 12px;border-radius:8px;text-decoration:none;cursor:pointer;transition:background-color .2s cubic-bezier(.23,1,.32,1);" style-hover="background:rgba(234,246,244,0.10);">Statistiques</a>
+    </nav>
+
+    <!-- cachet de séance -->
+    <div style="margin-top:auto;position:relative;">
+      <div style="border:2px solid rgba(234,246,244,0.45);padding:11px 12px 9px;transform:rotate(-2.5deg);">
+        <div style="border-top:1px solid rgba(234,246,244,0.3);border-bottom:1px solid rgba(234,246,244,0.3);padding:5px 0;text-align:center;">
+          <div style="font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:13px;letter-spacing:0.06em;color:#fff;">SESSION DE JUIN</div>
+          <div style="font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:11px;letter-spacing:0.1em;color:rgba(234,246,244,0.78);">2025 — 2026</div>
+        </div>
+        <div style="text-align:center;font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(234,246,244,0.65);margin-top:6px;">École Ed. Peeters</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ═══════ MAIN — le papier ═══════ -->
+  <main style="position:relative;overflow-y:auto;background:repeating-linear-gradient(180deg,transparent,transparent 33px,rgba(31,27,22,0.035) 33px,rgba(31,27,22,0.035) 34px),linear-gradient(180deg,#F7F1E0,#F2EBD8);">
+    <!-- filet de marge -->
+    <div style="position:absolute;top:0;bottom:0;left:64px;width:2px;background:rgba(246,75,51,0.42);pointer-events:none;z-index:1;"></div>
+    <div style="position:absolute;top:0;bottom:0;left:60px;width:1px;background:rgba(246,75,51,0.18);pointer-events:none;z-index:1;"></div>
+
+    <div style="position:relative;z-index:2;padding:34px 48px 48px 96px;max-width:1080px;">
+
+      <!-- header -->
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:32px;flex-wrap:wrap;">
+        <div>
+          <div style="display:inline-flex;align-items:center;gap:8px;font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:#0B6A64;border:1.5px solid #0B6A64;padding:3px 9px;transform:rotate(-1.5deg);margin-bottom:14px;">Conseil de classe · 3<span style="font-size:11px;">B</span></div>
+          <h1 style="font-family:'Newsreader',serif;font-weight:500;font-size:46px;line-height:1.0;letter-spacing:-0.01em;margin:0;color:#1F1B16;">Délibération de <span style="font-style:italic;">juin</span></h1>
+          <p style="font-size:14.5px;color:#6B6453;margin:10px 0 0;max-width:440px;line-height:1.5;">23 élèves · 18 décisions actées, 5 à finaliser avant la clôture de la séance.</p>
+        </div>
+        <!-- cachet officiel -->
+        <div style="border:2.5px solid #0B6A64;padding:12px 16px 10px;transform:rotate(3deg);text-align:center;background:rgba(15,140,132,0.05);flex-shrink:0;">
+          <div style="font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:26px;line-height:0.9;color:#0B6A64;letter-spacing:0.02em;">DÉLIBÉRÉ</div>
+          <div style="border-top:1.5px solid #0B6A64;margin:6px 0;"></div>
+          <div style="font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:12px;letter-spacing:0.08em;color:#0B6A64;">17 JUIN 2026</div>
+        </div>
+      </div>
+
+      <!-- toolbar -->
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:28px 0 18px;">
+        <div style="display:flex;gap:8px;">
+          <button type="button" onClick="{{ setAll }}" style="display:inline-flex;align-items:center;gap:7px;padding:8px 15px;border-radius:999px;border:1.5px solid;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .25s cubic-bezier(.23,1,.32,1);{{ chipAll }}">Toutes</button>
+          <button type="button" onClick="{{ setActee }}" style="display:inline-flex;align-items:center;gap:7px;padding:8px 15px;border-radius:999px;border:1.5px solid;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .25s cubic-bezier(.23,1,.32,1);{{ chipActee }}">Actées</button>
+          <button type="button" onClick="{{ setCours }}" style="display:inline-flex;align-items:center;gap:7px;padding:8px 15px;border-radius:999px;border:1.5px solid;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .25s cubic-bezier(.23,1,.32,1);{{ chipCours }}">À finaliser</button>
+        </div>
+        <span style="font-size:13px;color:#8A8170;">{{ count }} élève(s)</span>
+        <button type="button" style="margin-left:auto;display:inline-flex;align-items:center;gap:8px;background:#F64B33;color:#FFF7F0;border:2px solid #1F1B16;box-shadow:3px 3px 0 #1F1B16;padding:9px 16px;font-family:'Public Sans',sans-serif;font-weight:700;font-size:13px;cursor:pointer;transition:transform .14s cubic-bezier(.23,1,.32,1),box-shadow .14s cubic-bezier(.23,1,.32,1);" style-hover="transform:translate(-2px,-2px);box-shadow:5px 5px 0 #1F1B16;">Acter la séance ✓</button>
+      </div>
+
+      <!-- table -->
+      <div style="background:rgba(255,251,240,0.72);border:1px solid rgba(31,27,22,0.14);">
+        <div style="display:grid;grid-template-columns:42px 1.5fr 1.3fr 130px;gap:16px;padding:13px 22px;border-bottom:1.5px solid rgba(31,27,22,0.18);font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#8A8170;">
+          <span>Nº</span><span>Élève</span><span>Décision</span><span style="text-align:right;">Statut</span>
+        </div>
+        <sc-for list="{{ rows }}" as="row" hint-placeholder-count="5">
+          <div style="display:grid;grid-template-columns:42px 1.5fr 1.3fr 130px;gap:16px;padding:14px 22px;align-items:center;border-bottom:1px solid rgba(31,27,22,0.08);transition:background-color .18s cubic-bezier(.23,1,.32,1);" style-hover="background:rgba(255,196,46,0.10);">
+            <span style="font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:16px;color:#B8AE99;">{{ row.num }}</span>
+            <span style="font-size:15px;font-weight:600;color:#1F1B16;">{{ row.name }}</span>
+            <span style="display:inline-flex;align-items:center;gap:9px;width:fit-content;font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:999px;background:{{ row.tagBg }};color:{{ row.tagFg }};">
+              <span style="width:8px;height:8px;border-radius:50%;background:{{ row.dot }};flex-shrink:0;"></span>{{ row.decision }}
+            </span>
+            <span style="justify-self:end;font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:13px;letter-spacing:0.07em;text-transform:uppercase;padding:3px 9px;border:1.5px solid {{ row.stampBorder }};color:{{ row.stampColor }};background:{{ row.stampBg }};transform:rotate(-1.5deg);">{{ row.statusLabel }}</span>
+          </div>
+        </sc-for>
+      </div>
+
+      <!-- synthèse footer -->
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;align-items:center;">
+        <span style="font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:13px;letter-spacing:0.1em;text-transform:uppercase;color:#8A8170;margin-right:6px;">Synthèse</span>
+        <span style="display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#3E3A33;background:rgba(255,251,240,0.7);border:1px solid rgba(31,27,22,0.12);padding:6px 13px;"><strong style="font-family:'Newsreader',serif;font-size:17px;font-weight:600;">4</strong> Réussite</span>
+        <span style="display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#3E3A33;background:rgba(255,251,240,0.7);border:1px solid rgba(31,27,22,0.12);padding:6px 13px;"><strong style="font-family:'Newsreader',serif;font-size:17px;font-weight:600;">1</strong> Prolongation</span>
+        <span style="display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#3E3A33;background:rgba(255,251,240,0.7);border:1px solid rgba(31,27,22,0.12);padding:6px 13px;"><strong style="font-family:'Newsreader',serif;font-size:17px;font-weight:600;">1</strong> Passage AN2</span>
+        <span style="display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#3E3A33;background:rgba(255,251,240,0.7);border:1px solid rgba(31,27,22,0.12);padding:6px 13px;"><strong style="font-family:'Newsreader',serif;font-size:17px;font-weight:600;">1</strong> Certification</span>
+      </div>
+
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { filter: 'all' };
+
+  renderVals() {
+    const cat = {
+      reussite: { dot:'#1FA06A', bg:'#DEEFE4', fg:'#176A43' },
+      prolong:  { dot:'#E0A21B', bg:'#FBECCB', fg:'#8A5A10' },
+      passage:  { dot:'#119C92', bg:'#DCEFEC', fg:'#0C6B64' },
+      ceb:      { dot:'#006B68', bg:'#CFE8E5', fg:'#044F4C' },
+      reorient: { dot:'#F64B33', bg:'#FBE0DA', fg:'#A23218' },
+    };
+    const base = [
+      { name:'Léa Dupont',    decision:'Réussite',          cat:'reussite', actee:true  },
+      { name:'Marc Hennin',   decision:'Prolongation',      cat:'prolong',  actee:false },
+      { name:'Sofia Renard',  decision:'Passage AN2',       cat:'passage',  actee:true  },
+      { name:'Tom Bauwens',   decision:'Certification CEB', cat:'ceb',      actee:true  },
+      { name:'Inès Lambert',  decision:'Réussite',          cat:'reussite', actee:true  },
+      { name:'Hugo Schmitt',  decision:'Réorientation 2P',  cat:'reorient', actee:false },
+      { name:'Nora Benali',   decision:'Réussite',          cat:'reussite', actee:true  },
+    ];
+    const f = this.state.filter;
+    const rows = base
+      .filter(r => f === 'all' || (f === 'actee' ? r.actee : !r.actee))
+      .map((r, i) => {
+        const c = cat[r.cat];
+        return {
+          name: r.name,
+          decision: r.decision,
+          num: String(i + 1).padStart(2, '0'),
+          dot: c.dot, tagBg: c.bg, tagFg: c.fg,
+          statusLabel: r.actee ? 'Actée' : 'En cours',
+          stampColor:  r.actee ? '#0B6A64' : '#A0967F',
+          stampBg:     r.actee ? 'rgba(15,140,132,0.07)' : 'transparent',
+          stampBorder: r.actee ? '#0B6A64' : '#C9C0AE',
+        };
+      });
+
+    const active   = 'background:#0F8C84;color:#fff;border-color:#0F8C84;';
+    const inactive = 'background:transparent;color:#6B6453;border-color:#D2C9B5;';
+
+    return {
+      rows,
+      count: rows.length,
+      setAll:   () => this.setState({ filter:'all' }),
+      setActee: () => this.setState({ filter:'actee' }),
+      setCours: () => this.setState({ filter:'cours' }),
+      chipAll:   this.state.filter === 'all'   ? active : inactive,
+      chipActee: this.state.filter === 'actee' ? active : inactive,
+      chipCours: this.state.filter === 'cours' ? active : inactive,
+    };
+  }
+}
+</script>
+</body>
+</html>

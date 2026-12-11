@@ -1,0 +1,6 @@
+const path=require('path'),{pathToFileURL}=require('url');const {chromium}=require(path.join(process.env.USERPROFILE,'.codex/tools/playwright-audit/node_modules/playwright'));
+(async()=>{const b=await chromium.launch({channel:'msedge',headless:true});const ctx=await b.newContext({viewport:{width:1366,height:768}});await ctx.grantPermissions(['clipboard-read','clipboard-write']);const p=await ctx.newPage();p.on('dialog',d=>{console.log('prompt:',d.message());d.dismiss()});
+const base=pathToFileURL(path.resolve('site/Public/_previews/Index-frise/preview-scroll.html')).href;await p.goto(base);await p.waitForTimeout(700);
+await p.evaluate(()=>{Object.assign(etat,{page:'entite',type:'prof',id:profsNoms()[3],vue:'annee',semaine:'2026-12-07'});rendre()});await p.waitForTimeout(200);
+await p.locator('[data-ix-copy]').first().click();await p.waitForTimeout(300);const lien=await p.evaluate(()=>navigator.clipboard.readText().catch(e=>'ERR '+e.message));console.log('lien copié :',lien);
+const p2=await ctx.newPage();await p2.goto(lien);await p2.waitForTimeout(800);console.log('ouverture du lien →',await p2.evaluate(()=>JSON.stringify({page:etat.page,type:etat.type,id:etat.id,vue:etat.vue,semaine:etat.semaine,attendu:profsNoms()[3]})));await b.close()})();

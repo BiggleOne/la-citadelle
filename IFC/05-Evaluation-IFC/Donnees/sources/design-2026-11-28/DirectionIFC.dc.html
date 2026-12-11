@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;background:#F2F0EA;color:#0E0E0E;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+button,input,textarea{font:inherit;color:inherit}
+button:disabled{cursor:not-allowed}
+:focus-visible{outline:2px solid #0E0E0E;outline-offset:1px}
+a{color:#0E0E0E}a:hover{color:#33312C}
+</style>
+</helmet>
+<div style="min-height:100vh;display:flex;flex-direction:column;font-family:'Bricolage Grotesque',system-ui,sans-serif;color:#0E0E0E;background:#F2F0EA;font-variant-numeric:tabular-nums">
+
+  <header style="position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;column-gap:24px;padding:0 20px;min-height:52px;background:#FBFAF7;border-bottom:1.5px solid #0E0E0E">
+    <div style="display:flex;align-items:center;gap:8px;font-weight:600;white-space:nowrap"><span style="display:inline-flex;align-items:center;height:22px;padding:0 7px;background:#E5372B;color:#FFFFFF;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;letter-spacing:0.04em">IFC</span><span style="font-weight:400;color:#5E5A52">Évaluations · Direction</span></div>
+    <nav aria-label="Sections" style="flex:none;display:flex;gap:2px;height:52px">
+      <a href="#" style="display:flex;align-items:center;padding:0 12px;color:#3A3832;text-decoration:none;white-space:nowrap">Accueil</a>
+      <a href="#" style="display:flex;align-items:center;padding:0 12px;color:#3A3832;text-decoration:none;white-space:nowrap">Grilles des UE</a>
+      <a href="#" aria-current="page" style="display:flex;align-items:center;padding:0 12px;color:#0E0E0E;font-weight:600;text-decoration:none;white-space:nowrap;box-shadow:inset 0 -2px 0 #0E0E0E">Suivi et Conseil</a>
+      <a href="#" style="display:flex;align-items:center;padding:0 12px;color:#3A3832;text-decoration:none;white-space:nowrap">Année et comptes</a>
+    </nav>
+    <div style="margin-left:auto;flex:none;display:flex;align-items:center;gap:16px;min-height:40px;font-size:13px;white-space:nowrap">
+      <span title="Site connecté · T: autorisé · extrait GIPS du 26/11" style="flex:none;color:#3A3832">Site <b style="color:#1E6B3A;font-weight:600">OK</b> · T: <b style="color:#1E6B3A;font-weight:600">OK</b> · GIPS 26/11</span>
+      <a href="#" style="color:#3A3832">Répertoire</a>
+      <a href="#" style="color:#3A3832">Réglages</a>
+    </div>
+  </header>
+
+  <div style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 24px;padding:16px 20px 14px;background:#FBFAF7;border-bottom:1px solid #D9D5CB">
+    <div style="flex:1 1 360px;display:flex;flex-direction:column;gap:4px;min-width:0">
+      <span style="font-size:13px;color:#5E5A52"><a href="#" style="color:#5E5A52">Suivi et Conseil</a> / AS-2 · Aide-soignant</span>
+      <h1 style="margin:0;font-size:24px;font-weight:600;line-height:1.2">Conseil des études · Communication professionnelle</h1>
+      <span style="font-size:13px;color:#3A3832">Session 1 · 12 étudiants · 2 cours · responsable de l’UE : M. Lambrechts</span>
+    </div>
+    <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:500;color:#5E5A52">Date du Conseil
+      <input type="date" value="{{ dateConseil }}" onInput="{{ onDate }}" style="height:36px;padding:0 8px;border:1px solid #BEB9AD;border-radius:4px;background:#FBFAF7;font-size:14px;color:#0E0E0E">
+    </label>
+    <div style="position:relative">
+      <button type="button" onClick="{{ toggleMenu }}" aria-expanded="{{ menuOpen }}" style="flex:none;white-space:nowrap;height:36px;padding:0 12px;border:1px solid #BEB9AD;border-radius:4px;background:#FBFAF7;font-weight:500;cursor:pointer"><span style="display:inline-flex;align-items:center;gap:6px">Imprimer<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="display:block;"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></button>
+      <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+        <div role="menu" style="position:absolute;right:0;top:calc(100% + 4px);z-index:6;min-width:220px;padding:4px;background:#FBFAF7;border:1px solid #BEB9AD;border-radius:4px;box-shadow:0 8px 24px rgba(22,24,27,.12)">
+          <button type="button" role="menuitem" onClick="{{ printGrilles }}" style="display:block;width:100%;padding:8px 10px;border:0;border-radius:4px;background:transparent;text-align:left;cursor:pointer" style-hover="background:#F2F0EA">Grilles individuelles du groupe</button>
+          <button type="button" role="menuitem" onClick="{{ printPV }}" style="display:block;width:100%;padding:8px 10px;border:0;border-radius:4px;background:transparent;text-align:left;cursor:pointer" style-hover="background:#F2F0EA">Procès-verbal du Conseil</button>
+        </div>
+      </sc-if>
+    </div>
+    <button type="button" onClick="{{ cloturer }}" disabled="{{ noCloture }}" title="{{ clotureTitle }}" style="flex:none;white-space:nowrap;height:36px;padding:0 14px;border:0;border-radius:4px;background:{{ clotureBg }};color:{{ clotureFg }};font-weight:600;cursor:pointer">{{ clotureLabel }}</button>
+  </div>
+
+  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding:10px 20px;border-bottom:1px solid #D9D5CB;background:#F6F4EF">
+    <div role="group" aria-label="Filtrer" style="display:flex;border:1px solid #BEB9AD;border-radius:4px;overflow:hidden;background:#FBFAF7">
+      <sc-for list="{{ filtres }}" as="f" hint-placeholder-count="4">
+        <button type="button" onClick="{{ f.onClick }}" aria-pressed="{{ f.on }}" style="height:32px;padding:0 12px;border:0;border-right:1px solid #D9D5CB;background:{{ f.bg }};color:{{ f.fg }};font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap">{{ f.label }}</button>
+      </sc-for>
+    </div>
+    <span style="font-size:12px;color:#5E5A52;font-family:'JetBrains Mono',monospace">↑↓ étudiant · R réussite · A ajournement · F refus</span>
+    <span aria-live="polite" style="margin-left:auto;font-size:13px;font-weight:500;color:{{ saveColor }}">{{ saveLabel }}</span>
+  </div>
+
+  <div style="flex:1;display:flex;flex-wrap:wrap;align-items:flex-start;gap:0">
+    <div style="flex:1 1 680px;min-width:0;background:#FBFAF7;border-right:1px solid #D9D5CB">
+      <table style="width:100%;min-width:860px;border-collapse:separate;border-spacing:0">
+        <thead>
+          <tr>
+            <th scope="col" style="position:sticky;top:52px;z-index:2;padding:8px 14px;background:#F2F0EA;border-bottom:1px solid #0E0E0E;text-align:left;font-weight:600">Étudiant</th>
+            <th scope="col" style="position:sticky;top:52px;z-index:2;padding:8px 8px;background:#F2F0EA;border-bottom:1px solid #0E0E0E;text-align:center;font-weight:600">Fiches</th>
+            <sc-for list="{{ acquisCols }}" as="a" hint-placeholder-count="3">
+              <th scope="col" title="{{ a.t }}" style="position:sticky;top:52px;z-index:2;padding:8px 4px;background:#F2F0EA;border-bottom:1px solid #0E0E0E;text-align:center;font-weight:600;font-family:'JetBrains Mono',monospace;font-size:13px">{{ a.id }}</th>
+            </sc-for>
+            <th scope="col" style="position:sticky;top:52px;z-index:2;padding:8px 10px;background:#F2F0EA;border-bottom:1px solid #0E0E0E;text-align:right;font-weight:600;white-space:nowrap">Cote prop.</th>
+            <th scope="col" style="position:sticky;top:52px;z-index:2;padding:8px 10px;background:#F2F0EA;border-bottom:1px solid #0E0E0E;text-align:left;font-weight:600">Décision</th>
+            <th scope="col" style="position:sticky;top:52px;z-index:2;padding:8px 10px;background:#F2F0EA;border-bottom:1px solid #0E0E0E;text-align:right;font-weight:600">Retenue</th>
+            <th scope="col" style="position:sticky;top:52px;z-index:2;padding:8px 14px;background:#F2F0EA;border-bottom:1px solid #0E0E0E;text-align:left;font-weight:600">État</th>
+          </tr>
+        </thead>
+        <tbody>
+          <sc-for list="{{ rows }}" as="r" hint-placeholder-count="12">
+            <tr onClick="{{ r.select }}" aria-selected="{{ r.selected }}" style="background:{{ r.bg }};cursor:pointer">
+              <th scope="row" style="padding:6px 14px;border-bottom:1px solid #E6E2D8;text-align:left;font-weight:{{ r.weight }};white-space:nowrap;box-shadow:{{ r.mark }}">{{ r.nom }}<div style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:400;color:#5E5A52">{{ r.matricule }}</div></th>
+              <td style="padding:6px 8px;border-bottom:1px solid #E6E2D8;text-align:center;font-family:'JetBrains Mono',monospace;font-size:13px;color:{{ r.fichesFg }}">{{ r.fichesLabel }}</td>
+              <sc-for list="{{ r.acq }}" as="a" hint-placeholder-count="3">
+                <td style="padding:6px 4px;border-bottom:1px solid #E6E2D8;text-align:center"><span title="{{ a.title }}" style="display:inline-grid;place-items:center;width:36px;height:26px;border-radius:4px;background:{{ a.bg }};color:{{ a.fg }};font-size:12px;font-weight:600">{{ a.label }}</span></td>
+              </sc-for>
+              <td style="padding:6px 10px;border-bottom:1px solid #E6E2D8;text-align:right;white-space:nowrap">{{ r.coteProp }}</td>
+              <td style="padding:6px 10px;border-bottom:1px solid #E6E2D8">
+                <div role="radiogroup" aria-label="{{ r.ariaDec }}" style="display:flex">
+                  <sc-for list="{{ r.dec }}" as="d" hint-placeholder-count="3">
+                    <button type="button" role="radio" aria-checked="{{ d.on }}" onClick="{{ d.onClick }}" disabled="{{ d.off }}" title="{{ d.title }}" style="height:32px;padding:0 10px;margin-left:-1px;border:1px solid {{ d.bd }};border-radius:{{ d.radius }};background:{{ d.bg }};color:{{ d.fg }};font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap;opacity:{{ d.opacity }}">{{ d.label }}</button>
+                  </sc-for>
+                </div>
+              </td>
+              <td style="padding:6px 10px;border-bottom:1px solid #E6E2D8;text-align:right;font-weight:600;white-space:nowrap">{{ r.retenue }}</td>
+              <td style="padding:6px 14px;border-bottom:1px solid #E6E2D8;white-space:nowrap"><span style="display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border-radius:4px;font-size:12.5px;font-weight:500;color:{{ r.sFg }};background:{{ r.sBg }}"><span style="width:6px;height:6px;border-radius:50%;background:{{ r.sDot }}"></span>{{ r.sLabel }}</span></td>
+            </tr>
+          </sc-for>
+        </tbody>
+      </table>
+      <sc-if value="{{ rowsEmpty }}" hint-placeholder-val="{{ false }}">
+        <p style="margin:0;padding:24px 14px;color:#5E5A52">{{ emptyText }}</p>
+      </sc-if>
+    </div>
+
+    <aside aria-label="Détail de l’étudiant" style="flex:0 1 380px;min-width:300px;position:sticky;top:52px;max-height:calc(100vh - 52px);overflow:auto;background:#FBFAF7;border-bottom:1px solid #D9D5CB">
+      <div style="display:flex;flex-direction:column;gap:18px;padding:16px 18px 20px">
+        <div style="display:flex;align-items:flex-start;gap:12px">
+          <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
+            <h2 style="margin:0;font-size:20px;font-weight:600;line-height:1.2">{{ p.nom }}</h2>
+            <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:#5E5A52"><span style="font-family:'JetBrains Mono',monospace">{{ p.matricule }}</span><span>· {{ p.position }}</span></div>
+          </div>
+          <div style="display:flex;gap:6px">
+            <button type="button" onClick="{{ prev }}" disabled="{{ noPrev }}" aria-label="Étudiant précédent" style="width:36px;height:36px;border:1px solid #BEB9AD;border-radius:4px;background:#FBFAF7;cursor:pointer"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="display:block;margin:auto"><path d="M3 10l5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+            <button type="button" onClick="{{ next }}" disabled="{{ noNext }}" aria-label="Étudiant suivant" style="width:36px;height:36px;border:1px solid #BEB9AD;border-radius:4px;background:#FBFAF7;cursor:pointer"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="display:block;margin:auto"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+          </div>
+        </div>
+
+        <section style="display:flex;flex-direction:column">
+          <h3 style="margin:0;padding-bottom:6px;border-bottom:1px solid #0E0E0E;font-size:14px;font-weight:600">Fiches des cours</h3>
+          <sc-for list="{{ p.fiches }}" as="f" hint-placeholder-count="2">
+            <div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #E6E2D8">
+              <div style="flex:1;min-width:0;display:flex;flex-direction:column"><span style="font-weight:500">{{ f.nom }}</span><span style="font-size:12px;color:#5E5A52">{{ f.prof }}</span></div>
+              <span style="display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:500;color:{{ f.fg }};background:{{ f.bg }}">{{ f.label }}</span>
+              <button type="button" onClick="{{ f.onAction }}" style="height:28px;padding:0 4px;border:0;background:transparent;color:#0E0E0E;font-size:13px;font-weight:500;text-decoration:underline;cursor:pointer;white-space:nowrap">{{ f.action }}</button>
+            </div>
+          </sc-for>
+        </section>
+
+        <sc-if value="{{ p.hasNA }}" hint-placeholder-val="{{ false }}">
+          <section style="display:flex;flex-direction:column;gap:6px">
+            <h3 style="margin:0;padding-bottom:6px;border-bottom:1px solid #0E0E0E;font-size:14px;font-weight:600">Points non acquis</h3>
+            <sc-for list="{{ p.na }}" as="n" hint-placeholder-count="1">
+              <p style="margin:0;font-size:13px;color:#3A3832;text-wrap:pretty"><b style="font-family:'JetBrains Mono',monospace;font-weight:500;color:#C42A1F">{{ n.id }}</b> {{ n.texte }}</p>
+            </sc-for>
+          </section>
+        </sc-if>
+
+        <section style="display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;padding-bottom:6px;border-bottom:1px solid #0E0E0E"><h3 style="margin:0;font-size:14px;font-weight:600">Décision</h3><span style="font-size:13px;color:#3A3832">Proposition : {{ p.proposition }}</span></div>
+          <sc-if value="{{ p.attente }}" hint-placeholder-val="{{ false }}">
+            <p style="margin:0;padding:10px 12px;background:#ECE9E1;border-radius:4px;font-size:13px;color:#3A3832;text-wrap:pretty">Toutes les fiches doivent être validées avant de décider. Relancez l’enseignant ou saisissez la fiche.</p>
+          </sc-if>
+          <sc-if value="{{ p.canDecide }}" hint-placeholder-val="{{ true }}">
+            <div role="radiogroup" aria-label="Décision" style="display:flex">
+              <sc-for list="{{ p.dec }}" as="d" hint-placeholder-count="3">
+                <button type="button" role="radio" aria-checked="{{ d.on }}" onClick="{{ d.onClick }}" disabled="{{ d.off }}" title="{{ d.title }}" style="flex:1;height:40px;margin-left:-1px;border:1px solid {{ d.bd }};border-radius:{{ d.radius }};background:{{ d.bg }};color:{{ d.fg }};font-weight:600;cursor:pointer;opacity:{{ d.opacity }}">{{ d.long }}</button>
+              </sc-for>
+            </div>
+            <sc-if value="{{ p.showCote }}" hint-placeholder-val="{{ false }}">
+              <label style="display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;font-weight:500">Cote retenue
+                <span style="display:flex;align-items:center;gap:6px;color:#5E5A52;font-weight:400"><input type="number" min="50" max="100" step="0.5" value="{{ p.cote }}" onInput="{{ p.onCote }}" style="width:84px;height:36px;padding:0 8px;border:1px solid {{ p.coteBd }};border-radius:4px;background:#FBFAF7;text-align:right;color:#0E0E0E;font-size:15px">/ 100</span>
+              </label>
+            </sc-if>
+            <sc-if value="{{ p.showReprises }}" hint-placeholder-val="{{ false }}">
+              <fieldset style="margin:0;padding:0;border:0;display:flex;flex-direction:column;gap:6px">
+                <legend style="padding:0 0 6px;font-size:13px;font-weight:500">Acquis à représenter en seconde session</legend>
+                <sc-for list="{{ p.reprises }}" as="k" hint-placeholder-count="3">
+                  <label style="display:flex;align-items:center;gap:8px;min-height:32px;font-size:13px;cursor:pointer"><input type="checkbox" checked="{{ k.on }}" onChange="{{ k.onChange }}" style="width:18px;height:18px;accent-color:#0E0E0E"><b style="font-family:'JetBrains Mono',monospace;font-weight:500">{{ k.id }}</b><span style="color:#3A3832">{{ k.t }}</span></label>
+                </sc-for>
+              </fieldset>
+            </sc-if>
+            <sc-if value="{{ p.showMotivation }}" hint-placeholder-val="{{ false }}">
+              <label style="display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:500">Motivation <span style="font-weight:400;color:#5E5A52">obligatoire, reprise au PV</span>
+                <textarea rows="3" value="{{ p.motivation }}" onInput="{{ p.onMotivation }}" placeholder="Ce qui justifie la décision, en une ou deux phrases." style="padding:8px 10px;border:1px solid {{ p.motivBd }};border-radius:4px;background:#FBFAF7;font-weight:400;font-size:14px;resize:vertical"></textarea>
+              </label>
+            </sc-if>
+            <sc-if value="{{ p.hasManque }}" hint-placeholder-val="{{ false }}">
+              <span style="font-size:13px;font-weight:500;color:#7A5000">{{ p.manque }}</span>
+            </sc-if>
+          </sc-if>
+          <button type="button" onClick="{{ suivantADecider }}" disabled="{{ noSuivantADecider }}" style="height:44px;border:0;border-radius:4px;background:#0E0E0E;color:#FBFAF7;font-weight:600;cursor:pointer;opacity:{{ suivantOpacity }}">{{ suivantLabel }}</button>
+        </section>
+      </div>
+    </aside>
+  </div>
+
+  <sc-if value="{{ toastOn }}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:10;display:flex;align-items:center;gap:14px;max-width:calc(100vw - 24px);padding:10px 12px 10px 16px;background:#0E0E0E;color:#F2F0EA;border-radius:4px;font-size:14px;box-shadow:0 6px 20px rgba(22,24,27,.18)">
+      <span>{{ toastText }}</span>
+      <sc-if value="{{ toastUndo }}" hint-placeholder-val="{{ false }}">
+        <button type="button" onClick="{{ annuler }}" style="height:30px;padding:0 10px;border:1px solid #5E5A52;border-radius:4px;background:transparent;color:#F2F0EA;font-weight:500;cursor:pointer">Annuler</button>
+      </sc-if>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const ACQ = [
+  {id:'AA1', t:'Communiquer avec le patient et l’équipe'},
+  {id:'AA2', t:'Assurer les transmissions écrites'},
+  {id:'AA3', t:'Adopter une posture professionnelle'}
+];
+const COURS = [{id:'COM', nom:'Communication', prof:'M. Lambrechts'}, {id:'DEO', nom:'Déontologie', prof:'Mme Verhaegen'}];
+// id, nom, matricule, fiches (V validée, B brouillon, _ à faire), acquis, maîtrise /50, points NA, décision existante
+const RAW = [
+  ['e01','Amrani Yasmina','IFC-24117','VV','AAA',40.5,{},{code:'reussite', cote:'90.5'}],
+  ['e02','Bertrand Julie','IFC-24132','VV','AAA',38,{},{code:'reussite', cote:'88'}],
+  ['e03','Diallo Mamadou','IFC-24140','VV','ANA',null,{AA2:'C3 · Transmission incomplète : heure du soin et constantes manquantes.'},{code:'ajourne', motivation:'AA2 non atteint : transmissions écrites incomplètes (C3).', reprises:['AA2']}],
+  ['e04','El Idrissi Karim','IFC-24151','VV','AAA',31,{},null],
+  ['e05','Fontaine Sophie','IFC-24163','VV','AAA',40.5,{},{code:'reussite', cote:'90.5'}],
+  ['e06','Gomes Ana','IFC-24170','VB','AAA',null,{},null],
+  ['e07','Janssens Pieter','IFC-24188','VV','AAN',null,{AA3:'C4 · A partagé des informations sur un patient en dehors de l’équipe de soins.'},null],
+  ['e08','Kabongo Grâce','IFC-24194','VV','AAA',25.5,{},null],
+  ['e09','Lambert Nicolas','IFC-24203','VV','AAA',44,{},{code:'reussite', cote:'94'}],
+  ['e10','Moreau Claire','IFC-24219','VV','NAA',null,{AA1:'C2 · Transmission orale incomplète à deux reprises en stage.'},null],
+  ['e11','Nowak Agnieszka','IFC-24226','_V','AAA',null,{},null],
+  ['e12','Petit Thomas','IFC-24238','VV','AAA',33,{},null]
+];
+const fmt = new Intl.NumberFormat('fr-BE',{maximumFractionDigits:2}).format;
+function init() {
+  return RAW.map(([id, nom, matricule, f, a, m, na, d]) => ({
+    id, nom, matricule,
+    fiches:{COM:f[0], DEO:f[1]},
+    acquis:Object.fromEntries(ACQ.map((x, i) => [x.id, a[i] === 'N' ? 'NA' : 'A'])),
+    maitrise:m, na,
+    decision:{code:null, cote:'', motivation:'', reprises:[], ...(d || {})}
+  }));
+}
+const LIB = {reussite:'Réussite', ajourne:'Ajournement', refus:'Refus'};
+const COURT = {reussite:'Réussite', ajourne:'Ajourn.', refus:'Refus'};
+const TEINTE = {reussite:['#1E6B3A','#E4F1E8'], ajourne:['#7A5000','#FBEFD6'], refus:['#C42A1F','#FBE3DF']};
+const ST = {attente:['Fiches en attente','#3A3832','#E6E2D8','#8C877C'], adecider:['À décider','#0E0E0E','#ECE9E1','#ADA89C'],
+  incomplete:['À compléter','#7A5000','#FBEFD6','#C98A0B'], decidee:['Décidée','#1E6B3A','#E4F1E8','#2E8B4E']};
+const fichesOk = e => COURS.every(c => e.fiches[c.id] === 'V');
+const toutA = e => ACQ.every(a => e.acquis[a.id] === 'A');
+const coteProp = e => fichesOk(e) && toutA(e) && e.maitrise != null ? 50 + e.maitrise : null;
+function manque(e) {
+  const d = e.decision;
+  if (!d.code) return '';
+  if (d.code === 'reussite') { const c = Number(d.cote); return d.cote === '' || isNaN(c) || c < 50 || c > 100 ? 'Indiquez une cote retenue entre 50 et 100.' : ''; }
+  const m = [];
+  if (!d.motivation.trim()) m.push('la motivation');
+  if (d.code === 'ajourne' && !d.reprises.length) m.push('au moins un acquis à représenter');
+  return m.length ? 'Il manque ' + m.join(' et ') + '.' : '';
+}
+const statut = e => !fichesOk(e) ? 'attente' : !e.decision.code ? 'adecider' : manque(e) ? 'incomplete' : 'decidee';
+
+class Component extends DCLogic {
+  state = {etu:init(), sel:'e04', filtre:'tous', save:'idle', heure:'', menu:false, toast:null, date:'2026-06-24', cloture:false};
+  componentDidMount() {
+    this.onKey = ev => {
+      const tag = ev.target.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+      const k = ev.key.toLowerCase();
+      if (k === 'arrowdown' || k === 'j') { ev.preventDefault(); this.voisin(1); }
+      else if (k === 'arrowup' || k === 'k') { ev.preventDefault(); this.voisin(-1); }
+      else if (k === 'r') this.decider(this.state.sel, 'reussite');
+      else if (k === 'a') this.decider(this.state.sel, 'ajourne');
+      else if (k === 'f') this.decider(this.state.sel, 'refus');
+      else if (k === 'escape') this.setState({menu:false});
+    };
+    window.addEventListener('keydown', this.onKey);
+  }
+  componentWillUnmount() { window.removeEventListener('keydown', this.onKey); clearTimeout(this.tS); clearTimeout(this.tT); }
+  heureNow() { return new Date().toLocaleTimeString('fr-BE',{hour:'2-digit',minute:'2-digit'}); }
+  enregistrer() { this.setState({save:'pending'}); clearTimeout(this.tS); this.tS = setTimeout(() => this.setState({save:'saved', heure:this.heureNow()}), 600); }
+  toast(texte, undo) { clearTimeout(this.tT); this.setState({toast:{texte, undo}}); this.tT = setTimeout(() => this.setState({toast:null}), 5000); }
+  maj(id, fn) {
+    if (this.state.cloture) return;
+    this.setState(s => ({etu:s.etu.map(e => e.id === id ? fn(structuredClone(e)) || e : e)}));
+    this.enregistrer();
+  }
+  peut(e, code) {
+    if (!fichesOk(e)) return false;
+    if (code === 'reussite') return toutA(e) && e.maitrise != null;
+    if (code === 'ajourne') return !toutA(e);
+    return true;
+  }
+  decider(id, code) {
+    const e = this.state.etu.find(x => x.id === id);
+    if (!e || !this.peut(e, code) || this.state.cloture) return;
+    this.maj(id, x => {
+      if (x.decision.code === code) return x;
+      x.decision.code = code;
+      if (code === 'reussite' && x.decision.cote === '') x.decision.cote = String(coteProp(x));
+      if (code === 'ajourne' && !x.decision.reprises.length) x.decision.reprises = ACQ.filter(a => x.acquis[a.id] === 'NA').map(a => a.id);
+      return x;
+    });
+    this.setState({sel:id});
+  }
+  visibles() {
+    const f = this.state.filtre;
+    return this.state.etu.filter(e => { const s = statut(e);
+      return f === 'tous' || (f === 'adecider' && (s === 'adecider' || s === 'incomplete')) || (f === 'attente' && s === 'attente') || (f === 'decidee' && s === 'decidee'); });
+  }
+  voisin(pas) {
+    const l = this.visibles(), i = l.findIndex(e => e.id === this.state.sel);
+    const c = l[i + pas] || (i < 0 ? l[0] : null); if (c) this.setState({sel:c.id});
+  }
+  prochainADecider(depuis) {
+    const l = this.state.etu, i = l.findIndex(e => e.id === depuis);
+    return [...l.slice(i + 1), ...l.slice(0, Math.max(i, 0))].find(e => { const s = statut(e); return s === 'adecider' || s === 'incomplete'; })?.id || null;
+  }
+  renderVals() {
+    const s = this.state, ro = s.cloture;
+    const cnt = {attente:0, adecider:0, incomplete:0, decidee:0};
+    s.etu.forEach(e => cnt[statut(e)]++);
+    const aDecider = cnt.adecider + cnt.incomplete;
+    const vis = this.visibles();
+    const decBtns = (e, i0) => ['reussite', 'ajourne', 'refus'].map((code, i) => {
+      const on = e.decision.code === code, ok = this.peut(e, code) && !ro, [fg, bg] = TEINTE[code];
+      return {label:COURT[code], long:LIB[code], on, off:!ok, opacity:ok || on ? 1 : 0.4,
+        title:ok ? LIB[code] + ' (' + code[0].toUpperCase() + ')' : code === 'reussite' ? 'Réussite impossible : seuil non atteint ou fiches incomplètes' : code === 'ajourne' ? 'Tous les acquis sont atteints' : 'Fiches incomplètes',
+        bd:on ? fg : '#BEB9AD', bg:on ? bg : '#FBFAF7', fg:on ? fg : '#3A3832',
+        radius:i === 0 ? '4px 0 0 4px' : i === 2 ? '0 4px 4px 0' : '0',
+        onClick:ev => { ev.stopPropagation(); this.decider(e.id, code); }};
+    });
+    const rows = vis.map(e => {
+      const st = ST[statut(e)], sel = e.id === s.sel, nV = COURS.filter(c => e.fiches[c.id] === 'V').length, cp = coteProp(e);
+      return {...e, select:() => this.setState({sel:e.id}), selected:sel, bg:sel ? '#E4E0D5' : '#FBFAF7', weight:sel ? 600 : 500, mark:sel ? 'inset 3px 0 0 #0E0E0E' : 'none',
+        fichesLabel:nV + '/' + COURS.length, fichesFg:nV === COURS.length ? '#3A3832' : '#7A5000',
+        acq:ACQ.map(a => { const v = fichesOk(e) ? e.acquis[a.id] : null;
+          return {label:v || '—', title:a.id + ' · ' + (v === 'A' ? 'Acquis' : v === 'NA' ? 'Non acquis' : 'En attente'),
+            bg:v === 'A' ? '#E4F1E8' : v === 'NA' ? '#FBE3DF' : '#ECE9E1', fg:v === 'A' ? '#1E6B3A' : v === 'NA' ? '#C42A1F' : '#5E5A52'}; }),
+        coteProp:cp != null ? fmt(cp) : fichesOk(e) ? 'Non coté' : '—',
+        ariaDec:'Décision pour ' + e.nom, dec:decBtns(e),
+        retenue:e.decision.code === 'reussite' && e.decision.cote !== '' ? fmt(Number(e.decision.cote)) : '—',
+        sLabel:st[0], sFg:st[1], sBg:st[2], sDot:st[3]};
+    });
+    const e = s.etu.find(x => x.id === s.sel) || s.etu[0];
+    const iv = vis.findIndex(x => x.id === e.id), st = statut(e), d = e.decision, mq = manque(e);
+    const cp = coteProp(e);
+    const p = {
+      nom:e.nom, matricule:e.matricule, position:(s.etu.findIndex(x => x.id === e.id) + 1) + ' sur ' + s.etu.length,
+      fiches:COURS.map(c => { const v = e.fiches[c.id];
+        return {nom:c.nom, prof:c.prof, label:v === 'V' ? 'Validée' : v === 'B' ? 'Brouillon' : 'À faire',
+          fg:v === 'V' ? '#1E6B3A' : v === 'B' ? '#7A5000' : '#3A3832', bg:v === 'V' ? '#E4F1E8' : v === 'B' ? '#FBEFD6' : '#ECE9E1',
+          action:v === 'V' ? 'Rouvrir' : 'Relancer',
+          onAction:() => {
+            if (v === 'V') {
+              const avant = s.etu;
+              this.maj(e.id, x => { x.fiches[c.id] = 'B'; return x; });
+              this.toast('Fiche ' + c.nom + ' rouverte : ' + c.prof + ' peut la corriger.', avant);
+            } else this.toast('Rappel envoyé à ' + c.prof + '.');
+          }}; }),
+      hasNA:fichesOk(e) && Object.keys(e.na).length > 0,
+      na:Object.entries(e.na).map(([id, texte]) => ({id, texte})),
+      proposition:!fichesOk(e) ? 'en attente' : toutA(e) ? (cp != null ? 'réussite · ' + fmt(cp) + ' / 100' : 'réussite') : 'ajournement',
+      attente:st === 'attente', canDecide:st !== 'attente', dec:decBtns(e),
+      showCote:d.code === 'reussite', cote:d.cote, coteBd:mq && d.code === 'reussite' ? '#C42A1F' : '#BEB9AD',
+      onCote:ev => this.maj(e.id, x => { x.decision.cote = ev.target.value; return x; }),
+      showReprises:d.code === 'ajourne',
+      reprises:ACQ.map(a => ({...a, on:d.reprises.includes(a.id), onChange:() => this.maj(e.id, x => {
+        const r = x.decision.reprises; x.decision.reprises = r.includes(a.id) ? r.filter(y => y !== a.id) : [...r, a.id]; return x; })})),
+      showMotivation:d.code === 'ajourne' || d.code === 'refus', motivation:d.motivation,
+      motivBd:mq && !d.motivation.trim() ? '#C98A0B' : '#BEB9AD',
+      onMotivation:ev => this.maj(e.id, x => { x.decision.motivation = ev.target.value; return x; }),
+      hasManque:Boolean(mq), manque:mq
+    };
+    const prochain = this.prochainADecider(e.id);
+    const save = {idle:['Les décisions s’enregistrent au fur et à mesure', '#5E5A52'], pending:['Enregistrement…', '#5E5A52'], saved:['Enregistré à ' + s.heure, '#1E6B3A']}[s.save];
+    const peutClore = !ro && aDecider === 0 && cnt.attente === 0;
+    const F = [['tous', 'Tous ' + s.etu.length], ['adecider', 'À décider ' + aDecider], ['attente', 'Fiches en attente ' + cnt.attente], ['decidee', 'Décidées ' + cnt.decidee]];
+    return {
+      dateConseil:s.date, onDate:ev => { this.setState({date:ev.target.value}); this.enregistrer(); },
+      menuOpen:s.menu, toggleMenu:() => this.setState({menu:!s.menu}),
+      printGrilles:() => { this.setState({menu:false}); this.toast('Aperçu des 12 grilles individuelles en préparation.'); },
+      printPV:() => { this.setState({menu:false}); this.toast(aDecider + cnt.attente ? 'PV provisoire : ' + (aDecider + cnt.attente) + ' décision(s) encore ouvertes.' : 'PV prêt à imprimer.'); },
+      noCloture:!peutClore, clotureBg:peutClore ? '#0E0E0E' : '#E6E2D8', clotureFg:peutClore ? '#FBFAF7' : '#5E5A52',
+      clotureLabel:ro ? 'Conseil clôturé' : 'Clôturer le Conseil',
+      clotureTitle:peutClore ? 'Verrouille les décisions et les fiches du groupe' : 'Possible quand toutes les décisions sont prises',
+      cloturer:() => { if (!peutClore) return; this.setState({cloture:true}); this.toast('Conseil clôturé le ' + new Date(s.date + 'T12:00').toLocaleDateString('fr-BE') + '. Décisions verrouillées.'); },
+      filtres:F.map(([id, label]) => ({label, on:s.filtre === id, bg:s.filtre === id ? '#0E0E0E' : '#FBFAF7', fg:s.filtre === id ? '#FBFAF7' : '#0E0E0E', onClick:() => this.setState({filtre:id})})),
+      saveLabel:ro ? 'Conseil clôturé · lecture seule' : save[0], saveColor:ro ? '#3A3832' : save[1],
+      acquisCols:ACQ, rows, rowsEmpty:rows.length === 0, emptyText:'Aucun étudiant dans ce filtre.',
+      p, prev:() => this.voisin(-1), next:() => this.voisin(1), noPrev:iv <= 0, noNext:iv < 0 || iv >= vis.length - 1,
+      suivantADecider:() => prochain && this.setState({sel:prochain}), noSuivantADecider:!prochain, suivantOpacity:prochain ? 1 : 0.5,
+      suivantLabel:prochain ? 'Suivant à décider : ' + s.etu.find(x => x.id === prochain).nom.split(' ')[0] : 'Plus rien à décider',
+      toastOn:Boolean(s.toast), toastText:s.toast?.texte || '', toastUndo:Boolean(s.toast?.undo),
+      annuler:() => { const u = s.toast?.undo; if (u) this.setState({etu:u, toast:null}); }
+    };
+  }
+}
+</script>
+</body>
+</html>

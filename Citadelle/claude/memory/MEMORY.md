@@ -1,0 +1,30 @@
+# Memory Index
+
+- [Rôle et contexte professionnel](user_role.md) — l'utilisateur ici est BILAL (pas Mouncef, malgré le mail du compte) ; Directeur depuis 2026 (ex-Éducateur-Économe EPEP), pilotage + IFC promotion sociale
+- [Standards visuels et texte EPEP](feedback_standards.md) — Palette Ixelles obligatoire, humanizer sur tout texte, Excel strict
+- [Yearbook EPEP Ixelles 2025-2026](project_yearbook.md) — Projet HTML→print A4, lire content/ avant chaque session
+- [Formulaire inscription élève](project_inscription.md) — E:\Inscription, formulaire Word à remplir (180 champs) + scripts génération/copies
+- [Décisions CC](project_decisions_cc.md) — App conseil de classe, évolution 4 conseils + PV PDF en bibliothèque SharePoint
+- [PIA / PV nouveau modèle 2026-2027](project_pia_pv.md) — Refonte Excel PV conseil de classe, migration ~240 élèves, scripts dans TEST PIA\_scripts
+- [Horaires site 2026-2027](project_horaires_site_2627.md) — 22 PDF anonymisés + Excel publication, locaux, T:\DOSSIER 2026 - 2027
+- [Excel avant PDF](feedback_excel_avant_pdf.md) — livrer et faire valider l'Excel avant de générer/publier les PDF
+- [HTML, PDF sur demande](feedback_html_pas_pdf.md) - supports imprimables : modifier les HTML, PDF à la racine refaits seulement sur demande
+- [Pas de tirets longs](feedback_tirets.md) - jamais de — ni –, tiret simple seulement si nécessaire
+- [SSO WordPress](project_wordpress_sso.md) — EPEP : WPO365 abandonné, connexion Microsoft via MSAL dans le code ; secret à renouveler début 2028
+- [App horaires IFC](project_app_horaires.md) - appli HTML des horaires, tout dans T:\Ecole_IFC\02. Horaire (atelier dans Donnees\), pages profs/public sur ifc.ixelles.be
+- [Pilotage IFC Gips Dir](project_pilotage_ifc.md) - outil HTML direction lisant ec262027.mdb en lecture seule, T:\Ecole_IFC_Direction\02 - Gips Dir
+- [Comptes élèves IFC O365](project_comptes_ifc.md) - scripts Graph + registre dans T:\Ecole_IFC_Direction\01 - Mail Office étudiants ; secrétariat = HTML seul
+- [Dotation IFC](project_dotation_ifc.md) - page HTML de ventilation dotation/convention/FSE, sauvegarde .xlsx, T:\Ecole_IFC_Direction\03 - Dotation
+- [App IFC intégration](project_app_ifc.md) - UE > organisations > horaire > périodes SD/JJ > dotation > Gips, T:\Ecole_IFC_Direction\04 - App IFC, Hub IFC.html = page principale (générée) ; depuis le 07/12 : à fondre dans IFC Campus (module Rentrée + Grille de l'Horaire), EN ATTENTE de la clôture d'IFC Campus
+- [Cartographie formations](project_cartographie_formations.md) - grille officielle Section > UE > Cours + prérequis, T:\Ecole_IFC_Direction\06 - Cartographie formations, une famille à la fois
+- [Intitulés exacts](feedback_intitules_exacts.md) - UE, cours, sections : mot pour mot depuis le dossier officiel, jamais abrégés
+- [Toujours archiver](feedback_archiver.md) - ce qui ne sert plus va dans _archives/date_motif avec LISEZ-MOI, jamais supprimé, à chaque étape
+- [IFC Évaluations](project_evaluation_ifc.md) - extension WP + outils T: alimentés par GIPS, T:\Ecole_IFC\05. Evaluation IFC, audit 24/11 et décisions direction
+- [GitHub sauvegarde](reference_github.md) - compte BiggleOne, Git portable dans Citadelle\Travaux\outils-git, plan dans Travaux\github-sauvegarde\PLAN.md, dépôt privé la-citadelle en service depuis le 10/12, mot-clé SAUVEGARDE
+- [Outils de test](reference_outils_tests.md) - Node portable + Playwright dans Citadelle\Travaux\outils-tests, Python 3.12, NODE_OPTIONS=--use-system-ca pour npm
+- [Présences IFC Campus](project_presences_ifc.md) - listes de présence par UE, prof sur le site, secrétariat sur T: (clé Direction), tout construit le 07/12, prof voit ses seules séances, pas d'e-mail, ZIP 1.2.0 installé sur le site (07/12)
+- [Report dans IFC Campus](feedback_report_ifc_campus.md) - toute modif d'un outil IFC se fait dans l'original ET dans la copie 00. IFC Campus, puis wordpress-campus.cjs
+- [Accueil IFC Campus](project_accueil_campus.md) - vitrine colorée + connexion Microsoft plein écran + version bêta (Horaires pour tous, le reste pour les testeurs), ZIP 1.3.0 construit le 07/12, EN STANDBY jusqu'au feu vert du directeur
+- [Site public IFC](project_site_ifc.md) - ifc.ixelles.be à refaire en extension WP (contenu en formulaires) ; site public = charte Commune d'Ixelles, interne = DA IFC (11/12)
+- [Pas de vibecoding](feedback_pas_vibecoding.md) - design audacieux mais jamais l'effet « site généré » : vraies photos, lieu, histoire, pas d'effets à la mode
+- [Suivi des élèves](project_suivi_eleves.md) - parcours étudiant en plan de métro depuis toutes les bases Gips, T:\Ecole_IFC\04. Suivi des élèves, prototype 1 étudiante

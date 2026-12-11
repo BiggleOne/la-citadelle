@@ -1,0 +1,64 @@
+# Deuxième barrière : le script de sauvegarde exclut déjà ces fichiers.
+# Mots de passe et connexions
+registre_comptes.csv
+.credentials.json
+*.env
+
+# Anciennes versions (restent sur T:, l'historique Git prend le relais)
+_archives/
+
+# Exports GIPS et donnees nominatives eleves / profs (restent sur T: / W:)
+bases/
+archives/
+ec??????.js
+actif.js
+data.js
+eleves.js
+etudiants.js
+Etudiants_*.xls*
+nouveaux_eleves.csv
+
+# Donnees vivantes (absences nominatives, cle de publication WordPress) et sauvegardes automatiques
+sauvegardes/
+donnees.js
+horaire_donnees.js
+suivi.json
+
+# Documents nominatifs
+Auxi - Bases m*thodologiques - Motivation*.docx
+Fonctions des cours IFC d*id*ratas.xlsx
+Liste *l*ves*.txt
+horaire*Aland*.xls*
+
+# Exports avec noms de profs ou d'eleves, recalculables (GIPS, Horaire, CET, tests, audit)
+UE_IFC_*.xlsx
+ue-calendrier.xlsx
+controle-sorties.xlsx
+excel_ue.json
+gips_cet.json
+analyse_cet.json
+CET 20??-20??.html
+R*capitulatif CET par UE*.html
+*preuves int*gr*es*professeurs.html
+donnees-enseignants.json
+donnees-public.json
+donnees-20??-20??.json
+rapport-import.md
+parcours-*.json
+ecrans-*.json
+
+# Artefacts jetables ou reconstructibles (construire_extension.py, construire_zip.py)
+output/
+.playwright-cli/
+previews/
+*.lock
+*.tmp
+*.zip
+
+# Fichiers techniques ou temporaires
+node_modules/
+__pycache__/
+*.pyc
+~$*
+Thumbs.db
+desktop.ini

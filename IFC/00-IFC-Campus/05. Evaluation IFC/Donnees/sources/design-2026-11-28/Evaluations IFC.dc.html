@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:#E4E0D5}a{color:#0E0E0E}a:hover{color:#C42A1F}</style>
+</helmet>
+<section style="padding:48px;display:flex;flex-direction:column;gap:28px;font-family:'Bricolage Grotesque',system-ui,sans-serif;color:#0E0E0E">
+  <div style="display:flex;flex-direction:column;gap:8px;max-width:900px">
+    <h1 style="margin:0;font-size:28px;font-weight:600">IFC Évaluations, avec la DA des Horaires en version outil</h1>
+    <p style="margin:0;font-size:16px;color:#3A3832;text-wrap:pretty">On garde le papier, l’encre, la pastille rouge IFC, Bricolage Grotesque et JetBrains Mono, et les filets noirs. Les titres restent petits et le bouton principal est noir. Le rouge ne sert qu’à « non acquis » et aux erreurs.</p>
+  </div>
+  <div style="display:flex;gap:40px;flex-wrap:wrap;align-items:flex-start">
+    <div id="4a" style="display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><span style="padding:2px 8px;background:#0E0E0E;color:#F2F0EA;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:13px">4a</span><b style="font-size:18px;font-weight:600">Enseignant, ordinateur</b><span style="font-size:14px;color:#5E5A52">Grille du groupe, saisie en série</span></div>
+      <div style="width:1280px;height:800px;transform:translateZ(0);overflow:auto;border:1.5px solid #0E0E0E;border-radius:4px;background:#F2F0EA">
+        <dc-import name="ProfIFC" hint-size="100%,100%" style="width:100%;height:100%"></dc-import>
+      </div>
+    </div>
+    <div id="4b" style="display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><span style="padding:2px 8px;background:#0E0E0E;color:#F2F0EA;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:13px">4b</span><b style="font-size:18px;font-weight:600">Enseignant, mobile</b><span style="font-size:14px;color:#5E5A52">Une fiche par élève</span></div>
+      <div style="width:390px;height:844px;transform:translateZ(0);overflow:auto;border:10px solid #0E0E0E;border-radius:44px;background:#F2F0EA">
+        <dc-import name="ProfIFC" hint-size="100%,100%" style="width:100%;height:100%"></dc-import>
+      </div>
+    </div>
+  </div>
+  <div style="display:flex;gap:40px;flex-wrap:wrap;align-items:flex-start">
+    <div id="4c" style="display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><span style="padding:2px 8px;background:#0E0E0E;color:#F2F0EA;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:13px">4c</span><b style="font-size:18px;font-weight:600">Direction, Conseil des études</b><span style="font-size:14px;color:#5E5A52">Grille de délibération et panneau de détail</span></div>
+      <div style="width:1440px;height:900px;transform:translateZ(0);overflow:auto;border:1.5px solid #0E0E0E;border-radius:4px;background:#F2F0EA">
+        <dc-import name="DirectionIFC" hint-size="100%,100%" style="width:100%;height:100%"></dc-import>
+      </div>
+    </div>
+  </div>
+</section>
+</x-dc>
+</body>
+</html>

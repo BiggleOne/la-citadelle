@@ -1,0 +1,11 @@
+const fs=require('fs'),vm=require('vm'),path=require('path'),assert=require('assert/strict');
+const box={window:{},document:{addEventListener(){}},Map,Set,Date};vm.createContext(box);vm.runInContext(fs.readFileSync(path.join(__dirname,'../assets/gestion.js'),'utf8'),box);
+const data={meta:{capturedAt:'2026-11-06T12:00:00+01:00'},students:[],teachers:[],groups:[],classes:[],sections:[],courseLabels:[],registrations:[],assignments:[],units:[],classCourses:[],courses:[{id:1,groupId:'A',periods:30,autonomy:18,additional:0},{id:2,groupId:'B',periods:30,autonomy:null,additional:0}]};
+const m=box.window.createIFCManagement(data,{key:v=>String(v??'').trim()});
+assert.equal(m.volume({id:'A'}).total,48);assert.equal(m.volume({id:'B'}).total,null);assert.equal(m.volume({id:'C'}).total,null);
+let t=m.timing({startsAt:'2026-11-13',endsAt:'2027-01-21'});assert.equal(t.state,'À venir');assert.equal(t.remaining,7);assert.equal(t.duration,70);
+t=m.timing({startsAt:'2026-11-01',endsAt:'2026-11-06'});assert.equal(t.state,'En cours');assert.equal(t.remaining,0);assert.equal(t.progress,100);
+assert.equal(m.timing({startsAt:'2026-11-07',endsAt:'2026-11-01'}).state,'Dates incohérentes');assert.equal(m.timing({}).duration,null);
+assert.equal(m.address({street:'Rue fictive',streetNumber:'1',box:'2',postalCode:'1000',city:'Ville test',legacyAddress:'Ancienne adresse'}),'Rue fictive 1 bte 2\n1000 Ville test');
+assert.equal(m.address({legacyAddress:'Adresse ancienne',postalCode:'1000'}),'Adresse ancienne\n1000');assert.equal(m.address({}),'Non renseignée');
+console.log('OK : 30 + 18 = 48 p, dates limites, valeurs manquantes et deux formats adresse.');

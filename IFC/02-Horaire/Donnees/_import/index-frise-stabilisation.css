@@ -1,0 +1,262 @@
+
+/* Stabilisation du 19/11/2026 */
+/* Fenêtres au-dessus de la barre du haut (barre : 60, menu : 55) */
+:root{--z-voile:70;--z-toast:80}
+
+/* Liste déroulante à côté des voisins */
+.ix-head-actions .h3-selecteur{flex-direction:row;align-items:center;gap:8px;font:12px 'JetBrains Mono',monospace;min-width:0}
+.ix-head-actions .h3-selecteur>span{white-space:nowrap}
+.ix-head-actions .h3-selecteur select{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:15px;font-weight:600;min-width:0;max-width:260px;cursor:pointer}
+.ix-head-actions .h3-selecteur select:focus-visible{outline:3px solid #E5372B;outline-offset:2px}
+
+/* Grille de l'année dans la page de la section ou du prof */
+.st-grille{padding:8px 40px 48px}
+.st-grille-info{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 12px;font:12px 'JetBrains Mono',monospace;color:var(--encre,#0E0E0E)}
+.st-grille-info .st-noir{background:#0E0E0E;color:#F2F0EA;border-color:#0E0E0E;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:14px}
+
+/* Profs absents : actions en mode encodage */
+.st-abs-ajout{margin:0 0 6px}
+.st-abs{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:0}
+.st-abs .st-abs-main{flex:1 1 260px;min-width:0;background:none;color:inherit;border:0;padding:14px 0;text-align:left;font:inherit;cursor:pointer}
+.st-abs .st-abs-main>span{display:flex;gap:8px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+.st-abs .st-abs-main b{font-size:18px;font-weight:700;white-space:nowrap}
+.st-abs .st-abs-main small{font:11px 'JetBrains Mono',monospace;white-space:nowrap}
+.st-abs .st-abs-main p{display:flex;align-items:center;gap:7px;margin:9px 0 0;font-size:14px}
+.st-abs .st-abs-main i{width:9px;height:9px;border-radius:50%;flex:none}
+.st-abs-act button{margin:0 6px 6px 0}
+
+/* À prévenir : regroupement par jour */
+.v4-notify .st-quand{margin:18px 0 0;font:600 12px 'JetBrains Mono',monospace;text-transform:none;letter-spacing:0}
+
+/* Champs de texte sans type (remplaçant, remarque) : même style que les autres */
+.q input:not([type]){width:100%;border:1px solid var(--ligne);border-radius:var(--rayon-s);padding:7px 10px;background:var(--surface);color:var(--encre);font:inherit}
+.q input:not([type]):focus{outline:none;border-color:var(--ligne-forte);box-shadow:0 0 0 3px var(--voile)}
+
+/* En-tête repliable : la ligne des onglets se colle sous la barre du haut */
+.v4-tabs.st-onglets{position:sticky;top:var(--st-barre,85px);z-index:30;background:var(--fond,#F2F0EA);padding-top:10px!important;padding-bottom:10px!important;min-height:56px;border-bottom:1.5px solid transparent;transition:border-color .18s ease-out}
+html:has(.st-onglets){overflow-anchor:none}
+.st-mini{display:none;align-items:center;gap:10px;min-width:0;margin-right:6px}
+.st-mini i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--encre,#0E0E0E);flex:none}
+.st-mini b{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:22px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:32vw}
+.st-mini button{width:32px;height:32px;border-radius:50%;border:1.5px solid currentColor;background:none;color:inherit;font-size:16px;line-height:1;flex:none;cursor:pointer}
+.st-mini button:hover{background:var(--encre,#0E0E0E);color:var(--fond,#F2F0EA)}
+html.st-replie .v4-tabs.st-onglets{border-bottom-color:var(--encre,#0E0E0E)}
+html.st-replie .st-mini{display:flex}
+html.st-replie .v4-tabs.st-onglets small{visibility:hidden}
+/* Semaine serrée quand la hauteur manque : titre sur deux lignes */
+html.st-compact .ix-frise .ix-event strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+html.st-compact .ix-frise .ix-event-inner{padding:6px 9px;gap:2px}
+/* Très serrée (portable zoomé) : heure, local et prof sur une ligne, titre en dessous */
+html.st-serre .ix-frise .ix-event-inner{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"h f" "t t";align-content:start;column-gap:8px;row-gap:2px;padding:5px 8px}
+html.st-serre .ix-frise .ix-hour{grid-area:h;white-space:nowrap}
+html.st-serre .ix-frise .ix-event-foot{grid-area:f;margin:0;padding:0;font-size:12px;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.st-serre .ix-frise .ix-event strong{grid-area:t;font-size:13.5px;line-height:1.12}
+html.st-compact .ix-frise .ix-day-heading{padding:10px 12px 8px 0;flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 8px}
+html.st-compact .ix-frise .ix-day-heading>b{font-size:19px}
+html.st-compact .ix-frise .ix-day-heading .ix-date{font-size:12.5px;padding:2px 8px}
+html.st-compact .ix-frise .ix-day-heading>small{width:100%}
+/* Fiche cours ouverte sur une séance précise */
+.h3-next.st-seance .st-seance-titre{display:block;font:12px 'JetBrains Mono',monospace;margin-bottom:6px}
+.h3-next.st-seance .st-seance-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;margin:4px 0 10px}
+.h3-next.st-seance .st-noir{background:#0E0E0E;color:#F2F0EA;border-color:#0E0E0E}
+.h3-course .fs-seance.st-repere{background:#fff;color:#0E0E0E;box-shadow:inset 3px 0 #0E0E0E;outline:2px solid #0E0E0E;outline-offset:-2px}
+.h3-course .h3-beads button.st-repere{outline:2px solid #0E0E0E;outline-offset:2px}
+/* Glisser-déposer dans la Grille */
+.encodage .st-grille td.gr-plein{cursor:grab}
+html.st-gd-en-cours, html.st-gd-en-cours *{cursor:grabbing!important;user-select:none}
+html.st-gd-en-cours .gr-tip{display:none!important}
+.st-grille td.st-gd-source{opacity:.45;outline:2px dashed #0E0E0E;outline-offset:-2px}
+.st-grille td.st-gd-oui{box-shadow:inset 0 0 0 3px oklch(0.62 0.15 150);background:oklch(0.93 0.07 150)!important}
+.st-grille td.st-gd-non{box-shadow:inset 0 0 0 3px #E5372B;background:oklch(0.93 0.06 30)!important}
+.st-gd-fantome{position:fixed;left:0;top:0;z-index:95;pointer-events:none;display:flex;flex-direction:column;gap:2px;padding:7px 10px;background:#0E0E0E;color:#F2F0EA;border-radius:10px;font-size:13px;max-width:260px;box-shadow:0 4px 0 #E5372B}
+.st-gd-fantome small{font:11px 'JetBrains Mono',monospace;opacity:.85}
+.st-gd-aide{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 10px;font:12px 'JetBrains Mono',monospace}
+/* Grille : le cadre occupe la hauteur sous la bande repliée */
+.st-grille .gr-cadre{height:calc(100vh - var(--st-haut,160px) - 24px);min-height:360px}
+@media (prefers-reduced-motion:reduce){.v4-tabs.st-onglets{transition:none}}
+@media print{.v4-tabs.st-onglets{position:static}.st-mini{display:none!important}}
+
+@media (max-width:700px){
+  .st-grille{padding:8px 16px 40px}
+  .v4-tabs.st-onglets{padding-left:16px;padding-right:16px}
+  html.st-replie .v4-tabs.st-onglets>span{display:none}
+  .st-mini b{font-size:18px;max-width:46vw}
+  .ix-head-actions .h3-selecteur{width:100%}
+  .ix-head-actions .h3-selecteur select{max-width:none;flex:1}
+}
+@media print{.st-grille-info,.st-abs-act,.st-abs-ajout{display:none!important}}
+
+/* ---------- Toute l'année : légende collée en bas ---------- */
+.st-legende{position:sticky;bottom:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin:16px 0 0;padding:10px 40px 12px;background:var(--fond,#F2F0EA);border-top:1.5px solid var(--encre,#0E0E0E);max-height:30vh;overflow:auto;font-size:13px}
+.st-legende>b{font:600 12px 'JetBrains Mono',monospace;margin-right:4px}
+.st-leg{display:inline-flex;align-items:center;gap:6px;min-width:0}
+.st-leg i{width:14px;height:14px;border-radius:3px;border:1.5px solid #0E0E0E;flex:none}
+.st-leg i.st-leg-stage{background:#FBFAF6}
+.st-leg code{font:500 11px 'JetBrains Mono',monospace}
+.st-leg small{color:var(--gris,#5B564C)}
+@media (max-width:700px){.st-legende{padding:8px 16px;max-height:38vh;font-size:12px}}
+@media print{.st-legende{position:static;max-height:none;overflow:visible}}
+
+/* ---------- Locaux ---------- */
+:root{--st-auj-fond:#FFFFFF}
+[data-theme="sombre"]{--st-auj-fond:#1E1D1B}
+.st-loc{padding:28px 40px 56px;color:var(--encre,#0E0E0E)}
+.st-loc-tete{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 24px}
+.st-loc-tete h1{margin:0;font:800 clamp(56px,8vw,128px)/.88 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.055em}
+.st-loc-tete p{margin:14px 0 0;font-size:19px}
+.st-loc-actions{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}
+.st-loc .ix-pill{font-size:16px;font-weight:600;white-space:nowrap}
+.st-loc .st-noir,.st-loc .ix-pill.active{background:#0E0E0E;color:#F2F0EA;border-color:#0E0E0E}
+[data-theme="sombre"] .st-loc .st-noir,[data-theme="sombre"] .st-loc .ix-pill.active{background:#F2F0EA;color:#0E0E0E;border-color:#F2F0EA}
+.st-loc-filtres{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;margin:24px 0 18px}
+.st-loc-filtres>div{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.st-loc-filtres span{font:12px 'JetBrains Mono',monospace;margin-right:4px}
+.st-loc-cadre{border:1.5px solid var(--encre,#0E0E0E);border-radius:18px;overflow:auto;max-height:calc(100vh - var(--st-barre,85px) - 24px);background:var(--fond,#F2F0EA)}
+.st-loc-table{border-collapse:separate;border-spacing:0;min-width:1500px;width:100%;table-layout:fixed}
+.st-loc-table th,.st-loc-table td{border-bottom:1px solid #DDD8CC;border-left:1px solid #DDD8CC;padding:6px;vertical-align:top;text-align:left;min-width:0}
+.st-loc-table .st-j1{border-left:1.5px solid var(--encre,#0E0E0E)}
+.st-loc-table thead th{position:sticky;background:var(--fond,#F2F0EA);z-index:3}
+.st-loc-table thead tr:first-child th{top:0;height:40px;font:700 15px 'Bricolage Grotesque',system-ui,sans-serif;white-space:nowrap;padding:8px 10px}
+.st-loc-table thead tr:last-child th{top:40px;font:11px 'JetBrains Mono',monospace;white-space:nowrap;padding:5px 8px;border-bottom:1.5px solid var(--encre,#0E0E0E)}
+.st-loc-table thead th.st-jour{border-left:1.5px solid var(--encre,#0E0E0E)}
+.st-loc-table thead th.st-auj{background:#0E0E0E;color:#F2F0EA}
+[data-theme="sombre"] .st-loc-table thead th.st-auj{background:#F2F0EA;color:#0E0E0E}
+.st-loc-table .st-date{display:inline-block;margin-left:4px;padding:1px 8px;border-radius:999px;border:1.5px solid currentColor;font-size:13px}
+.st-loc-table thead th.st-auj .st-date{background:#E5372B;border-color:#E5372B;color:#fff}
+.st-loc-table td.st-auj{background:var(--st-auj-fond)}
+.st-loc-table .st-loc-col{position:sticky;left:0;z-index:2;width:150px;background:var(--fond,#F2F0EA);border-left:0;padding:8px 10px;font-weight:400}
+.st-loc-table thead .st-loc-col{z-index:4;font:700 15px 'Bricolage Grotesque',system-ui,sans-serif;vertical-align:bottom}
+.st-loc-nom{display:block;max-width:100%;background:none;border:0;padding:0;color:inherit;text-align:left;font:800 26px/1 'Bricolage Grotesque',system-ui,sans-serif;cursor:pointer;overflow-wrap:anywhere}
+.st-loc-nom:hover{text-decoration:underline}
+.st-loc-col small{display:block;font-size:12.5px;margin:3px 0 6px;line-height:1.2;overflow-wrap:anywhere}
+.st-jauge{display:block;height:4px;background:#DDD8CC;border-radius:2px;overflow:hidden}
+.st-jauge i{display:block;height:100%;background:var(--encre,#0E0E0E)}
+.st-loc-col code{display:block;margin-top:3px;font:11px 'JetBrains Mono',monospace}
+.st-loc-table tbody tr{height:64px}
+.st-loc-table tbody tr.st-loc-vide{height:44px}
+.st-libre-tout,.st-libre{font:11px 'JetBrains Mono',monospace}
+.st-loc-table td.st-conge{background:#E4E0D5;font:11px 'JetBrains Mono',monospace;color:#5B564C;vertical-align:middle}
+.st-occ{position:relative;display:flex;flex-direction:column;justify-content:center;gap:0;width:100%;height:52px;margin:0 0 4px;padding:5px 8px;overflow:visible;line-height:1.15;border:1.5px solid #0E0E0E;border-radius:10px;background:var(--c);color:#0E0E0E;text-align:left;font:inherit;cursor:pointer;min-width:0;transition:transform .15s,box-shadow .15s}
+.st-occ:last-child{margin-bottom:0}
+.st-occ:hover,.st-occ:focus-visible{transform:translateY(-2px);box-shadow:0 4px 0 #0E0E0E;z-index:1}
+.st-occ code{font:500 11px/1.15 'JetBrains Mono',monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-occ b{font-size:13px;line-height:1.15;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-occ span{font-size:12px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-occ em{position:absolute;top:-12px;right:6px;background:#0E0E0E;color:#F2F0EA;border-radius:999px;font:normal 11px/14px 'JetBrains Mono',monospace;padding:1px 7px;white-space:nowrap;z-index:1}
+.st-occ.st-annule{background:repeating-linear-gradient(135deg,#F2F0EA 0 7px,#E4E0D5 7px 14px);border-style:dashed}
+.st-occ.st-annule b,.st-occ.st-annule code{text-decoration:line-through}
+.st-loc-table td.st-double{box-shadow:inset 0 0 0 2px #E5372B}
+.st-loc-cadre.st-libres td.st-case-occ .st-occ:not(.st-annule){opacity:.25}
+.st-loc-cadre.st-libres .st-loc-table td.st-case-libre:not(.st-conge){background:oklch(0.93 0.08 150)}
+[data-theme="sombre"] .st-loc-cadre.st-libres .st-loc-table td.st-case-libre:not(.st-conge){background:oklch(0.38 0.07 150)}
+.st-loc-aucun{padding:24px!important;font:12px 'JetBrains Mono',monospace}
+.st-loc-aide{margin:12px 0 0;font:12px 'JetBrains Mono',monospace}
+.st-loc-mobile{display:none}
+@media (max-width:700px){
+  .st-loc{padding:18px 16px 40px}
+  .st-loc-cadre{display:none}
+  .st-loc-mobile{display:block}
+  .st-loc-filtres>div:first-child{display:none}
+}
+@media print{
+  @page{size:A4 landscape;margin:8mm}
+  .st-loc{padding:0}
+  .st-loc{zoom:.85}
+  .st-loc-tete h1{font-size:34px}
+  .st-loc-tete p{font-size:12px;margin-top:4px}
+  .st-loc-filtres,.st-loc-actions,.st-loc-aide,.st-loc-mobile{display:none!important}
+  .st-loc-cadre{max-height:none;overflow:visible;border-radius:6px}
+  .st-loc-table{min-width:0;font-size:9px}
+  .st-loc-table thead th{position:static}
+  .st-loc-table .st-loc-col{position:static;width:70px}
+  .st-loc-nom{font-size:11px}
+  .st-occ{height:auto;padding:2px 4px;border-radius:4px;box-shadow:none!important;transform:none!important}
+  .st-occ b{font-size:9px}
+  .st-occ code,.st-occ span,.st-occ em{font-size:8px}
+  .st-loc-table tbody tr,.st-loc-table tbody tr.st-loc-vide{height:auto}
+  .st-loc-table th,.st-loc-table td{padding:2px 3px}
+  .st-loc-table thead tr:first-child th{height:auto;font-size:10px;padding:3px 4px}
+  .st-loc-table thead tr:last-child th{font-size:7px;padding:2px 3px}
+  .st-loc-table .st-date{font-size:8px;padding:0 4px}
+  .st-jauge,.st-loc-col code{display:none}
+  .st-loc-col small{font-size:7px;margin:1px 0 0}
+  .st-occ{padding:1px 3px;margin-bottom:2px;line-height:1.05}
+  .st-occ b{font-size:8px}
+  .st-occ code,.st-occ span{font-size:7px}
+  .st-occ em{font-size:6.5px;top:-6px;padding:0 4px;line-height:9px}
+  .st-libre-tout{font-size:7px}
+}
+
+/* Profs absents : étiquettes Aujourd'hui / Demain */
+.st-abs-qui{display:inline-flex;align-items:center;gap:10px;min-width:0}
+.st-tag{display:inline-block;flex:none;border-radius:999px;padding:3px 10px;font:600 12px/1.2 'JetBrains Mono',monospace;font-style:normal;white-space:nowrap;border:1.5px solid}
+.st-tag-auj{background:#0E0E0E;color:#F2F0EA;border-color:#0E0E0E}
+.st-tag-dem{background:transparent;color:#C4291D;border-color:#C4291D}
+[data-theme="sombre"] .st-tag-auj{background:#F2F0EA;color:#0E0E0E;border-color:#F2F0EA}
+[data-theme="sombre"] .st-tag-dem{color:#FF7A6E;border-color:#FF7A6E}
+
+/* ================= Corrections tirées de l'audit externe (19/11/2026) ================= */
+/* 1. Traits fins : la nouvelle DA avait mis --ligne en noir, les tableaux hérités paraissaient lourds.
+      Les feuilles de la nouvelle DA n'utilisent pas --ligne : seuls les écrans hérités changent. */
+:root:root{--ligne:#DDD8CC;--ligne-forte:#0E0E0E;--alerte:#E5372B;--alerte-texte:#C4291D;--doux:#5B564C;--gris:#5B564C}
+:root:root[data-theme="sombre"]{--ligne:rgba(242,240,234,.22);--ligne-forte:#F2F0EA;--alerte:#E5372B;--alerte-texte:#FF7A6E;--doux:#BDB7AA;--gris:#C5C0B4}
+
+/* 2. Contrastes AA : blanc sur rouge passe sur le rouge foncé de la palette (#C4291D, 5,4:1) ; rouge en texte idem */
+.ix-admin-badge,.ix-date.today,.ix-now>span,.v4-live-course b em,.st-loc-table thead th.st-auj .st-date{background:#C4291D!important;border-color:#C4291D!important;color:#fff!important}
+.ix-day-heading>small,.gr-auj>.gr-j{color:var(--alerte-texte)!important}
+.v4-live-course.cancelled small{opacity:.8}
+.gr-passe td.gr-c{opacity:.75}
+
+/* 3. Mode sombre : le texte posé sur une couleur de section ou d'UE reste noir ; les pilules noires s'inversent */
+[data-theme="sombre"] .ix-event,[data-theme="sombre"] .ix-event a,[data-theme="sombre"] .ix-event .prof,[data-theme="sombre"] .ix-event-foot,
+[data-theme="sombre"] .h3-course>header,[data-theme="sombre"] .h3-course>header a,[data-theme="sombre"] .h3-course .h3-links a{color:#0E0E0E}
+[data-theme="sombre"] .h3-course .h3-links a{border-color:#0E0E0E}
+[data-theme="sombre"] .st-noir,[data-theme="sombre"] .h3-next.st-seance .st-noir,[data-theme="sombre"] .st-grille-info .st-noir{background:#F2F0EA;color:#0E0E0E;border-color:#F2F0EA}
+[data-theme="sombre"] .reste{color:#E0A93A}
+[data-theme="sombre"] .st-mini button:hover{background:#F2F0EA;color:#0E0E0E}
+
+/* 4. Tailles : 11 px minimum à l'écran (les petites tailles restent dans @media print) */
+@media screen{
+  .ix-week,.ix-brand>span,.ix-legend,.ix-frise-wrap .mjours small,.ix-menu-status,.ix-dashboard-title>div>span,
+  .v4-note,.v4-live-course b em,.v4-year-head small,.v4-year-date small,.v4-year-date em,.v4-year-cell,
+  .v4-school-row .v4-today-line>span,.v4-gantt-bar code,.v4-gantt-bar small,.v4-section-title small,.v4-tabs small,
+  .v4-gantt-legend,.v4-room.long,.badge.abs{font-size:11px!important}
+  .v4-year-cell{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .v4-room.long{overflow:hidden;text-overflow:ellipsis}
+}
+
+/* 5. Statuts signalés aussi par une forme, pas seulement par la couleur */
+.st-grille td.st-gd-oui::after,.st-grille td.st-gd-non::after{position:absolute;right:6px;top:50%;transform:translateY(-50%);font:700 14px 'JetBrains Mono',monospace}
+.st-grille td.st-gd-oui,.st-grille td.st-gd-non{position:relative}
+.st-grille td.st-gd-oui::after{content:"✓";color:oklch(0.45 0.13 150)}
+.st-grille td.st-gd-non::after{content:"✕";color:#C4291D}
+.h3-course .h3-beads button.next{box-shadow:0 0 0 2px var(--fond,#F2F0EA),0 0 0 4px #C4291D}
+
+/* 6. Éléments cliquables rendus accessibles au clavier (voir stClavier dans le JS) */
+[data-st-clavier]:focus-visible{outline:3px solid #C4291D;outline-offset:2px}
+/* compléments après mesure : rouge en texte, en-tête de fiche en sombre, Grille passée, petits textes de la Grille */
+.etat.trop,.trop.etat,.btn.danger,.danger{color:var(--alerte-texte)!important}
+[data-theme="sombre"] .h3-course>header h2,[data-theme="sombre"] .h3-course .h3-rhythm{color:#0E0E0E}
+[data-theme="sombre"] .h3-course .h3-code{color:#0E0E0E;background:#F2F0EA}
+.gr-passe td.gr-c{opacity:1!important;filter:saturate(.55)}
+.gr-passe td.gr-c,.gr-passe td.gr-c small{color:var(--gris)!important}
+@media screen{.gr-table small,.gr-c small{font-size:11px}}
+/* onglets des jours (téléphone) : même style partout, actif en encre, jour courant marqué en rouge foncé */
+@media (max-width:700px){
+  .mjours button{font-family:'Bricolage Grotesque',system-ui,sans-serif}
+  .mjours button.actif,.ix-frise-wrap .mjours button.actif{background:var(--encre)!important;border-color:var(--encre)!important;color:var(--fond)!important}
+  .mjours button.actif small{color:var(--fond)!important}
+  .mjours button.auj:not(.actif){box-shadow:inset 0 0 0 2px var(--alerte-texte);border-color:var(--alerte-texte)}
+  .mjours button.auj:not(.actif) small{color:var(--alerte-texte)}
+}
+@media screen{.ix-admin-badge{font-size:11px!important;padding:2px 6px!important}}
+/* chapelet de la fiche cours : visible aussi en sombre */
+.h3-beads button{border-color:var(--encre,#0E0E0E)}
+.h3-beads .past{background:var(--encre,#0E0E0E)}
+.h3-beads .next{background:#C4291D;border-color:#C4291D}
+
+/* Contrastes trouvés le 20/11 (visibles selon l'heure) : étiquette « en cours » de l'accueil, ligne « prochaine » de la fiche cours */
+.v4-dayparts header .live{background:#C4291D}
+.h3-course .fs-seance.prochaine,.h3-course .fs-seance.prochaine>*{color:#0E0E0E}
+.h3-course .fs-seance.prochaine .fs-etat{color:#C4291D}
+.h3-course .fs-seance.repere,.h3-course .fs-seance.st-repere{background:#FFFFFF!important}

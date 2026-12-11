@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>EPEP — Référence FORMULAIRES (« La Copie »)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,500&family=Public+Sans:wght@400;500;600;700&family=Big+Shoulders+Display:wght@700;800;900&display=swap" rel="stylesheet" />
+<style>
+  /* ════════════════════════════════════════════════════════════════
+     COMPOSANTS FORMULAIRE « LA COPIE » — COPIER CES CLASSES TELLES QUELLES
+     Couleur de l'app = SEULEMENT les 6 variables --salle* (ici : Plateforme/bleu).
+     ════════════════════════════════════════════════════════════════ */
+  :root{
+    --paper:#F1EAD7; --paper-top:#F4EDDB; --field:#FBF5E6; --field-bd:#E0D6BF;
+    --card:#FFFBF0; --ink:#222A3E; --ink-2:#6B6453; --ink-3:#9A9082;
+    --coral:#F2994A; --coral-ink:#E2632F; --green:#1FA06A;
+    /* COULEUR MAÎTRE — changer ces 3 pour une autre app */
+    --salle:#3A4D9E; --salle-ink:#26336F; --salle-tintbd:#B9C0E4;
+    --ease:cubic-bezier(0.23,1,0.32,1);
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:'Public Sans',system-ui,sans-serif;color:var(--ink);
+    background:var(--paper);padding:30px;}
+
+  /* ── LABEL de champ (mini-cachet) ── */
+  .lbl{font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:11px;
+    letter-spacing:0.09em;text-transform:uppercase;color:var(--salle-ink);margin-bottom:6px;display:block;}
+  .lbl .req{color:var(--coral-ink);}
+
+  /* ── CHAMPS : input / textarea / select ── */
+  .inp,.ta,.sel{width:100%;font-family:'Public Sans',sans-serif;font-size:14px;color:var(--ink);
+    background:var(--field);border:1.5px solid var(--field-bd);border-radius:12px;padding:11px 14px;
+    transition:border-color .16s var(--ease),box-shadow .16s var(--ease);outline:none;}
+  .inp::placeholder,.ta::placeholder{color:#B0A790;}
+  .inp:focus,.ta:focus,.sel:focus{border-color:var(--salle);box-shadow:0 0 0 3px rgba(58,77,158,0.15);background:#fff;}
+  .ta{resize:vertical;min-height:74px;line-height:1.5;}
+  .sel{-webkit-appearance:none;appearance:none;cursor:pointer;padding-right:34px;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='7' fill='none'%3E%3Cpath d='M1 1.5l4.5 4 4.5-4' stroke='%2326336F' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 14px center;}
+
+  /* ── GROUPE de champ + rangée multi-colonnes ── */
+  .fgroup{margin-bottom:16px;}
+  .frow{display:grid;gap:12px;margin-bottom:16px;}
+  .frow.c2{grid-template-columns:1fr 1fr;}
+  .frow.c3{grid-template-columns:1.2fr 1.2fr 0.8fr;}
+
+  /* ── BOUTONS : primaire (corail) = action qui ENREGISTRE ; ghost = Annuler ── */
+  .btn{background:var(--coral);color:#fff;border:none;border-radius:13px;padding:11px 22px;
+    font-family:'Public Sans',sans-serif;font-weight:700;font-size:13.5px;cursor:pointer;
+    box-shadow:0 5px 16px rgba(242,153,74,0.34);transition:transform .16s var(--ease),box-shadow .16s var(--ease);}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(242,153,74,0.44);}
+  .btn-ghost{background:var(--card);color:var(--salle-ink);border:1.5px solid #D6CEBC;
+    border-radius:13px;padding:11px 20px;font-family:'Public Sans',sans-serif;font-weight:700;font-size:13.5px;
+    cursor:pointer;transition:border-color .16s var(--ease);}
+  .btn-ghost:hover{border-color:var(--salle-ink);}
+
+  /* ── MODALE (formulaire en surcouche) ── */
+  .overlay{position:fixed;inset:0;background:rgba(34,28,18,0.46);display:grid;place-items:center;padding:28px;backdrop-filter:blur(2px);}
+  .modal{width:560px;max-width:100%;max-height:100%;display:flex;flex-direction:column;
+    background:linear-gradient(180deg,var(--paper-top),var(--paper));border-radius:20px;
+    box-shadow:0 30px 70px rgba(20,16,10,0.4);overflow:hidden;position:relative;}
+  .modal-grain{position:absolute;inset:0;pointer-events:none;opacity:0.04;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+  .modal-head{display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:22px 26px 16px;border-bottom:1px dashed rgba(34,42,62,0.2);position:relative;}
+  .modal-kicker{font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:11px;letter-spacing:0.09em;text-transform:uppercase;color:var(--salle);}
+  .modal-title{font-family:'Newsreader',serif;font-weight:600;font-size:28px;line-height:1;margin:3px 0 0;color:var(--ink);}
+  .modal-close{width:38px;height:38px;flex-shrink:0;border-radius:11px;background:var(--field);
+    border:1.5px solid var(--field-bd);color:var(--ink-2);font-size:17px;cursor:pointer;display:grid;place-items:center;
+    transition:all .16s var(--ease);}
+  .modal-close:hover{border-color:var(--coral-ink);color:var(--coral-ink);}
+  .modal-body{flex:1;overflow-y:auto;padding:20px 26px;position:relative;}
+  .modal-foot{display:flex;justify-content:flex-end;align-items:center;gap:10px;padding:16px 26px;
+    border-top:1px dashed rgba(34,42,62,0.2);background:rgba(255,251,240,0.5);position:relative;}
+</style>
+</head>
+<body>
+
+<!-- ════════ EXEMPLE 1 : formulaire en page (carte) ════════ -->
+<div style="max-width:560px;margin:0 auto 30px;background:var(--card);border:1.5px solid var(--field-bd);border-radius:18px;box-shadow:0 6px 22px rgba(42,38,32,0.07);padding:24px 26px;">
+  <div class="modal-kicker">Cours Généraux</div>
+  <h2 class="modal-title" style="margin-bottom:18px;">Nouveau projet</h2>
+
+  <div class="fgroup">
+    <label class="lbl">Titre du projet <span class="req">*</span></label>
+    <input class="inp" type="text" spellcheck="false" placeholder="Ex : Rénovation cour de récré" />
+  </div>
+  <div class="fgroup">
+    <label class="lbl">Description</label>
+    <textarea class="ta" spellcheck="false" placeholder="Objectif, contexte…"></textarea>
+  </div>
+  <div class="frow c3">
+    <div><label class="lbl">Discipline</label><select class="sel"><option>PP</option><option>Mathématiques</option></select></div>
+    <div><label class="lbl">Échéance</label><input class="inp" type="date" /></div>
+    <div><label class="lbl">Avancement</label><input class="inp" type="number" value="0" /></div>
+  </div>
+  <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:8px;">
+    <button class="btn-ghost" type="button">Annuler</button>
+    <button class="btn" type="button">Enregistrer le projet ✓</button>
+  </div>
+</div>
+
+<!-- ════════ EXEMPLE 2 : même formulaire en MODALE ════════ -->
+<div class="overlay" style="position:static;padding:0;display:block;">
+  <div class="modal" style="margin:0 auto;max-height:none;">
+    <div class="modal-grain"></div>
+    <div class="modal-head">
+      <div>
+        <div class="modal-kicker">Cours Généraux</div>
+        <h2 class="modal-title">Nouveau PV de réunion</h2>
+      </div>
+      <button class="modal-close" type="button" aria-label="Fermer">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="fgroup"><label class="lbl">Titre de la réunion <span class="req">*</span></label><input class="inp" type="text" spellcheck="false" placeholder="Ex : Réunion d'équipe hebdomadaire" /></div>
+      <div class="fgroup"><label class="lbl">Description</label><textarea class="ta" spellcheck="false" placeholder="Objet ou contexte…"></textarea></div>
+      <div class="frow c3">
+        <div><label class="lbl">Matière</label><select class="sel"><option>PP</option></select></div>
+        <div><label class="lbl">Date</label><input class="inp" type="date" /></div>
+        <div><label class="lbl">Durée (min)</label><input class="inp" type="number" value="60" /></div>
+      </div>
+      <div class="fgroup"><label class="lbl">Participants</label><textarea class="ta" spellcheck="false" placeholder="M. Dupont, Mme Laurent…"></textarea></div>
+      <div class="fgroup"><label class="lbl">Compte-rendu</label><textarea class="ta" spellcheck="false" placeholder="Points abordés…"></textarea></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-ghost" type="button">Annuler</button>
+      <button class="btn" type="button">Enregistrer le PV ✓</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

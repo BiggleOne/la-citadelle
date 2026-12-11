@@ -1,0 +1,95 @@
+{
+  "date": "2026-11-16T16:21:55.284Z",
+  "resultats": [
+    {
+      "nom": "A01 - deux séances identiques de la même section : conflit détecté",
+      "ok": true,
+      "detail": "{\"conflits\":1,\"obstacles\":6}"
+    },
+    {
+      "nom": "A01 - un groupe ne peut pas avoir deux cours en même temps",
+      "ok": true,
+      "detail": "Educ 1A a deux cours en même temps (SECOURISME et SECOURISME)"
+    },
+    {
+      "nom": "Sous-groupes différents, local et prof différents : autorisé",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "nom": "Sous-groupes différents dans le même local : conflit",
+      "ok": true,
+      "detail": "Le local 312 est occupé deux fois (Educ 1A)"
+    },
+    {
+      "nom": "Même prof dans deux sections : toujours détecté",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "nom": "A04 - date vide : ajout impossible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "nom": "A04 - samedi : ajout impossible, motif affiché",
+      "ok": true,
+      "detail": "{\"bouton\":true,\"motif\":true}"
+    },
+    {
+      "nom": "A04 - date hors de l’année scolaire : ajout impossible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "nom": "A04 - série de 40 : aucune date après la fin de l’année, séances non placées signalées",
+      "ok": true,
+      "detail": "{\"max\":\"2027-06-28\",\"hors\":true,\"au\":\"2027-06-30\"}"
+    },
+    {
+      "nom": "A06 - cours pendant un congé : visible dans la grille avec la mention",
+      "ok": true,
+      "detail": "{\"carte\":true,\"badge\":true}"
+    },
+    {
+      "nom": "A06 - cours pendant un congé : signalé dans « À régler »",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "nom": "A12 - prof en double refusé (même en minuscules)",
+      "ok": true,
+      "detail": "Un prof « abramowicz m-ch. » existe déjà."
+    },
+    {
+      "nom": "A12 - cours avec séances : changement de section refusé",
+      "ok": true,
+      "detail": "Ce cours a déjà des séances dans sa section : on ne peut pas le déplacer vers une autre section. Créez plutôt un nouveau cours."
+    },
+    {
+      "nom": "A12 - congé qui finit avant de commencer : refusé",
+      "ok": true,
+      "detail": "Le congé ne peut pas finir avant de commencer."
+    },
+    {
+      "nom": "A12 - nombre négatif refusé",
+      "ok": true,
+      "detail": "Les nombres doivent être positifs."
+    },
+    {
+      "nom": "A12 - fiche correcte acceptée",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "nom": "A13 - cours annulé absent de « Au programme »",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "nom": "Aucune erreur JavaScript pendant les tests",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

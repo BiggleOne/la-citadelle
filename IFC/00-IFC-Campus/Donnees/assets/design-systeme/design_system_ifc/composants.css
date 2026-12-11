@@ -1,0 +1,99 @@
+/* DA IFC — composants de base. Dépend de tokens.css. */
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;background:var(--papier);color:var(--encre);font-family:var(--f-texte);font-size:var(--t-14);line-height:1.45;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:var(--focus);outline-offset:2px}
+a{color:var(--encre)} a:hover{color:var(--encre-2)}
+.num{font-variant-numeric:tabular-nums}
+.mono{font-family:var(--f-mono)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* En-tête de plateforme : identique dans toutes les apps IFC */
+.ifc-entete{display:flex;align-items:center;gap:var(--e-12);height:var(--h-entete);padding:0 var(--e-16);background:var(--surface);border-bottom:1px solid var(--encre)}
+.ifc-marque{display:inline-flex;align-items:center;height:24px;padding:0 6px;background:var(--marque);color:#fff;border-radius:var(--r-marque);font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.04em}
+.ifc-app{font-size:var(--t-15);font-weight:var(--g-fort)}
+.ifc-nav{display:flex;gap:2px;height:100%}
+.ifc-nav a{display:flex;align-items:center;padding:0 var(--e-12);text-decoration:none;color:var(--encre-2);border-bottom:2px solid transparent}
+.ifc-nav a[aria-current="page"]{color:var(--encre);font-weight:var(--g-fort);border-bottom-color:var(--encre)}
+.ifc-etat{margin-left:auto;font-size:var(--t-13);color:var(--encre-2);white-space:nowrap}
+
+/* Titre de page : sur la même ligne que ses actions */
+.page-tete{display:flex;flex-wrap:wrap;align-items:center;gap:var(--e-8) var(--e-24);padding:var(--e-12) var(--e-16);border-bottom:1px solid var(--filet-2)}
+.fil{font-size:var(--t-13);color:var(--encre-3)}
+.page-titre{margin:0;font-size:var(--t-24);font-weight:var(--g-fort);line-height:1.2}
+.page-actions{margin-left:auto;display:flex;gap:var(--e-8)}
+
+/* Section : filet noir sous le titre, pas de carte */
+.section-titre{display:flex;justify-content:space-between;align-items:baseline;margin:0;padding-bottom:var(--e-8);border-bottom:1px solid var(--encre);font-size:var(--t-15);font-weight:var(--g-fort)}
+
+/* Boutons : 4 niveaux, un seul primaire par écran */
+.btn{display:inline-flex;align-items:center;gap:6px;height:var(--h-ctrl);padding:0 var(--e-16);border:1px solid var(--bord);border-radius:var(--r);background:var(--surface);font-weight:var(--g-moyen);cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--sel)}
+.btn--primaire{border-color:var(--encre);background:var(--encre);color:var(--surface);font-weight:var(--g-fort)}
+.btn--primaire:hover{background:var(--encre-2)}
+.btn--lien{border:0;background:transparent;padding:0;height:auto;text-decoration:underline}
+.btn--danger{border-color:var(--ko);color:var(--ko);background:var(--surface)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn[aria-busy="true"]{opacity:.7;cursor:progress}
+@media (pointer:coarse){.btn{min-height:var(--h-touch)}}
+
+/* Badge de statut : point + libellé, jamais la couleur seule */
+.badge{display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border-radius:var(--r);font-size:12.5px;font-weight:var(--g-moyen);background:var(--sel);color:var(--encre-2);white-space:nowrap}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--neutre-dot)}
+.badge--ok{background:var(--ok-bg);color:var(--ok)} .badge--ok::before{background:var(--ok-dot)}
+.badge--ko{background:var(--ko-bg);color:var(--ko-fort)} .badge--ko::before{background:var(--ko)}
+.badge--warn{background:var(--warn-bg);color:var(--warn)} .badge--warn::before{background:var(--warn-dot)}
+.badge--verrou::before{background:var(--verrou-dot)}
+
+/* Segment A / NA (role=radiogroup) */
+.seg{display:inline-flex}
+.seg button{height:var(--h-ctrl);min-width:48px;padding:0 var(--e-12);border:1px solid var(--bord);background:var(--blanc);font-family:var(--f-mono);font-weight:var(--g-fort);cursor:pointer}
+.seg button+button{margin-left:-1px}
+.seg button:first-child{border-radius:var(--r) 0 0 var(--r)} .seg button:last-child{border-radius:0 var(--r) var(--r) 0}
+.seg [data-v="A"][aria-checked="true"]{position:relative;border-color:var(--ok);background:var(--ok-bg);color:var(--ok)}
+.seg [data-v="NA"][aria-checked="true"]{position:relative;border-color:var(--ko);background:var(--ko-bg);color:var(--ko)}
+/* Case compacte de grille : vide / A / NA. Vide = aucune couleur (≠ non acquis) */
+.case{width:30px;height:30px;padding:0;border:1px solid var(--bord);border-radius:var(--r);background:var(--blanc);font-family:var(--f-mono);font-size:11.5px;font-weight:var(--g-fort);cursor:pointer}
+.case[data-v="A"]{border-color:transparent;background:var(--ok-bg);color:var(--ok)}
+.case[data-v="NA"]{border-color:transparent;background:var(--ko-bg);color:var(--ko)}
+.case[aria-invalid="true"]{border-color:var(--ko)}
+
+/* Tableau de données */
+.tableau{border-collapse:separate;border-spacing:0;width:100%;font-size:var(--t-13);background:var(--surface)}
+.tableau th{position:sticky;top:0;z-index:2;height:32px;padding:0 var(--e-8);text-align:left;font-size:var(--t-12);font-weight:var(--g-moyen);color:var(--encre-3);background:var(--papier);border-bottom:1px solid var(--encre)}
+.tableau td{height:var(--row-h);padding:var(--e-4) var(--e-8);border-bottom:1px solid var(--filet)}
+.tableau .fige{position:sticky;left:0;z-index:1;background:inherit;border-right:1px solid var(--filet-2)}
+.tableau tr[aria-selected="true"] td{background:var(--sel)}
+.tableau tr[data-lecture-seule] td{background:var(--surface-2)}
+.tableau .groupe{border-left:1px solid var(--bord)}
+
+/* Champs */
+.champ{display:flex;flex-direction:column;gap:6px;font-size:var(--t-13);font-weight:var(--g-moyen)}
+.champ input,.champ textarea,.champ select{height:var(--h-ctrl);padding:0 10px;border:1px solid var(--bord);border-radius:var(--r);background:var(--blanc);font-weight:var(--g-normal);font-size:var(--t-14)}
+.champ textarea{height:auto;padding:8px 10px;resize:vertical}
+.champ [aria-invalid="true"]{border-color:var(--ko)}
+.champ .erreur{color:var(--ko);font-weight:var(--g-moyen)}
+input[type="search"]{height:var(--h-ctrl);padding:0 10px;border:1px solid var(--bord);border-radius:var(--r);background:var(--surface)}
+
+/* Bandeaux (role=status ou alert) */
+.bandeau{display:flex;flex-wrap:wrap;align-items:center;gap:var(--e-8) var(--e-16);padding:10px 14px;border-radius:var(--r);font-size:var(--t-14);background:var(--sel);color:var(--encre)}
+.bandeau--erreur{background:var(--ko-bg);color:var(--ko-fort);font-weight:var(--g-moyen)}
+.bandeau--attention{background:var(--warn-bg);color:var(--warn)}
+
+/* Indicateur d'enregistrement (aria-live=polite) */
+.enregistrement{font-size:var(--t-13);font-weight:var(--g-moyen);color:var(--encre-3)}
+.enregistrement[data-etat="ok"]{color:var(--ok)}
+.enregistrement[data-etat="erreur"]{color:var(--ko)}
+
+/* Toast avec annulation (5 s) */
+.toast{position:fixed;left:50%;bottom:var(--e-24);transform:translateX(-50%);display:flex;align-items:center;gap:var(--e-16);max-width:calc(100vw - 24px);padding:10px 12px 10px 16px;background:var(--encre);color:var(--surface);border-radius:var(--r);box-shadow:var(--ombre-flottant)}
+.toast .btn{height:32px;border-color:var(--encre-3);background:transparent;color:var(--surface)}
+
+/* Progression */
+.progression{height:4px;background:#E4E0D5}
+.progression>span{display:block;height:100%;background:var(--ok);transition:width .3s}
+
+/* Squelette de chargement (pas d'écran blanc) */
+.squelette{height:var(--row-h);border-bottom:1px solid var(--filet);background:linear-gradient(var(--sel),var(--sel)) 16px 50%/40% 10px no-repeat}

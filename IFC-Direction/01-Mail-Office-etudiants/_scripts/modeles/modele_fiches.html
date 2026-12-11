@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fiches comptes élèves</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Expletus+Sans:wght@400;700&family=Montserrat:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+:root { --teal:#00928E; --deep:#006B68; --night:#004A47; --pale:#E0F4F3; --bg:#F7F5F2; --ink:#2C2C2C; --grey:#6B6B6B; --sand:#E8DCC8; }
+* { box-sizing:border-box; }
+body { margin:0; background:#d9d6d1; font-family:Montserrat, Arial, sans-serif; color:var(--ink); }
+.bar { position:sticky; top:0; background:var(--night); color:#fff; padding:12px 16px; display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; z-index:2; }
+.bar input[type=search] { flex:1; min-width:180px; max-width:360px; padding:9px 12px; border-radius:6px; border:0; font:400 14px Montserrat, Arial; }
+.bar .grp { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+.bar .count { font-size:13px; opacity:.85; }
+.bar button.sec { background:transparent; border:1px solid #9fd3d1; }
+.pick { display:flex; gap:8px; align-items:center; align-self:flex-end; font:600 10pt Montserrat; color:var(--deep); background:var(--pale); padding:5px 10px; border-radius:6px; margin:-8mm 0 4mm; cursor:pointer; }
+.page.sel { outline:4px solid var(--teal); }
+.page.hide { display:none; }
+.bar button { background:var(--teal); color:#fff; border:0; padding:10px 18px; border-radius:6px; font:600 14px Montserrat, Arial; cursor:pointer; }
+.page { width:210mm; height:297mm; margin:12px auto; background:#fff; padding:16mm 16mm 12mm; display:flex; flex-direction:column; overflow:hidden; }
+header { border-left:5px solid var(--teal); padding-left:12px; }
+.tag { font:600 10pt Montserrat; letter-spacing:.12em; text-transform:uppercase; color:var(--teal); }
+h1 { font:700 22pt 'Expletus Sans', Arial; color:var(--deep); margin:4px 0 2px; }
+.sub { margin:0; color:var(--grey); font-size:10pt; }
+.who { margin:12mm 0 5mm; font:400 20pt 'Expletus Sans', Arial; color:var(--ink); }
+.codes { background:var(--pale); border:2px solid var(--teal); border-radius:8px; padding:6mm 7mm; }
+.row { display:flex; align-items:baseline; gap:6mm; padding:2.5mm 0; }
+.row + .row { border-top:1px dashed var(--teal); }
+.lab { width:34mm; flex:none; font:600 10pt Montserrat; text-transform:uppercase; letter-spacing:.06em; color:var(--deep); }
+.val { font:600 15pt Montserrat; word-break:break-all; }
+.mono { font-family:Consolas, 'Courier New', monospace; font-size:19pt; letter-spacing:.06em; }
+.hint { font:italic 300 9pt Montserrat; color:var(--grey); margin:3mm 0 8mm; }
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:5mm; }
+.card { border:1px solid #dcdcdc; border-top:4px solid var(--teal); border-radius:6px; padding:4mm 5mm; }
+.card h2 { font:700 11.5pt 'Expletus Sans', Arial; color:var(--deep); margin:0 0 2mm; }
+.card ol, .card ul { margin:0; padding-left:5mm; font-size:9.5pt; line-height:1.45; }
+.card li + li { margin-top:1.2mm; }
+footer { margin-top:auto; border-top:2px solid var(--sand); padding-top:4mm; font-size:9.5pt; }
+footer p { margin:0 0 1.5mm; }
+.help { color:var(--grey); }
+@page { size:A4; margin:0; }
+@media print {
+  body { background:#fff; }
+  .bar, .pick { display:none !important; }
+  body.only .page:not(.sel) { display:none !important; }
+  .page { margin:0; break-after:page; }
+  * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+}
+@media screen and (max-width:820px) { .page { width:auto; height:auto; margin:12px 16px; padding:20px; } .grid { grid-template-columns:1fr; } }
+</style></head><body>
+<div class="bar">
+  <input type="search" id="q" placeholder="Rechercher un nom, un prénom, une adresse..." autocomplete="off">
+  <div class="grp"><button class="sec" id="all">Cocher les fiches affichées</button><button class="sec" id="none">Tout décocher</button></div>
+  <div class="grp"><span class="count" id="cnt"></span><button id="psel">Imprimer la sélection</button><button class="sec" id="pall">Tout imprimer</button></div>
+</div>
+<!--FICHES-->
+<script>
+const pages=[...document.querySelectorAll('.page')], q=document.getElementById('q'), cnt=document.getElementById('cnt');
+const norm=t=>t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+pages.forEach(p=>{ p.dataset.n=norm(p.dataset.q); const c=p.querySelector('.pick input'); c.addEventListener('change',()=>{ p.classList.toggle('sel',c.checked); maj(); }); });
+function maj(){ const s=pages.filter(p=>p.classList.contains('sel')).length, v=pages.filter(p=>!p.classList.contains('hide')).length;
+  cnt.textContent=v+' affichée(s) · '+s+' cochée(s)'; }
+function filtre(){ const t=norm(q.value.trim()).split(/\s+/).filter(Boolean);
+  pages.forEach(p=>p.classList.toggle('hide',!t.every(w=>p.dataset.n.includes(w)))); maj(); }
+q.addEventListener('input',filtre);
+function coche(p,v){ p.querySelector('.pick input').checked=v; p.classList.toggle('sel',v); }
+document.getElementById('all').onclick=()=>{ pages.filter(p=>!p.classList.contains('hide')).forEach(p=>coche(p,true)); maj(); };
+document.getElementById('none').onclick=()=>{ pages.forEach(p=>coche(p,false)); maj(); };
+document.getElementById('psel').onclick=()=>{ if(!pages.some(p=>p.classList.contains('sel'))){ alert('Aucune fiche cochée.'); return; }
+  document.body.classList.add('only'); const h=pages.filter(p=>p.classList.contains('hide')); h.forEach(p=>p.classList.remove('hide'));
+  window.print(); document.body.classList.remove('only'); filtre(); };
+document.getElementById('pall').onclick=()=>{ const h=pages.filter(p=>p.classList.contains('hide')); h.forEach(p=>p.classList.remove('hide')); window.print(); filtre(); };
+maj();
+</script>
+</body></html>

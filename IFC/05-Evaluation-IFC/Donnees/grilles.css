@@ -1,0 +1,117 @@
+/* Onglet « Grilles des UE » de la page T: (et page Grilles de l’administration WordPress). Après tokens.css et interface.css. */
+.grille-controls {display:flex;align-items:end;gap:12px;flex-wrap:wrap}
+.grille-controls .picker {min-width:0;max-width:min(560px,85vw)}
+.grille-bande {padding:12px var(--pad);margin:0 0 16px}
+.grille-bande>form {margin-top:8px}
+.grille-bande>label {display:grid;gap:4px;margin-top:8px}
+.grille-entete {display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:6px}
+.grille-notification {margin:0 0 12px}
+.grille-controles-catalogue {display:flex;gap:8px 16px;align-items:end;flex-wrap:wrap;margin:12px 0}
+.grille-controles-catalogue label {display:grid;gap:4px;min-width:0;max-width:min(42rem,85vw)}
+.grille-controles-catalogue label:has(input[type=checkbox]) {display:flex;align-items:center;gap:8px}
+#gips-detail table {margin-top:8px}
+.grilles-top {max-width:1680px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 24px}
+#dossier-options {position:relative}
+#dossier-options summary {list-style:none}
+#dossier-options summary::-webkit-details-marker {display:none}
+/* Options du dossier : un panneau qui flotte. */
+.grille-outils {position:absolute;right:0;top:calc(100% + 6px);z-index:3;display:grid;gap:12px;width:min(26rem,calc(100vw - 32px));padding:14px;border:1px solid var(--filet-2);border-radius:var(--r);background:var(--surface);box-shadow:var(--ombre-flottant)}
+.grille-outils label {display:grid;gap:4px}
+.grille-connexion {margin:0 0 16px;font-weight:500;color:var(--ok)}
+.grille-connexion:empty {display:none}
+.grille-connexion.error {color:var(--ko)}
+
+/* Catalogue des UE */
+.catalogue-titre {margin-bottom:16px}
+.catalogue-titre h1,.fiche-titre h1 {font-size:var(--t-28)}
+.catalogue-titre p,.fiche-titre p {color:var(--encre-3)}
+.catalogue-filtres .grille-check {display:flex;gap:8px;align-items:center;padding-block:6px}
+.catalogue-filtres .grille-check input {flex:none;margin:0}
+.catalogue-filtres select {max-width:min(27rem,85vw)}
+.catalogue-ue td {font-size:var(--t-14)}
+.catalogue-ue th[scope=row] {width:45%;min-width:13rem}
+.catalogue-ue th[scope=row] span {display:block}
+.catalogue-ue .section-ligne th {padding-top:16px;background:var(--papier);border-bottom:1px solid var(--encre);font-size:var(--t-15);font-weight:600}
+.catalogue-ue .section-ligne small {display:inline;margin-left:6px}
+.catalogue-ue .section-ligne:hover {background:none}
+.ue-code {display:block;margin-bottom:2px;font:500 var(--t-12) var(--f-mono);color:var(--encre-3)}
+
+/* Avancement par section : une ligne par section, filets entre les lignes. */
+.avancement {margin-bottom:16px}
+.avancement-sections {display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.avancement-ligne {display:grid;grid-template-columns:1fr auto;grid-template-rows:1fr auto;gap:2px 10px;align-items:start;padding:10px var(--pad);
+  border:0;border-bottom:1px solid var(--filet);border-right:1px solid var(--filet);background:transparent;text-align:left}
+.avancement-ligne:hover {background:var(--sel)}
+.avancement-ligne[aria-pressed=true] {background:var(--sel);box-shadow:inset 3px 0 0 var(--encre)}
+.avancement-nom {min-width:0;font-size:var(--t-14);font-weight:600}
+.avancement-chiffres {font:400 var(--t-12) var(--f-mono);color:var(--encre-3);white-space:nowrap}
+.avancement-barre {grid-column:1/-1;display:flex;height:4px;margin-top:6px;border-radius:2px;overflow:hidden;background:var(--filet)}
+.avancement-barre span {background:var(--ok)}
+.avancement-barre .brouillon {background:var(--warn-dot)}
+
+/* Fiche d’une UE */
+.fiche-titre {margin:12px 0 16px}
+.fiche-titre h1 {max-width:40ch}
+#etat-version {font-size:var(--t-14);font-weight:500}
+.grille-onglets {position:sticky;top:0;z-index:1;display:flex;overflow-x:auto;gap:4px;margin:0 0 16px;background:var(--papier);border-bottom:1px solid var(--filet-2)}
+.grille-onglets button {padding:8px 12px;border:0;border-bottom:2px solid transparent;background:transparent;font-weight:500;white-space:nowrap}
+.grille-onglets button[aria-selected=true] {border-bottom-color:var(--encre);font-weight:600}
+.grille-onglets button:hover {background:var(--sel)}
+.grille-onglets button:focus-visible {outline-offset:-2px}
+.grille-champs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 12px;margin:10px 0}
+.grille-champs label {display:grid;gap:4px;align-content:start;min-width:0}
+.grille-champs input:not([type=checkbox]) {min-width:0}
+.grille-champs textarea {field-sizing:content;min-height:2.6em;max-height:16em}
+.grille-champs select:not([multiple]) {width:100%;min-width:0;text-overflow:ellipsis}
+.grille-champs .grille-check {display:flex;align-items:center}
+.grille-large {grid-column:1/-1}
+.grille-sous-section {margin-top:16px}
+.grille-ligne {padding:2px 0 12px;border-top:1px solid var(--filet)}
+.grille-ligne .btn {min-height:30px;font-size:var(--t-13)}
+.grille-ligne select[multiple] {width:100%}
+.grille-ligne[data-ligne=acquis] {margin-top:16px;padding:12px 0 16px;border-top:1px solid var(--encre)}
+.grille-ligne[data-ligne=acquis] h3 {font-size:var(--t-18)}
+.criteres-acquis {margin-top:8px;padding-inline-start:clamp(8px,2vw,20px)}
+.critere-details {padding:4px 0;color:var(--encre-3)}
+.critere-details label {color:var(--encre)}
+.critere-details > label {margin-top:8px}
+/* Critère sur une ligne : code, texte, cours, requis. */
+.grille-ligne[data-ligne=criteres] {padding:4px 0 6px}
+.grille-ligne[data-ligne=criteres]>.grille-champs {grid-template-columns:5.5rem minmax(0,1fr) minmax(9rem,15rem) auto;align-items:start;margin:6px 0 2px}
+.grille-ligne[data-ligne=criteres]>.grille-champs>label:has(textarea[data-champ=texte]) {grid-column:2;grid-row:1}
+.grille-ligne[data-ligne=criteres]>.grille-champs>.critere-details {grid-column:2/-1}
+.grille-ligne[data-ligne=criteres] .grille-check {padding-top:22px;white-space:nowrap}
+.grille-ligne[data-ligne=criteres]>.btn[data-retirer] {margin-left:calc(5.5rem + 12px);min-height:24px;padding-block:0}
+#grille-form[data-cours-unique] label:has(> :is(#filtre-cours,select[data-champ=cours],select[data-champ=contributeurs])) {display:none}
+#grille-form[data-cours-unique] .grille-ligne[data-ligne=criteres]>.grille-champs {grid-template-columns:5.5rem minmax(0,1fr) auto}
+#cours-unique-info {margin-block:6px 12px;color:var(--encre-3)}
+button[data-ajouter-critere] {margin-top:8px}
+#criteres-orphelins {margin-top:12px;color:var(--ko)}
+#criteres-orphelins [data-ligne] {color:var(--encre)}
+#gips-volume {padding:8px 0;border-block:1px solid var(--filet)}
+#gips-volume label {display:flex;align-items:center;gap:8px;margin:6px 0}
+.grille-intro {padding:0 0 8px}
+#grille-manquants {color:var(--ko)}
+#grille-manquants:empty {display:none}
+#grille-apercu h3 {margin-top:16px}
+.grille-pied {position:sticky;bottom:0;z-index:1;display:flex;justify-content:flex-end;gap:12px;align-items:center;padding:10px 0;background:var(--papier);border-top:1px solid var(--encre)}
+[data-vue=grilles] .grille-bande .note {margin-inline:0}
+/* Dossier officiel dans la fiche */
+.officiel {margin:6px 0 16px;padding:12px 14px;border-left:3px solid var(--filet-2);background:var(--surface)}
+.officiel h3 {margin-bottom:4px}
+.officiel table {margin:8px 0 4px}
+/* Saisie groupée et copie */
+.grille-actions {display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.coller {margin:10px 0;padding:12px;border:1px dashed var(--bord);border-radius:var(--r)}
+.coller label {display:grid;gap:6px;margin-bottom:8px}
+.copie-grille {margin:4px 0 10px;color:var(--encre-3)}
+.copie-grille summary {font-weight:500;color:var(--encre)}
+.copie-grille .filters {padding:8px 0}
+.copie-grille select {max-width:min(36rem,80vw)}
+@media (max-width:720px) {
+  .grille-ligne[data-ligne=criteres]>.grille-champs,.grille-champs {grid-template-columns:1fr}
+  .grille-ligne[data-ligne=criteres]>.grille-champs>label:has(textarea[data-champ=texte]) {grid-column:auto;grid-row:auto}
+  .grille-ligne[data-ligne=criteres]>.btn[data-retirer] {margin-left:0}
+  .grille-entete {align-items:flex-start;flex-wrap:wrap}
+  .grille-pied {flex-wrap:wrap}
+}

@@ -1,0 +1,2180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Le Hub — EPEP Ixelles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&family=Big+Shoulders+Display:wght@700;800;900&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  /* WordPress / Elementor fullscreen shell */
+  html:has(#epep-hub),
+  body:has(#epep-hub) {
+    margin: 0 !important; padding: 0 !important;
+    min-height: 100vh !important; overflow: hidden !important;
+  }
+  body:has(#epep-hub) header, body:has(#epep-hub) footer,
+  body:has(#epep-hub) .site-header, body:has(#epep-hub) .site-footer,
+  body:has(#epep-hub) #masthead, body:has(#epep-hub) #colophon,
+  body:has(#epep-hub) .elementor-location-header,
+  body:has(#epep-hub) .elementor-location-footer { display: none !important; }
+  body:has(#epep-hub) .site, body:has(#epep-hub) #page,
+  body:has(#epep-hub) #content, body:has(#epep-hub) .site-content,
+  body:has(#epep-hub) .content-area, body:has(#epep-hub) .site-main,
+  body:has(#epep-hub) article, body:has(#epep-hub) .entry-content,
+  body:has(#epep-hub) .elementor, body:has(#epep-hub) .elementor-section,
+  body:has(#epep-hub) .elementor-container, body:has(#epep-hub) .elementor-column,
+  body:has(#epep-hub) .elementor-widget-wrap, body:has(#epep-hub) .elementor-widget-html,
+  body:has(#epep-hub) .elementor-widget-container {
+    margin: 0 !important; padding: 0 !important;
+    width: 100% !important; max-width: none !important;
+  }
+  body:has(#epep-hub) .elementor-section,
+  body:has(#epep-hub) .elementor-container,
+  body:has(#epep-hub) .elementor-column,
+  body:has(#epep-hub) .elementor-widget-wrap,
+  body:has(#epep-hub) .elementor-widget-html,
+  body:has(#epep-hub) .elementor-widget-container { height: 100vh !important; }
+
+  :root {
+    /* ── Substrat ── */
+    --paper:      #F5EFDD;
+    --paper-top:  #F7F1E0;
+    --paper-bot:  #F2EBD8;
+    --paper-card: rgba(255,251,240,0.72);
+    --ink:        #1F1B16;
+    --ink-2:      #3E3A33;
+    --ink-3:      #6B6453;
+    --ink-4:      #8A8170;
+    --ink-soft:   rgba(31,27,22,0.82);
+    --rule:       rgba(31,27,22,0.08);
+    --rule-strong:rgba(31,27,22,0.18);
+    --card-border:rgba(31,27,22,0.14);
+    /* ── Accents système ── */
+    --coral:      #F64B33;
+    --yellow:     #FFC42E;
+    --green:      #1FA06A;
+    --blue:       #2A3A8C;
+    --plum:       #6A3F86;
+    /* ── Couleur maître : Le Hub (charbon neutre) ── */
+    --salle:      #2E2920;
+    --salle-deep: #191510;
+    --salle-text: #ECE5D6;
+    /* ── Ombres dures ── */
+    --shadow-sm:  2px 2px 0 rgba(31,27,22,0.86);
+    --shadow:     4px 4px 0 rgba(31,27,22,0.86);
+    --shadow-lg:  6px 6px 0 rgba(31,27,22,0.88);
+    --ease-out:   cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; height: 100%; }
+
+  body {
+    font-family: 'Public Sans', system-ui, sans-serif;
+    background: linear-gradient(180deg, var(--paper-top), var(--paper-bot));
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 9999; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.04; mix-blend-mode: multiply;
+  }
+
+  #epep-hub { height: 100vh; }
+
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { background: var(--ink); border-radius: 0; }
+  ::-webkit-scrollbar-track { background: rgba(31,27,22,0.08); }
+
+  /* ── App shell ── */
+  .app {
+    display: grid;
+    grid-template-columns: 248px 1fr;
+    height: 100vh;
+    overflow: visible;
+  }
+
+  /* ── Sidebar ── */
+  .sidebar {
+    background: linear-gradient(178deg, var(--salle) 0%, var(--salle-deep) 100%);
+    color: var(--salle-text);
+    display: flex; flex-direction: column;
+    padding: 22px 16px 16px;
+    position: relative; overflow: hidden;
+    border-radius: 22px;
+    margin: 16px 0 16px 14px;
+    box-shadow: 0 10px 30px rgba(25,21,16,0.28);
+  }
+  .sidebar::before {
+    content: ''; position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(255,255,255,0.5) 1.2px, transparent 1.5px);
+    background-size: 9px 9px; opacity: 0.09; pointer-events: none;
+  }
+  .sidebar > * { position: relative; }
+
+  .brand {
+    display: flex; gap: 12px; align-items: center;
+    padding: 2px 6px 20px;
+    border-bottom: 2px solid rgba(236,229,214,0.3);
+    margin-bottom: 16px;
+  }
+  .brand-logo {
+    width: 46px; height: 46px;
+    border: 2px solid rgba(31,27,22,0.6);
+    background: var(--coral);
+    color: #FFF3EE;
+    display: grid; place-items: center;
+    font-family: 'Big Shoulders Display', sans-serif;
+    font-size: 18px; font-weight: 900;
+    box-shadow: 3px 3px 0 rgba(0,0,0,0.4);
+    transform: rotate(-4deg); flex-shrink: 0;
+  }
+  .brand-name {
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 18px; font-weight: 600;
+    line-height: 1.05; letter-spacing: 0;
+    color: var(--salle-text);
+  }
+  .brand-sub {
+    color: rgba(236,229,214,0.72); font-size: 11.5px; font-weight: 600; margin-top: 3px;
+    font-family: 'Public Sans', system-ui, sans-serif;
+  }
+
+  .nav-label {
+    color: rgba(236,229,214,0.55); font-size: 11px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    padding: 8px 10px 3px;
+    font-family: 'Big Shoulders Display', sans-serif;
+  }
+
+  .nav { flex: 1; overflow-y: auto; padding: 0 2px; display: flex; flex-direction: column; gap: 2px; }
+
+  .mobile-menu-toggle,
+  .mobile-scroll-hint { display: none; }
+
+  .nav-item {
+    display: flex; align-items: center; gap: 11px;
+    padding: 10px 12px;
+    border: 1.5px solid transparent;
+    color: rgba(236,229,214,0.82);
+    font-family: 'Public Sans', system-ui, sans-serif;
+    font-weight: 600; font-size: 13.5px;
+    cursor: pointer;
+    transition: background-color 0.2s var(--ease-out), color 0.2s var(--ease-out);
+    user-select: none; background: transparent;
+    width: 100%; text-align: left; text-decoration: none;
+  }
+  .nav-item:hover { background: rgba(255,255,255,0.10); color: var(--salle-text); border-radius: 8px; }
+  .nav-item.active {
+    background: rgba(255,255,255,0.16);
+    color: #fff; font-weight: 700;
+    border-radius: 8px;
+  }
+  .nav-item.active::after {
+    content: ''; width: 7px; height: 7px; border-radius: 50%;
+    background: var(--yellow); margin-left: auto; flex-shrink: 0;
+  }
+  .nav-item svg { flex-shrink: 0; }
+
+  .nav-ext {
+    display: flex; align-items: center; gap: 11px;
+    padding: 9px 12px;
+    border: 1.5px solid rgba(236,229,214,0.18);
+    background: rgba(236,229,214,0.06);
+    color: rgba(236,229,214,0.60);
+    font-weight: 600; font-size: 12.5px;
+    text-decoration: none;
+    transition: background-color 0.2s var(--ease-out), color 0.2s var(--ease-out);
+    margin-top: 2px;
+    font-family: 'Public Sans', system-ui, sans-serif;
+  }
+  .nav-ext:hover { background: rgba(255,255,255,0.10); color: rgba(236,229,214,0.88); }
+  .nav-ext .nav-ext-badge {
+    margin-left: auto; font-size: 11px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.06em;
+    color: rgba(236,229,214,0.45);
+  }
+
+  .sidebar-footer {
+    margin-top: auto; padding: 14px 6px 6px;
+    border-top: 2px solid rgba(236,229,214,0.25);
+    color: rgba(236,229,214,0.72);
+    font-size: 11.5px; font-weight: 500;
+    font-family: 'Public Sans', system-ui, sans-serif;
+  }
+  .sidebar-footer .school-name {
+    font-family: 'Big Shoulders Display', sans-serif;
+    font-size: 14px; font-weight: 900; text-transform: uppercase;
+    color: var(--salle-text); margin-bottom: 3px;
+  }
+  .sidebar-footer .v {
+    font-size: 11px; font-weight: 600;
+    color: var(--salle-text); opacity: 0.45; margin-top: 6px;
+  }
+
+  /* ── Main : le papier ── */
+  .main {
+    overflow-y: auto;
+    position: relative;
+    background:
+      repeating-linear-gradient(180deg, transparent, transparent 33px,
+        rgba(31,27,22,0.035) 33px, rgba(31,27,22,0.035) 34px),
+      linear-gradient(180deg, var(--paper-top), var(--paper-bot));
+  }
+  /* Filets de marge corail */
+  .main::before {
+    content: ''; position: absolute; top: 0; bottom: 0; left: 64px;
+    width: 2px; background: rgba(246,75,51,0.42); pointer-events: none; z-index: 1;
+  }
+  .main::after {
+    content: ''; position: absolute; top: 0; bottom: 0; left: 60px;
+    width: 1px; background: rgba(246,75,51,0.18); pointer-events: none; z-index: 1;
+  }
+  .main > * { position: relative; z-index: 2; }
+
+  /* padding interne via wrapper implicite sur les enfants directs */
+  .main { padding: 28px 40px 60px 96px; }
+
+  /* ── Date strip (cachet de date) ── */
+  .date-strip {
+    display: flex; align-items: stretch;
+    border: 2px solid var(--ink);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    margin-bottom: 22px;
+  }
+  .date-mark {
+    background: var(--salle); color: var(--salle-text);
+    padding: 12px 16px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    min-width: 70px;
+    border-right: 2px solid var(--ink);
+    flex-shrink: 0;
+  }
+  .date-day-abbr {
+    font-family: 'Big Shoulders Display', sans-serif;
+    font-size: 11px; font-weight: 900;
+    text-transform: uppercase; opacity: 0.7;
+    letter-spacing: 0.09em;
+  }
+  .date-num {
+    font-family: 'Big Shoulders Display', sans-serif;
+    font-size: 36px; font-weight: 900; line-height: 1;
+    margin: 1px 0;
+  }
+  .date-month-abbr {
+    font-family: 'Big Shoulders Display', sans-serif;
+    font-size: 12px; font-weight: 800;
+    text-transform: uppercase; opacity: 0.85;
+  }
+  .date-details {
+    flex: 1; padding: 10px 18px;
+    background: var(--paper-card);
+    display: flex; flex-direction: column; justify-content: center; gap: 5px;
+  }
+  .date-full {
+    font-family: 'Big Shoulders Display', sans-serif;
+    font-size: 18px; font-weight: 900; text-transform: uppercase;
+    color: var(--ink); line-height: 1;
+  }
+  .date-chips { display: flex; gap: 7px; flex-wrap: wrap; }
+  .date-chip {
+    padding: 3px 9px;
+    border: 1.5px solid var(--ink);
+    background: var(--yellow);
+    color: var(--ink);
+    font-size: 11.5px; font-weight: 900;
+    text-transform: uppercase; letter-spacing: 0.05em;
+    box-shadow: 2px 2px 0 var(--ink);
+    font-family: 'Big Shoulders Display', sans-serif;
+  }
+  .date-chip.alt { background: rgba(31,27,22,0.06); }
+
+  /* ── Page header ── */
+  .page-header {
+    background: var(--paper-card);
+    border: 1.5px solid var(--card-border);
+    border-top: 4px solid var(--coral);
+    padding: 18px 22px;
+    box-shadow: 4px 4px 0 rgba(31,27,22,0.16);
+    margin-bottom: 20px;
+  }
+  .page-title {
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 40px; font-weight: 600;
+    line-height: 1.05;
+    color: var(--ink); margin: 0 0 6px;
+  }
+  .page-sub {
+    color: var(--ink-3); font-size: 14px; font-weight: 500; margin: 0;
+    font-family: 'Public Sans', system-ui, sans-serif;
+  }
+
+  /* ── Kicker de section (mini-tampon) ── */
+  .section-label {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: 'Big Shoulders Display', sans-serif; font-weight: 800;
+    font-size: 12px; letter-spacing: 0.09em; text-transform: uppercase;
+    color: var(--salle); border: 1.5px solid var(--salle);
+    padding: 3px 9px; transform: rotate(-1.5deg);
+    margin: 0 0 14px; background: transparent;
+  }
+
+  /* ── App cards (main) ── */
+  .apps-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  .app-card {
+    background: var(--paper-card);
+    border: 1.5px solid var(--ink);
+    box-shadow: 4px 4px 0 rgba(31,27,22,0.16);
+    padding: 22px 22px 18px;
+    display: flex; flex-direction: column; gap: 13px;
+    min-height: 200px; position: relative; overflow: hidden;
+    text-decoration: none; color: inherit;
+    transition: transform 0.15s var(--ease-out), box-shadow 0.15s var(--ease-out);
+  }
+  .app-card::after {
+    content: ''; position: absolute;
+    right: -14px; bottom: -14px;
+    width: 72px; height: 72px;
+    background-image: radial-gradient(currentColor 1.2px, transparent 1.6px);
+    background-size: 7px 7px; opacity: 0.10;
+    pointer-events: none;
+  }
+  .app-card.c-blue  { border-top: 4px solid var(--blue); }
+  .app-card.c-coral { border-top: 4px solid var(--coral); }
+  .app-card.c-plum  { border-top: 4px solid var(--plum); }
+  .app-card.c-pia   { border-top: 4px solid #B74A31; }
+  .app-card.c-blue::after   { color: var(--blue); }
+  .app-card.c-coral::after  { color: var(--coral); }
+  .app-card.c-plum::after   { color: var(--plum); }
+  .app-card.c-pia::after    { color: #B74A31; }
+  .app-card:active { transform: scale(0.97); }
+  .app-card:hover .app-open svg { transform: translateX(4px); }
+
+  .app-icon {
+    width: 54px; height: 54px;
+    border: 1.5px solid var(--ink);
+    display: grid; place-items: center;
+    color: #fff; flex-shrink: 0;
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+  .app-icon.i-blue  { background: var(--blue); }
+  .app-icon.i-coral { background: var(--coral); }
+  .app-icon.i-plum  { background: var(--plum); }
+
+  .app-title {
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 22px; font-weight: 600;
+    line-height: 1; margin: 0; color: var(--ink);
+    letter-spacing: 0; text-transform: none;
+  }
+  .app-desc {
+    color: var(--ink-3); font-size: 13px; font-weight: 500;
+    line-height: 1.6; margin: 0; flex: 1;
+    font-family: 'Public Sans', system-ui, sans-serif;
+  }
+  .app-open {
+    display: inline-flex; align-items: center; gap: 7px;
+    color: var(--blue); font-weight: 700; font-size: 12.5px;
+    margin-top: auto;
+    font-family: 'Public Sans', system-ui, sans-serif;
+  }
+  .app-card.c-coral .app-open { color: var(--ink); }
+  .app-card.c-plum .app-open { color: var(--plum); }
+  .app-card.c-pia .app-open { color: #8E3825; }
+  .app-open svg { transition: transform 0.15s var(--ease-out); flex-shrink: 0; }
+
+  /* ── External card ── */
+  .ext-card {
+    background: var(--paper-card);
+    border: 1.5px solid var(--ink);
+    border-top: 4px solid var(--green);
+    box-shadow: 4px 4px 0 rgba(31,27,22,0.16);
+    padding: 16px 22px;
+    display: flex; align-items: center; gap: 18px;
+    text-decoration: none; color: inherit;
+    transition: transform 0.15s var(--ease-out), box-shadow 0.15s var(--ease-out);
+    position: relative; overflow: hidden;
+  }
+  .ext-card:active { transform: scale(0.97); }
+  .ext-card:hover .ext-arrow { transform: translate(2px,-2px); }
+
+  .ext-icon {
+    width: 46px; height: 46px;
+    border: 1.5px solid var(--ink);
+    display: grid; place-items: center;
+    background: var(--green); color: var(--paper);
+    flex-shrink: 0; box-shadow: 3px 3px 0 var(--ink);
+  }
+  .ext-body { flex: 1; min-width: 0; }
+  .ext-badge {
+    display: inline-block;
+    font-family: 'Big Shoulders Display', sans-serif;
+    font-size: 11px; font-weight: 800; text-transform: uppercase;
+    letter-spacing: 0.09em; color: var(--ink-4);
+    margin-bottom: 3px;
+  }
+  .ext-title {
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 20px; font-weight: 600;
+    line-height: 1; color: var(--ink);
+    letter-spacing: 0; text-transform: none;
+  }
+  .ext-desc {
+    color: var(--ink-3); font-size: 12.5px; font-weight: 500;
+    margin-top: 3px;
+    font-family: 'Public Sans', system-ui, sans-serif;
+  }
+  .ext-arrow {
+    width: 42px; height: 42px;
+    border: 1.5px solid var(--ink);
+    background: var(--ink); color: var(--paper);
+    display: grid; place-items: center;
+    flex-shrink: 0; box-shadow: 3px 3px 0 var(--green);
+    transition: transform 0.15s var(--ease-out);
+  }
+
+  /* ── Card tag (tampon rotatif) ── */
+  .card-tag {
+    position: absolute; top: 12px; right: 14px; z-index: 1;
+    padding: 3px 8px;
+    border: 1.5px solid var(--ink);
+    background: var(--yellow); color: var(--ink);
+    font-family: 'Big Shoulders Display', sans-serif;
+    font-size: 11.5px; font-weight: 900;
+    text-transform: uppercase; letter-spacing: 0.07em;
+    box-shadow: 2px 2px 0 var(--ink);
+    transform: rotate(-1.5deg);
+    pointer-events: none;
+  }
+
+  /* ── Forms grid (2 formulaires visibles directement) ── */
+  .forms-grid {
+    display: flex; flex-direction: column; gap: 10px;
+  }
+
+  .form-item {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 16px;
+    border: 1.5px solid var(--ink);
+    background: var(--paper);
+    box-shadow: var(--shadow-sm);
+    text-decoration: none; color: inherit;
+    transition: transform 0.15s var(--ease-out), box-shadow 0.15s var(--ease-out);
+    position: relative; overflow: hidden;
+  }
+  .form-item.f-google  { border-top: 3px solid #34A853; }
+  .form-item.f-ms      { border-top: 3px solid #0078D4; }
+  .form-item.f-request { border-top: 3px solid var(--salle); width: 100%; text-align: left; cursor: pointer; font: inherit; }
+  .form-item.f-it      { border-top: 3px solid var(--blue); width: 100%; text-align: left; cursor: pointer; font: inherit; }
+
+  .form-item-icon {
+    width: 44px; height: 44px;
+    border: 1.5px solid var(--ink); flex-shrink: 0;
+    display: grid; place-items: center;
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+  .form-item-icon.i-google  { background: #34A853; color: white; }
+  .form-item-icon.i-ms      { background: #0078D4; color: white; }
+  .form-item-icon.i-request { background: var(--salle); color: var(--salle-text); }
+  .form-item-icon.i-it      { background: var(--blue); color: white; }
+
+  .form-item-body { flex: 1; min-width: 0; }
+  .form-item-title {
+    font-family: 'Big Shoulders Display', sans-serif;
+    font-size: 16px; font-weight: 900; text-transform: uppercase;
+    color: var(--ink); line-height: 1;
+  }
+  .form-item-desc {
+    color: var(--ink-3); font-size: 12px; font-weight: 500; margin-top: 3px;
+    font-family: 'Public Sans', system-ui, sans-serif;
+  }
+
+  .form-item-arrow {
+    width: 34px; height: 34px;
+    border: 1.5px solid var(--ink); flex-shrink: 0;
+    background: var(--ink); color: var(--paper);
+    display: grid; place-items: center;
+  }
+
+  /* ── Modal (demande de matériel, formulaire en iframe) ── */
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 1000000;
+    background: rgba(31,27,22,0.72);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.2s var(--ease-out);
+    padding: 20px;
+  }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+
+  .modal {
+    background: #FFF8EA;
+    border: 1.5px solid #D4BFA0;
+    border-radius: 18px;
+    box-shadow: 0 22px 54px rgba(31,27,22,.22);
+    width: min(640px, 100%);
+    height: min(720px, 90vh);
+    display: flex; flex-direction: column;
+    opacity: 0;
+    transform: scale(0.96) translateY(10px);
+    transition: transform 0.22s var(--ease-out), opacity 0.18s ease;
+    overflow: hidden;
+  }
+  .modal-overlay.open .modal {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+
+  .modal-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 18px 12px;
+    border-bottom: 1px dashed rgba(31,27,22,.16);
+    background: #FFF8EA;
+    flex: 0 0 auto;
+  }
+  .modal-title {
+    font-family: 'Hanken Grotesk', 'Public Sans', system-ui, sans-serif;
+    font-size: 22px; font-weight: 800; line-height: 1;
+    letter-spacing: -.01em; color: var(--ink);
+  }
+  .modal-close {
+    width: 36px; height: 36px;
+    border: 0; border-radius: 12px;
+    background: var(--salle); color: var(--salle-text);
+    display: grid; place-items: center;
+    cursor: pointer; font-size: 20px; line-height: 1;
+    font-family: 'Hanken Grotesk', 'Public Sans', system-ui, sans-serif;
+    transition: transform 0.1s var(--ease-out); flex-shrink: 0;
+  }
+  .modal-body { flex: 1; min-height: 0; position: relative; }
+  .modal-body iframe {
+    display: block; width: 100%; height: 100%; border: 0;
+  }
+
+  .modal-success {
+    position: absolute; inset: 0;
+    display: none; flex-direction: column; align-items: center; justify-content: center;
+    gap: 8px; text-align: center; padding: 32px;
+    background: #FFF8EA;
+  }
+  .modal-success.show { display: flex; }
+  .modal-success-icon {
+    width: 56px; height: 56px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: #2E2920; color: #ECE5D6;
+    margin-bottom: 6px;
+  }
+  .modal-success-title {
+    font-family: 'Hanken Grotesk', 'Public Sans', system-ui, sans-serif;
+    font-size: 20px; font-weight: 800; color: #1F1B16;
+  }
+  .modal-success-text {
+    font-family: 'Public Sans', system-ui, sans-serif;
+    font-size: 14px; color: #6B6357; margin: 0;
+  }
+  .modal-success-close {
+    margin-top: 14px;
+    background: #2E2920; color: #ECE5D6;
+    border: 0; border-radius: 13px;
+    padding: 11px 24px;
+    font-family: 'Hanken Grotesk', 'Public Sans', system-ui, sans-serif;
+    font-weight: 800; font-size: 14px;
+    cursor: pointer;
+  }
+
+  /* ── Modal connexion Microsoft ── */
+  .auth-modal {
+    height: auto; max-height: 90vh;
+    width: min(440px, 100%);
+    background: var(--paper-card);
+    border: 1.5px solid var(--ink);
+    box-shadow: var(--shadow-lg);
+  }
+  .auth-body {
+    padding: 30px 28px 28px;
+    display: flex; flex-direction: column; align-items: flex-start;
+  }
+  .auth-kicker {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 4px 10px; margin-bottom: 16px;
+    border: 1.5px solid var(--ink);
+    background: var(--yellow); color: var(--ink);
+    font-family: 'Big Shoulders Display', sans-serif;
+    font-size: 11px; font-weight: 900;
+    text-transform: uppercase; letter-spacing: 0.06em;
+  }
+  .auth-title {
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 26px; font-weight: 700; line-height: 1.1;
+    color: var(--ink); margin: 0 0 10px;
+  }
+  .auth-copy {
+    font-size: 13.5px; line-height: 1.6; font-weight: 500;
+    color: var(--ink-3); margin: 0 0 22px;
+  }
+  .auth-btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    width: 100%; justify-content: center;
+    border: 1.5px solid var(--ink);
+    background: var(--blue); color: #fff;
+    padding: 13px 18px;
+    font-family: 'Hanken Grotesk', 'Public Sans', system-ui, sans-serif;
+    font-weight: 800; font-size: 14px;
+    box-shadow: 3px 3px 0 var(--ink);
+    cursor: pointer;
+    transition: transform 0.12s var(--ease-out), box-shadow 0.12s var(--ease-out);
+  }
+  .auth-btn:hover { transform: translate(-1px,-1px); box-shadow: 4px 4px 0 var(--ink); }
+  .auth-btn:disabled { opacity: 0.6; cursor: wait; transform: none; box-shadow: 3px 3px 0 var(--ink); }
+  .auth-btn svg { flex-shrink: 0; }
+  .auth-error {
+    margin: 14px 0 0; font-size: 12.5px; font-weight: 600;
+    color: var(--coral);
+  }
+  .auth-error[hidden] { display: none; }
+
+  /* ── Compte connecté (sidebar) ── */
+  .sidebar-account {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding-bottom: 10px; margin-bottom: 10px;
+    border-bottom: 1px solid rgba(236,229,214,0.2);
+  }
+  .sidebar-account[hidden] { display: none; }
+  .sidebar-account-name {
+    font-size: 11px; font-weight: 700; color: var(--salle-text);
+    opacity: 0.85; overflow: hidden; text-overflow: ellipsis;
+    white-space: nowrap; min-width: 0;
+  }
+  .sidebar-logout {
+    flex-shrink: 0; border: 1px solid rgba(236,229,214,0.4);
+    background: none; color: var(--salle-text);
+    font-size: 10px; font-weight: 700;
+    padding: 4px 9px; border-radius: 8px; cursor: pointer;
+    font-family: 'Public Sans', system-ui, sans-serif;
+  }
+  .sidebar-logout:hover { background: rgba(236,229,214,0.12); }
+
+  @media (max-width: 640px) {
+    .modal-overlay {
+      align-items: flex-end;
+      padding: 0;
+    }
+    .modal {
+      width: 100%;
+      height: min(92dvh, 92vh);
+      max-height: none;
+      border-radius: 18px 18px 0 0;
+      border-left: 0; border-right: 0; border-bottom: 0;
+    }
+    .modal-close {
+      width: 44px; height: 44px; border-radius: 14px;
+    }
+  }
+
+  /* ── Skip link ── */
+  .skip-link {
+    position: absolute; top: -100%; left: 6px;
+    background: var(--yellow); color: var(--ink);
+    border: 2px solid var(--ink); box-shadow: var(--shadow-sm);
+    padding: 8px 16px; font-weight: 700; font-size: 14px;
+    z-index: 99999; text-decoration: none;
+  }
+  .skip-link:focus { top: 6px; }
+
+  /* ── Focus visible ── */
+  .nav-item:focus-visible,
+  .nav-ext:focus-visible,
+  .app-card:focus-visible,
+  .ext-card:focus-visible,
+  .modal-close:focus-visible,
+  .form-item:focus-visible,
+  .mobile-menu-toggle:focus-visible {
+    outline: 3px solid var(--yellow);
+    outline-offset: 2px;
+    z-index: 1;
+  }
+
+  /* Neutralise les couleurs de lien WordPress sur les cards */
+  .app-card, .app-card:link, .app-card:visited, .app-card:hover, .app-card:active,
+  .ext-card, .ext-card:link, .ext-card:visited, .ext-card:hover, .ext-card:active,
+  .nav-ext, .nav-ext:link, .nav-ext:visited, .nav-ext:hover, .nav-ext:active,
+  .form-item, .form-item:link, .form-item:visited, .form-item:hover, .form-item:active {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+
+  /* ── Hover lift (pointer uniquement) ── */
+  @media (hover: hover) and (pointer: fine) {
+    .app-card:hover  { transform: translate(-3px,-3px); box-shadow: 7px 7px 0 rgba(31,27,22,0.22); }
+    .ext-card:hover  { transform: translate(-2px,-2px); box-shadow: var(--shadow); }
+    .form-item:hover { transform: translate(-2px,-2px); box-shadow: var(--shadow); }
+    .modal-close:hover { transform: translate(-1px,-1px); }
+  }
+
+  /* ── Reduced motion ── */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 860px) {
+    .app { grid-template-columns: 1fr; }
+    .sidebar {
+      position: relative; max-height: 40vh;
+      overflow-y: auto; border-right: none;
+      border-bottom: 2px solid var(--ink);
+    }
+    .apps-grid { grid-template-columns: 1fr; }
+    .main { padding: 20px 18px 48px 18px; }
+    .main::before, .main::after { display: none; }
+    .page-title { font-size: 32px; }
+  }
+
+  /* ── La Copie Arrondi : partie droite ── */
+  .main {
+    padding: 0 !important;
+  }
+  .margin-rule,
+  .margin-rule2 {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .margin-rule { left: 46px; width: 2px; background: rgba(246,75,51,0.40); }
+  .margin-rule2 { left: 42px; width: 1px; background: rgba(246,75,51,0.16); }
+  .main-inner {
+    position: relative;
+    z-index: 2;
+    padding: 26px 28px 36px 74px;
+  }
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Big Shoulders Display', sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--salle);
+    border: 1.5px solid var(--salle);
+    border-radius: 9px;
+    padding: 3px 10px;
+    transform: rotate(-1.5deg);
+  }
+  .h1 {
+    font-family: 'Newsreader', Georgia, serif;
+    font-weight: 500;
+    font-size: clamp(38px, 4vw, 50px);
+    line-height: 0.98;
+    letter-spacing: 0;
+    margin: 14px 0 0;
+    color: var(--ink);
+  }
+  .h1 em { font-style: italic; color: var(--coral); }
+  .lead {
+    font-family: 'Public Sans', system-ui, sans-serif;
+    font-size: 14.5px;
+    color: var(--ink-3);
+    margin: 10px 0 0;
+  }
+  .page-header.lac-page-head {
+    background: transparent;
+    border: 0;
+    border-top: 0;
+    box-shadow: none;
+    padding: 0 0 20px;
+  }
+  .card {
+    background: var(--paper-card);
+    border: 1.5px solid var(--card-border);
+    border-radius: var(--r-md);
+    box-shadow: 0 4px 16px rgba(42,38,32,0.06);
+  }
+  .stamp {
+    display: inline-flex;
+    align-items: center;
+    font-family: 'Big Shoulders Display', sans-serif;
+    font-weight: 800;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border: 1.5px solid;
+    border-radius: 9px;
+    padding: 2px 9px;
+    transform: rotate(-1.5deg);
+  }
+  .stamp.todo {
+    color: #9A6411;
+    border-color: #E0B85A;
+    background: rgba(255,196,46,0.14);
+  }
+  @media (max-width: 860px) {
+    .margin-rule, .margin-rule2 { display: none; }
+    .main-inner { padding: 20px 18px 48px; }
+  }
+
+  /* Canon Reference-EPEP-La-Copie : contenu de droite seulement */
+  .main > .main-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 1240px;
+  }
+  .main > .main-inner .page-header.lac-page-head {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding: 0 0 22px !important;
+    margin: 0 0 18px !important;
+  }
+  .main > .main-inner .kicker {
+    border: 1.5px solid var(--salle) !important;
+    border-radius: var(--r-stamp) !important;
+    background: rgba(255,255,255,0.22) !important;
+    color: var(--salle) !important;
+    box-shadow: none !important;
+  }
+  .main > .main-inner .h1 {
+    font-size: clamp(38px, 4vw, 50px) !important;
+    line-height: .98 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+  }
+  .main > .main-inner .lead {
+    color: var(--ink-3) !important;
+    font-size: 14.5px !important;
+    line-height: 1.55 !important;
+  }
+  .main > .main-inner .card,
+  .main > .main-inner .app-card,
+  .main > .main-inner .form-item,
+  .main > .main-inner .ext-card {
+    background: var(--paper-card) !important;
+    border: 1.5px solid var(--card-border) !important;
+    border-radius: var(--r-md) !important;
+    box-shadow: 0 4px 16px rgba(42,38,32,.06) !important;
+    overflow: hidden !important;
+  }
+  .main > .main-inner .app-card::after {
+    opacity: .10 !important;
+  }
+  .main > .main-inner .app-card:hover,
+  .main > .main-inner .form-item:hover,
+  .main > .main-inner .ext-card:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 22px rgba(42,38,32,.10) !important;
+  }
+  .main > .main-inner .app-icon,
+  .main > .main-inner .form-item-icon,
+  .main > .main-inner .ext-icon {
+    border-radius: var(--r-sm) !important;
+    box-shadow: none !important;
+    border: 1.5px solid rgba(31,27,22,.10) !important;
+  }
+  .main > .main-inner .app-title,
+  .main > .main-inner .form-item-title,
+  .main > .main-inner .ext-title {
+    font-family: 'Newsreader', Georgia, serif !important;
+    font-size: 18px !important;
+    line-height: 1.12 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    color: var(--ink) !important;
+  }
+  .main > .main-inner .stamp,
+  .main > .main-inner .card-tag {
+    border-radius: var(--r-stamp) !important;
+    box-shadow: none !important;
+    font-family: 'Big Shoulders Display', sans-serif !important;
+    letter-spacing: .05em !important;
+  }
+
+  /* Canon Hub final : plein écran + registre arrondi */
+  html:has(#epep-hub),
+  body:has(#epep-hub),
+  #epep-hub {
+    width: 100vw !important;
+    height: 100vh !important;
+    min-height: 100vh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+  }
+  body:has(#epep-hub) {
+    background: var(--paper-bot) !important;
+  }
+  #epep-hub .app {
+    width: 100vw !important;
+    height: 100vh !important;
+    grid-template-columns: 248px minmax(0, 1fr) !important;
+    overflow: hidden !important;
+  }
+  #epep-hub .sidebar {
+    margin: 0 !important;
+    min-height: 100vh !important;
+    height: 100vh !important;
+    border-radius: 0 22px 22px 0 !important;
+    padding: 22px 16px 16px !important;
+    box-shadow: 0 10px 30px rgba(25,21,16,0.24) !important;
+  }
+  #epep-hub .main {
+    padding: 0 !important;
+    overflow-y: auto !important;
+    background: var(--bg, #EFE8DC) !important;
+  }
+  #epep-hub .main::before,
+  #epep-hub .main::after,
+  #epep-hub .margin-rule,
+  #epep-hub .margin-rule2 {
+    display: none !important;
+    content: none !important;
+  }
+  #epep-hub .main-inner {
+    padding: 24px 32px 36px !important;
+    max-width: 1180px !important;
+    margin: 0 auto !important;
+  }
+  #epep-hub .date-strip {
+    margin: 0 0 16px !important;
+    border: 1.5px solid #D4BFA0 !important;
+    border-radius: 16px !important;
+    box-shadow: 0 5px 16px rgba(42,38,32,.08) !important;
+    background: #FFF8EA !important;
+  }
+  #epep-hub .date-mark {
+    border-right: 1.5px solid rgba(166,132,83,.34) !important;
+    border-radius: 14px 0 0 14px !important;
+    background: var(--salle) !important;
+  }
+  #epep-hub .page-header.lac-page-head {
+    margin: 0 0 18px !important;
+    padding: 0 0 16px !important;
+    border-bottom: 1px dashed rgba(31,27,22,.14) !important;
+  }
+  #epep-hub .kicker {
+    color: var(--salle) !important;
+    background: transparent !important;
+    border-color: rgba(46,41,32,.42) !important;
+    font-family: 'Hanken Grotesk','Public Sans',system-ui,sans-serif !important;
+    letter-spacing: .04em !important;
+  }
+  #epep-hub .h1 {
+    font-family: 'Hanken Grotesk','Public Sans',system-ui,sans-serif !important;
+    font-size: 42px !important;
+    font-weight: 800 !important;
+    line-height: 1 !important;
+    letter-spacing: -.02em !important;
+  }
+  #epep-hub .h1 em {
+    color: var(--coral) !important;
+  }
+  #epep-hub .lead {
+    color: var(--ink-2) !important;
+    font-weight: 500 !important;
+  }
+  #epep-hub .section-label {
+    color: var(--ink-3) !important;
+    font-family: 'Hanken Grotesk','Public Sans',system-ui,sans-serif !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    letter-spacing: .08em !important;
+    margin: 16px 0 9px !important;
+  }
+  #epep-hub .apps-grid {
+    gap: 14px !important;
+  }
+  #epep-hub .card,
+  #epep-hub .app-card,
+  #epep-hub .ext-card {
+    background: #FFF8EA !important;
+    border: 1.5px solid #D4BFA0 !important;
+    border-radius: 16px !important;
+    box-shadow: 0 5px 16px rgba(42,38,32,.08) !important;
+    color: var(--ink) !important;
+  }
+  #epep-hub .app-card {
+    min-height: 236px !important;
+    padding: 18px !important;
+  }
+  #epep-hub .ext-card {
+    min-height: 92px !important;
+    padding: 16px 18px !important;
+  }
+  #epep-hub .app-card::before,
+  #epep-hub .app-card::after,
+  #epep-hub .ext-card::before,
+  #epep-hub .ext-card::after {
+    display: none !important;
+    content: none !important;
+  }
+  #epep-hub .app-card:hover,
+  #epep-hub .ext-card:hover {
+    transform: translateY(-2px) !important;
+    border-color: var(--salle) !important;
+    box-shadow: 0 8px 24px rgba(42,38,32,.12) !important;
+  }
+  #epep-hub .app-title,
+  #epep-hub .ext-title {
+    color: var(--ink) !important;
+    font-family: 'Hanken Grotesk','Public Sans',system-ui,sans-serif !important;
+    font-size: 18px !important;
+    font-weight: 800 !important;
+    line-height: 1.05 !important;
+  }
+  #epep-hub .app-desc,
+  #epep-hub .ext-desc {
+    color: var(--ink-2) !important;
+    font-size: 13.5px !important;
+    font-weight: 500 !important;
+    line-height: 1.5 !important;
+  }
+  #epep-hub .app-open,
+  #epep-hub .ext-badge {
+    color: var(--salle) !important;
+    font-family: 'Hanken Grotesk','Public Sans',system-ui,sans-serif !important;
+    font-weight: 800 !important;
+  }
+  #epep-hub .app-icon,
+  #epep-hub .ext-icon,
+  #epep-hub .ext-arrow {
+    border: 0 !important;
+    border-radius: 13px !important;
+    box-shadow: none !important;
+  }
+  #epep-hub .stamp.todo.card-tag {
+    background: rgba(255,196,46,.18) !important;
+    border-color: #E0B85A !important;
+    color: #8C5A0E !important;
+  }
+
+  /* Formulaires : cards visibles directement dans le Hub (ex-popup) */
+  #epep-hub .form-item {
+    display: flex !important;
+    align-items: center !important;
+    gap: 14px !important;
+    padding: 14px 16px !important;
+    background: #FFFCF2 !important;
+    border: 1.5px solid rgba(166,132,83,.30) !important;
+    border-radius: 14px !important;
+    box-shadow: none !important;
+    color: var(--ink) !important;
+    text-decoration: none !important;
+  }
+  #epep-hub .form-item:hover {
+    transform: translateY(-1px) !important;
+    border-color: var(--salle) !important;
+    box-shadow: 0 8px 22px rgba(42,38,32,.10) !important;
+  }
+  #epep-hub .form-item-title {
+    font-family: 'Hanken Grotesk','Public Sans',system-ui,sans-serif !important;
+    font-size: 16px !important;
+    font-weight: 800 !important;
+    line-height: 1.05 !important;
+    text-transform: none !important;
+    color: var(--ink) !important;
+  }
+  #epep-hub .form-item-desc {
+    color: var(--ink-2) !important;
+    font-size: 12.5px !important;
+    font-weight: 500 !important;
+    line-height: 1.4 !important;
+    margin-top: 4px !important;
+  }
+  #epep-hub .form-item-icon {
+    width: 42px !important;
+    height: 42px !important;
+    border: 0 !important;
+    border-radius: 13px !important;
+    box-shadow: none !important;
+  }
+  #epep-hub .form-item-arrow {
+    width: 34px !important;
+    height: 34px !important;
+    border: 0 !important;
+    border-radius: 11px !important;
+    background: var(--salle) !important;
+    color: var(--salle-text) !important;
+    box-shadow: none !important;
+  }
+  @media (max-width: 860px) {
+    #epep-hub,
+    #epep-hub .app {
+      height: auto !important;
+      min-height: 100vh !important;
+      overflow: visible !important;
+    }
+    #epep-hub .app {
+      grid-template-columns: 1fr !important;
+    }
+    #epep-hub .sidebar {
+      height: auto !important;
+      min-height: auto !important;
+      border-radius: 0 !important;
+    }
+    #epep-hub .main-inner {
+      padding: 20px 18px 42px !important;
+    }
+  }
+
+  /* Correctif final : vrai plein écran WordPress + sidebar flottante sans vide à gauche */
+  body:has(#epep-hub) {
+    width: 100vw !important;
+    height: 100vh !important;
+    overflow: hidden !important;
+  }
+  body:has(#epep-hub) #page,
+  body:has(#epep-hub) #content,
+  body:has(#epep-hub) .site,
+  body:has(#epep-hub) .site-content,
+  body:has(#epep-hub) .content-area,
+  body:has(#epep-hub) .site-main,
+  body:has(#epep-hub) article,
+  body:has(#epep-hub) .entry-content,
+  body:has(#epep-hub) .elementor,
+  body:has(#epep-hub) .elementor-section,
+  body:has(#epep-hub) .elementor-container,
+  body:has(#epep-hub) .elementor-column,
+  body:has(#epep-hub) .elementor-widget-wrap,
+  body:has(#epep-hub) .elementor-widget-html,
+  body:has(#epep-hub) .elementor-widget-container {
+    position: static !important;
+    width: 100vw !important;
+    max-width: 100vw !important;
+    height: 100vh !important;
+    min-height: 100vh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+  }
+  #epep-hub {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 999999 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: var(--bg, #EFE8DC) !important;
+  }
+  #epep-hub .app {
+    width: 100vw !important;
+    height: 100vh !important;
+    grid-template-columns: 262px minmax(0, 1fr) !important;
+    padding: 16px 0 16px 10px !important;
+    gap: 0 !important;
+    background: var(--bg, #EFE8DC) !important;
+  }
+  #epep-hub .sidebar {
+    height: calc(100vh - 32px) !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    border-radius: 22px !important;
+    align-self: stretch !important;
+    box-shadow: 0 10px 30px rgba(25,21,16,0.28) !important;
+  }
+  #epep-hub .main {
+    height: calc(100vh - 32px) !important;
+    min-height: 0 !important;
+    border-radius: 0 !important;
+    overflow-y: auto !important;
+  }
+  @media (max-width: 860px) {
+    #epep-hub {
+      position: relative !important;
+      min-height: 100vh !important;
+      height: auto !important;
+      overflow: visible !important;
+    }
+    #epep-hub .app {
+      height: auto !important;
+      min-height: 100vh !important;
+      padding: 0 !important;
+      overflow: visible !important;
+    }
+    #epep-hub .sidebar,
+    #epep-hub .main {
+      height: auto !important;
+      min-height: auto !important;
+      border-radius: 0 !important;
+    }
+  }
+
+  /* Feuille de bloc : papier rule + marge corail dans le main */
+  #epep-hub .main {
+    position: relative !important;
+    background:
+      repeating-linear-gradient(180deg, transparent, transparent 33px,
+        rgba(31,27,22,0.035) 33px, rgba(31,27,22,0.035) 34px),
+      linear-gradient(180deg, var(--paper-top), var(--paper-bot)) !important;
+  }
+  #epep-hub .margin-rule,
+  #epep-hub .margin-rule2 {
+    display: block !important;
+    position: absolute !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    pointer-events: none !important;
+    z-index: 1 !important;
+  }
+  #epep-hub .margin-rule {
+    left: 46px !important;
+    width: 2px !important;
+    background: rgba(246,75,51,0.40) !important;
+  }
+  #epep-hub .margin-rule2 {
+    left: 42px !important;
+    width: 1px !important;
+    background: rgba(246,75,51,0.16) !important;
+  }
+  #epep-hub .main-inner {
+    position: relative !important;
+    z-index: 2 !important;
+    padding-left: 74px !important;
+  }
+  @media (max-width: 860px) {
+    #epep-hub .margin-rule,
+    #epep-hub .margin-rule2 {
+      display: none !important;
+    }
+    #epep-hub .main-inner {
+      padding-left: 18px !important;
+    }
+  }
+
+  /* Responsive mobile final - Hub v2 */
+  @media (max-width: 860px) {
+    html:has(#epep-hub),
+    body:has(#epep-hub) {
+      width: 100% !important;
+      height: auto !important;
+      min-height: 100dvh !important;
+      overflow-x: hidden !important;
+      overflow-y: auto !important;
+      overscroll-behavior-y: auto !important;
+      background: var(--paper-bot) !important;
+    }
+
+    /* Le document seul défile : un body overflow:auto + contain piège le geste tactile. */
+    body:has(#epep-hub) {
+      overflow: visible !important;
+    }
+
+    html:has(#epep-hub) {
+      touch-action: pan-y pinch-zoom;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    body:has(#epep-hub) .e-con,
+    body:has(#epep-hub) .e-con-inner,
+    body:has(#epep-hub) #page,
+    body:has(#epep-hub) #content,
+    body:has(#epep-hub) .site,
+    body:has(#epep-hub) .site-content,
+    body:has(#epep-hub) .content-area,
+    body:has(#epep-hub) .site-main,
+    body:has(#epep-hub) article,
+    body:has(#epep-hub) .entry-content,
+    body:has(#epep-hub) .elementor,
+    body:has(#epep-hub) .elementor-section,
+    body:has(#epep-hub) .elementor-container,
+    body:has(#epep-hub) .elementor-column,
+    body:has(#epep-hub) .elementor-widget-wrap,
+    body:has(#epep-hub) .elementor-widget-html,
+    body:has(#epep-hub) .elementor-widget-container {
+      width: 100% !important;
+      max-width: 100% !important;
+      height: auto !important;
+      min-height: 0 !important;
+      overflow: visible !important;
+    }
+
+    #epep-hub {
+      position: relative !important;
+      inset: auto !important;
+      width: 100% !important;
+      min-height: 100dvh !important;
+      height: auto !important;
+      overflow: visible !important;
+      padding: 0 !important;
+      padding-top: env(safe-area-inset-top) !important;
+      background: var(--paper-bot) !important;
+    }
+
+    #epep-hub .app {
+      display: flex !important;
+      flex-direction: column !important;
+      width: 100% !important;
+      min-height: 100dvh !important;
+      height: auto !important;
+      padding: 0 !important;
+      overflow: visible !important;
+      background: var(--paper-bot) !important;
+    }
+
+    #epep-hub .sidebar {
+      position: sticky !important;
+      top: 0 !important;
+      z-index: 30 !important;
+      width: 100% !important;
+      height: auto !important;
+      min-height: 0 !important;
+      max-height: none !important;
+      margin: 0 !important;
+      padding: 9px 12px !important;
+      border-radius: 0 0 14px 14px !important;
+      box-shadow: 0 8px 24px rgba(25,21,16,0.22) !important;
+      overflow: visible !important;
+    }
+
+    #epep-hub .brand {
+      min-height: 44px !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      gap: 10px !important;
+      border-bottom: 0 !important;
+    }
+
+    #epep-hub .brand-logo {
+      width: 38px !important;
+      height: 38px !important;
+      font-size: 15px !important;
+    }
+
+    #epep-hub .brand-name {
+      font-size: 15px !important;
+      line-height: 1.05 !important;
+    }
+
+    #epep-hub .brand-sub,
+    #epep-hub .nav-label,
+    #epep-hub .sidebar-footer {
+      display: none !important;
+    }
+
+    #epep-hub .mobile-menu-toggle {
+      position: absolute !important; top: 9px !important; right: 12px !important;
+      min-width: 92px !important; min-height: 44px !important;
+      display: inline-flex !important; align-items: center !important; justify-content: center !important;
+      gap: 8px !important; padding: 0 14px !important; color: var(--ink) !important;
+      border: 1.5px solid rgba(31,27,22,.75) !important; border-radius: 11px !important;
+      background: var(--yellow) !important; box-shadow: 0 3px 0 rgba(0,0,0,.42) !important;
+      font: 800 13px/1 'Public Sans',system-ui,sans-serif !important; cursor: pointer !important;
+    }
+    #epep-hub .mobile-menu-toggle svg { width: 18px !important; height: 18px !important; transition: transform .2s var(--ease-out) !important; }
+    #epep-hub .sidebar.menu-open .mobile-menu-toggle svg { transform: rotate(90deg) !important; }
+
+    #epep-hub .nav {
+      display: none !important;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      gap: 6px !important;
+      padding: 10px 0 2px !important;
+      margin-top: 9px !important;
+      border-top: 1px solid rgba(236,229,214,.22) !important;
+      overflow: visible !important;
+    }
+    #epep-hub .sidebar.menu-open .nav { display: grid !important; }
+
+    #epep-hub .nav-item,
+    #epep-hub .nav-ext {
+      min-height: 44px !important;
+      justify-content: center !important;
+      gap: 7px !important;
+      padding: 9px 8px !important;
+      border-radius: 12px !important;
+      font-size: 12px !important;
+      line-height: 1.1 !important;
+      text-align: center !important;
+      white-space: normal !important;
+    }
+
+    #epep-hub .nav-item.active {
+      background: rgba(255,255,255,0.18) !important;
+    }
+
+    #epep-hub .nav-item svg,
+    #epep-hub .nav-ext svg {
+      width: 15px !important;
+      height: 15px !important;
+    }
+
+    #epep-hub .nav-ext-badge {
+      display: none !important;
+    }
+
+    #epep-hub .main {
+      width: 100% !important;
+      height: auto !important;
+      min-height: 0 !important;
+      overflow: visible !important;
+      padding: 0 !important;
+      border-radius: 0 !important;
+      background:
+        linear-gradient(180deg, var(--paper-top), var(--paper-bot)) !important;
+    }
+
+    #epep-hub .main-inner {
+      width: 100% !important;
+      max-width: none !important;
+      margin: 0 !important;
+      padding: 12px 14px max(28px, env(safe-area-inset-bottom)) !important;
+    }
+
+    #epep-hub .margin-rule,
+    #epep-hub .margin-rule2 {
+      display: none !important;
+    }
+
+    #epep-hub .date-strip {
+      display: grid !important;
+      grid-template-columns: 62px minmax(0, 1fr) !important;
+      min-height: 62px !important;
+      margin: 0 0 10px !important;
+      border-radius: 13px !important;
+    }
+
+    #epep-hub .date-mark {
+      min-width: 0 !important;
+      border-radius: 11px 0 0 11px !important;
+    }
+
+    #epep-hub .date-num {
+      font-size: 27px !important;
+    }
+
+    #epep-hub .date-details {
+      min-width: 0 !important;
+      padding: 8px 10px !important;
+    }
+
+    #epep-hub .date-full {
+      font-size: 15px !important;
+      line-height: 1.15 !important;
+      overflow-wrap: anywhere !important;
+    }
+
+    #epep-hub .date-chips {
+      gap: 5px !important;
+      margin-top: 4px !important;
+    }
+
+    #epep-hub .date-chip {
+      min-height: 22px !important;
+      padding: 3px 7px !important;
+      font-size: 9px !important;
+    }
+
+    #epep-hub .page-header.lac-page-head {
+      margin-bottom: 10px !important;
+      padding-bottom: 10px !important;
+    }
+    #epep-hub .kicker { display: none !important; }
+
+    #epep-hub .h1 {
+      margin-top: 0 !important;
+      font-size: 32px !important;
+      line-height: 1.02 !important;
+      text-wrap: balance !important;
+    }
+
+    #epep-hub .lead {
+      max-width: 34rem !important;
+      margin-top: 5px !important;
+      font-size: 13px !important;
+      line-height: 1.35 !important;
+      text-wrap: pretty !important;
+    }
+
+    #epep-hub .section-label {
+      margin: 10px 0 7px !important;
+      font-size: 11px !important;
+    }
+    #epep-hub .mobile-scroll-hint {
+      display: flex !important; align-items: center !important; justify-content: space-between !important;
+      gap: 12px !important; margin: 0 0 8px !important; padding: 8px 10px !important;
+      color: var(--ink-3) !important; border: 1px dashed rgba(31,27,22,.22) !important;
+      border-radius: 10px !important; background: rgba(255,251,240,.48) !important;
+      font-size: 11px !important; font-weight: 650 !important;
+    }
+
+    #epep-hub .apps-grid {
+      grid-template-columns: 1fr !important;
+      gap: 10px !important;
+    }
+
+    #epep-hub .app-card,
+    #epep-hub .form-item,
+    #epep-hub .ext-card {
+      width: 100% !important;
+      min-height: 0 !important;
+      padding: 14px !important;
+      border-radius: 14px !important;
+      box-shadow: 0 4px 12px rgba(42,38,32,.08) !important;
+      transform: none !important;
+    }
+
+    #epep-hub .app-card {
+      gap: 10px !important;
+    }
+
+    #epep-hub .form-item,
+    #epep-hub .ext-card {
+      align-items: center !important;
+      gap: 12px !important;
+    }
+
+    #epep-hub .app-title,
+    #epep-hub .form-item-title,
+    #epep-hub .ext-title {
+      font-size: 16px !important;
+      line-height: 1.15 !important;
+    }
+
+    #epep-hub .app-desc,
+    #epep-hub .form-item-desc,
+    #epep-hub .ext-desc {
+      font-size: 13px !important;
+      line-height: 1.45 !important;
+      overflow-wrap: anywhere !important;
+    }
+
+    #epep-hub .app-icon,
+    #epep-hub .form-item-icon,
+    #epep-hub .ext-icon {
+      width: 44px !important;
+      height: 44px !important;
+      flex: 0 0 44px !important;
+    }
+
+    #epep-hub .form-item-arrow,
+    #epep-hub .ext-arrow {
+      width: 40px !important;
+      height: 40px !important;
+      flex: 0 0 40px !important;
+    }
+
+    #epep-hub .app-open {
+      min-height: 34px !important;
+      align-items: center !important;
+    }
+
+    #epep-hub .card-tag {
+      position: static !important;
+      align-self: flex-start !important;
+      margin-bottom: 2px !important;
+      transform: none !important;
+    }
+  }
+
+  @media (max-width: 420px) {
+    #epep-hub .nav {
+      grid-template-columns: 1fr 1fr !important;
+    }
+
+    #epep-hub .date-strip {
+      grid-template-columns: 58px minmax(0, 1fr) !important;
+    }
+
+    #epep-hub .h1 {
+      font-size: 30px !important;
+    }
+
+    #epep-hub .form-item,
+    #epep-hub .ext-card {
+      align-items: flex-start !important;
+    }
+  }
+
+  @media (hover: none), (pointer: coarse) {
+    #epep-hub .app-card:hover,
+    #epep-hub .form-item:hover,
+    #epep-hub .ext-card:hover {
+      transform: none !important;
+      box-shadow: 0 4px 12px rgba(42,38,32,.08) !important;
+    }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Aller au contenu principal</a>
+<div id="epep-hub">
+  <div class="app">
+
+    <!-- ═══ SIDEBAR ═══ -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">EP</div>
+        <div>
+          <div class="brand-name">EPEP<br>Ixelles</div>
+          <div class="brand-sub">Le Hub</div>
+        </div>
+      </div>
+
+      <button class="mobile-menu-toggle" id="mobileMenuToggle" type="button" aria-expanded="false" aria-controls="hubNavigation">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>Menu</span>
+      </button>
+
+      <nav class="nav" id="hubNavigation" aria-label="Navigation du Hub">
+
+        <div class="nav-label">Navigation</div>
+
+        <a class="nav-item active" href="#" aria-current="page">
+          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="3" width="7" height="7" rx="1" fill="currentColor"/>
+            <rect x="14" y="3" width="7" height="7" rx="1" fill="currentColor" opacity=".6"/>
+            <rect x="3" y="14" width="7" height="7" rx="1" fill="currentColor" opacity=".6"/>
+            <rect x="14" y="14" width="7" height="7" rx="1" fill="currentColor" opacity=".35"/>
+          </svg>
+          Accueil
+        </a>
+
+        <a class="nav-item" href="https://epep.ixelles.be/connexion/le-hub-epep/plateforme-epep-2/">
+          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Plateforme EPEP
+        </a>
+
+        <a class="nav-item" href="https://epep.ixelles.be/connexion/le-hub-epep/decisions-cc/">
+          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none">
+            <path d="M9 11l3 3L22 4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Conseil de classe
+        </a>
+
+        <a class="nav-item" href="https://epep.ixelles.be/connexion/le-hub-epep/epep-rapports-visites-de-stage/">
+          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none">
+            <path d="M8 7V5a4 4 0 0 1 8 0v2M5 7h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M3 13h18" stroke="currentColor" stroke-width="2"/>
+          </svg>
+          Stages
+        </a>
+
+        <a class="nav-item" href="https://epep.ixelles.be/connexion/le-hub-epep/pia/">
+          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M14 2v6h6M9 14h6M9 18h4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          PIA - Accès rapide
+        </a>
+
+        <div class="nav-label" style="margin-top:10px">Externe</div>
+
+        <a class="nav-ext" href="https://app.cabanga.be" target="_blank" rel="noopener">
+          <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none">
+            <path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Cabanga
+          <span class="nav-ext-badge">↗ externe</span>
+        </a>
+
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-account" id="sidebarAccount" hidden>
+          <span class="sidebar-account-name" id="sidebarAccountName"></span>
+          <button class="sidebar-logout" id="sidebarLogoutButton" type="button">Se déconnecter</button>
+        </div>
+        <div class="school-name">École Edmond Peeters</div>
+        Rue du Viaduc 97 · 1050 Ixelles
+        <div class="v" id="hubVersion"></div>
+      </div>
+    </aside>
+
+    <!-- ═══ MAIN ═══ -->
+    <main class="main" id="main-content">
+      <div class="margin-rule"></div>
+      <div class="margin-rule2"></div>
+      <div class="main-inner">
+
+      <!-- Date strip -->
+      <div class="date-strip">
+        <div class="date-mark">
+          <div class="date-day-abbr" id="dateDayAbbr">—</div>
+          <div class="date-num" id="dateNum">—</div>
+          <div class="date-month-abbr" id="dateMonthAbbr">—</div>
+        </div>
+        <div class="date-details">
+          <div class="date-full" id="dateFull">Chargement…</div>
+          <div class="date-chips">
+            <span class="date-chip" id="dateWeek">—</span>
+            <span class="date-chip alt" id="dateYear">—</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Page header -->
+      <div class="page-header lac-page-head">
+        <span class="kicker">Portail interne</span>
+        <h1 class="h1">Le <em>Hub</em></h1>
+        <p class="lead">Tableau de bord central — EPEP Ixelles · Rue du Viaduc 97</p>
+      </div>
+
+      <!-- Main apps -->
+      <div class="section-label">Applications internes</div>
+      <div class="mobile-scroll-hint"><span>Vos outils sont disponibles ci-dessous</span><span aria-hidden="true">↓</span></div>
+
+      <div class="apps-grid">
+
+        <a class="card app-card c-blue" href="https://epep.ixelles.be/connexion/le-hub-epep/plateforme-epep-2/">
+          <div class="app-icon i-blue">
+            <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"
+                stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <p class="app-title">Plateforme EPEP</p>
+          </div>
+          <p class="app-desc">Tableau de bord de l'école — projets, PV de réunion, agenda, ressources et contrats d'objectifs.</p>
+          <span class="app-open">
+            Ouvrir l'application
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </a>
+
+        <a class="card app-card c-coral" href="https://epep.ixelles.be/connexion/le-hub-epep/decisions-cc/">
+                    <div class="app-icon i-coral">
+            <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none">
+              <path d="M9 11l3 3L22 4" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"
+                stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <p class="app-title">Conseil de classe</p>
+          </div>
+          <p class="app-desc">Saisie et suivi des décisions prises lors des conseils de classe — par élève, par classe, par année.</p>
+          <span class="app-open">
+            Ouvrir l'application
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </a>
+
+        <a class="card app-card c-plum" href="https://epep.ixelles.be/connexion/le-hub-epep/epep-rapports-visites-de-stage/">
+          <div class="app-icon i-plum">
+            <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none">
+              <path d="M8 7V5a4 4 0 0 1 8 0v2M5 7h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"
+                stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M3 13h18" stroke="white" stroke-width="2"/>
+            </svg>
+          </div>
+          <div><p class="app-title">Stages</p></div>
+          <p class="app-desc">Compléter les visites de stage, recueillir les signatures et générer les rapports PDF.</p>
+          <span class="app-open">
+            Ouvrir l'application
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </a>
+
+        <a class="card app-card c-pia" href="https://epep.ixelles.be/connexion/le-hub-epep/pia/">
+          <div class="app-icon" style="background:#B74A31">
+            <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M14 2v6h6M9 14h6M9 18h4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div><p class="app-title">PIA - Accès rapide</p></div>
+          <p class="app-desc">Rechercher un élève et ouvrir directement son fichier PIA dans Excel Online.</p>
+          <span class="app-open">
+            Ouvrir l'application
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </a>
+
+      </div>
+
+      <!-- Forms -->
+      <div class="section-label" style="margin-top:14px">Formulaires</div>
+
+      <div class="forms-grid">
+
+        <a class="form-item f-google" href="https://forms.gle/4uZ5feVfMKgasJ8E6" target="_blank" rel="noopener">
+          <div class="form-item-icon i-google">
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="9" stroke="white" stroke-width="2"/>
+              <path d="M12 8v4l3 3" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="form-item-body">
+            <div class="form-item-title">Sorties scolaires</div>
+            <div class="form-item-desc">Déclaration et autorisation de sortie — Google Forms</div>
+          </div>
+          <div class="form-item-arrow">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <path d="M7 17L17 7M9 7h8v8" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </a>
+
+        <a class="form-item f-ms" href="https://forms.office.com/e/c42AtijhH5" target="_blank" rel="noopener">
+          <div class="form-item-icon i-ms">
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <rect x="4" y="4" width="7" height="7" rx="1" fill="white" opacity=".9"/>
+              <rect x="13" y="4" width="7" height="7" rx="1" fill="white" opacity=".9"/>
+              <rect x="4" y="13" width="7" height="7" rx="1" fill="white" opacity=".9"/>
+              <rect x="13" y="13" width="7" height="7" rx="1" fill="white" opacity=".9"/>
+            </svg>
+          </div>
+          <div class="form-item-body">
+            <div class="form-item-title">Réseaux sociaux</div>
+            <div class="form-item-desc">Contribution aux réseaux sociaux de l'école — Microsoft Forms</div>
+          </div>
+          <div class="form-item-arrow">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <path d="M7 17L17 7M9 7h8v8" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </a>
+
+        <button class="form-item f-request" type="button" onclick="openModal('modalRequest')">
+          <div class="form-item-icon i-request">
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M21 8L12 3 3 8l9 5 9-5z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M3 8v8l9 5 9-5V8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M12 13v8" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="form-item-body">
+            <div class="form-item-title">Demande de matériel</div>
+            <div class="form-item-desc">Nom, date souhaitée et détail de la demande</div>
+          </div>
+          <div class="form-item-arrow">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <path d="M9 18l6-6-6-6" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </button>
+
+        <button class="form-item f-it" type="button" onclick="openModal('modalIT')">
+          <div class="form-item-icon i-it">
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <rect x="4" y="5" width="16" height="10" rx="1" stroke="white" stroke-width="2"/>
+              <path d="M9 19h6M12 15v4" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="form-item-body">
+            <div class="form-item-title">Assistance numérique</div>
+            <div class="form-item-desc">Souci avec le Hub, Cabanga ou Teams</div>
+          </div>
+          <div class="form-item-arrow">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <path d="M9 18l6-6-6-6" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </button>
+
+      </div>
+
+      <!-- External app -->
+      <div class="section-label" style="margin-top:14px">Accès externe</div>
+
+      <a class="card ext-card" href="https://app.cabanga.be" target="_blank" rel="noopener">
+        <div class="ext-icon">
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M7 17L17 7M9 7h8v8" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="ext-body">
+          <span class="ext-badge">Application externe</span>
+          <div class="ext-title">Cabanga</div>
+          <div class="ext-desc">Outil externe utilisé par l'école — s'ouvre dans un nouvel onglet.</div>
+        </div>
+        <div class="ext-arrow">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M7 17L17 7M9 7h8v8" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </a>
+
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- ═══ MODAL DEMANDE DE MATÉRIEL ═══ -->
+<div class="modal-overlay" id="modalRequest">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title">Demande de matériel</span>
+      <button class="modal-close" onclick="closeModal('modalRequest')" aria-label="Fermer">×</button>
+    </div>
+    <div class="modal-body">
+      <iframe
+        id="iframeRequest"
+        src="https://epep.ixelles.be/formulaire-demande-materiel-chef-datelier/"
+        title="Formulaire de demande de matériel"
+        loading="lazy">
+      </iframe>
+      <div class="modal-success" id="modalRequestSuccess">
+        <div class="modal-success-icon">
+          <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none">
+            <path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="modal-success-title">Formulaire envoyé</div>
+        <p class="modal-success-text">Ta demande a bien été transmise.</p>
+        <button class="modal-success-close" type="button" onclick="closeModal('modalRequest')">Fermer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MODAL ASSISTANCE NUMÉRIQUE ═══ -->
+<div class="modal-overlay" id="modalIT">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title">Assistance numérique</span>
+      <button class="modal-close" onclick="closeModal('modalIT')" aria-label="Fermer">×</button>
+    </div>
+    <div class="modal-body">
+      <iframe
+        id="iframeIT"
+        src="https://epep.ixelles.be/formulaire-intervention-it/"
+        title="Formulaire d'assistance numérique"
+        loading="lazy">
+      </iframe>
+      <div class="modal-success" id="modalITSuccess">
+        <div class="modal-success-icon">
+          <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none">
+            <path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="modal-success-title">Formulaire envoyé</div>
+        <p class="modal-success-text">Ta demande a bien été transmise.</p>
+        <button class="modal-success-close" type="button" onclick="closeModal('modalIT')">Fermer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MODAL CONNEXION MICROSOFT ═══ -->
+<div class="modal-overlay open" id="authModal">
+  <div class="modal auth-modal">
+    <div class="modal-body auth-body">
+      <span class="auth-kicker">Connexion requise</span>
+      <h2 class="auth-title">Se connecter au Hub</h2>
+      <p class="auth-copy">Utilise ton compte Microsoft professionnel (@secondairexl.com) pour accéder au Hub et aux applications de l'EPEP Ixelles.</p>
+      <button class="auth-btn" id="authLoginButton" type="button">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 21 21"><rect x="1" y="1" width="9" height="9" fill="#F25022"/><rect x="11" y="1" width="9" height="9" fill="#7FBA00"/><rect x="1" y="11" width="9" height="9" fill="#00A4EF"/><rect x="11" y="11" width="9" height="9" fill="#FFB900"/></svg>
+        Se connecter avec Microsoft
+      </button>
+      <p class="auth-error" id="authError" hidden></p>
+    </div>
+  </div>
+</div>
+
+<script>
+const HUB_VERSION = '2.8.1';
+document.getElementById('hubVersion').textContent = 'v' + HUB_VERSION;
+
+const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+const hubSidebar = document.querySelector('#epep-hub .sidebar');
+mobileMenuToggle.addEventListener('click', () => {
+  const isOpen = hubSidebar.classList.toggle('menu-open');
+  mobileMenuToggle.setAttribute('aria-expanded', String(isOpen));
+  mobileMenuToggle.querySelector('span').textContent = isOpen ? 'Fermer' : 'Menu';
+});
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && hubSidebar.classList.contains('menu-open')) {
+    hubSidebar.classList.remove('menu-open');
+    mobileMenuToggle.setAttribute('aria-expanded', 'false');
+    mobileMenuToggle.querySelector('span').textContent = 'Menu';
+    mobileMenuToggle.focus();
+  }
+});
+
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+}
+function closeModal(id) {
+  var modal = document.getElementById(id);
+  modal.classList.remove('open');
+  var iframe = modal.querySelector('iframe');
+  if (iframe) {
+    setTimeout(function() {
+      var success = document.getElementById(id + 'Success');
+      if (success) success.classList.remove('show');
+      iframe.style.display = '';
+      iframe.src = iframe.src;
+    }, 250);
+  }
+}
+window.addEventListener('message', function(e) {
+  if (e.origin !== 'https://epep.ixelles.be') return;
+  if (e.data !== 'epep-form-submitted') return;
+  document.querySelectorAll('.modal-overlay iframe').forEach(function(iframe) {
+    if (iframe.contentWindow !== e.source) return;
+    iframe.style.display = 'none';
+    var modalId = iframe.closest('.modal-overlay').id;
+    var success = document.getElementById(modalId + 'Success');
+    if (success) success.classList.add('show');
+  });
+});
+document.querySelectorAll('.modal-overlay').forEach(function(el) {
+  el.addEventListener('click', function(e) {
+    if (e.target !== el) return;
+    if (el.id === 'authModal' && !currentAccount) return;
+    closeModal(el.id);
+  });
+});
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.modal-overlay.open').forEach(function(el) {
+      if (el.id === 'authModal' && !currentAccount) return;
+      closeModal(el.id);
+    });
+  }
+});
+
+/* ── Connexion Microsoft ── */
+const PREVIEW_MODE = location.protocol === 'file:' || new URLSearchParams(location.search).has('preview');
+const MSAL_CONFIG = {
+  auth: {
+    clientId: 'dae10cff-4214-41a3-bd98-6161086c8b7a',
+    authority: 'https://login.microsoftonline.com/078bb307-c86e-4d8a-b012-e125dd53ed4e',
+    redirectUri: 'https://epep.ixelles.be/connexion/le-hub-epep/',
+    navigateToLoginRequestUrl: false
+  },
+  cache: { cacheLocation: 'sessionStorage', storeAuthStateInCookie: false }
+};
+const MSAL_SOURCES = [
+  'https://alcdn.msauth.net/browser/2.38.3/js/msal-browser.min.js',
+  'https://unpkg.com/@azure/msal-browser@2.38.3/lib/msal-browser.min.js'
+];
+let msalClient = null;
+let currentAccount = null;
+
+function loadScriptOnce(src) {
+  return new Promise(function(resolve, reject) {
+    const script = document.createElement('script');
+    script.src = src;
+    script.onload = resolve;
+    script.onerror = reject;
+    document.head.appendChild(script);
+  });
+}
+async function ensureMsal() {
+  if (window.msal) return;
+  for (const src of MSAL_SOURCES) {
+    try { await loadScriptOnce(src); if (window.msal) return; } catch (e) { /* essaie la source suivante */ }
+  }
+  throw new Error('Microsoft MSAL indisponible');
+}
+function setAuthLoading(loading) {
+  const btn = document.getElementById('authLoginButton');
+  btn.disabled = loading;
+  btn.lastChild.textContent = loading ? ' Connexion…' : ' Se connecter avec Microsoft';
+}
+function showAuthError(message) {
+  const el = document.getElementById('authError');
+  el.textContent = message;
+  el.hidden = false;
+}
+function showAccount(account) {
+  closeModal('authModal');
+  document.getElementById('sidebarAccount').hidden = false;
+  document.getElementById('sidebarAccountName').textContent = account.name || account.username || 'Microsoft 365';
+}
+async function signInMicrosoft() {
+  setAuthLoading(true);
+  try {
+    await ensureMsal();
+    if (!msalClient) msalClient = new window.msal.PublicClientApplication(MSAL_CONFIG);
+    await msalClient.loginRedirect({ scopes: ['User.Read'] });
+  } catch (error) {
+    setAuthLoading(false);
+    showAuthError('Connexion Microsoft impossible : ' + (error.message || error));
+  }
+}
+async function signOutMicrosoft() {
+  if (!msalClient || !currentAccount) return;
+  await msalClient.logoutRedirect({ account: currentAccount, postLogoutRedirectUri: MSAL_CONFIG.auth.redirectUri });
+}
+async function initAuth() {
+  if (PREVIEW_MODE) {
+    currentAccount = { name: 'Aperçu local', username: 'preview@epep.local' };
+    showAccount(currentAccount);
+    return;
+  }
+  try {
+    await ensureMsal();
+    msalClient = new window.msal.PublicClientApplication(MSAL_CONFIG);
+    const result = await msalClient.handleRedirectPromise();
+    currentAccount = result && result.account || msalClient.getActiveAccount() || msalClient.getAllAccounts()[0] || null;
+    if (currentAccount) {
+      msalClient.setActiveAccount(currentAccount);
+      showAccount(currentAccount);
+    } else {
+      openModal('authModal');
+    }
+  } catch (error) {
+    showAuthError('Initialisation Microsoft impossible : ' + (error.message || error));
+    openModal('authModal');
+  }
+}
+document.getElementById('authLoginButton').addEventListener('click', signInMicrosoft);
+document.getElementById('sidebarLogoutButton').addEventListener('click', signOutMicrosoft);
+initAuth();
+
+(function() {
+  const JOURS  = ['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+  const MOIS   = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+  const MOIS_C = ['JAN','FÉV','MAR','AVR','MAI','JUN','JUL','AOÛ','SEP','OCT','NOV','DÉC'];
+
+  const now  = new Date();
+  const jour = now.getDay();
+  const num  = now.getDate();
+  const mois = now.getMonth();
+  const annee = now.getFullYear();
+
+  // Numéro de semaine ISO
+  const d = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
+  d.setUTCDate(d.getUTCDate() + 4 - (d.getUTCDay() || 7));
+  const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+  const week = Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+
+  document.getElementById('dateDayAbbr').textContent  = JOURS[jour].slice(0,3).toUpperCase();
+  document.getElementById('dateNum').textContent       = num;
+  document.getElementById('dateMonthAbbr').textContent = MOIS_C[mois];
+  document.getElementById('dateFull').textContent      = JOURS[jour] + ' ' + num + ' ' + MOIS[mois] + ' ' + annee;
+  document.getElementById('dateWeek').textContent      = 'Semaine ' + week;
+  document.getElementById('dateYear').textContent      = annee + '–' + (annee + 1);
+})();
+</script>
+</body>
+</html>

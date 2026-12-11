@@ -1,0 +1,2404 @@
+{
+ "onglet": "Date CET",
+ "ues": [
+  {
+   "section_xl": "AUXI BF",
+   "code_brut": "4AESC-1-A",
+   "code": "4AESC-1-A",
+   "titre": "Accueil des enfants dans une structure collective : bases méthodologiques",
+   "lignes": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "Q": [
+    "13/11/2026"
+   ],
+   "R": [],
+   "S": [],
+   "T": [],
+   "U": [],
+   "cle": [
+    "AUXI BF",
+    "4AESC-1-A"
+   ]
+  },
+  {
+   "section_xl": "AUXI BF",
+   "code_brut": "4AEAT-1-A",
+   "code": "4AEAT-1-A",
+   "titre": "Auxiliaire de l'enfance: approfondissement théorique",
+   "lignes": [
+    12,
+    13,
+    14,
+    15,
+    16
+   ],
+   "Q": [
+    "13/04/2027",
+    "23/04/2027",
+    "18/04/2027",
+    "18/12/2026",
+    "15/12/2026"
+   ],
+   "R": [
+    "22 - 23 juin 2027"
+   ],
+   "S": [
+    "Mardi 18 ou 25 mai 2027"
+   ],
+   "T": [
+    "semaine du 1/02 au 5/02/27"
+   ],
+   "U": [
+    "semaine du 5/04 au 9/04/27"
+   ],
+   "cle": [
+    "AUXI BF",
+    "4AEAT-1-A"
+   ]
+  },
+  {
+   "section_xl": "AUXI BF",
+   "code_brut": "4AEDC-1-A",
+   "code": "4AEDC-1-A",
+   "titre": "Auxiliaire de l'enfance : accueil de l'enfant à domicile et en collectivité - approfondissement méthodologique",
+   "lignes": [
+    17,
+    18,
+    19,
+    20
+   ],
+   "Q": [
+    "10/05/2027",
+    "18/12/2026",
+    "08/04/2027",
+    "20/01/2027"
+   ],
+   "R": [
+    "25/06/2027"
+   ],
+   "S": [
+    "Mardi 18 ou 25 mai 2027"
+   ],
+   "T": [
+    "semaine du 1/02 au 5/02/27"
+   ],
+   "U": [
+    "semaine du 5/04 au 9/04/27"
+   ],
+   "cle": [
+    "AUXI BF",
+    "4AEDC-1-A"
+   ]
+  },
+  {
+   "section_xl": "AUXI BF",
+   "code_brut": "4AETL-2-A",
+   "code": "4AETL-2-A",
+   "titre": "Auxiliaire de l'enfance : accueil des enfants durant leur temps libre - apprfondissement méthodologique",
+   "lignes": [
+    21,
+    22,
+    23
+   ],
+   "Q": [
+    "13/05/2027",
+    "02/02/2027",
+    "23/04/2027"
+   ],
+   "R": [
+    "25/06/2027"
+   ],
+   "S": [
+    "Mardi 18 ou 25 mai 2027"
+   ],
+   "T": [
+    "semaine du 1/02 au 5/02/27"
+   ],
+   "U": [
+    "semaine du 5/04 au 9/04/27"
+   ],
+   "cle": [
+    "AUXI BF",
+    "4AETL-2-A"
+   ]
+  },
+  {
+   "section_xl": "AUXI BF",
+   "code_brut": "4AEDP-1-A",
+   "code": "4AEDP-1-A",
+   "titre": "Auxiliaire de l'enfance : déontologie professionnelle",
+   "lignes": [
+    24
+   ],
+   "Q": [
+    "17/12/2026"
+   ],
+   "R": [
+    "7/01/27 AM"
+   ],
+   "S": [
+    "05/01/2027 AM"
+   ],
+   "T": [],
+   "U": [],
+   "cle": [
+    "AUXI BF",
+    "4AEDP-1-A"
+   ]
+  },
+  {
+   "section_xl": "AUXI BF",
+   "code_brut": "2LN1-2-A",
+   "code": "2LN1-2-A",
+   "titre": "Langue :  Néerlandais niveau élémentaire",
+   "lignes": [
+    25
+   ],
+   "Q": [
+    "22/04/2027"
+   ],
+   "R": [
+    "21/06/2027"
+   ],
+   "S": [],
+   "T": [],
+   "U": [],
+   "cle": [
+    "AUXI BF",
+    "2LN1-2-A"
+   ]
+  },
+  {
+   "section_xl": "AUXI BF",
+   "code_brut": "4AESI-2-A",
+   "code": "4AESI-2-A",
+   "titre": "Auxiliaire de l'enfance : stage d'insertion",
+   "lignes": [
+    26
+   ],
+   "Q": [
+    "26/03/2027"
+   ],
+   "R": [],
+   "S": [
+    "30/03/27 PM"
+   ],
+   "T": [],
+   "U": [],
+   "cle": [
+    "AUXI BF",
+    "4AESI-2-A"
+   ]
+  },
+  {
+   "section_xl": "AUXI BF",
+   "code_brut": "4AESD-2-A",
+   "code": "4AESD-2-A",
+   "titre": "Auxiliaire de l'enfance : stage d'intégration",
+   "lignes": [
+    27
+   ],
+   "Q": [
+    "18/06/2027"
+   ],
+   "R": [],
+   "S": [
+    "22/06/2027"
+   ],
+   "T": [],
+   "U": [],
+   "cle": [
+    "AUXI BF",
+    "4AESD-2-A"
+   ]
+  },
+  {
+   "section_xl": "AUXI BF",
+   "code_brut": "4AESV-2-A",
+   "code": "4AESV-2-A",
+   "titre": "Auxiliaire de l'enfance : stage en centre de vacances",
+   "lignes": [
+    28
+   ],
+   "Q": [
+    "20/08/2027"
+   ],
+   "R": [],
+   "S": [],
+   "T": [],
+   "U": [],
+   "cle": [
+    "AUXI BF",
+    "4AESV-2-A"
+   ]
+  },
+  {
+   "section_xl": "AUXI BF",
+   "code_brut": "4SECO-2-A",
+   "code": "4SECO-2-A",
+   "titre": "SECOURISME",
+   "lignes": [
+    29
+   ],
+   "Q": [
+    "21/04/2027"
+   ],
+   "R": [],
+   "S": [],
+   "T": [],
+   "U": [],
+   "cle": [
+    "AUXI BF",
+    "4SECO-2-A"
+   ]
+  },
+  {
+   "section_xl": "AUXI BF",
+   "code_brut": "4RCSE-2-A",
+   "code": "4RCSE-2-A",
+   "titre": "FORMATION CONTINUE :\nREANIMATION CARDIOPULMONAIRE ET\nDESOBSTRUCTION CHEZ LE NOURRISSON",
+   "lignes": [
+    30
+   ],
+   "Q": [
+    "12/05/2027"
+   ],
+   "R": [],
+   "S": [],
+   "T": [],
+   "U": [],
+   "cle": [
+    "AUXI BF",
+    "4RCSE-2-A"
+   ]
+  },
+  {
+   "section_xl": "AUXI 4",
+   "code_brut": "4AEDM 1-A",
+   "code": "4AEDM-1-A",
+   "titre": "Découverte du métier",
+   "lignes": [
+    32
+   ],
+   "Q": [
+    "02/10/2026"
+   ],
+   "R": [],
+   "S": [],
+   "T": [],
+   "U": [],
+   "cle": [
+    "AUXI 4",
+    "4AEDM 1-A"
+   ]
+  },
+  {
+   "section_xl": "AUXI 4",
+   "code_brut": "4AESO-1-A",
+   "code": "4AESO-1-A",
+   "titre": "Stage d'observation",
+   "lignes": [
+    33
+   ],
+   "Q": [
+    "18/11/2026"
+   ],
+   "R": [],
+   "S": [
+    "25/11/2026"
+   ],
+   "T": [],
+   "U": [],
+   "cle": [
+    "AUXI 4",
+    "4AESO-1-A"
+   ]
+  },
+  {
+   "section_xl": "AUXI 4",
+   "code_brut": "4AESC-2-A",
+   "code": "4AESC-2-A",
+   "titre": "Accueil des enfants dans une structure collective : bases méthodologiques",
+   "lignes": [
+    34,
+    35,
+    36,
+    37,
+    38,
+    39
+   ],
+   "Q": [
+    "13/11/2026"
+   ],
+   "R": [],
+   "S": [],
+   "T": [],
+   "U": [],
+   "cle": [
+    "AUXI 4",
+    "4AESC-2-A"
+   ]
+  },
+  {
+   "section_xl": "AUXI 4",
+   "code_brut": "4AEAT-2-A",
+   "code": "4AEAT-2-A",
+   "titre": "Auxiliaire de l'enfance: approfondissement théorique",
+   "lignes": [
+    40,
+    41,
+    42,
+    43,
+    44
+   ],
+   "Q": [
+    "21/01/2027",
+    "22/01/2027",
+    "20/01/2027",
+    "13/01/2027",
+    "01/02/2027"
+   ],
+   "R": [
+    "12/02/2027"
+   ],
+   "S": [
+    "semaine du 1/02 au 5/02/27"
+   ],
+   "T": [
+    "semaine du 7/12 au 11/12/26"
+   ],
+   "U": [
+    "semaine du 11 au 13 janvier 2027"
+   ],
+   "cle": [
+    "AUXI 4",
+    "4AEAT-2-A"
+   ]
+  },
+  {
+   "section_xl": "AUXI 4",
+   "code_brut": "4AEDC-2-A",
+   "code": "4AEDC-2-A",
+   "titre": "Auxiliaire de l'enfance : accueil de l'enfant à domicile et en collectivité - approfondissement méthodologique",
+   "lignes": [
+    45,
+    46,
+    47,
+    48
+   ],
+   "Q": [
+    "19/02/2027",
+    "10/02/2027",
+    "18/02/2027",
+    "09/02/2027"
+   ],
+   "R": [
+    "20 et 23 /04/27"
+   ],
+   "S": [
+    "semaine du 5/04 au 9/04/27"
+   ],
+   "T": [
+    "semaine du 1/02 au 5/02/27"
+   ],
+   "U": [],
+   "cle": [
+    "AUXI 4",
+    "4AEDC-2-A"
+   ]
+  },
+  {
+   "section_xl": "AUXI 4",
+   "code_brut": "4AETL-1-A",
+   "code": "4AETL-1-A",
+   "titre": "Auxiliaire de l'enfance : accueil des enfants durant leur temps libre - apprfondissement méthodologique",
+   "lignes": [
+    49,
+    50,
+    51
+   ],
+   "Q": [
+    "04/12/2026",
+    "04/01/2027",
+    "08/12/2026"
+   ],
+   "R": [
+    "15/01/27 AM"
+   ],
+   "S": [
+    "semaine du 11 au 13 janvier 2027"
+   ],
+   "T": [
+    "semaine du 7/12 au 11/12/26"
+   ],
+   "U": [],
+   "cle": [
+    "AUXI 4",
+    "4AETL-1-A"
+   ]
+  },
+  {
+   "section_xl": "AUXI 4",
+   "code_brut": "4AEDP-2-A",
+   "code": "4AEDP-2-A",
+   "titre": "Auxiliaire de l'enfance : déontologie professionnelle",
+   "lignes": [
+    52
+   ],
+   "Q": [
+    "22/04/2027"
+   ],
+   "R": [
+    "21/06/2027"
+   ],
+   "S": [
+    "11/05/2027"
+   ],
+   "T": [],
+   "U": [],
+   "cle": [
+    "AUXI 4",
+    "4AEDP-2-A"
+   ]
+  },
+  {
+   "section_xl": "AUXI 4",
+   "code_brut": "4AESI-1-A",
+   "code": "4AESI-1-A",
+   "titre": "Auxiliaire de l'enfance : stage d'insertion",
+   "lignes": [
+    53
+   ],
+   "Q": [
+    "09/04/2027"
+   ],
+   "R": [],
+   "S": [
+    "13/04/2027"
+   ],
+   "T": [],
+   "U": [],
+   "cle": [
+    "AUXI 4",
+    "4AESI-1-A"
+   ]
+  },
+  {
+   "section_xl": "AUXI 4",
+   "code_brut": "4AESD-1-A",
+   "code": "4AESD-1-A",
+   "titre": "Auxiliaire de l'enfance : stage d'intégration",
+   "lignes": [
+    54
+   ],
+   "Q": [
+    "11/06/2027"
+   ],
+   "R": [],
+   "S": [
+    "15/06/2027"
+   ],
+   "T": [],
+   "U": [],
+   "cle": [
+    "AUXI 4",
+    "4AESD-1-A"
+   ]
+  },
+  {
+   "section_xl": "AUXI 4",
+   "code_brut": "4AESV-1-A",
+   "code": "4AESV-1-A",
+   "titre": "Auxiliaire de l'enfance : stage en centre de vacances",
+   "lignes": [
+    55
+   ],
+   "Q": [
+    "20/08/2027"
+   ],
+   "R": [],
+   "S": [],
+   "T": [],
+   "U": [],
+   "cle": [
+    "AUXI 4",
+    "4AESV-1-A"
+   ]
+  },
+  {
+   "section_xl": "AUXI 4",
+   "code_brut": "4SECO-3-A",
+   "code": "4SECO-3-A",
+   "titre": "SECOURISME",
+   "lignes": [
+    56
+   ],
+   "Q": [
+    "17/02/2027"
+   ],
+   "R": [],
+   "S": [],
+   "T": [],
+   "U": [],
+   "cle": [
+    "AUXI 4",
+    "4SECO-3-A"
+   ]
+  },
+  {
+   "section_xl": "AUXI 4",
+   "code_brut": "4RCSE-1-A",
+   "code": "4RCSE-1-A",
+   "titre": "FORMATION CONTINUE :\nREANIMATION CARDIOPULMONAIRE ET\nDESOBSTRUCTION CHEZ LE NOURRISSON",
+   "lignes": [
+    57
+   ],
+   "Q": [
+    "17/02/2027"
+   ],
+   "R": [],
+   "S": [],
+   "T": [],
+   "U": [],
+   "cle": [
+    "AUXI 4",
+    "4RCSE-1-A"
+   ]
+  },
+  {
+   "section_xl": "Educ. 1 BF",
+   "code_brut": "4EAC1-2-A",
+   "code": "4EAC1-2-A",
+   "titre": "Educateur : approche conceptuelle 1",
+   "lignes": [
+    60,
+    61,
+    62,
+    63,
+    64,
+    65
+   ],
+   "Q": [
+    "04/12/2026",
+    "07/12/2026",
+    "16/11/2026",
+    "08/12/2026",
+    "30/11/2026"
+   ],
+   "R": [
+    "18/12/2026"
+   ],
+   "S": [
+    "14 ou 15/12/2026"
+   ],
+   "T": [
+    "semaine du 30/11 au 4/12/26"
+   ],
+   "U": [],
+   "cle": [
+    "Educ. 1 BF",
+    "4EAC1-2-A"
+   ]
+  },
+  {
+   "section_xl": "Educ. 1 BF",
+   "code_brut": "4EAM1-2-A",
+   "code": "4EAM1-2-A",
+   "titre": "Educateur : approche méthodologique 1",
+   "lignes": [
+    66,
+    67,
+    68
+   ],
+   "Q": [
+    "27/11/2026",
+    "26/11/2026",
+    "18/11/2026"
+   ],
+   "R": [
+    "17/12/2026"
+   ],
+   "S": [
+    "14 ou 15/12/2026"
+   ],
+   "T": [
+    "semaine du 30/11 au 4/12/26"
+   ],
+   "U": [],
+   "cle": [
+    "Educ. 1 BF",
+    "4EAM1-2-A"
+   ]
+  },
+  {
+   "section_xl": "Educ. 1 BF",
+   "code_brut": "4ESI-2-A",
+   "code": "4ESI-2-A",
+   "titre": "Educateur : stage d'immersion",
+   "lignes": [
+    69
+   ],
+   "Q": [
+    "05/02/2027"
+   ],
+   "R": [
+    "24 & 25 mai 2027"
+   ],
+   "S": [
+    "11/02/2027"
+   ],
+   "T": [
+    "semaine du 5/04 au 9/04/27"
+   ],
+   "U": [],
+   "cle": [
+    "Educ. 1 BF",
+    "4ESI-2-A"
+   ]
+  },
+  {
+   "section_xl": "Educ. 1 BF",
+   "code_brut": "4EAC2-1-A",
+   "code": "4EAC2-1-A",
+   "titre": "Educateur : approche conceptuelle 2",
+   "lignes": [
+    70,
+    71,
+    72,
+    73,
+    74,
+    75
+   ],
+   "Q": [
+    "22/04/2027",
+    "09/04/2027",
+    "19/04/2027",
+    "30/03/2027",
+    "24/03/2027",
+    "31/03/2027"
+   ],
+   "R": [
+    "24 & 25 mai 2027"
+   ],
+   "S": [
+    "semaine du 18/05 au 21/05/27"
+   ],
+   "T": [
+    "semaine du 5/04 au 9/04/27"
+   ],
+   "U": [],
+   "cle": [
+    "Educ. 1 BF",
+    "4EAC2-1-A"
+   ]
+  },
+  {
+   "section_xl": "Educ. 1 BF",
+   "code_brut": "4EAM2-1-A",
+   "code": "4EAM2-1-A",
+   "titre": "Educateur : approche méthodologique 2",
+   "lignes": [
+    76,
+    77,
+    78,
+    79,
+    80
+   ],
+   "Q": [
+    "23/04/2027",
+    "19/03/2027",
+    "19/04/2027",
+    "11/03/2027"
+   ],
+   "R": [
+    "24 & 25 mai 2027"
+   ],
+   "S": [
+    "semaine du 18/05 au 21/05/27"
+   ],
+   "T": [
+    "semaine du 5/04 au 9/04/27"
+   ],
+   "U": [],
+   "cle": [
+    "Educ. 1 BF",
+    "4EAM2-1-A"
+   ]
+  },
+  {
+   "section_xl": "Educ. 1 BF",
+   "code_brut": "4ESIN-1-A",
+   "code": "4ESIN-1-A",
+   "titre": "Educateur : stage d'insertion",
+   "lignes": [
+    81
+   ],
+   "Q": [
+    "25/06/2027"
+   ],
+   "R": [],
+   "S": [
+    "30/06/2027"
+   ],
+   "T": [],
+   "U": [],
+   "cle": [
+    "Educ. 1 BF",
+    "4ESIN-1-A"
+   ]
+  },
+  {
+   "section_xl": "Educ. 1 BF",
+   "code_brut": "4SECO-4-A",
+   "code": "4SECO-4-A",
+   "titre": "SECOURISME",
+   "lignes": [
+    82
+   ],
+   "Q": [
+    "22/04/2027"
+   ],
+   "R": [],
+   "S": [],
+   "T": [],
+   "U": [],
+   "cle": [
+    "Educ. 1 BF",
+    "4SECO-4-A"
+   ]
+  },
+  {
+   "section_xl": "Educ. 1 Gr A",
+   "code_brut": "4EDDM-1-A",
+   "code": "4EDDM-1-A",
+   "titre": "Educateur : découverte du métier",
+   "lignes": [
+    84
+   ],
+   "Q": [
+    "17/12/2026"
+   ],
+   "R": [
+    "04/01/2027"
+   ],
+   "S": [
+    "18/12/2026"
+   ],
+   "T": [
+    "semaine du 7/12 au 11/12/26"
+   ],
+   "U": [],
+   "cle": [
+    "Educ. 1 Gr A",
+    "4EDDM-1-A"
+   ]
+  },
+  {
+   "section_xl": "Educ. 1 Gr A",
+   "code_brut": "4EAC1-1-A",
+   "code": "4EAC1-1-A",
+   "titre": "Educateur : approche conceptuelle 1",
+   "lignes": [
+    85,
+    86,
+    87,
+    88,
+    89,
+    90
+   ],
+   "Q": [
+    "18/12/2026",
+    "20/11/2026",
+    "07/12/2026",
+    "15/12/2026",
+    "24/11/2026"
+   ],
+   "R": [
+    "8 et 10 /02/27"
+   ],
+   "S": [
+    "18/12/2026"
+   ],
+   "T": [
+    "semaine du 7/12 au 11/12/26"
+   ],
+   "U": [],
+   "cle": [
+    "Educ. 1 Gr A",
+    "4EAC1-1-A"
+   ]
+  },
+  {
+   "section_xl": "Educ. 1 Gr A",
+   "code_brut": "4EAM1-1-A",
+   "code": "4EAM1-1-A",
+   "titre": "Educateur : approche méthodologique 1",
+   "lignes": [
+    91,
+    92,
+    93
+   ],
+   "Q": [
+    "17/11/2026",
+    "17/12/2026",
+    "13/11/2026"
+   ],
+   "R": [
+    "04/01/2027"
+   ],
+   "S": [
+    "18/12/2026"
+   ],
+   "T": [
+    "semaine du 7/12 au 11/12/26"
+   ],
+   "U": [],
+   "cle": [
+    "Educ. 1 Gr A",
+    "4EAM1-1-A"
+   ]
+  },
+  {
+   "section_xl": "Educ. 1 Gr A",
+   "code_brut": "4ESI-1-A",
+   "code": "4ESI-1-A",
+   "titre": "Educateur : stage d'immersion",
+   "lignes": [
+    94
+   ],
+   "Q": [
+    "12/02/2027"
+   ],
+   "R": [],
+   "S": [
+    "18/02/2027"
+   ],
+   "T": [
+    "semaine du 7/12 au 11/12/26"
+   ],
+   "U": [],
+   "cle": [
+    "Educ. 1 Gr A",
+    "4ESI-1-A"
+   ]
+  },
+  {
+   "section_xl": "Educ. 1 Gr A",
+   "code_brut": "4EAC2-2-A",
+   "code": "4EAC2-2-A",
+   "titre": "Educateur : approche conceptuelle 2",
+   "lignes": [
+    95,
+    96,
+    97,
+    98,
+    99,
+    100
+   ],
+   "Q": [
+    "13/04/2027",
+    "07/04/2027",
+    "22/04/2027",
+    "19/04/2027",
+    "23/04/2027"
+   ],
+   "R": [
+    "31/05 & 1/06/27"
+   ],
+   "S": [
+    "semaine du 18/05 au 21/05/27"
+   ],
+   "T": [
+    "semaine du 5/04 au 9/04/27"
+   ],
+   "U": [],
+   "cle": [
+    "Educ. 1 Gr A",
+    "4EAC2-2-A"
+   ]
+  },
+  {
+   "section_xl": "Educ. 1 Gr A",
+   "code_brut": "4EAM2-2-A",
+   "code": "4EAM2-2-A",
+   "titre": "Educateur : approche méthodologique 2",
+   "lignes": [
+    101,
+    102,
+    103,
+    104,
+    105
+   ],
+   "Q": [
+    "12/04/2027",
+    "08/04/2027",
+    "21/04/2027",
+    "23/04/2027",
+    "22/04/2027"
+   ],
+   "R": [
+    "31/05 & 1/06/27"
+   ],
+   "S": [
+    "semaine du 18/05 au 21/05/27"
+   ],
+   "T": [
+    "semaine du 5/04 au 9/04/27"
+   ],
+   "U": [],
+   "cle": [
+    "Educ. 1 Gr A",
+    "4EAM2-2-A"
+   ]
+  },
+  {
+   "section_xl": "Educ. 1 Gr A",
+   "code_brut": "4ESIN-2-A",
+   "code": "4ESIN-2-A",
+   "titre": "Educateur : stage d'insertion",
+   "lignes": [
+    106
+   ],
+   "Q": [
+    "25/06/2027"
+   ],
+   "R": [
+    "30/06/2027"
+   ],
+   "S": [],
+   "T": [],
+   "U": [],
+   "cle": [
+    "Educ. 1 Gr A",
+    "4ESIN-2-A"
+   ]
+  },
+  {
+   "section_xl": "Educ. 1 Gr A",
+   "code_brut": "4SECO-1-A",
+   "code": "4SECO-1-A",
+   "titre": "SECOURISME",
+   "lignes": [
+    107
+   ],
+   "Q": [
+    "18/11/2026"
+   ],
+   "R": [],
+   "S": [],
+   "T": [],
+   "U": [],
+   "cle": [
+    "Educ. 1 Gr A",
+    "4SECO-1-A"
+   ]
+  },
+  {
+   "section_xl": "Educ. 1 B",
+   "code_brut": "4EDDM-2-A",
+   "code": "4EDDM-2-A",
+   "titre": "Educateur : découverte du métier",
+   "lignes": [
+    109
+   ],
+   "Q": [],
+   "R": [],
+   "S": [],
+   "T": [],
+   "U": [],
+   "cle": [
+    "Educ. 1 B",
+    "4EDDM-2-A"
+   ]
+  },
+  {
+   "section_xl": "Educ. 1 B",
+   "code_brut": "4EAC1-3-A",
+   "code": "4EAC1-3-A",
+   "titre": "Educateur : approche conceptuelle 1",
+   "lignes": [
+    110,
+    111,
+    112,
+    113,
+    114,
+    115
+   ],
+   "Q": [],
+   "R": [],
+   "S": [],
+   "T": [],
+   "U": [],
+   "cle": [
+    "Educ. 1 B",
+    "4EAC1-3-A"
+   ]
+  },
+  {
+   "section_xl": "Educ. 1 B",
+   "code_brut": "4EAM1-3-A",
+   "code": "4EAM1-3-A",
+   "titre": "Educateur : approche méthodologique 1",
+   "lignes": [
+    116,
+    117,
+    118
+   ],
+   "Q": [],
+   "R": [],
+   "S": [],
+   "T": [],
+   "U": [],
+   "cle": [
+    "Educ. 1 B",
+    "4EAM1-3-A"
+   ]
+  },
+  {
+   "section_xl": "Educ. 1 B",
+   "code_brut": "4ESI-3-A",
+   "code": "4ESI-3-A",
+   "titre": "Educateur : stage d'immersion",
+   "lignes": [
+    119
+   ],
+   "Q": [],
+   "R": [],
+   "S": [],
+   "T": [],
+   "U": [],
+   "cle": [
+    "Educ. 1 B",
+    "4ESI-3-A"
+   ]
+  },
+  {
+   "section_xl": "Educ. 1 B",
+   "code_brut": "4EAC2-3-A",
+   "code": "4EAC2-3-A",
+   "titre": "Educateur : approche conceptuelle 2",
+   "lignes": [
+    120,
+    121,
+    122,
+    123,
+    124,
+    125
+   ],
+   "Q": [],
+   "R": [],
+   "S": [],
+   "T": [],
+   "U": [],
+   "cle": [
+    "Educ. 1 B",
+    "4EAC2-3-A"
+   ]
+  },
+  {
+   "section_xl": "Educ. 1 B",
+   "code_brut": "4EAM2-3-A",
+   "code": "4EAM2-3-A",
+   "titre": "Educateur : approche méthodologique 2",
+   "lignes": [
+    126,
+    127,
+    128,
+    129,
+    130
+   ],
+   "Q": [],
+   "R": [],
+   "S": [],
+   "T": [],
+   "U": [],
+   "cle": [
+    "Educ. 1 B",
+    "4EAM2-3-A"
+   ]
+  },
+  {
+   "section_xl": "Educ. 1 B",
+   "code_brut": "4ESIN-1-A",
+   "code": "4ESIN-1-A",
+   "titre": "Educateur : stage d'insertion",
+   "lignes": [
+    131
+   ],
+   "Q": [],
+   "R": [],
+   "S": [],
+   "T": [],
+   "U": [],
+   "cle": [
+    "Educ. 1 B",
+    "4ESIN-1-A"
+   ]
+  },
+  {
+   "section_xl": "Educ. 1 B",
+   "code_brut": "4SECO-1-A",
+   "code": "4SECO-1-A",
+   "titre": "SECOURISME",
+   "lignes": [
+    132
+   ],
+   "Q": [],
+   "R": [],
+   "S": [],
+   "T": [],
+   "U": [],
+   "cle": [
+    "Educ. 1 B",
+    "4SECO-1-A"
+   ]
+  },
+  {
+   "section_xl": "Educ. 1 B",
+   "code_brut": "4CALF-2-A",
+   "code": "4CALF-2-A",
+   "titre": "Aide à la réussite",
+   "lignes": [
+    133
+   ],
+   "Q": [],
+   "R": [],
+   "S": [],
+   "T": [],
+   "U": [],
+   "cle": [
+    "Educ. 1 B",
+    "4CALF-2-A"
+   ]
+  },
+  {
+   "section_xl": "Educ. 2",
+   "code_brut": "4EAC3-1-A",
+   "code": "4EAC3-1-A",
+   "titre": "Educateur : approche conceptuelle 3",
+   "lignes": [
+    135,
+    136,
+    137,
+    138,
+    139,
+    140
+   ],
+   "Q": [
+    "14/10/2026"
+   ],
+   "R": [
+    "17 & 18/12/2026"
+   ],
+   "S": [
+    "semaine du 7/12 au 11/12/26"
+   ],
+   "T": [
+    "14 ou 15/12/2026"
+   ],
+   "U": [],
+   "cle": [
+    "Educ. 2",
+    "4EAC3-1-A"
+   ]
+  },
+  {
+   "section_xl": "Educ. 2",
+   "code_brut": "4EAM3-1-A",
+   "code": "4EAM3-1-A",
+   "titre": "Educateur : approche méthodologique 3",
+   "lignes": [
+    141,
+    142,
+    143,
+    144,
+    145
+   ],
+   "Q": [
+    "16/10/2026"
+   ],
+   "R": [
+    "17 & 18/12/2026"
+   ],
+   "S": [
+    "semaine du 7/12 au 11/12/26"
+   ],
+   "T": [],
+   "U": [],
+   "cle": [
+    "Educ. 2",
+    "4EAM3-1-A"
+   ]
+  },
+  {
+   "section_xl": "Educ. 2",
+   "code_brut": "4ESD-1-A",
+   "code": "4ESD-1-A",
+   "titre": "Educateur : stage d'intégration",
+   "lignes": [
+    146
+   ],
+   "Q": [
+    "18/12/2026"
+   ],
+   "R": [
+    "17 & 18/12/2026"
+   ],
+   "S": [
+    "semaine du 7/12 au 11/12/26"
+   ],
+   "T": [],
+   "U": [],
+   "cle": [
+    "Educ. 2",
+    "4ESD-1-A"
+   ]
+  },
+  {
+   "section_xl": "Educ. 2",
+   "code_brut": "4EISE-1-A",
+   "code": "4EISE-1-A",
+   "titre": "Épreuve intégrée de la section : \"Éducateur\"",
+   "lignes": [
+    147
+   ],
+   "Q": [
+    "du 2/02 au 4/02/27"
+   ],
+   "R": [
+    "? À définir avec Nina et Natacha"
+   ],
+   "S": [
+    "11/01/2027"
+   ],
+   "T": [],
+   "U": [],
+   "cle": [
+    "Educ. 2",
+    "4EISE-1-A"
+   ]
+  },
+  {
+   "section_xl": "CESS 1",
+   "code_brut": "4CFFC-1-A",
+   "code": "4CFFC-1-A",
+   "titre": "C.F.G. Français et communication",
+   "lignes": [
+    150
+   ],
+   "Q": [
+    "08/01/2027"
+   ],
+   "R": [
+    "21/01/2027"
+   ],
+   "S": [
+    "12/01/2027"
+   ],
+   "T": [],
+   "U": [],
+   "cle": [
+    "CESS 1",
+    "4CFFC-1-A"
+   ]
+  },
+  {
+   "section_xl": "CESS 1",
+   "code_brut": "4CFMA-2-A",
+   "code": "4CFMA-2-A",
+   "titre": "C.F.G. Mathématiques",
+   "lignes": [
+    151
+   ],
+   "Q": [
+    "06/01/2027"
+   ],
+   "R": [
+    "20/01/2027"
+   ],
+   "S": [
+    "12/01/2027"
+   ],
+   "T": [],
+   "U": [],
+   "cle": [
+    "CESS 1",
+    "4CFMA-2-A"
+   ]
+  },
+  {
+   "section_xl": "CESS 1",
+   "code_brut": "4CFAS-1-A",
+   "code": "4CFAS-1-A",
+   "titre": "C.F.G. Approche scientifique",
+   "lignes": [
+    152
+   ],
+   "Q": [
+    "08/12/2026"
+   ],
+   "R": [
+    "19/01/2027"
+   ],
+   "S": [
+    "12/01/2027"
+   ],
+   "T": [],
+   "U": [],
+   "cle": [
+    "CESS 1",
+    "4CFAS-1-A"
+   ]
+  },
+  {
+   "section_xl": "CESS 1",
+   "code_brut": "4CFHG-2-A",
+   "code": "4CFHG-2-A",
+   "titre": "C.F.G. Approche historique et géographique",
+   "lignes": [
+    153,
+    154
+   ],
+   "Q": [
+    "05/01/2027",
+    "08/01/2027"
+   ],
+   "R": [
+    "19/01/2027",
+    "22/01/2027"
+   ],
+   "S": [
+    "12/01/2027"
+   ],
+   "T": [],
+   "U": [],
+   "cle": [
+    "CESS 1",
+    "4CFHG-2-A"
+   ]
+  },
+  {
+   "section_xl": "CESS 1",
+   "code_brut": "4CFES-2-A",
+   "code": "4CFES-2-A",
+   "titre": "C.F.G. Approche économique et sociale",
+   "lignes": [
+    155
+   ],
+   "Q": [
+    "07/01/2027"
+   ],
+   "R": [
+    "21/01/2027"
+   ],
+   "S": [
+    "12/01/2027"
+   ],
+   "T": [],
+   "U": [],
+   "cle": [
+    "CESS 1",
+    "4CFES-2-A"
+   ]
+  },
+  {
+   "section_xl": "CESS 1",
+   "code_brut": "4SBC-1-A",
+   "code": "4SBC-1-A",
+   "titre": "Support bureautique à la communication",
+   "lignes": [
+    156
+   ],
+   "Q": [
+    "07/10/2026"
+   ],
+   "R": [],
+   "S": [
+    "12/01/2027"
+   ],
+   "T": [],
+   "U": [],
+   "cle": [
+    "CESS 1",
+    "4SBC-1-A"
+   ]
+  },
+  {
+   "section_xl": "CESS 1",
+   "code_brut": "4EISS-2-A",
+   "code": "4EISS-2-A",
+   "titre": "Epreuve intégrée de la section: Complément de formation générale en vue de l'obtention du certificat correspondant au CESS",
+   "lignes": [
+    157
+   ],
+   "Q": [
+    "du 01 au 04/02/2027"
+   ],
+   "R": [
+    "? À définir avec Martiel et Natacha"
+   ],
+   "S": [
+    "04/02/2027"
+   ],
+   "T": [],
+   "U": [],
+   "cle": [
+    "CESS 1",
+    "4EISS-2-A"
+   ]
+  },
+  {
+   "section_xl": "CESS 1",
+   "code_brut": "4eicl-2-a",
+   "code": "4EICL-2-A",
+   "titre": "Epreuve intégrée de la section: Complément de formation générale en vue de l'obtention du certificat correspondant au CESS",
+   "lignes": [
+    158
+   ],
+   "Q": [
+    "du 01 au 04/02/2027"
+   ],
+   "R": [
+    "? À définir avec Martiel et Natacha"
+   ],
+   "S": [
+    "04/02/2027"
+   ],
+   "T": [],
+   "U": [],
+   "cle": [
+    "CESS 1",
+    "4eicl-2-a"
+   ]
+  },
+  {
+   "section_xl": "CESS 2",
+   "code_brut": "4CFFC-3-A",
+   "code": "4CFFC-3-A",
+   "titre": "C.F.G. Français et communication",
+   "lignes": [
+    161
+   ],
+   "Q": [
+    "27/05/2027"
+   ],
+   "R": [
+    "10/06/2027"
+   ],
+   "S": [
+    "07/06/2027"
+   ],
+   "T": [],
+   "U": [],
+   "cle": [
+    "CESS 2",
+    "4CFFC-3-A"
+   ]
+  },
+  {
+   "section_xl": "CESS 2",
+   "code_brut": "4CFMA-3-A",
+   "code": "4CFMA-3-A",
+   "titre": "C.F.G. Mathématiques",
+   "lignes": [
+    162
+   ],
+   "Q": [
+    "26/05/2027"
+   ],
+   "R": [
+    "09/06/2027"
+   ],
+   "S": [
+    "07/06/2027"
+   ],
+   "T": [],
+   "U": [],
+   "cle": [
+    "CESS 2",
+    "4CFMA-3-A"
+   ]
+  },
+  {
+   "section_xl": "CESS 2",
+   "code_brut": "4CFAS-3-A",
+   "code": "4CFAS-3-A",
+   "titre": "C.F.G. Approche scientifique",
+   "lignes": [
+    163
+   ],
+   "Q": [
+    "18/05/2027"
+   ],
+   "R": [
+    "01/06/2027"
+   ],
+   "S": [
+    "25/05/2027"
+   ],
+   "T": [],
+   "U": [],
+   "cle": [
+    "CESS 2",
+    "4CFAS-3-A"
+   ]
+  },
+  {
+   "section_xl": "CESS 2",
+   "code_brut": "4CFHG-3-A",
+   "code": "4CFHG-3-A",
+   "titre": "C.F.G. Approche historique et géographique",
+   "lignes": [
+    164,
+    165
+   ],
+   "Q": [
+    "01/06/2027",
+    "02/06/2027"
+   ],
+   "R": [
+    "15/06/2027",
+    "16/06/2027"
+   ],
+   "S": [
+    "07/06/2027"
+   ],
+   "T": [],
+   "U": [],
+   "cle": [
+    "CESS 2",
+    "4CFHG-3-A"
+   ]
+  },
+  {
+   "section_xl": "CESS 2",
+   "code_brut": "4CFES-3-A",
+   "code": "4CFES-3-A",
+   "titre": "C.F.G. Approche économique et sociale",
+   "lignes": [
+    166
+   ],
+   "Q": [
+    "03/06/2027"
+   ],
+   "R": [
+    "17/06/2027"
+   ],
+   "S": [
+    "07/06/2027"
+   ],
+   "T": [],
+   "U": [],
+   "cle": [
+    "CESS 2",
+    "4CFES-3-A"
+   ]
+  },
+  {
+   "section_xl": "CESS 2",
+   "code_brut": "4SBC-3-A",
+   "code": "4SBC-3-A",
+   "titre": "Support bureautique à la communication",
+   "lignes": [
+    167
+   ],
+   "Q": [
+    "10/03/2027"
+   ],
+   "R": [
+    "24/03/2027"
+   ],
+   "S": [
+    "17/03/2027"
+   ],
+   "T": [],
+   "U": [],
+   "cle": [
+    "CESS 2",
+    "4SBC-3-A"
+   ]
+  },
+  {
+   "section_xl": "CESS 2",
+   "code_brut": "4EISS-3-A",
+   "code": "4EISS-3-A",
+   "titre": "Epreuve intégrée de la section: Complément de formation générale en vue de l'obtention du certificat correspondant au CESS",
+   "lignes": [
+    168
+   ],
+   "Q": [
+    "du 22 au 24/06/2027"
+   ],
+   "R": [
+    "? À définir avec Martiel et Vahinée"
+   ],
+   "S": [
+    "24/06/2027"
+   ],
+   "T": [],
+   "U": [],
+   "cle": [
+    "CESS 2",
+    "4EISS-3-A"
+   ]
+  },
+  {
+   "section_xl": "CESS 2",
+   "code_brut": "4EICL-3-A",
+   "code": "4EICL-3-A",
+   "titre": "Epreuve intégrée de la section: Complément de formation générale en vue de l'obtention du certificat correspondant au CESS",
+   "lignes": [
+    169
+   ],
+   "Q": [
+    "du 22 au 24/06/2027"
+   ],
+   "R": [
+    "? À définir avec Martiel et Vahinée"
+   ],
+   "S": [
+    "24/06/2027"
+   ],
+   "T": [],
+   "U": [],
+   "cle": [
+    "CESS 2",
+    "4EICL-3-A"
+   ]
+  },
+  {
+   "section_xl": "CESS Soir",
+   "code_brut": "4CFFC-2-A",
+   "code": "4CFFC-2-A",
+   "titre": "C.F.G. Français et communication",
+   "lignes": [
+    172
+   ],
+   "Q": [
+    "07/06/2027"
+   ],
+   "R": [
+    "22/06/2027"
+   ],
+   "S": [
+    "15/06/2027"
+   ],
+   "T": [],
+   "U": [],
+   "cle": [
+    "CESS Soir",
+    "4CFFC-2-A"
+   ]
+  },
+  {
+   "section_xl": "CESS Soir",
+   "code_brut": "4CFMA-1-A",
+   "code": "4CFMA-1-A",
+   "titre": "C.F.G. Mathématiques",
+   "lignes": [
+    173
+   ],
+   "Q": [
+    "17/11/2026"
+   ],
+   "R": [
+    "08/12/2026"
+   ],
+   "S": [
+    "02/12/2026"
+   ],
+   "T": [],
+   "U": [],
+   "cle": [
+    "CESS Soir",
+    "4CFMA-1-A"
+   ]
+  },
+  {
+   "section_xl": "CESS Soir",
+   "code_brut": "4CFAS-2-A",
+   "code": "4CFAS-2-A",
+   "titre": "C.F.G. Approche scientifique",
+   "lignes": [
+    174
+   ],
+   "Q": [
+    "15/06/2027"
+   ],
+   "R": [
+    "22/06/2027"
+   ],
+   "S": [
+    "17/06/2027"
+   ],
+   "T": [],
+   "U": [],
+   "cle": [
+    "CESS Soir",
+    "4CFAS-2-A"
+   ]
+  },
+  {
+   "section_xl": "CESS Soir",
+   "code_brut": "4CFHG-1-A",
+   "code": "4CFHG-1-A",
+   "titre": "C.F.G. Approche historique et géographique",
+   "lignes": [
+    175,
+    176
+   ],
+   "Q": [
+    "01/04/2027"
+   ],
+   "R": [
+    "15/04/2027",
+    "08/04/2027"
+   ],
+   "S": [
+    "05/04/2027"
+   ],
+   "T": [],
+   "U": [],
+   "cle": [
+    "CESS Soir",
+    "4CFHG-1-A"
+   ]
+  },
+  {
+   "section_xl": "CESS Soir",
+   "code_brut": "4CFES-1-A",
+   "code": "4CFES-1-A",
+   "titre": "C.F.G. Approche économique et sociale",
+   "lignes": [
+    177
+   ],
+   "Q": [
+    "10/06/2027"
+   ],
+   "R": [
+    "16/06/2027"
+   ],
+   "S": [
+    "14/06/2027"
+   ],
+   "T": [],
+   "U": [],
+   "cle": [
+    "CESS Soir",
+    "4CFES-1-A"
+   ]
+  },
+  {
+   "section_xl": "CESS Soir",
+   "code_brut": "4SBC-2-A",
+   "code": "4SBC-2-A",
+   "titre": "Support bureautique à la communication",
+   "lignes": [
+    178
+   ],
+   "Q": [
+    "05/11/2026"
+   ],
+   "R": [],
+   "S": [],
+   "T": [],
+   "U": [],
+   "cle": [
+    "CESS Soir",
+    "4SBC-2-A"
+   ]
+  },
+  {
+   "section_xl": "CESS Soir",
+   "code_brut": "4EISS-1-A",
+   "code": "4EISS-1-A",
+   "titre": "Epreuve intégrée de la section: Complément de formation générale en vue de l'obtention du certificat correspondant au CESS",
+   "lignes": [
+    179
+   ],
+   "Q": [
+    "24/06/2027"
+   ],
+   "R": [
+    "? À définir"
+   ],
+   "S": [
+    "24/06/2027"
+   ],
+   "T": [],
+   "U": [],
+   "cle": [
+    "CESS Soir",
+    "4EISS-1-A"
+   ]
+  },
+  {
+   "section_xl": "CESS Soir",
+   "code_brut": "4EICL-1-A",
+   "code": "4EICL-1-A",
+   "titre": "Epreuve intégrée de la section: Complément de formation générale en vue de l'obtention du certificat correspondant au CESS",
+   "lignes": [
+    180
+   ],
+   "Q": [
+    "24/06/2027"
+   ],
+   "R": [
+    "? À définir"
+   ],
+   "S": [
+    "24/06/2027"
+   ],
+   "T": [],
+   "U": [],
+   "cle": [
+    "CESS Soir",
+    "4EICL-1-A"
+   ]
+  },
+  {
+   "section_xl": "CESS",
+   "code_brut": "2LNE2-1-A",
+   "code": "2LNE2-1-A",
+   "titre": "Langue : néerlandais - UF2 - niveau élémentaire",
+   "lignes": [
+    182
+   ],
+   "Q": [
+    "23/06/2027"
+   ],
+   "R": [],
+   "S": [],
+   "T": [],
+   "U": [],
+   "cle": [
+    "CESS",
+    "2LNE2-1-A"
+   ]
+  },
+  {
+   "section_xl": "TbJ 1A",
+   "code_brut": "4III-1-A",
+   "code": "4III-1-A",
+   "titre": "Informatique : Introduction à l'informatique",
+   "lignes": [
+    186
+   ],
+   "Q": [
+    "08/10/2026"
+   ],
+   "R": [],
+   "S": [],
+   "T": [],
+   "U": [],
+   "cle": [
+    "TbJ 1A",
+    "4III-1-A"
+   ]
+  },
+  {
+   "section_xl": "TbJ 1A",
+   "code_brut": "2LN1-1-A",
+   "code": "2LN1-1-A",
+   "titre": "Langue : néerlandais - UF1 - niveau élémentaire",
+   "lignes": [
+    187
+   ],
+   "Q": [
+    "05/02/2027"
+   ],
+   "R": [
+    "19/02/2027"
+   ],
+   "S": [
+    "10/02/2027"
+   ],
+   "T": [],
+   "U": [],
+   "cle": [
+    "TbJ 1A",
+    "2LN1-1-A"
+   ]
+  },
+  {
+   "section_xl": "TbJ 1A",
+   "code_brut": "4IDAC-1-A",
+   "code": "4IDAC-1-A",
+   "titre": "Initiation à la dactylographie et au traitement de texte",
+   "lignes": [
+    188
+   ],
+   "Q": [
+    "05/02/2027"
+   ],
+   "R": [
+    "12/02/2027"
+   ],
+   "S": [
+    "10/02/2027"
+   ],
+   "T": [],
+   "U": [],
+   "cle": [
+    "TbJ 1A",
+    "4IDAC-1-A"
+   ]
+  },
+  {
+   "section_xl": "TbJ 1A",
+   "code_brut": "4BCAS-1-A",
+   "code": "4BCAS-1-A",
+   "titre": "Bases de communication appliquée au secteur tertiaire",
+   "lignes": [
+    189
+   ],
+   "Q": [
+    "19/04/2027"
+   ],
+   "R": [
+    "10/05/2027"
+   ],
+   "S": [
+    "21/04/2027"
+   ],
+   "T": [],
+   "U": [],
+   "cle": [
+    "TbJ 1A",
+    "4BCAS-1-A"
+   ]
+  },
+  {
+   "section_xl": "TbJ 1A",
+   "code_brut": "4MA1-1-A",
+   "code": "4MA1-1-A",
+   "titre": "Mathématiques appliquées",
+   "lignes": [
+    190
+   ],
+   "Q": [
+    "04/02/2027"
+   ],
+   "R": [
+    "18/02/2027"
+   ],
+   "S": [
+    "11/02/2027"
+   ],
+   "T": [],
+   "U": [],
+   "cle": [
+    "TbJ 1A",
+    "4MA1-1-A"
+   ]
+  },
+  {
+   "section_xl": "TbJ 1A",
+   "code_brut": "4NTB1-1-A",
+   "code": "4NTB1-1-A",
+   "titre": "Néerlandais de bureau - UF1",
+   "lignes": [
+    191
+   ],
+   "Q": [
+    "26/05/2027"
+   ],
+   "R": [
+    "02/06/2027"
+   ],
+   "S": [
+    "31/05/2027"
+   ],
+   "T": [],
+   "U": [],
+   "cle": [
+    "TbJ 1A",
+    "4NTB1-1-A"
+   ]
+  },
+  {
+   "section_xl": "TbJ 1A",
+   "code_brut": "4EB1-1-A",
+   "code": "4EB1-1-A",
+   "titre": "Eléments de bureautique",
+   "lignes": [
+    192
+   ],
+   "Q": [
+    "03/06/2027"
+   ],
+   "R": [
+    "17/06/2027"
+   ],
+   "S": [
+    "10/06/2027"
+   ],
+   "T": [],
+   "U": [],
+   "cle": [
+    "TbJ 1A",
+    "4EB1-1-A"
+   ]
+  },
+  {
+   "section_xl": "TbJ 1A",
+   "code_brut": "4TTX-1-A",
+   "code": "4TTX-1-A",
+   "titre": "Traitement de textes",
+   "lignes": [
+    193
+   ],
+   "Q": [
+    "18/06/2027"
+   ],
+   "R": [
+    "24/06/2027"
+   ],
+   "S": [
+    "23/06/2027"
+   ],
+   "T": [],
+   "U": [],
+   "cle": [
+    "TbJ 1A",
+    "4TTX-1-A"
+   ]
+  },
+  {
+   "section_xl": "TbJ 1A",
+   "code_brut": "4EDC-1-A",
+   "code": "4EDC-1-A",
+   "titre": "Eléments de droit civil",
+   "lignes": [
+    194
+   ],
+   "Q": [
+    "11/01/2027"
+   ],
+   "R": [
+    "25/01/2027"
+   ],
+   "S": [
+    "18/01/2027"
+   ],
+   "T": [],
+   "U": [],
+   "cle": [
+    "TbJ 1A",
+    "4EDC-1-A"
+   ]
+  },
+  {
+   "section_xl": "TbJ 1A",
+   "code_brut": "4CDE-1-A",
+   "code": "4CDE-1-A",
+   "titre": "Connaissance de l'entreprise",
+   "lignes": [
+    195
+   ],
+   "Q": [
+    "12/04/2027"
+   ],
+   "R": [
+    "10/05/2027"
+   ],
+   "S": [
+    "21/04/2027"
+   ],
+   "T": [],
+   "U": [],
+   "cle": [
+    "TbJ 1A",
+    "4CDE-1-A"
+   ]
+  },
+  {
+   "section_xl": "TbJ 1A",
+   "code_brut": "4TAOB-1-A",
+   "code": "4TAOB-1-A",
+   "titre": "Techniques d'accueil et organisation de bureau",
+   "lignes": [
+    196
+   ],
+   "Q": [
+    "06/04/2027"
+   ],
+   "R": [
+    "13/04/2027"
+   ],
+   "S": [
+    "08/04/2027"
+   ],
+   "T": [],
+   "U": [],
+   "cle": [
+    "TbJ 1A",
+    "4TAOB-1-A"
+   ]
+  },
+  {
+   "section_xl": "TbJ 1A",
+   "code_brut": "4ICA-1-A",
+   "code": "4ICA-1-A",
+   "titre": "Intiation à la comptabilité appliquée",
+   "lignes": [
+    197
+   ],
+   "Q": [
+    "26/01/2027"
+   ],
+   "R": [
+    "16/02/2027"
+   ],
+   "S": [
+    "21/02/2027"
+   ],
+   "T": [],
+   "U": [],
+   "cle": [
+    "TbJ 1A",
+    "4ICA-1-A"
+   ]
+  },
+  {
+   "section_xl": "TbJ 1A",
+   "code_brut": "2ILN3-1-A",
+   "code": "2ILN3-1-A",
+   "titre": "INITIATION A LA LANGUE NEERLANDAISE EN SITUATION-UF3",
+   "lignes": [
+    198
+   ],
+   "Q": [
+    "21/06/2027"
+   ],
+   "R": [
+    "28/06/2027"
+   ],
+   "S": [],
+   "T": [],
+   "U": [],
+   "cle": [
+    "TbJ 1A",
+    "2ILN3-1-A"
+   ]
+  },
+  {
+   "section_xl": "TbJ 1A",
+   "code_brut": "4ICDA-1-A",
+   "code": "4ICDA-1-A",
+   "titre": "Courrier d'affaires",
+   "lignes": [
+    199
+   ],
+   "Q": [
+    "08/06/2027"
+   ],
+   "R": [
+    "15/06/2027"
+   ],
+   "S": [
+    "10/06/2027"
+   ],
+   "T": [],
+   "U": [],
+   "cle": [
+    "TbJ 1A",
+    "4ICDA-1-A"
+   ]
+  },
+  {
+   "section_xl": "TbJ 2",
+   "code_brut": "4ELS-1-A",
+   "code": "4ELS-1-A",
+   "titre": "Eléments de législation sociale",
+   "lignes": [
+    201
+   ],
+   "Q": [
+    "05/11/2026"
+   ],
+   "R": [
+    "03/12/2026"
+   ],
+   "S": [
+    "26/11/2026"
+   ],
+   "T": [],
+   "U": [],
+   "cle": [
+    "TbJ 2",
+    "4ELS-1-A"
+   ]
+  },
+  {
+   "section_xl": "TbJ 2",
+   "code_brut": "4CPDB-1-A",
+   "code": "4CPDB-1-A",
+   "titre": "Compléments de bureautique",
+   "lignes": [
+    202
+   ],
+   "Q": [
+    "07/01/2027"
+   ],
+   "R": [
+    "21/01/2027"
+   ],
+   "S": [
+    "11/01/2027"
+   ],
+   "T": [],
+   "U": [],
+   "cle": [
+    "TbJ 2",
+    "4CPDB-1-A"
+   ]
+  },
+  {
+   "section_xl": "TbJ 2",
+   "code_brut": "4TAS-1-A",
+   "code": "4TAS-1-A",
+   "titre": "Techniques approfondies de secrétariat",
+   "lignes": [
+    203
+   ],
+   "Q": [
+    "15/12/2026"
+   ],
+   "R": [
+    "12/01/2027"
+   ],
+   "S": [
+    "05/01/2027"
+   ],
+   "T": [],
+   "U": [],
+   "cle": [
+    "TbJ 2",
+    "4TAS-1-A"
+   ]
+  },
+  {
+   "section_xl": "TbJ 2",
+   "code_brut": "4DAC2-1-A",
+   "code": "4DAC2-1-A",
+   "titre": "Dactylographie",
+   "lignes": [
+    204
+   ],
+   "Q": [
+    "06/01/2027"
+   ],
+   "R": [
+    "20/01/2027"
+   ],
+   "S": [
+    "11/01/2027"
+   ],
+   "T": [],
+   "U": [],
+   "cle": [
+    "TbJ 2",
+    "4DAC2-1-A"
+   ]
+  },
+  {
+   "section_xl": "TbJ 2",
+   "code_brut": "4PDNR-1-A",
+   "code": "4PDNR-1-A",
+   "titre": "Prise de notes rapide et support technique",
+   "lignes": [
+    205
+   ],
+   "Q": [
+    "15/12/2026"
+   ],
+   "R": [
+    "12/01/2027"
+   ],
+   "S": [
+    "05/01/2027"
+   ],
+   "T": [],
+   "U": [],
+   "cle": [
+    "TbJ 2",
+    "4PDNR-1-A"
+   ]
+  },
+  {
+   "section_xl": "TbJ 2",
+   "code_brut": "4NTB2-1-A",
+   "code": "4NTB2-1-A",
+   "titre": "Langue : Néerlandais technicien de bureau - UF2",
+   "lignes": [
+    206
+   ],
+   "Q": [
+    "19/12/2026"
+   ],
+   "R": [
+    "15/01/2027"
+   ],
+   "S": [
+    "11/01/2027"
+   ],
+   "T": [],
+   "U": [],
+   "cle": [
+    "TbJ 2",
+    "4NTB2-1-A"
+   ]
+  },
+  {
+   "section_xl": "TbJ 2",
+   "code_brut": "4EITB-1-A",
+   "code": "4EITB-1-A",
+   "titre": "Epreuve intégrée de la section: technicien de bureau",
+   "lignes": [
+    207
+   ],
+   "Q": [
+    "du 25 au 28/01/2027"
+   ],
+   "R": [
+    "? À définir"
+   ],
+   "S": [],
+   "T": [],
+   "U": [],
+   "cle": [
+    "TbJ 2",
+    "4EITB-1-A"
+   ]
+  },
+  {
+   "section_xl": "TbJ 2",
+   "code_brut": "4STB-1-A",
+   "code": "4STB-1-A",
+   "titre": "Stage d'insertion professionnelle : secteur tertiaire",
+   "lignes": [
+    208
+   ],
+   "Q": [
+    "27/11/2026"
+   ],
+   "R": [],
+   "S": [
+    "02/12/2026"
+   ],
+   "T": [],
+   "U": [],
+   "cle": [
+    "TbJ 2",
+    "4STB-1-A"
+   ]
+  }
+ ]
+}

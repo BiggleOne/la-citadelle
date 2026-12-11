@@ -1,0 +1,70 @@
+{
+  "_note": "Dates de CET retenues par le Directeur le 03/12/2026. 'classes' = codes UE sans groupe ; '*' = toutes les UE du groupe. 'groupe_xl' = groupe de l'Excel du secrétariat quand une section de l'Horaire en réunit deux (CESS 1 & 2). 'commun' = même réunion pour plusieurs sections. 'heure' = heure fixée par le Directeur. 'sauf' = UE retirées d'un CET '*'. 'avec_suivi' = UE traitée pendant le CET de suivi des élèves de la section, le même jour. 'ei_a_part' = l'épreuve intégrée est délibérée à part par son jury, le jour de l'épreuve (décision du 03/12/2026).",
+  "decide_le": "2026-12-03",
+  "cet": [
+    {"section": "AUXI 4", "date": "2027-01-19", "classes": ["4AETL"]},
+    {"section": "AUXI 4", "date": "2027-02-19", "classes": ["4AEAT"]},
+    {"section": "AUXI 4", "date": "2027-04-15", "classes": ["4AESI"], "commun": "AUXI-2027-04-15"},
+    {"section": "AUXI 4", "date": "2027-05-10", "classes": ["4AEDC"]},
+    {"section": "AUXI 4", "date": "2027-06-25", "classes": ["4AESD", "4AEDP"], "commun": "AUXI-2027-06-25"},
+
+    {"section": "AUXI BF", "date": "2027-01-11", "classes": ["4AEDP"]},
+    {"section": "AUXI BF", "date": "2027-04-15", "classes": ["4AESI"], "commun": "AUXI-2027-04-15"},
+    {"section": "AUXI BF", "date": "2027-06-25", "classes": ["4AESD"], "commun": "AUXI-2027-06-25"},
+    {"section": "AUXI BF", "date": "2027-06-29", "classes": ["4AEAT", "4AEDC", "4AETL"]},
+
+    {"section": "Educ 1A", "date": "2027-01-08", "classes": ["4EDDM", "4EAM1"]},
+    {"section": "Educ 1A", "date": "2027-02-19", "classes": ["4EAC1", "4ESI"]},
+    {"section": "Educ 1A", "date": "2027-06-03", "classes": ["4EAC2", "4EAM2"], "commun": "EDUC-2027-06-03", "note": "ajouté le 03/12/2026 (point 3)"},
+    {"section": "Educ 1A", "date": "2027-06-30", "classes": ["4ESIN"]},
+
+    {"section": "Educ BF", "date": "2027-01-05", "classes": ["4EAM1", "4EAC1"]},
+    {"section": "Educ BF", "date": "2027-02-12", "classes": ["4ESI"]},
+    {"section": "Educ BF", "date": "2027-06-03", "classes": ["4EAM2", "4EAC2"], "commun": "EDUC-2027-06-03", "note": "déplacé du 28/05 au 03/06 pour un CET commun avec Educ 1A"},
+    {"section": "Educ BF", "date": "2027-06-30", "classes": ["4ESIN"]},
+
+    {"section": "Educ 2", "date": "2027-01-07", "classes": ["4ESD", "4EAC3", "4EAM3"]},
+
+    {"section": "TBJ1A", "date": "2027-02-17", "heure": "12:30", "classes": ["4IDAC"], "note": "Directeur 04/12/2026 : après la 2e session (12/02), avant le début de TTX (18/02). M. Ndjomo a cours jusqu'à 12h30."},
+    {"section": "TBJ1A", "date": "2027-05-12", "heure": "12:30", "avec_suivi": true, "classes": ["4BCAS"], "note": "Directeur 04/12/2026 : BCAS est traitée pendant le CET de suivi des élèves de TBJ1A du 12/05 (12h30 - 13h15), après sa 2e session du 10/05."},
+    {"section": "TBJ1A", "date": "2027-06-30", "classes": ["*"], "sauf": ["4IDAC", "4BCAS"], "libelle": "un seul CET en fin d'année pour toutes les autres UE"},
+    {"section": "TBJ2", "date": "2027-01-22", "ei_a_part": true, "classes": ["*"], "libelle": "un seul CET en fin d'année pour toutes les UE"},
+    {"section": "CESS 1 & 2", "groupe_xl": "CESS 1", "date": "2027-01-26", "ei_a_part": true, "classes": ["*"], "libelle": "CESS 1 : un seul CET à la fin de toutes les UE"},
+    {"section": "CESS 1 & 2", "groupe_xl": "CESS 2", "date": "2027-06-18", "ei_a_part": true, "classes": ["*"], "libelle": "CESS 2 : un seul CET à la fin de toutes les UE"},
+    {"section": "CESS 1 Soir", "date": "2027-06-23", "ei_a_part": true, "classes": ["*"], "libelle": "un seul CET en fin d'année pour toutes les UE"}
+  ],
+  "suivi_eleves": [
+    {"_note": "CET de suivi des élèves retenus par le Directeur le 04/12/2026, toujours de 12h30 à 13h15. Toute l'équipe de la section est convoquée."},
+    {"section": "AUXI 4", "date": "2027-01-28"},
+    {"section": "AUXI 4", "date": "2027-04-08"},
+    {"section": "AUXI BF", "date": "2027-03-08"},
+    {"section": "AUXI BF", "date": "2027-04-22"},
+    {"section": "Educ 1A", "date": "2027-03-12"},
+    {"section": "Educ 1A", "date": "2027-04-15"},
+    {"section": "Educ BF", "date": "2027-03-10"},
+    {"section": "Educ BF", "date": "2027-04-12"},
+    {"section": "TBJ1A", "date": "2027-03-24"},
+    {"section": "TBJ1A", "date": "2027-05-12"},
+    {"_note": "CET de suivi CESS retenus par le Directeur le 08/12/2026 (proposés le 07/12). Pas de suivi pour CESS 1 (fini en janvier), TBJ2 ni CESI. CESS 1 Soir : un seul (le soir, un seul prof par soirée)."},
+    {"section": "CESS 2", "date": "2027-03-30", "retenu_le": "08/12/2026"},
+    {"section": "CESS 2", "date": "2027-05-13", "heure": "12:15", "retenu_le": "08/12/2026"},
+    {"section": "CESS 1 Soir", "date": "2027-04-06", "retenu_le": "08/12/2026"}
+  ],
+  "jury_ei": [
+    {"section": "Educ 2", "code": "4EISE-1-A", "note": "épreuve intégrée délibérée par son jury le jour de l'épreuve (point 4a)"}
+  ],
+  "initiales_ei": {
+    "_note": "Initiales du tableau des épreuves intégrées (Educ 2), précisées par le Directeur le 03/12/2026",
+    "V.H.": "Vahiné",
+    "M.L.": "Miguel Lloreda"
+  },
+  "corrections_ei": [
+    {"code": "4AEEI-1-A", "de": "2026-10-26", "en": "2027-10-26", "note": "2e session AUXI OLD 4 : 2027 et non 2026 (Directeur, 03/12/2026). Le tableau Excel garde 2026."},
+    {"code": "4AEEI-2-A", "de": "2027-09-16", "en": ["2027-09-23", "2027-09-24"], "note": "1re session AUXI OLD BF : le tableau modifié le 07/12/2026 ne donne plus que le jeudi 16/09/2027. Le Directeur garde les 23 et 24/09/2027 (08/12/2026). 2e session inchangée : 25/10/2027."}
+  ],
+  "non_organisees": [
+    {"section": "AUXI BF", "code": "4AEDM-2-A"},
+    {"section": "AUXI BF", "code": "4AESO-2-A"},
+    {"section": "Educ BF", "code": "4EDDM-2-A"}
+  ]
+}

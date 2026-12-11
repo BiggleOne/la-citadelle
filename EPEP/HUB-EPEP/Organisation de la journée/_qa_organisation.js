@@ -1,0 +1,32 @@
+const { chromium } = require('playwright');
+const path = require('path');
+
+(async () => {
+  const file = path.resolve(__dirname, 'Organisation-journee-test.html');
+  const browser = await chromium.launch({ headless: true });
+  const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 1 });
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.goto(`file:///${file.replace(/\\/g, '/')}`);
+  await page.waitForSelector('#globalRows tr');
+  const initialRows = await page.locator('#globalRows tr').count();
+  await page.getByRole('button', { name: 'Ajouter un professeur' }).click();
+  await page.locator('#teacherName').fill('Mme Fontaine');
+  await page.locator('.encoding-row').first().locator('.class-input').fill('4C');
+  await page.locator('.encoding-row').first().locator('.action-input').selectOption('Co-enseignement');
+  await page.locator('.encoding-row').first().locator('.note-input').fill('Avec M. Petit');
+  await page.locator('#saveTeacher').click();
+  await page.getByRole('button', { name: 'Par professeur' }).click();
+  const newCard = await page.getByRole('heading', { name: 'Mme Fontaine' }).count();
+  await page.getByRole('button', { name: 'Vue globale' }).click();
+  const popupPromise = page.waitForEvent('popup');
+  await page.getByRole('button', { name: 'Générer le document' }).click();
+  const documentPage = await popupPromise;
+  await documentPage.waitForLoadState('domcontentloaded');
+  const documentTitle = await documentPage.title();
+  const documentRows = await documentPage.locator('tbody tr').count();
+  await documentPage.close();
+  await page.screenshot({ path: path.resolve(__dirname, 'Organisation-journee-apercu.png'), fullPage: true });
+  console.log(JSON.stringify({ initialRows, rowsAfter: await page.locator('#globalRows tr').count(), newCard, documentTitle, documentRows, errors }, null, 2));
+  await browser.close();
+})();

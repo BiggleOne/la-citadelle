@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;background:#F4F5F6;color:#16181B;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+a{color:#1F5C55}a:hover{color:#164540}
+</style>
+</helmet>
+<article style="max-width:900px;margin:0 auto;padding:40px clamp(16px,4vw,40px) 64px;display:flex;flex-direction:column;gap:36px;font-family:'IBM Plex Sans',system-ui,sans-serif;color:#16181B">
+
+  <header style="display:flex;flex-direction:column;gap:8px;padding-bottom:20px;border-bottom:1px solid #16181B">
+    <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5A6069">IFC Évaluations · interface direction · audit</span>
+    <h1 style="margin:0;font-size:28px;font-weight:600;line-height:1.2">Un bon outil métier, habillé en site vitrine</h1>
+    <p style="margin:0;font-size:16px;color:#3D434B;text-wrap:pretty">Le fond est solide : les cas réels (T:, GIPS, clé, sessions, PV, compte d’essai, réouverture de fiche) sont tous prévus. Ce qui fatigue, c’est la forme : des titres d’affiche, des tuiles de chiffres, des panneaux arrondis partout et un paragraphe d’explication sur chaque page. La direction doit savoir en dix secondes <b style="font-weight:600">ce qui bloque aujourd’hui</b>. Les recommandations reprennent la logique de la proposition 2c : tableaux denses, une action principale, travail en série.</p>
+  </header>
+
+  <section style="display:flex;flex-direction:column;gap:12px">
+    <h2 style="margin:0;font-size:18px;font-weight:600">À garder tel quel</h2>
+    <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px;color:#3D434B">
+      <li>Le filtre « Décisions à prendre » et « Sans grille publiée » dans le suivi : c’est exactement le bon réflexe.</li>
+      <li>L’aperçu enseignant depuis la fiche UE, et le compte d’essai en lecture seule.</li>
+      <li>La réouverture d’une fiche avec historique conservé, et le PV construit au moment d’imprimer.</li>
+      <li>Les intitulés métier (Conseil des études, acquis à représenter, cote retenue) : précis, sans jargon inventé.</li>
+    </ul>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:0">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;padding-bottom:8px;border-bottom:1px solid #16181B">
+      <h2 style="margin:0;font-size:18px;font-weight:600">Priorité 1 · ce qui coûte du temps chaque jour</h2>
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5A6069">4 points</span>
+    </div>
+
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 32px;padding:18px 0;border-bottom:1px solid #DADDE1">
+      <h3 style="grid-column:1 / -1;margin:0;font-size:16px;font-weight:600">1 · L’accueil est un tableau de bord décoratif</h3>
+      <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#A32A1F">Constat</span><p style="margin:0;color:#3D434B;text-wrap:pretty">Quatre tuiles de chiffres (« Extrait GIPS », « Grilles publiées »…), une liste « À faire », puis deux liens WordPress. Les chiffres ne disent pas quoi faire, et les liens vers le site n’ont rien à faire en page d’accueil.</p></div>
+      <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#1F5C55">Proposition</span><p style="margin:0;color:#3D434B;text-wrap:pretty">Une seule liste « À traiter », triée par échéance. Chaque ligne a sa propre action : « AS-2 se termine le 20 juin, 6 fiches manquantes → Relancer / Ouvrir », « 3 décisions à prendre → Délibérer », « 2 comptes à valider ». Les compteurs passent en une ligne d’état discrète en tête.</p></div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 32px;padding:18px 0;border-bottom:1px solid #DADDE1">
+      <h3 style="grid-column:1 / -1;margin:0;font-size:16px;font-weight:600">2 · La délibération se fait étudiant par étudiant, en descendant la page</h3>
+      <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#A32A1F">Constat</span><p style="margin:0;color:#3D434B;text-wrap:pretty">Tableau des étudiants → clic → le panneau <code style="font-family:'IBM Plex Mono',monospace;font-size:13px">#detail</code> s’ouvre <i>sous</i> le tableau. Pour 15 étudiants, cela fait 15 allers-retours en défilement pendant le Conseil, devant les collègues.</p></div>
+      <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#1F5C55">Proposition (2c)</span><p style="margin:0;color:#3D434B;text-wrap:pretty">Une grille du groupe : étudiant · AA1 AA2 AA3 · fiches · cote proposée · décision (Réussite / Ajournement / Refus en boutons) · cote retenue. Le détail (fiches par cours, motivation, reprises) s’ouvre dans un panneau fixe à droite. « Enregistrer et suivant », et une décision au clavier (R, A, F).</p></div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 32px;padding:18px 0;border-bottom:1px solid #DADDE1">
+      <h3 style="grid-column:1 / -1;margin:0;font-size:16px;font-weight:600">3 · L’état de connexion est éparpillé</h3>
+      <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#A32A1F">Constat</span><p style="margin:0;color:#3D434B;text-wrap:pretty">Le bandeau T:, « Renseigne la clé dans Réglages » dans une tuile, des voyants sans libellé dans l’en-tête, « Dossier sur T: » répété dans Grilles et dans Réglages. On ne sait jamais d’un coup d’œil si une publication va passer.</p></div>
+      <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#1F5C55">Proposition</span><p style="margin:0;color:#3D434B;text-wrap:pretty">Un seul indicateur en en-tête, avec du texte : « Site ✓ · T: à autoriser · GIPS du 26/11 ». Un clic ouvre Réglages. Un bandeau n’apparaît que quand une action précise est impossible, au moment où on la tente.</p></div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 32px;padding:18px 0;border-bottom:1px solid #DADDE1">
+      <h3 style="grid-column:1 / -1;margin:0;font-size:16px;font-weight:600">4 · Des titres d’affiche sur un écran de secrétariat</h3>
+      <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#A32A1F">Constat</span><p style="margin:0;color:#3D434B;text-wrap:pretty"><code style="font-family:'IBM Plex Mono',monospace;font-size:13px">h1</code> de 39 à 91 px, tracking −0,055 em, puis un paragraphe. Sur un portable 1366×768, ce bloc prend environ un quart de la hauteur avant la première ligne utile. C’est le marqueur « template » le plus visible.</p></div>
+      <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#1F5C55">Proposition</span><p style="margin:0;color:#3D434B;text-wrap:pretty">Titre de 24 à 28 px sur la même ligne que les actions de la page, fil d’Ariane au-dessus (« Suivi › AS-2 › Session 1 »). L’identité Bricolage peut rester, mais à l’échelle d’un outil.</p></div>
+    </div>
+  </section>
+
+  <section style="display:flex;flex-direction:column">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;padding-bottom:8px;border-bottom:1px solid #16181B">
+      <h2 style="margin:0;font-size:18px;font-weight:600">Priorité 2 · ce qui alourdit</h2>
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5A6069">6 points</span>
+    </div>
+    <ol style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column">
+      <li style="display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid #DADDE1"><span style="font-family:'IBM Plex Mono',monospace;color:#5A6069">5</span><div><b style="font-weight:600">Un paragraphe d’explication par page.</b> <span style="color:#3D434B">Utile la première fois, du bruit à la vingtième. Le déplacer dans une aide repliable mémorisée (comme « Comment ça marche » côté enseignant). Garder visibles seulement les avertissements à conséquence, par exemple « Rouvrir une fiche permet de la corriger même après décision ».</span></div></li>
+      <li style="display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid #DADDE1"><span style="font-family:'IBM Plex Mono',monospace;color:#5A6069">6</span><div><b style="font-weight:600">Tous les boutons ont le même poids.</b> <span style="color:#3D434B">Dans le Conseil, quatre pilules côte à côte (Saisir, Imprimer les grilles, Imprimer le PV, sessions). Un seul bouton primaire par écran ; regrouper l’impression dans « Imprimer ▾ ». « Actualiser depuis le site » devient automatique à l’ouverture, avec l’heure de la dernière mise à jour.</span></div></li>
+      <li style="display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid #DADDE1"><span style="font-family:'IBM Plex Mono',monospace;color:#5A6069">7</span><div><b style="font-weight:600">La fiche UE a deux enregistrements, et on les confond.</b> <span style="color:#3D434B">« Enregistrer sur T: » en pied de page, « Publier pour les enseignants » au fond du 4ᵉ onglet. Proposer plutôt une barre d’état fixe en haut de la fiche : « Brouillon enregistré sur T: à 14:32 · Version publiée : v3 · 2 modifications non publiées », avec Publier toujours visible et l’enregistrement sur T: automatique.</span></div></li>
+      <li style="display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid #DADDE1"><span style="font-family:'IBM Plex Mono',monospace;color:#5A6069">8</span><div><b style="font-weight:600">Le degré de maîtrise se saisit en texte libre</b> <span style="color:#3D434B">(« un critère par ligne, /20 en fin de ligne, total 50 »). C’est fragile et l’erreur n’apparaît qu’après. Le remplacer par des lignes éditables (libellé + points) avec un total en direct : « 47,5 / 50 : il manque 2,5 ».</span></div></li>
+      <li style="display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid #DADDE1"><span style="font-family:'IBM Plex Mono',monospace;color:#5A6069">9</span><div><b style="font-weight:600">Des cartes partout.</b> <span style="color:#3D434B"><code style="font-family:'IBM Plex Mono',monospace;font-size:13px">.panel</code> à 14 px d’arrondi avec bordure noire, imbriqués dans des sections, sur chaque bloc. Passer à des surfaces plates séparées par des filets, et garder le cadre pour ce qui flotte (panneau latéral, dialogue).</span></div></li>
+      <li style="display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid #DADDE1"><span style="font-family:'IBM Plex Mono',monospace;color:#5A6069">10</span><div><b style="font-weight:600">Les couleurs vives servent de décor.</b> <span style="color:#3D434B">Bleu, jaune et lilas sur les en-têtes de panneaux et sur l’aide. Les réserver aux statuts : acquis, non acquis, à décider, en retard. Une couleur doit toujours vouloir dire quelque chose.</span></div></li>
+    </ol>
+  </section>
+
+  <section style="display:flex;flex-direction:column">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;padding-bottom:8px;border-bottom:1px solid #16181B">
+      <h2 style="margin:0;font-size:18px;font-weight:600">Priorité 3 · finitions</h2>
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5A6069">4 points</span>
+    </div>
+    <ul style="margin:0;padding:14px 0 0 20px;display:flex;flex-direction:column;gap:6px;color:#3D434B">
+      <li><b style="font-weight:600;color:#16181B">Tutoiement côté direction</b> (« Ouvre un groupe », « Choisis »), <b style="font-weight:600;color:#16181B">vouvoiement côté enseignant</b> (« Ouvrez un étudiant »). C’est défendable, mais il faut que ce soit voulu et appliqué partout.</li>
+      <li><b style="font-weight:600;color:#16181B">Six onglets au même niveau.</b> Répertoire et Réglages sont secondaires : les passer à droite, ou dans un menu.</li>
+      <li><b style="font-weight:600;color:#16181B">Glyphes en guise d’icônes</b> (◐, ↗, voyants sans texte). Leur rendu change d’un poste à l’autre ; leur ajouter un libellé.</li>
+      <li><b style="font-weight:600;color:#16181B">Mode sombre :</b> suivre la préférence du système par défaut, et garder le bouton pour forcer un choix.</li>
+    </ul>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:12px;padding:20px;background:#FFFFFF;border:1px solid #DADDE1">
+    <h2 style="margin:0;font-size:18px;font-weight:600">Plan de refonte proposé, sur la base 2c</h2>
+    <ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;color:#3D434B">
+      <li><b style="font-weight:600;color:#16181B">Conseil en grille</b> avec panneau latéral : le plus gros gain, utilisé sous pression.</li>
+      <li><b style="font-weight:600;color:#16181B">Accueil « À traiter »</b> : il remplace les tuiles.</li>
+      <li><b style="font-weight:600;color:#16181B">En-tête unique</b> : navigation, état Site / T: / GIPS en texte, titres à 24 à 28 px.</li>
+      <li><b style="font-weight:600;color:#16181B">Fiche UE</b> avec barre d’état de publication et maîtrise en lignes éditables.</li>
+    </ol>
+  </section>
+</article>
+</x-dc>
+</body>
+</html>

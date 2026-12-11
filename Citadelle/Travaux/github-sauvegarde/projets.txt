@@ -1,0 +1,40 @@
+# Liste des dossiers envoyés sur GitHub (dépôt privé BiggleOne/la-citadelle)
+# Format : chemin réel | dossier dans le dépôt
+# Ajouter un projet = ajouter une ligne. Une ligne qui commence par # est ignorée.
+# Un dossier est copié en miroir (fichiers supprimés ici = supprimés dans le dépôt, l'historique Git les garde).
+# Un fichier seul est copié dans le dossier indiqué.
+
+# --- IFC
+T:\Ecole_IFC\00. IFC Campus | IFC/00-IFC-Campus
+T:\Ecole_IFC\02. Horaire | IFC/02-Horaire
+T:\Ecole_IFC\03. Organisation de l'année | IFC/03-Organisation-annee
+T:\Ecole_IFC\04. Suivi des élèves | IFC/04-Suivi-eleves
+T:\Ecole_IFC\05. Evaluation IFC | IFC/05-Evaluation-IFC
+
+# --- IFC Direction
+T:\Ecole_IFC_Direction\01 - Mail Office étudiants | IFC-Direction/01-Mail-Office-etudiants
+T:\Ecole_IFC_Direction\02 - Gips Dir | IFC-Direction/02-Gips-Dir
+T:\Ecole_IFC_Direction\03 - Dotation | IFC-Direction/03-Dotation
+T:\Ecole_IFC_Direction\04 - App IFC | IFC-Direction/04-App-IFC
+T:\Ecole_IFC_Direction\05. Organisation année scolaire suivante | IFC-Direction/05-Organisation-annee-suivante
+T:\Ecole_IFC_Direction\06 - Cartographie formations | IFC-Direction/06-Cartographie-formations
+T:\Ecole_IFC_Direction\07 - CET 2026-2027 | IFC-Direction/07-CET-2026-2027
+
+# --- EPEP
+E:\Sauvegarde PC 2026-12-01\Documents\HUB EPEP | EPEP/HUB-EPEP
+
+# --- Citadelle (consignes, skills, mémoire des agents)
+%USERPROFILE%\Citadelle\INSTRUCTIONS.md | Citadelle
+%USERPROFILE%\Citadelle\CONTEXTE.md | Citadelle
+%USERPROFILE%\Citadelle\agents | Citadelle/agents
+%USERPROFILE%\Citadelle\claude\CLAUDE.md | Citadelle/claude
+%USERPROFILE%\Citadelle\claude\settings.json | Citadelle/claude
+%USERPROFILE%\Citadelle\claude\skills | Citadelle/claude/skills
+%USERPROFILE%\Citadelle\claude\plans | Citadelle/claude/plans
+%USERPROFILE%\Citadelle\claude\projects\C--Users-bbenissa\memory | Citadelle/claude/memory
+%USERPROFILE%\Citadelle\codex\AGENTS.md | Citadelle/codex
+%USERPROFILE%\Citadelle\gemini\GEMINI.md | Citadelle/gemini
+%USERPROFILE%\Citadelle\gemini\plugins | Citadelle/gemini/plugins
+%USERPROFILE%\Citadelle\Travaux\github-sauvegarde\projets.txt | Citadelle/Travaux/github-sauvegarde
+%USERPROFILE%\Citadelle\Travaux\github-sauvegarde\sauvegarder.ps1 | Citadelle/Travaux/github-sauvegarde
+%USERPROFILE%\Citadelle\Travaux\github-sauvegarde\PLAN.md | Citadelle/Travaux/github-sauvegarde

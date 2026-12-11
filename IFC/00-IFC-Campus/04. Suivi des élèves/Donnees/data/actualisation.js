@@ -1,0 +1,1 @@
+window.GIPS_ECHEC = null;

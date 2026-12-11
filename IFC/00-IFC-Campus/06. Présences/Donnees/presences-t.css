@@ -1,0 +1,138 @@
+/* IFC Campus · Présences, page du secrétariat. DA IFC (tokens.css, composants.css) ; impression A4 paysage en bas. */
+html,body{height:100%}
+body{overflow:hidden}
+[hidden]{display:none!important}
+a.btn{text-decoration:none;color:var(--encre)}
+a.btn--primaire,a.btn--primaire:hover{color:var(--surface)}
+kbd{font-family:var(--f-mono);font-size:var(--t-12);padding:0 4px;border:1px solid var(--bord);border-radius:var(--r);background:var(--surface)}
+.cache{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.appli{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr)}
+#contenu{overflow:auto;min-height:0;outline:none}
+.ifc-nav a .num{font-weight:var(--g-moyen);color:var(--ko)}
+.zone{padding:var(--e-12) var(--e-16) var(--e-48)}
+.zone.etroite{max-width:560px}
+.zone .bandeau{margin-bottom:var(--e-12)}
+.resume{margin:0 0 var(--e-12);font-size:var(--t-15)}
+.aide,.note{font-size:var(--t-13);color:var(--encre-3);margin:var(--e-8) 0}
+.sous{display:block;font-size:var(--t-12);color:var(--encre-3);font-weight:var(--g-normal)}
+.filtres{display:flex;flex-wrap:wrap;align-items:flex-end;gap:var(--e-16);margin:var(--e-12) 0 var(--e-24)}
+.filtres .champ select{min-width:200px}
+.coche{display:inline-flex;align-items:center;gap:var(--e-8);font-size:var(--t-13);min-height:var(--h-ctrl)}
+.colonnes-suivi{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(260px,1fr);gap:var(--e-32)}
+.colonnes-suivi .section-titre{margin-bottom:0}
+.tableau .n{text-align:right;white-space:nowrap}
+.tableau td{vertical-align:middle}
+.actions-copie{display:flex;flex-wrap:wrap;gap:var(--e-8);margin-top:var(--e-16)}
+.par-prof details{border-bottom:1px solid var(--filet)}
+.par-prof summary{display:flex;flex-wrap:wrap;align-items:center;gap:var(--e-8);padding:var(--e-8) 0;cursor:pointer;font-size:var(--t-14)}
+.par-prof summary .p-nom{flex:1;font-weight:var(--g-moyen)}
+.par-prof .p-liste{margin:0 0 var(--e-8);padding-left:1.1em;font-size:var(--t-13)}
+.par-prof .p-liste li{margin:4px 0}
+.par-prof .p-liste .sous{display:inline}
+.par-prof details > .btn{margin-bottom:var(--e-12)}
+#form-reglages{display:flex;flex-direction:column;gap:var(--e-16);margin-top:var(--e-12)}
+#form-reglages .aide{font-weight:var(--g-normal)}
+.page-actions{align-items:flex-end}
+.choix-ue select{max-width:420px}
+
+/* une UE */
+.barre-ue{display:flex;flex-wrap:wrap;align-items:center;gap:var(--e-8) var(--e-16);font-size:var(--t-14)}
+.barre-ue .enregistrement{margin-left:auto}
+.orphelines{margin:var(--e-16) 0;padding:var(--e-12) var(--e-16);background:var(--warn-bg)}
+.orphelines .section-titre{border-bottom-color:var(--warn);font-size:var(--t-14)}
+.orph{display:flex;flex-wrap:wrap;align-items:center;gap:var(--e-8) var(--e-16);padding:var(--e-8) 0;border-bottom:1px solid var(--filet-2)}
+.grille-cadre{overflow:auto;max-height:calc(100dvh - 230px);margin-top:var(--e-8);border:1px solid var(--filet-2);background:var(--surface)}
+.grille{border-collapse:separate;border-spacing:0;font-size:var(--t-13)}
+.grille th,.grille td{border-right:1px solid var(--filet);border-bottom:1px solid var(--filet);padding:0;text-align:center}
+.grille thead th{position:sticky;background:var(--papier);z-index:2;font-weight:var(--g-moyen);color:var(--encre-2)}
+.grille thead tr:first-child th{top:0;height:28px;border-bottom:1px solid var(--filet-2)}
+.grille thead tr:nth-child(2) th{top:28px;border-bottom:1px solid var(--encre)}
+.grille th.date{font-family:var(--f-mono);font-size:var(--t-12);padding:0 4px;white-space:nowrap;border-left:1px solid var(--bord)}
+.grille .fige{position:sticky;left:0;z-index:3;background:var(--surface);text-align:left;padding:4px var(--e-8);min-width:200px;max-width:260px;border-right:1px solid var(--filet-2)}
+.grille thead .fige{z-index:4;background:var(--papier)}
+.grille tbody th.nom{font-weight:var(--g-normal)}
+.grille tbody th.nom b{text-transform:uppercase;font-weight:var(--g-fort)}
+.grille th.seance button{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;width:44px;height:88px;padding:4px 2px;border:0;background:transparent;cursor:pointer;font:inherit}
+.grille th.seance button:hover{background:var(--sel)}
+.c-cours{writing-mode:vertical-rl;transform:rotate(180deg);font-size:var(--t-12);color:var(--encre);max-height:62px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.c-prof{font-size:10.5px;color:var(--encre-3);max-width:42px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.grille th.manque{background:var(--warn-bg)}
+.grille th.retard{background:var(--ko-bg)}
+.grille th.etat{background:var(--surface-2)}
+.grille th.tot,.grille td.tot{width:40px;font-size:var(--t-12);color:var(--encre-2);background:var(--papier)}
+.grille td{height:32px;width:44px}
+.grille td.hors{background:repeating-linear-gradient(135deg,var(--surface-2) 0 4px,var(--filet) 4px 5px)}
+.grille td.etat-col{background:var(--surface-2);vertical-align:middle}
+.grille td.etat-col span{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:var(--g-fort);color:var(--encre-2);letter-spacing:.04em}
+.pc{position:relative;display:grid;place-items:center;width:100%;height:32px;border:0;background:transparent;cursor:pointer;padding:0}
+.pc:hover{background:var(--sel)}
+.pc:focus-visible{outline:var(--focus);outline-offset:-3px}
+.pc[data-v="P"]{background:var(--ok-bg)}
+.pc[data-v="A"]{background:var(--ko-bg)}
+.pc[data-v="CM"]{background:var(--warn-bg)}
+.pc[data-secr]::after{content:"";position:absolute;top:3px;right:3px;width:5px;height:5px;border-radius:50%;background:var(--encre-2)}
+.barre-v{display:inline-block;width:2px;height:16px;background:var(--ok)}
+.barre-h{display:inline-block;width:16px;height:2px;background:var(--ko)}
+.cm{font-family:var(--f-mono);font-size:11px;font-weight:var(--g-fort);color:var(--warn)}
+
+/* panneau d’une séance */
+.panneau{position:fixed;top:var(--h-entete);right:0;bottom:0;z-index:20;width:min(380px,100vw);overflow:auto;padding:var(--e-16);background:var(--surface);border-left:1px solid var(--encre);box-shadow:var(--ombre-flottant)}
+.panneau-tete{display:flex;justify-content:space-between;align-items:baseline;gap:var(--e-12);border-bottom:1px solid var(--encre);padding-bottom:var(--e-8)}
+.panneau h2{margin:0;font-size:var(--t-16)}
+.panneau dl{display:grid;grid-template-columns:auto 1fr;gap:6px var(--e-12);margin:var(--e-12) 0;font-size:var(--t-13)}
+.panneau dt{color:var(--encre-3)}
+.panneau dd{margin:0}
+.etats{border:1px solid var(--filet-2);border-radius:var(--r);padding:var(--e-8) var(--e-12);margin:var(--e-12) 0 0}
+.etats legend{font-weight:var(--g-fort);font-size:var(--t-13);padding:0 4px}
+.etats label{display:flex;align-items:center;gap:var(--e-8);min-height:var(--h-ctrl)}
+.toast{z-index:30}
+
+@media (max-width: 900px){
+  .colonnes-suivi{grid-template-columns:1fr}
+  .ifc-nav a{padding:0 var(--e-8);font-size:var(--t-13)}
+  .ifc-etat{display:none}
+}
+
+/* ---------- impression : A4 paysage, une feuille par groupe de 24 séances ---------- */
+#impression{display:none;color:#000;font-family:var(--f-texte);font-size:9pt}
+#impression .i-tete{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:4mm;padding-bottom:2mm;border-bottom:.4mm solid #000}
+#impression .i-tete img{height:13mm}
+#impression .i-tete div{display:flex;flex-direction:column;gap:.5mm}
+#impression .i-tete .i-ue{text-align:right;align-items:flex-end}
+#impression .i-tete .i-ue b{font-size:11pt}
+#impression .i-cours{margin:1.5mm 0 2mm;font-size:8pt}
+#impression .i-grille{border-collapse:collapse;table-layout:fixed}
+#impression .i-grille th,#impression .i-grille td{border:.2mm solid #555;padding:0;text-align:center}
+#impression .i-grille thead{display:table-header-group}
+#impression .i-grille tr{break-inside:avoid}
+#impression .i-grille .i-nom{width:52mm;max-width:52mm;text-align:left;padding:0 1.5mm;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#impression .i-nom b{text-transform:uppercase}
+#impression .i-date{font-family:var(--f-mono);font-size:6.5pt;font-weight:600;height:5mm;letter-spacing:-.02em;white-space:nowrap;overflow:hidden}
+#impression .i-seance{width:8mm;height:20mm;vertical-align:bottom;padding-bottom:1mm}
+#impression .i-seance span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:7pt;font-weight:400;white-space:nowrap;max-height:19mm;overflow:hidden;display:inline-block}
+#impression .i-grille td{height:6mm;width:8mm}
+#impression .i-tot{width:9mm;font-size:8pt;font-weight:600}
+#impression .i-hors{background:#d9d9d9}
+#impression .i-etat{background:#f0f0f0}
+#impression .i-etat span{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:600;font-size:8.5pt;letter-spacing:.05em}
+#impression .barre-v{width:.6mm;height:4mm;background:#000}
+#impression .barre-h{width:4mm;height:.6mm;background:#000}
+#impression .cm{color:#000;font-size:7.5pt}
+#impression .i-legende{margin:2mm 0 0;font-size:8pt;display:flex;align-items:center;gap:1.5mm}
+#impression .i-pied{margin:1mm 0 0;font-size:7pt;color:#555}
+@page{size:A4 landscape;margin:10mm}
+@media print{
+  html,body{height:auto;overflow:visible;background:#fff}
+  .appli,.panneau,.toast,#ifc-copie-travail{display:none!important}
+  #impression{display:block}
+  .feuille{break-after:page}
+  .feuille:last-child{break-after:auto}
+}
+/* aperçu à l’écran (?apercu) : les mêmes feuilles, posées sur la table */
+@media screen{
+  body.apercu{overflow:auto;background:var(--surface-2)}
+  body.apercu .appli{display:none}
+  body.apercu #impression{display:flex;flex-direction:column;align-items:center;gap:8mm;padding:8mm 0}
+  body.apercu .feuille{width:297mm;min-height:210mm;padding:10mm;box-sizing:border-box;background:#fff;box-shadow:var(--ombre-flottant)}
+}

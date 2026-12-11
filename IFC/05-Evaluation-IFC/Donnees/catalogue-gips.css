@@ -1,0 +1,26 @@
+/* Répertoire GIPS publié sur le site (Repertoire GIPS.html). Après tokens.css et interface.css. */
+.catalogue-header .top {grid-template-columns:auto auto;justify-content:space-between}
+.catalogue-header .top>span {font:400 var(--t-12) var(--f-mono);color:var(--encre-3)}
+.catalogue-source {display:flex;flex-wrap:wrap;align-items:end;gap:12px 24px;padding:12px var(--pad);margin-bottom:16px}
+.catalogue-source label {display:grid;gap:4px}
+.catalogue-source .message {color:var(--encre-3)}
+.catalogue-source .message.error {color:var(--ko)}
+.catalogue-stats {display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));margin:12px 0 16px;border-block:1px solid var(--filet-2);background:var(--surface)}
+.catalogue-stats div {display:grid;padding:10px 14px}
+.catalogue-stats div+div {border-left:1px solid var(--filet)}
+.catalogue-stats strong {font:500 var(--t-22) var(--f-mono)}
+.catalogue-stats span,.catalogue-caption {color:var(--encre-3)}
+.catalogue-controls {justify-content:space-between}
+.catalogue-modes {display:flex;flex-wrap:wrap;gap:8px}
+#requete {width:min(360px,76vw)}
+.catalogue-detail {margin:0 0 16px}
+.catalogue-detail>.panel {margin-top:12px}
+.catalogue-detail .table-wrap {max-width:100%}
+.catalogue-meta {padding:10px var(--pad);color:var(--encre-3)}
+.catalogue-pages {display:flex;justify-content:flex-end;gap:8px;align-items:center;padding:8px 12px;border-top:1px solid var(--filet)}
+.catalogue-open {justify-content:flex-start;text-align:left;white-space:normal}
+.catalogue-issues {margin:0 0 16px;padding:10px 14px;border-left:3px solid var(--warn-dot);border-radius:var(--r);background:var(--warn-bg);color:var(--warn)}
+@media (max-width:560px) {
+  .catalogue-header .top>span {display:none}
+  .catalogue-stats div {border-bottom:1px solid var(--filet)}
+}

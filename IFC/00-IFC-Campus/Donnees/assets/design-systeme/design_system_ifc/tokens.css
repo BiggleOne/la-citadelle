@@ -1,0 +1,47 @@
+/* DA IFC — tokens de la plateforme. Seule source des valeurs : aucune couleur ou taille en dur ailleurs. */
+:root{
+  /* Surfaces */
+  --papier:#F2F0EA;      /* fond d'application (identique aux Horaires) */
+  --surface:#FBFAF7;     /* zones de travail, en-tête, boutons secondaires */
+  --surface-2:#F6F4EF;   /* ligne en lecture seule, champ désactivé */
+  --sel:#ECE9E1;         /* ligne sélectionnée, segment neutre actif */
+  --blanc:#FFFFFF;       /* champs de saisie */
+
+  /* Encre */
+  --encre:#0E0E0E;       /* texte, bouton primaire, filet sous les titres de section */
+  --encre-2:#3A3832;     /* texte secondaire fort */
+  --encre-3:#5E5A52;     /* métadonnées (contraste AA sur papier) */
+  --filet:#E6E2D8;       /* séparateur de lignes */
+  --filet-2:#D9D5CB;     /* séparateur de zones */
+  --bord:#BEB9AD;        /* bordure de champs et boutons */
+
+  /* Statuts — la couleur porte toujours un sens, jamais du décor */
+  --ok:#1E6B3A;   --ok-bg:#E4F1E8;   --ok-dot:#2E8B4E;    /* acquis, réussite, validé, présent */
+  --ko:#C42A1F;   --ko-bg:#FBE3DF;   --ko-fort:#9E2218;   /* non acquis, refus, erreur, destructif */
+  --warn:#7A5000; --warn-bg:#FBEFD6; --warn-dot:#C98A0B;  /* à compléter, en cours, retard */
+  --neutre-dot:#ADA89C; --verrou-dot:#8C877C;             /* à faire, verrouillé */
+  --marque:#E5372B;      /* rouge IFC : pastille de marque UNIQUEMENT */
+
+  /* Typographie */
+  --f-texte:'Bricolage Grotesque',system-ui,sans-serif;
+  --f-mono:'JetBrains Mono',ui-monospace,monospace;   /* matricules, codes UE, heures, raccourcis */
+  --t-12:12px; --t-13:13px; --t-14:14px; --t-15:15px; --t-16:16px;
+  --t-18:18px; --t-22:22px; --t-24:24px; --t-28:28px; --t-32:32px;
+  --g-normal:400; --g-moyen:500; --g-fort:600;
+
+  /* Espacements (échelle unique) */
+  --e-4:4px; --e-8:8px; --e-12:12px; --e-16:16px; --e-24:24px; --e-32:32px; --e-48:48px;
+
+  /* Forme et tailles */
+  --r:4px;               /* rayon unique */
+  --r-marque:3px;        /* pastille IFC */
+  --h-entete:48px;
+  --h-ctrl:36px;         /* contrôles desktop */
+  --h-touch:44px;        /* cible tactile minimale */
+  --h-touch-l:48px;      /* action principale mobile */
+  --row-h:36px;          /* densité compacte (direction, listes) */
+  --row-h-confort:44px;  /* densité confort (enseignant) */
+  --ombre-flottant:0 6px 20px rgba(14,14,14,.18); /* toast, menu, dialogue — rien d'autre */
+  --focus:2px solid var(--encre);
+  --bascule-mobile:720px; /* largeur de CONTENEUR, pas de viewport */
+}

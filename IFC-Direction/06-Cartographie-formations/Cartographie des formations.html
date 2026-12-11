@@ -1,0 +1,1196 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Réseau des formations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>
+// theme choisi (clair par defaut) et animations reservees a la premiere ouverture, avant l'affichage
+(function () { let t = 'clair'; try { t = localStorage.getItem('carto-theme') || 'clair'; } catch (e) {}
+  document.documentElement.dataset.theme = t; document.documentElement.classList.add('premiere'); })();
+</script>
+<style>
+/* Theme clair (par defaut) : papier chaud, encre profonde */
+:root{
+  --ink:#F4F2EC; --ink-2:#FFFFFF; --ink-3:#EFECE5; --ink-4:#E4E0D6;
+  --trait:#DAD5CA; --texte:#191C28; --doux:#4B5266; --pale:#6E7489;
+  --ok:#17804F; --alerte:#C2362B; --attention:#9A6200; --info:#1F6FB2;
+  --c:#E8492A; --fond-a:#FFFFFF00; --fond-b:#FFFFFF00; --points:#1B1F2E14; --grain:0; --bandeau:#F4F2ECF0; --ombre:#1B1F2E26;
+  --display:'Bricolage Grotesque',Georgia,serif; --mono:'JetBrains Mono',Consolas,monospace;
+}
+/* Theme sombre (bouton dans le bandeau) */
+:root[data-theme="sombre"]{
+  --ink:#0A0E19; --ink-2:#111727; --ink-3:#18203A; --ink-4:#222B4A;
+  --trait:#2C3554; --texte:#EEF0F7; --doux:#B0B7CE; --pale:#8790AE;
+  --ok:#58E6A6; --alerte:#FF7B7B; --attention:#FFB547; --info:#8FD3FF;
+  --fond-a:#1B2A55; --fond-b:#2A1B3D; --points:#FFFFFF12; --grain:.06; --bandeau:#0A0E19E8; --ombre:#00000088;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:var(--ink);color:var(--texte);font:15px/1.55 var(--display);
+  background-image:
+    radial-gradient(1100px 600px at 85% -10%, var(--fond-a) 0%, transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, var(--fond-b) 0%, transparent 55%),
+    radial-gradient(circle at 1px 1px, var(--points) 1px, transparent 1.4px);
+  background-size:auto,auto,24px 24px;background-attachment:fixed;min-height:100vh;
+}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;opacity:var(--grain);mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--c);outline-offset:2px;border-radius:6px}
+.mono{font-family:var(--mono);font-size:.82em;letter-spacing:.01em}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---------- Bandeau ---------- */
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;padding:12px 22px;
+  background:var(--bandeau);backdrop-filter:blur(10px);border-bottom:1px solid var(--trait)}
+.marque{display:flex;align-items:center;gap:12px;cursor:pointer;border:0;background:none;padding:0;text-align:left}
+.logo{width:38px;height:38px;position:relative;flex:none}
+.logo i{position:absolute;border-radius:50%;border:3px solid}
+.marque b{display:block;font:800 18px/1 var(--display);letter-spacing:-.01em}
+.marque small{display:block;color:var(--doux);font-size:12px;margin-top:3px}
+.outils{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{border:1px solid var(--trait);background:var(--ink-2);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:8px;transition:border-color .15s,background .15s}
+.btn:hover{border-color:var(--c);background:var(--ink-3)}
+.btn kbd{font:600 11px var(--mono);background:var(--ink-4);border-radius:5px;padding:1px 6px;color:var(--doux)}
+.btn.cherche{min-width:240px;justify-content:space-between;color:var(--doux);font-weight:400}
+
+/* ---------- Mise en page ---------- */
+.cadre{display:grid;grid-template-columns:268px minmax(0,1fr)}
+nav{position:sticky;top:63px;align-self:start;height:calc(100vh - 63px);overflow:auto;padding:22px 14px 30px;border-right:1px solid var(--trait)}
+.nav-titre{font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.14em;color:var(--pale);margin:20px 10px 8px}
+.ligne-nav{display:flex;gap:12px;align-items:center;width:100%;border:0;background:none;text-align:left;padding:8px 10px;border-radius:12px;transition:background .15s}
+.ligne-nav:hover{background:var(--ink-2)}
+.ligne-nav.actif{background:var(--ink-3);box-shadow:inset 3px 0 0 var(--lc)}
+.ligne-nav .t{font-weight:600;font-size:14px;line-height:1.25}
+.ligne-nav .s{display:block;color:var(--doux);font-size:12px;font-weight:400}
+.pastille{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:800 11px var(--mono);color:var(--ink);background:var(--lc)}
+.pastille.grand{width:52px;height:52px;font-size:17px;box-shadow:0 0 0 5px var(--ink),0 0 0 7px var(--lc)}
+.pastille.projet{background:transparent;border:2px dashed var(--pale);color:var(--pale)}
+.projet-nav{display:flex;gap:12px;align-items:center;padding:5px 10px;color:var(--pale);font-size:13px}
+.projet-nav .pastille{width:22px;height:22px;font-size:0}
+main{min-width:0;padding:34px 40px 80px}
+.mobile-nav{display:none}
+
+/* ---------- Typo ---------- */
+.surtitre{font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.16em;color:var(--doux)}
+h1.geant{font:800 clamp(32px,4.2vw,54px)/1 var(--display);letter-spacing:-.035em;margin:8px 0 14px}
+h1.geant em{font-style:normal;color:var(--c)}
+h2.sec{font:700 22px var(--display);letter-spacing:-.01em;margin:44px 0 6px}
+.chapeau{color:var(--doux);max-width:720px;font-size:16px}
+.puce{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:2px 10px;font:600 11.5px var(--display);white-space:nowrap;border:1px solid transparent}
+.puce::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.p-pre{background:color-mix(in srgb,var(--texte) 7%,transparent);color:var(--texte);border-color:color-mix(in srgb,var(--texte) 18%,transparent)}
+.p-libre{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
+.p-entree{background:color-mix(in srgb,var(--attention) 14%,transparent);color:var(--attention)}
+.p-ei{background:var(--texte);color:var(--ink)}
+.p-det{background:transparent;color:var(--texte);border-color:var(--texte)}
+.p-alt{background:transparent;color:var(--doux);border:1px dashed var(--doux)}
+.p-stage{background:color-mix(in srgb,var(--info) 14%,transparent);color:var(--info)}
+.p-warn{background:color-mix(in srgb,var(--attention) 14%,transparent);color:var(--attention)}
+.puces{display:inline-flex;flex-wrap:wrap;gap:5px}
+.etat{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:6px 14px;font-weight:600;font-size:13px}
+.etat::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor;}
+.etat.ok{background:color-mix(in srgb,var(--ok) 12%,transparent);color:var(--ok)}
+.etat.ecart{background:color-mix(in srgb,var(--alerte) 12%,transparent);color:var(--alerte)}
+.etat.sans{background:color-mix(in srgb,var(--attention) 12%,transparent);color:var(--attention)}
+
+/* ---------- Accueil : spectre ---------- */
+.chiffres{display:flex;flex-wrap:wrap;gap:36px;margin:30px 0 10px}
+.chiffre b{display:block;font:800 52px/1 var(--display);letter-spacing:-.04em}
+.chiffre span{color:var(--doux);font-size:13px}
+.spectre{margin-top:18px;display:grid;gap:6px}
+.bande{display:grid;grid-template-columns:240px minmax(0,1fr) 130px;gap:18px;align-items:center;padding:14px 16px;border-radius:16px;border:1px solid transparent;cursor:pointer;transition:background .2s,border-color .2s}
+.bande:hover{background:var(--ink-2);border-color:var(--trait)}
+.bande .nom{display:flex;gap:12px;align-items:center}
+.bande .nom b{font-size:15px;line-height:1.2}
+.bande .nom small{display:block;color:var(--doux);font-size:12px}
+.bande svg{width:100%;height:52px;overflow:visible}
+.bande .tot{text-align:right}
+.bande .tot b{font:800 24px/1 var(--display)}
+.bande .tot small{display:block;color:var(--doux);font-size:11.5px}
+.bande.projet{cursor:default;opacity:.55}
+.bande.projet:hover{background:none;border-color:transparent}
+.lecture{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:14px}
+.lecture div{background:var(--ink-2);border:1px solid var(--trait);border-radius:16px;padding:14px 16px;font-size:13.5px;color:var(--doux)}
+.lecture b{display:block;color:var(--texte);font-size:14px;margin-bottom:4px}
+
+/* ---------- Section : en-tete ---------- */
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:22px;align-items:center}
+.hero .meta{display:flex;flex-wrap:wrap;gap:4px 18px;color:var(--doux);font-size:13px}
+.hero .meta b{color:var(--texte);font-weight:600}
+.compteur{text-align:right}
+.compteur b{display:block;font:800 56px/.9 var(--display);letter-spacing:-.05em;color:var(--c)}
+:root[data-theme="sombre"] .compteur b{text-shadow:0 0 50px color-mix(in srgb,var(--c) 40%,transparent)}
+.compteur span{color:var(--doux);font-size:13px}
+.compteur .prof{margin-top:8px;font-size:14px;color:var(--texte)}
+.compteur .prof b{display:inline;font-size:22px;color:var(--texte);text-shadow:none;letter-spacing:-.02em}
+.compo{margin:20px 0 6px}
+.barre{display:flex;height:16px;border-radius:999px;overflow:hidden;gap:3px;background:var(--ink-2)}
+.barre>i{display:block;height:100%;transform-origin:left}
+.l-compo{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:12px;font-size:13px;color:var(--doux);align-items:center}
+.l-compo b{color:var(--texte);font-family:var(--mono);font-size:13px}
+.l-compo .cle::before{content:'';display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:7px;vertical-align:-1px;background:var(--sw)}
+.seg-cours{background:var(--c)}
+.seg-auto{background:repeating-linear-gradient(135deg,var(--c) 0 3px,transparent 3px 7px);opacity:.8}
+.seg-stage{background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--c) 78%,var(--ink)) 0 8px,color-mix(in srgb,var(--c) 62%,var(--ink)) 8px 11px)}
+.projets{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.projets span{display:inline-flex;align-items:center;gap:8px;border:1px dashed var(--pale);border-radius:999px;padding:6px 14px 6px 8px;color:var(--doux);font-size:13px}
+.projets span::before{content:'';width:12px;height:12px;border-radius:50%;border:2px dashed var(--pale)}
+.seg-ei{background:var(--texte)}
+.notes{margin:18px 0 0;border:1px solid var(--trait);border-radius:16px;background:var(--ink-2)}
+.notes summary{cursor:pointer;padding:12px 16px;font-weight:600;font-size:14px;list-style:none;display:flex;gap:10px;align-items:center}
+.notes summary::-webkit-details-marker{display:none}
+.notes summary .n{font:600 11px var(--mono);background:var(--attention);color:var(--ink);border-radius:999px;padding:1px 8px}
+.notes.ok summary .n{background:var(--ok)}
+.notes ul{margin:0;padding:0 18px 14px 34px;color:var(--doux);font-size:13.5px}
+.notes li{margin:4px 0}
+
+/* ---------- Onglets ---------- */
+.onglets{display:flex;gap:6px;margin:30px 0 18px;padding:5px;background:var(--ink-2);border:1px solid var(--trait);border-radius:999px;width:max-content;max-width:100%;overflow:auto}
+.onglets button{border:0;background:none;border-radius:999px;padding:8px 18px;font-weight:600;font-size:14px;color:var(--doux);white-space:nowrap}
+.onglets button.actif{background:var(--c);color:var(--ink)}
+
+/* ---------- Plan du reseau ---------- */
+.plan{position:relative;border:1px solid var(--trait);border-radius:22px;background:
+  radial-gradient(circle at 1px 1px,var(--points) 1px,transparent 1.5px) 0 0/22px 22px, linear-gradient(180deg,var(--ink-2),var(--ink));overflow:auto;max-height:78vh;cursor:grab}
+.plan.glisse{cursor:grabbing;user-select:none}
+.plan svg{display:block;margin:0 auto}
+.zoom{position:sticky;top:12px;float:right;margin:12px;z-index:2;display:flex;gap:4px;background:var(--ink-3);border:1px solid var(--trait);border-radius:999px;padding:4px}
+.zoom button{border:0;background:none;width:30px;height:30px;border-radius:50%;font-weight:700}
+.zoom button:hover{background:var(--ink-4)}
+.zoom button.mot{width:auto;padding:0 10px;font-size:12px}
+.legende{display:flex;flex-wrap:wrap;gap:8px 20px;margin:12px 4px 0;font-size:13px;color:var(--doux);align-items:center}
+.legende svg{vertical-align:middle;margin-right:6px}
+.voie{fill:none;stroke:var(--c);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.voie.ou{stroke-dasharray:2 10;stroke-width:4}
+.voie.ext{stroke:var(--pale);stroke-dasharray:3 9;stroke-width:4}
+.liaison{fill:none;stroke:var(--texte);stroke-width:1.5;stroke-dasharray:2 6;opacity:.35}
+.st{cursor:pointer}
+.st .pop{transform-box:fill-box;transform-origin:center}
+.st .anneau{fill:var(--ink);stroke:var(--c);stroke-width:5}
+.st.t-stage .anneau{fill:color-mix(in srgb,var(--c) 22%,var(--ink))}
+.st.t-ei .anneau{fill:var(--c)}
+.st.t-ei .halo{fill:none;stroke:var(--c);stroke-width:2;opacity:.55}
+.st.ext .anneau{stroke:var(--pale);stroke-dasharray:4 4}
+.st.verifier .anneau{stroke-dasharray:6 3}
+.st:hover .anneau{stroke-width:7}
+.capsule{fill:var(--ink-2);stroke:var(--c);stroke-width:2;stroke-dasharray:5 5}
+.mot-ou{font:700 10px var(--mono);fill:var(--doux)}
+.etq{display:flex;flex-direction:column;justify-content:center;height:100%;font:12.5px/15px var(--display);color:var(--texte)}
+.etq b{font-weight:700;display:-webkit-box;-webkit-line-clamp:8;-webkit-box-orient:vertical;overflow:hidden}
+.etq span{font:11px/14px var(--mono);color:var(--doux);margin-top:2px}
+.jonction.ou rect{stroke-dasharray:4 3}
+.etq span i{font-style:normal;color:var(--c)}
+.st.ext .etq b{color:var(--doux);font-weight:600}
+.jonction rect{fill:var(--ink-2);stroke:var(--c);stroke-width:3}
+.jonction text{font:700 10px var(--mono);fill:var(--texte)}
+svg.focus .st,svg.focus .voie,svg.focus .liaison,svg.focus .capsule,svg.focus .mot-ou,svg.focus .jonction{opacity:.14;transition:opacity .2s}
+svg.focus .on{opacity:1!important}
+svg.focus .voie.on{filter:drop-shadow(0 0 6px var(--c))}
+svg.focus .liaison.on{opacity:.8!important}
+svg.focus .st.sel .anneau{stroke:var(--texte)}
+
+/* ---------- Composition ---------- */
+.axe,.rangee,.total-sec{display:grid;grid-template-columns:minmax(220px,320px) minmax(0,1fr) 110px;gap:18px}
+.axe{font:11px var(--mono);color:var(--pale);padding:0 14px 6px}
+.axe .graduation{position:relative;height:14px}
+.axe .graduation span{position:absolute;transform:translateX(-50%)}
+.rangee{align-items:center;padding:12px 14px;border-radius:14px;cursor:pointer;transition:background .15s}
+.rangee:hover{background:var(--ink-2)}
+.rangee .q b{display:block;font-weight:700;font-size:14.5px;line-height:1.25}
+.rangee .q .mono{color:var(--doux)}
+.rangee .q .puces{margin-top:5px}
+.rangee .barre{height:28px;border-radius:8px;background:transparent;gap:2px}
+.rangee .barre>i{border-radius:5px;position:relative;overflow:hidden}
+.rangee .barre>i>em{position:absolute;inset:0;padding:0 7px;font:600 11px/28px var(--display);font-style:normal;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rangee .barre>i.seg-auto>em,.rangee .barre>i.seg-stage>em{color:var(--texte);text-shadow:0 1px 3px var(--ink),0 0 2px var(--ink)}
+.enc{height:6px;margin-top:5px;border-radius:999px;background:var(--doux);opacity:.6;transform-origin:left}
+.rangee .n{text-align:right;font-family:var(--mono)}
+.rangee .n b{display:block;font:800 22px/1 var(--display);letter-spacing:-.02em}
+.rangee .n small{color:var(--doux);font-size:11px}
+.choix{border:1.5px dashed var(--trait);border-radius:18px;padding:8px 0 4px;margin:14px 0 8px;position:relative}
+.choix>.lbl{position:absolute;top:-10px;left:16px;background:var(--ink);padding:0 8px;font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--doux)}
+.choix .ou{font:700 12px var(--mono);color:var(--doux);padding-left:14px}
+.detail-cours{grid-column:1/-1;display:none}
+.montre-cours .detail-cours{display:block}
+.detail-cours table{width:100%;border-collapse:collapse;font-size:13px}
+.detail-cours td{padding:5px 8px;border-top:1px solid var(--trait);color:var(--doux)}
+.detail-cours td:first-child{color:var(--texte)}
+.detail-cours td.r{text-align:right;font-family:var(--mono)}
+.total-sec{align-items:center;padding:16px 14px;margin-top:10px;border-top:2px solid var(--c)}
+.total-sec>b{font:800 15px var(--display)}
+.bascule{display:flex;gap:10px;align-items:center;justify-content:flex-end;margin-bottom:8px;font-size:13px;color:var(--doux)}
+
+/* ---------- Tableau ---------- */
+.tableau{overflow:auto;border:1px solid var(--trait);border-radius:18px;background:var(--ink-2)}
+.tableau table{width:100%;border-collapse:collapse;font-size:13px}
+.tableau th{position:sticky;top:0;background:var(--ink-3);text-align:left;padding:10px 12px;font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--doux)}
+.tableau td{padding:8px 12px;border-top:1px solid var(--trait);vertical-align:top}
+.tableau td.r{text-align:right;font-family:var(--mono)}
+.tableau tr.debut td{border-top:1px solid var(--pale)}
+.tableau tr[data-ue]{cursor:pointer}
+.tableau tr[data-ue]:hover td{background:var(--ink-3)}
+.tableau tr.total td{border-top:2px solid var(--c);font-weight:700}
+
+/* ---------- Tiroir UE ---------- */
+.voile{position:fixed;inset:0;background:#05070d70;backdrop-filter:blur(2px);z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}
+.voile.ouvert{opacity:1;pointer-events:auto}
+.tiroir{position:fixed;top:0;right:0;bottom:0;width:min(520px,100vw);z-index:41;background:var(--ink-2);border-left:1px solid var(--trait);transform:translateX(102%);transition:transform .35s cubic-bezier(.2,.8,.2,1);overflow:auto;box-shadow:-30px 0 60px var(--ombre)}
+.tiroir.ouvert{transform:none}
+.tiroir .tete{position:sticky;top:0;background:linear-gradient(var(--ink-2) 75%,transparent);padding:20px 24px 12px;z-index:1;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.tiroir .fermer{border:1px solid var(--trait);background:var(--ink-3);border-radius:50%;width:36px;height:36px;font-size:18px;flex:none}
+.tiroir .corps{padding:0 24px 40px}
+.tiroir h3{font:800 26px/1.08 var(--display);letter-spacing:-.02em;margin:6px 0 10px}
+.tiroir h4{font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.14em;color:var(--pale);margin:26px 0 10px}
+/* Lien vers le dossier pédagogique (fiche officielle sur cpeons.be) */
+.dossier{display:flex;align-items:center;gap:14px;margin:0;padding:12px 16px 12px 12px;border-radius:14px;background:var(--texte);color:var(--ink);text-decoration:none;transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s}
+.dossier:hover{transform:translateY(-1px);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 45%,transparent)}
+.dossier:focus-visible{outline:3px solid var(--c);outline-offset:3px;border-radius:14px}
+.dossier .doc{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:11px;background:var(--c);color:#fff}
+.dossier .doc svg{width:22px;height:22px}
+.dossier>span:nth-child(2){flex:1;min-width:0}
+.dossier b{display:block;font-weight:700;font-size:16px;line-height:1.25}
+.dossier small{display:block;color:color-mix(in srgb,var(--ink) 78%,transparent);font:12px/1.45 var(--mono);margin-top:3px}
+.dossier .go{flex:none;display:inline-flex;align-items:center;gap:6px;font:700 13px var(--display);padding:7px 12px;border-radius:999px;background:color-mix(in srgb,var(--ink) 14%,transparent)}
+.dossier .go i{font-style:normal;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.dossier:hover .go i{transform:translate(2px,-2px)}
+/* un bloc = un bouton et ses alertes (dessous) ; plusieurs blocs pour un dossier générique de langue */
+.dossier-bloc{margin:16px 0 6px}
+.dossier-bloc .etat{display:block;width:fit-content;max-width:100%;margin-top:6px;border-radius:10px;padding:6px 12px;line-height:1.45}
+.dossier-bloc .etat::before{display:inline-block;margin-right:8px;vertical-align:1px}
+.dossier-bloc .etat a{color:inherit;font-weight:700}
+.dossiers{display:grid;gap:10px;margin:16px 0 6px}
+.dossiers .dossier-bloc{margin:0}
+.hero .dossier{display:inline-flex;max-width:100%}
+.hero .dossier-bloc{margin:14px 0 0}
+.hero .dossiers{margin:14px 0 0;justify-items:start}
+.hero .dossiers .dossier-bloc{margin:0}
+@media (max-width:520px){.dossier .go span{display:none}}
+@media (prefers-reduced-motion:reduce){.dossier,.dossier .go i{transition:none}.dossier:hover{transform:none}}
+.tiroir .barre{height:22px;border-radius:7px;background:transparent;gap:2px}
+.tiroir .barre>i{border-radius:5px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.duo div{background:var(--ink-3);border-radius:16px;padding:12px 14px}
+.duo b{display:block;font:800 34px/1 var(--display);letter-spacing:-.03em}
+.duo span{color:var(--doux);font-size:12px}
+.liste-cours{list-style:none;margin:12px 0 0;padding:0}
+.liste-cours li{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--trait);font-size:13.5px}
+.liste-cours li i{width:12px;height:12px;border-radius:4px;display:block;transform:translateY(1px)}
+.liste-cours li small{display:block;color:var(--doux);font:11px var(--mono)}
+.liste-cours li b{font-family:var(--mono)}
+.liste-cours li.tot{border-bottom:0;border-top:2px solid var(--c);font-weight:700}
+.itineraire{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.arret{border:1px solid var(--trait);background:var(--ink-3);border-radius:12px;padding:6px 10px;font-size:13px;text-align:left;line-height:1.25}
+.arret:hover{border-color:var(--c)}
+.arret small{display:block;font:10.5px var(--mono);color:var(--doux)}
+.arret.ici{background:var(--c);color:var(--ink);border-color:var(--c);font-weight:700}
+.arret.ici small{color:var(--ink);opacity:.7}
+.fleche{color:var(--pale);font-family:var(--mono)}
+.groupe-ou{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center;border:1px dashed var(--pale);border-radius:14px;padding:4px}
+.groupe-ou>em{font:700 10px var(--mono);font-style:normal;color:var(--doux)}
+dl.fiche{display:grid;grid-template-columns:130px minmax(0,1fr);gap:8px 14px;font-size:13.5px;margin:0}
+dl.fiche dt{color:var(--pale);font-weight:600}
+dl.fiche dd{margin:0;color:var(--doux)}
+dl.fiche dd b{color:var(--texte);font-weight:600}
+
+/* ---------- Palette de recherche ---------- */
+.palette{position:fixed;inset:0;z-index:50;display:none;place-items:start center;padding-top:12vh;background:#05070dB0;backdrop-filter:blur(4px)}
+.palette.ouvert{display:grid}
+.pal{width:min(640px,92vw);background:var(--ink-2);border:1px solid var(--trait);border-radius:20px;box-shadow:0 40px 80px var(--ombre);overflow:hidden;animation:monte .25s both}
+.pal input{width:100%;border:0;border-bottom:1px solid var(--trait);background:transparent;color:var(--texte);font:500 18px var(--display);padding:18px 20px;outline:none}
+.pal .res{max-height:55vh;overflow:auto;padding:6px}
+.pal .r{display:flex;gap:12px;align-items:center;width:100%;border:0;background:none;text-align:left;padding:10px 12px;border-radius:12px}
+.pal .r:hover,.pal .r.vise{background:var(--ink-3)}
+.pal .r .pastille{width:26px;height:26px;font-size:9px}
+.pal .r b{display:block;font-size:14px;line-height:1.25}
+.pal .r small{color:var(--doux);font-size:12px}
+.pal mark{background:color-mix(in srgb,var(--c) 30%,transparent);color:inherit;border-radius:3px}
+.pal .vide{padding:18px;color:var(--doux);font-size:14px}
+
+/* ---------- Sélection des lignes (remplace la barre latérale) ---------- */
+.cadre{grid-template-columns:minmax(0,1fr)!important}
+nav{display:none!important}
+main{max-width:1560px;margin:0 auto;width:100%}
+.mobile-nav{display:none!important}
+.btn.lignes{background:var(--texte);color:var(--ink);border-color:var(--texte)}
+.btn.lignes:hover{background:var(--c);border-color:var(--c);color:var(--ink)}
+.panneau{position:fixed;inset:0;z-index:50;display:none;place-items:start center;padding:8vh 3vw 4vh;background:#05070d70;backdrop-filter:blur(3px);overflow:auto}
+.panneau.ouvert{display:grid}
+.pan{width:min(1240px,94vw);background:var(--ink-2);border:1px solid var(--trait);border-radius:22px;box-shadow:0 40px 80px var(--ombre);padding:22px 24px 26px}
+.pan-tete{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.pan-tete h2{font:800 24px var(--display);letter-spacing:-.02em;margin:0}
+.pan-grille{columns:4 270px;column-gap:12px}
+.pan-grille .fam{break-inside:avoid;margin-bottom:12px}
+.fam{border:1px solid var(--trait);border-radius:16px;padding:12px 12px 8px;background:var(--ink)}
+.fam h3{font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--doux);margin:2px 4px 8px;display:flex;justify-content:space-between}
+.fam button{display:flex;gap:10px;align-items:center;width:100%;border:0;background:none;text-align:left;padding:7px 6px;border-radius:10px}
+.fam button:hover,.fam button.actif{background:var(--ink-3)}
+.fam button .pastille{width:26px;height:26px;font-size:9px}
+.fam button b{display:block;font-size:13.5px;line-height:1.25;font-weight:600}
+.fam button small{display:block;color:var(--doux);font-size:11.5px}
+.fam button .pt{margin-left:auto;width:8px;height:8px;border-radius:50%;flex:none}
+.soeurs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:-8px 0 22px}
+.soeurs .surtitre{margin-right:6px}
+.soeurs button{display:inline-flex;gap:7px;align-items:center;border:1px solid var(--trait);background:var(--ink-2);border-radius:999px;padding:4px 12px 4px 4px;font-size:12.5px;font-weight:600;max-width:340px}
+.soeurs button span.n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.soeurs button .pastille{width:22px;height:22px;font-size:8.5px}
+.soeurs button:hover{border-color:var(--lc)}
+.soeurs button.actif{border-color:var(--lc);box-shadow:inset 0 0 0 1px var(--lc);background:var(--ink-3)}
+.fam-titre{font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.14em;color:var(--pale);margin:18px 16px 2px}
+/* ---------- Animations ---------- */
+.premiere .bande{animation:monte .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d)}
+.premiere .trace,.premiere .voie.anim{stroke-dasharray:1;stroke-dashoffset:1;animation:trace 1s cubic-bezier(.6,.1,.2,1) forwards;animation-delay:var(--d)}
+.premiere .hero{animation:monte .5s both}
+.premiere .barre>i,.premiere .enc{animation:pousse .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+.premiere .projets span,.premiere .rangee{animation:monte .5s both;animation-delay:var(--d)}
+.premiere .st .pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1) both;animation-delay:var(--d)}
+@keyframes monte{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes trace{to{stroke-dashoffset:0}}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes pousse{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}}
+
+/* ---------- Mobile ---------- */
+@media (max-width:920px){
+  .cadre{grid-template-columns:1fr}
+  nav{display:none}
+  .mobile-nav{display:flex;gap:8px;overflow:auto;margin:-6px -16px 20px;padding:0 16px 6px}
+  .mobile-nav button{flex:none;display:flex;gap:8px;align-items:center;border:1px solid var(--trait);background:var(--ink-2);border-radius:999px;padding:5px 12px 5px 5px;font-size:13px;font-weight:600}
+  .mobile-nav button.actif{border-color:var(--lc)}
+  .mobile-nav .pastille{width:24px;height:24px;font-size:9px}
+  main{padding:22px 16px 60px}
+  .top{position:static;padding:12px 16px;flex-wrap:wrap}
+  .outils{margin-left:0;width:100%}
+  .btn.cherche{flex:1 1 100%;min-width:0}
+  .btn.cherche span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .btn.cherche kbd{display:none}
+  .hero{grid-template-columns:auto 1fr;gap:18px}
+  .compteur{grid-column:1/-1;text-align:left}
+  .compteur b{font-size:58px}
+  .bande{grid-template-columns:1fr auto;gap:8px}
+  .bande svg{grid-column:1/-1;grid-row:2}
+  .axe{display:none}
+  .rangee,.total-sec{grid-template-columns:1fr auto}
+  .rangee .bar-zone,.total-sec .barre{grid-column:1/-1;grid-row:2}
+  dl.fiche{grid-template-columns:1fr}
+}
+/* ---------- Impression ---------- */
+@media print{
+  :root{--ink:#fff;--ink-2:#fff;--ink-3:#f3f3f3;--ink-4:#e8e8e8;--trait:#ccc;--texte:#111;--doux:#444;--pale:#777}
+  body{background:#fff}
+  body::after,.top,nav,.onglets,.zoom,.mobile-nav,.bascule,.voile,.tiroir,.palette{display:none!important}
+  .cadre{display:block}
+  main{padding:0}
+  .plan{max-height:none;overflow:visible;border:0}
+  *{animation:none!important}
+  .voie.anim,.trace{stroke-dashoffset:0}
+  .rangee{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="marque" id="maison" title="Vue d'ensemble">
+    <span class="logo" aria-hidden="true"><i style="inset:0;border-color:#FF5B3A"></i><i style="inset:7px;border-color:#2EE6D6"></i><i style="inset:14px;border-color:#FFC83D;background:#FFC83D"></i></span>
+    <span><b>Réseau des formations</b><small>IFC Ixelles · grille officielle des dossiers pédagogiques</small></span>
+  </button>
+  <div class="outils">
+    <button class="btn lignes" id="ouvrirLignes" title="Choisir une ligne (touche L)">☰ Lignes</button>
+    <button class="btn cherche" id="ouvrirRecherche"><span>Rechercher une UE, un cours, un code</span><kbd>Ctrl K</kbd></button>
+    <button class="btn" id="csvSection" title="CSV pour Excel">Exporter la section</button>
+    <button class="btn" id="csvTout" title="CSV pour Excel">Tout exporter</button>
+    <button class="btn" onclick="window.print()">Imprimer</button>
+    <button class="btn" id="theme" title="Changer de thème"></button>
+  </div>
+</header>
+<div class="cadre">
+  <nav id="nav"></nav>
+  <main id="main"></main>
+</div>
+<div class="voile" id="voile"></div>
+<aside class="tiroir" id="tiroir" aria-hidden="true"></aside>
+<div class="panneau" id="lignes"><div class="pan"><div class="pan-tete"><h2>Choisir une ligne</h2><button class="btn" id="fermerLignes">Fermer · Échap</button></div><div class="pan-grille" id="panGrille"></div></div></div>
+<div class="palette" id="palette"><div class="pal"><input id="q" type="search" placeholder="UE, cours, code ou n° administratif..." autocomplete="off"><div class="res" id="palRes"></div></div></div>
+
+<script src="Donnees/data/index.js"></script>
+<script>
+'use strict';
+const C = window.CARTO;
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const NIVEAUX = {ESIT:'Secondaire inférieur de transition', ESIQ:'Secondaire inférieur de qualification', ESST:'Secondaire supérieur de transition', ESSQ:'Secondaire supérieur de qualification', SCTE:'Supérieur de type court', SLTE:'Supérieur de type long'};
+const CLASSEMENTS = {CT:'cours technique', CG:'cours général', PP:'pratique professionnelle', PO:'pratique professionnelle', PA:'pratique artistique'};
+const TYPES = {cours:'UE de cours', stage:'Stage', ei:'Épreuve intégrée'};
+const LIGNES = ['#E8492A', '#0E9F95', '#6D5CE8', '#D18F00', '#D63F8C', '#3C9A2E', '#1E7FD0', '#DB7414', '#8A8D10', '#5A6378']; // lisibles en clair comme en sombre
+const adm = code => (window.CARTO_ADM && window.CARTO_ADM.n && window.CARTO_ADM.n[code]) || null; // n° administratif IFC (Gips)
+// dossiers de langue génériques (code 73XX…) : XX = 01 néerlandais, 02 anglais, 03 allemand, 06 français
+const LANGUES_XX = [['01', 'néerlandais', 'NL'], ['02', 'anglais', 'EN'], ['03', 'allemand', 'DE'], ['06', 'français', 'FR']];
+const admListe = code => /^\d\dXX\d\dU/.test(code) ? LANGUES_XX.map(([x, lg, ab]) => { const c = code.replace('XX', x); return {lg, ab, code:c, n:adm(c)}; }).filter(a => a.n) : [];
+const admTexte = code => adm(code) ? String(adm(code)) : admListe(code).map(a => a.ab + ' ' + a.n).join(' / ');
+const NUANCES = [100, 66, 84, 50, 74, 42, 58];
+// nuance n % de la couleur de ligne sur le fond ; texte clair quand la nuance est sombre
+const teinte = i => { const n = NUANCES[i % NUANCES.length]; return 'background:color-mix(in srgb,var(--c) ' + n + '%,var(--ink));color:' + (n >= 70 ? 'var(--ink)' : 'var(--texte)'); };
+const LIBRE = ue => /^(n[ée]ant|sans objet)/i.test(ue && ue.capacites || '');
+const etat = {vue:'accueil', sid:null, onglet:'plan', sel:null, zoom:null, montreCours:false};
+
+/* ================= Calculs ================= */
+const somme = (l, i) => (l || []).reduce((t, r) => t + (Number(r[i]) || 0), 0);
+function chiffres(ue) {
+  if (!ue) return {cours:0, auto:0, stage:0, etu:0, prof:0};
+  if (ue.type === 'stage' || ue.type === 'ei') return {cours:0, auto:0, stage:ue.etudiant || 0, etu:ue.etudiant || 0, prof:somme(ue.encadrement, 3)};
+  const c = somme(ue.cours, 3), a = ue.autonomie || 0;
+  return {cours:c, auto:a, stage:0, etu:c + a, prof:c + a};
+}
+function unites(s) { // UE comptées une fois : une seule par groupe « au choix »
+  const vus = {}, out = [];
+  s.ue.forEach(e => { if (e.alternative) { if (vus[e.alternative]) return; vus[e.alternative] = 1; } out.push(e); });
+  return out;
+}
+function totauxSection(s) {
+  const t = {cours:0, auto:0, stage:0, etu:0, prof:0, nbUE:0, nbCours:0, alternatives:[]};
+  unites(s).forEach(e => { const n = chiffres(C.ue[e.code]); ['cours','auto','stage','etu','prof'].forEach(k => t[k] += n[k]); });
+  s.ue.forEach(e => { const u = C.ue[e.code]; t.nbUE++; t.nbCours += u && u.cours ? u.cours.length : 0; });
+  const groupes = {};
+  s.ue.filter(e => e.alternative).forEach(e => (groupes[e.alternative] = groupes[e.alternative] || []).push(chiffres(C.ue[e.code]).etu));
+  Object.entries(groupes).forEach(([g, v]) => { if (new Set(v).size > 1) t.alternatives.push(g); });
+  return t;
+}
+function controle(s, t) {
+  if (!s.officiel) return {cls:'sans', txt: s.isolees ? 'UE isolées, pas de total de section' : 'Pas de total officiel à comparer'};
+  if (s.officiel.etudiant === t.etu && s.officiel.professeur === t.prof) return {cls:'ok', txt:'Conforme au dossier officiel'};
+  return {cls:'ecart', txt:'Écart : calculé ' + t.etu + ' / ' + t.prof + ', officiel ' + s.officiel.etudiant + ' / ' + s.officiel.professeur};
+}
+function ecartUE(ue) { if (!ue || ue.totalOfficiel == null) return null; const v = chiffres(ue).etu; return v === ue.totalOfficiel ? null : 'Somme ' + v + ' p. au lieu de ' + ue.totalOfficiel + ' p. dans le dossier'; }
+const sectionsDe = code => C.sections.filter(s => s.ue.some(e => e.code === code));
+const determinantes = s => s.ue.filter(e => e.determinante).map(e => e.code);
+const couleur = s => s.couleur || LIGNES[C.sections.indexOf(s) % LIGNES.length];
+const sigle = s => s.sigle || s.id.replace(/[^A-Z]/g, '').slice(0, 2);
+const sansAccent = t => String(t).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+// Toujours l'intitulé exact du dossier pédagogique (aucune abréviation)
+function court(ue) { return ue ? ue.nom : ''; }
+function puces(ue, e) {
+  const b = [];
+  if (!ue) return b;
+  if (ue.type === 'ei') b.push(['ei', 'Épreuve intégrée']);
+  else if (ue.prerequis && ue.prerequis.length) b.push(['pre', 'Prérequis requis']);
+  else if (LIBRE(ue)) b.push(['libre', 'Accès libre']);
+  else b.push(['entree', 'Entrée : titre ou test']);
+  if (ue.type === 'stage') b.push(['stage', 'Stage']);
+  if (e && e.determinante) b.push(['det', 'Déterminante']);
+  if (e && e.alternative) b.push(['alt', 'Au choix']);
+  if (ue.statut === 'verifier') b.push(['warn', 'Version ' + (ue.approbation || '').slice(-4) + ' à vérifier']);
+  if (ue.statut === 'absent') b.push(['warn', 'Dossier absent']);
+  return b;
+}
+const htmlPuces = b => '<span class="puces">' + b.map(x => '<span class="puce p-' + x[0] + '">' + esc(x[1]) + '</span>').join('') + '</span>';
+
+/* ================= Navigation ================= */
+function lireHash() {
+  const h = decodeURIComponent(location.hash.slice(1)).split('/');
+  if (h[0] && C.sections.some(s => s.id === h[0])) {
+    if (etat.sid !== h[0]) etat.zoom = null;
+    etat.vue = 'section'; etat.sid = h[0]; etat.onglet = ['plan','compo','table'].includes(h[1]) ? h[1] : 'plan'; etat.sel = h[2] || null;
+  } else { etat.vue = 'accueil'; etat.sid = null; etat.sel = null; }
+}
+const hashDe = (sid, onglet, sel) => sid ? [sid, onglet || 'plan', sel || ''].filter(Boolean).join('/') : '';
+function aller(sid, onglet, sel) { const h = hashDe(sid, onglet, sel); if (decodeURIComponent(location.hash.slice(1)) === h) rendre(); else location.hash = h; }
+window.addEventListener('hashchange', () => {
+  const avant = etat.vue + etat.sid + etat.onglet;
+  lireHash();
+  if (avant === etat.vue + etat.sid + etat.onglet) majSelection(); else rendre();
+});
+
+function rendreNav() {
+  let h = '<div class="nav-titre">Réseau</div><button class="ligne-nav' + (etat.vue === 'accueil' ? ' actif' : '') + '" style="--lc:var(--texte)" data-sid=""><span class="pastille">∑</span><span class="t">Vue d\'ensemble<span class="s">' + C.sections.length + ' lignes</span></span></button>';
+  C.familles.forEach(f => {
+    h += '<div class="nav-titre">' + esc(f) + '</div>';
+    C.sections.filter(s => s.famille === f).forEach(s => {
+      const t = totauxSection(s);
+      h += '<button class="ligne-nav' + (etat.sid === s.id && etat.vue === 'section' ? ' actif' : '') + '" style="--lc:' + couleur(s) + '" data-sid="' + esc(s.id) + '"><span class="pastille">' + esc(sigle(s)) + '</span><span class="t">' + esc(s.nom) + '<span class="s">' + t.nbUE + ' UE · ' + t.etu + ' p.</span></span></button>';
+    });
+  });
+  if (C.aFaire.length) h += '<div class="nav-titre">Lignes en projet</div>' + C.aFaire.map(a => '<div class="projet-nav"><span class="pastille projet"></span>' + esc(a) + '</div>').join('');
+  $('#nav').innerHTML = h;
+  $('#nav').querySelectorAll('[data-sid]').forEach(b => b.onclick = () => aller(b.dataset.sid || null));
+}
+const sectionsOrdonnees = () => C.familles.flatMap(f => C.sections.filter(s => s.famille === f));
+function navMobile() {   // en tête d'une section : les autres lignes de la même famille
+  const s = C.sections.find(x => x.id === etat.sid);
+  if (etat.vue !== 'section' || !s) return '';
+  const soeurs = C.sections.filter(x => x.famille === s.famille);
+  if (soeurs.length < 2) return '';
+  return '<div class="soeurs"><span class="surtitre">' + esc(s.famille) + ' · ' + soeurs.length + ' lignes</span>' +
+    soeurs.map(x => '<button data-sid="' + esc(x.id) + '" class="' + (x === s ? 'actif' : '') + '" style="--lc:' + couleur(x) + '" title="' + esc(x.nom) + '"><span class="pastille">' + esc(sigle(x)) + '</span><span class="n">' + esc(x.nom) + '</span></button>').join('') + '</div>';
+}
+function panneauLignes() {
+  $('#panGrille').innerHTML = '<div class="fam"><h3>Réseau</h3><button data-sid="" class="' + (etat.vue === 'accueil' ? 'actif' : '') + '"><span class="pastille" style="--lc:var(--texte)">∑</span><span><b>Vue d\'ensemble</b><small>' + C.sections.length + ' lignes, ' + C.familles.length + ' familles</small></span></button></div>' +
+    C.familles.map(f => { const l = C.sections.filter(s => s.famille === f);
+      return '<div class="fam"><h3><span>' + esc(f) + '</span><span>' + l.length + '</span></h3>' + l.map(s => { const t = totauxSection(s), k = controle(s, t);
+        return '<button data-sid="' + esc(s.id) + '" class="' + (etat.sid === s.id && etat.vue === 'section' ? 'actif' : '') + '" style="--lc:' + couleur(s) + '"><span class="pastille">' + esc(sigle(s)) + '</span><span><b>' + esc(s.nom) + '</b><small>' + t.nbUE + ' UE · ' + t.etu + ' p.</small></span><span class="pt" title="' + esc(k.txt) + '" style="background:' + (k.cls === 'ok' ? 'var(--ok)' : k.cls === 'ecart' ? 'var(--alerte)' : 'var(--attention)') + '"></span></button>'; }).join('') + '</div>'; }).join('');
+  $('#panGrille').querySelectorAll('[data-sid]').forEach(b => b.onclick = () => { fermerLignes(); aller(b.dataset.sid || null); });
+}
+function ouvrirLignes() { panneauLignes(); $('#lignes').classList.add('ouvert'); }
+function fermerLignes() { $('#lignes').classList.remove('ouvert'); }
+function navMobileAncien() {
+  return '<div class="mobile-nav"><button data-sid="" class="' + (etat.vue === 'accueil' ? 'actif' : '') + '" style="--lc:var(--texte)"><span class="pastille">∑</span>Vue d\'ensemble</button>' +
+    C.sections.map(s => '<button data-sid="' + esc(s.id) + '" class="' + (etat.sid === s.id && etat.vue === 'section' ? 'actif' : '') + '" style="--lc:' + couleur(s) + '"><span class="pastille">' + esc(sigle(s)) + '</span>' + esc(s.nom) + '</button>').join('') + '</div>';
+}
+
+/* ================= Accueil : le spectre ================= */
+function vueAccueil() {
+  const codes = new Set(); let nbCours = 0;
+  C.sections.forEach(s => s.ue.forEach(e => codes.add(e.code)));
+  codes.forEach(c => { const u = C.ue[c]; if (u && u.cours) nbCours += u.cours.length; });
+  const max = Math.max(...C.sections.map(s => Math.max(totauxSection(s).etu, totauxSection(s).prof)));
+  let h = navMobile() + '<div class="surtitre">IFC Ixelles · enseignement de promotion sociale</div>' +
+    '<h1 class="geant">Le réseau<br>des <em>formations</em></h1>' +
+    '<p class="chapeau">Chaque section est une ligne. Sa longueur suit le nombre de périodes, chaque station est une UE. Ce plan montre la grille officielle des dossiers pédagogiques, pas l\'organisation réelle de l\'école.</p>' +
+    '<div class="chiffres">' + [['Lignes', C.sections.length], ['UE distinctes', codes.size], ['Cours', nbCours], ['Familles', C.familles.length]].map(c => '<div class="chiffre"><b class="num" data-compte="' + c[1] + '">' + c[1] + '</b><span>' + c[0] + '</span></div>').join('') + '</div>' +
+    '<h2 class="sec">Le spectre des volumes</h2><p class="chapeau" style="font-size:14px">Trait épais : périodes suivies par l\'étudiant, une couleur alternée par UE. Trait fin : périodes professeur. Un clic ouvre la ligne.</p><div class="spectre">';
+  let famPrec = null;
+  sectionsOrdonnees().forEach((s, i) => {
+    const t = totauxSection(s), k = controle(s, t), col = couleur(s);
+    if (s.famille !== famPrec) { famPrec = s.famille; h += '<div class="fam-titre">' + esc(s.famille) + '</div>'; }
+    h += '<div class="bande" style="--d:' + (i * .08) + 's" data-sid="' + esc(s.id) + '"><div class="nom"><span class="pastille" style="--lc:' + col + '">' + esc(sigle(s)) + '</span><span><b>' + esc(s.nom) + '</b><small>' + esc(s.famille) + ' · <span style="color:' + (k.cls === 'ok' ? 'var(--ok)' : k.cls === 'ecart' ? 'var(--alerte)' : 'var(--attention)') + '">' + (k.cls === 'ok' ? 'conforme' : k.cls === 'ecart' ? 'écart' : 'non vérifiable') + '</span></small></span></div>' +
+      spectreSVG(s, max, i) + '<div class="tot"><b class="num">' + t.etu + '</b><small>p. étudiant · ' + t.prof + ' prof.</small></div></div>';
+  });
+  h += '</div>';
+  if (C.aFaire.length) h += '<h2 class="sec">Lignes en projet</h2><p class="chapeau" style="font-size:14px">Familles du dossier « Dossiers pédagogiques » pas encore cartographiées.</p><div class="projets">' +
+    C.aFaire.map((a, i) => '<span style="--d:' + (.3 + i * .04) + 's">' + esc(a) + '</span>').join('') + '</div>';
+  h += '<h2 class="sec">Comment lire les chiffres</h2><div class="lecture">' +
+    '<div><b>Cours</b>Périodes en présentiel, cours par cours, comme dans l\'« Horaire minimum » du dossier.</div>' +
+    '<div><b>Autonomie</b>Part d\'autonomie (P), donnée pour l\'UE entière.</div>' +
+    '<div><b>Stage et épreuve intégrée</b>Deux chiffres : les périodes de l\'étudiant et l\'encadrement du professeur.</div>' +
+    '<div><b>Section</b>Somme des UE. Pour des UE au choix, une seule compte. Le total est comparé à celui du dossier de section.</div>' +
+    '<div><b>Épreuve intégrée et déterminantes</b>Pour présenter l\'épreuve intégrée, il faut avoir réussi toutes les autres UE de la section (règlement général des études, art. 11). Les UE déterminantes comptent pour 2/3 du pourcentage final, l\'épreuve intégrée pour 1/3 (art. 22).</div>' +
+    '<div><b>N° administratif</b>Numéro de l\'UE dans le catalogue de l\'IFC (Gips). Il ne figure pas dans les dossiers pédagogiques.</div>' +
+    '<div><b>Accès</b>' + htmlPuces([['pre','Prérequis requis'],['entree','Entrée : titre ou test'],['libre','Accès libre'],['ei','Épreuve intégrée'],['det','Déterminante']]) + '</div></div>';
+  return h;
+}
+function spectreSVG(s, max, i) {
+  const W = 980, x0 = 10, k = W / max, col = couleur(s), t = totauxSection(s);
+  let x = x0, segs = '', st = '';
+  unites(s).forEach((e, j) => {
+    const u = C.ue[e.code], n = chiffres(u), x2 = x + n.etu * k;
+    segs += '<line x1="' + x.toFixed(1) + '" y1="20" x2="' + x2.toFixed(1) + '" y2="20" stroke="' + col + '" stroke-opacity="' + (j % 2 ? .5 : 1) + '" stroke-width="10"><title>' + esc(court(u) + ' · ' + n.etu + ' p.') + '</title></line>';
+    st += u && u.type === 'ei'
+      ? '<circle cx="' + x2.toFixed(1) + '" cy="20" r="9" fill="' + col + '" style="stroke:var(--ink)" stroke-width="3"><title>' + esc(court(u)) + '</title></circle>'
+      : '<circle cx="' + x.toFixed(1) + '" cy="20" r="' + (u && u.type === 'stage' ? 4 : 5.5) + '" style="fill:var(--ink)" stroke="' + col + '" stroke-width="2.5"><title>' + esc(court(u)) + '</title></circle>';
+    x = x2;
+  });
+  return '<svg viewBox="0 0 1000 52" preserveAspectRatio="none">' +
+    '<line class="trace" pathLength="1" style="--d:' + (.35 + i * .08) + 's" x1="' + x0 + '" y1="40" x2="' + (x0 + t.prof * k).toFixed(1) + '" y2="40" stroke="' + col + '" stroke-opacity=".45" stroke-width="2.5" stroke-linecap="round"/>' +
+    '<g class="trace-g">' + segs + st + '</g></svg>';
+}
+
+/* ================= Section ================= */
+function vueSection(s) {
+  const t = totauxSection(s), k = controle(s, t), col = couleur(s);
+  let h = navMobile() + '<div class="hero"><span class="pastille grand" style="--lc:' + col + '">' + esc(sigle(s)) + '</span><div>' +
+    '<div class="surtitre">' + esc(s.famille) + (s.code ? ' · ' + esc(s.code) : '') + '</div><h1 class="geant" style="font-size:clamp(26px,3vw,38px);margin:4px 0 8px">' + esc(s.nom) + '</h1>' +
+    '<div class="meta"><span>' + esc(s.niveau) + '</span>' + (s.approbation ? '<span>Approbation <b>' + esc(s.approbation) + '</b></span>' : '') + '<span><b>' + t.nbUE + '</b> UE · <b>' + t.nbCours + '</b> cours</span></div>' +
+    (s.titre ? '<div class="meta" style="margin-top:4px"><span>' + esc(s.titre) + '</span></div>' : '') +
+    lienDossier(s.code, 'Dossier pédagogique de la section', s.ue.some(e => e.alternative) ? null : t) + '</div>' +
+    '<div class="compteur"><b class="num" data-compte="' + t.etu + '">' + t.etu + '</b><span>périodes étudiant</span><div class="prof"><b class="num">' + t.prof + '</b> périodes professeur</div></div></div>';
+  const parts = [['seg-cours', 'Cours', t.cours, 'var(--c)'], ['seg-auto', 'Autonomie', t.auto, 'repeating-linear-gradient(135deg,var(--c) 0 2px,transparent 2px 5px)'], ['seg-stage', 'Stages et épreuve intégrée', t.stage, 'repeating-linear-gradient(90deg,var(--c) 0 4px,transparent 4px 6px)']];
+  h += '<div class="compo"><div class="barre">' + parts.filter(p => p[2]).map((p, i) => '<i class="' + p[0] + '" style="width:' + (p[2] / t.etu * 100) + '%;--d:' + (.2 + i * .12) + 's"></i>').join('') + '</div>' +
+    '<div class="l-compo">' + parts.map(p => '<span class="cle" style="--sw:' + p[3] + '">' + p[1] + ' <b>' + p[2] + '</b></span>').join('') +
+    '<span style="margin-left:auto" class="etat ' + k.cls + '">' + esc(k.txt) + '</span>' + (t.alternatives.length ? '<span class="etat ecart">UE au choix de volumes différents</span>' : '') + '</div></div>';
+  const ecarts = s.ue.map(e => [e.code, ecartUE(C.ue[e.code])]).filter(x => x[1]);
+  const notes = (s.notes || []).concat(ecarts.map(x => x[0] + ' : ' + x[1]));
+  const ouvert = s.statut !== 'ok' || ecarts.length;
+  if (notes.length) h += '<details class="notes' + (ouvert ? '' : ' ok') + '"' + (ouvert ? ' open' : '') + '><summary><span class="n">' + notes.length + '</span>Notes sur les sources</summary><ul>' + notes.map(n => '<li>' + esc(n) + '</li>').join('') + '</ul></details>';
+  if (s.sertDeTitre) {   // ex. CESI : liste des UE, toutes sections, où ce titre ouvre l'accès
+    const re = new RegExp('\\b' + s.sertDeTitre + '\\b'), liens = [];
+    C.sections.forEach(x => { if (x === s) return; const l = x.ue.filter(e => { const u = C.ue[e.code]; return u && re.test(u.titres || ''); }); if (l.length) liens.push([x, l]); });
+    if (liens.length) h += '<details class="notes ok" open><summary><span class="n">' + liens.length + '</span>Le ' + esc(s.sertDeTitre) + ' donne aussi accès à (titre pouvant en tenir lieu)</summary><ul>' +
+      liens.map(([x, l]) => '<li><b>' + esc(x.nom) + '</b> : ' + l.map(e => esc(C.ue[e.code].nom)).join(' ; ') + '</li>').join('') + '</ul></details>';
+  }
+  h += '<div class="onglets">' + [['plan','Plan du réseau'],['compo','Composition'],['table','Tableau des cours']].map(o => '<button data-o="' + o[0] + '" class="' + (etat.onglet === o[0] ? 'actif' : '') + '">' + o[1] + '</button>').join('') + '</div>';
+  if (etat.onglet === 'compo') h += vueCompo(s);
+  else if (etat.onglet === 'table') h += vueTable(s);
+  else h += vuePlan(s);
+  return h;
+}
+
+/* ---------- Plan du réseau (façon métro) ---------- */
+// Mise en page en « bandes » (rangées en vertical, colonnes en horizontal) séparées par des couloirs vides de texte.
+// Les voies sont orthogonales à angles arrondis : elles ne tournent que dans les couloirs, chaque voie distincte
+// a sa propre file, et une voie qui saute une bande passe par un intervalle libre (jamais sur une étiquette).
+// Vertical si chaque bande compte au plus 5 UE, horizontal au-delà.
+const PX = 40, PY = 50, LW = 188, LANE = 12;
+const rayon = ue => Math.max(10, Math.min(21, 9 + Math.sqrt(chiffres(ue).etu) * .78));
+function calculPlan(s) {
+  /* 1. Unités : UE, groupes « au choix » (capsule), UE d'une autre ligne */
+  const dedans = new Set(s.ue.map(e => e.code));
+  const U = [], deCode = {};
+  s.ue.forEach(e => {
+    if (e.alternative) {
+      let u = U.find(x => x.alt === e.alternative);
+      if (!u) { u = {id:'alt:' + e.alternative, alt:e.alternative, membres:[]}; U.push(u); }
+      u.membres.push(e.code); deCode[e.code] = u;
+    } else { const u = {id:e.code, membres:[e.code]}; U.push(u); deCode[e.code] = u; }
+  });
+  s.ue.forEach(e => { const ue = C.ue[e.code]; (ue && ue.prerequis || []).flat().forEach(c => { if (!dedans.has(c) && !deCode[c]) { const u = {id:c, membres:[c], ext:true}; U.unshift(u); deCode[c] = u; } }); });
+  U.forEach(u => {
+    const ue = C.ue[u.membres[0]];
+    u.ei = !!(ue && ue.type === 'ei');
+    u.groupes = [];
+    if (!u.ext) u.membres.forEach(m => { const x = C.ue[m]; (x && x.prerequis || []).forEach(g => { const k = g.join(); if (!u.groupes.some(y => y.join() === k)) u.groupes.push(g); }); });
+    u.parents = [...new Set(u.groupes.flat().map(c => deCode[c]).filter(p => p && p !== u))];
+    u.rang = Math.max(0, ...u.membres.map(m => (s.ue.find(e => e.code === m) || {}).rang || 0));   // rang d'affichage imposé
+  });
+  /* 2. Niveaux (bandes) */
+  const niv = u => { if (u.niv != null) return u.niv; u.niv = 0; if (u.ext || u.ei) return 0; return u.niv = Math.max(u.rang, u.parents.length ? 1 + Math.max(...u.parents.map(niv)) : 0); };
+  U.forEach(niv);
+  // UE finales : aucune autre UE de la section ne les demande. L'épreuve intégrée exige toutes les UE
+  // de la section (RGE secondaire, art. 11) : elle est reliée à toutes les UE finales, par une correspondance « ET ».
+  const finales = U.filter(u => !u.ext && !u.ei && !U.some(v => !v.ei && v.parents.includes(u)));
+  const max = Math.max(0, ...U.filter(u => !u.ei).map(u => u.niv));
+  finales.filter(u => !u.parents.length).forEach(u => u.niv = max);   // UE seules : à côté des UE finales
+  U.filter(u => u.ei).forEach(u => { u.niv = max + 1; u.parents = finales; u.groupes = finales.map(f => f.membres); });
+  /* 3. Correspondances « ET » : une UE qui exige plusieurs stations à la fois */
+  const J = [];
+  U.forEach(u => {
+    if (u.ext || u.groupes.length < 2) return;
+    const ps = u.groupes.map(g => [...new Set(g.map(c => deCode[c]).filter(Boolean))]);
+    if (ps.some(x => x.length !== 1)) return;
+    const par = [...new Set(ps.map(x => x[0]))];
+    if (par.length < 2) return;
+    const cle = par.map(p => p.id).sort().join('+');
+    let j = J.find(x => x.cle === cle);
+    if (!j) { j = {cle, id:'J' + J.length, par, enf:[]}; J.push(j); }
+    j.enf.push(u); u.jonction = j;
+  });
+  // Correspondance « OU » : une UE qui s'ouvre avec l'une OU l'autre de plusieurs stations distinctes
+  U.forEach(u => {
+    if (u.ext || u.jonction || u.groupes.length !== 1) return;
+    const ps = [...new Set(u.groupes[0].map(c => deCode[c]).filter(Boolean))];
+    if (ps.length < 2) return;
+    const cle = 'OU:' + ps.map(p => p.id).sort().join('+');
+    let j = J.find(x => x.cle === cle);
+    if (!j) { j = {cle, id:'J' + J.length, par:ps, enf:[], ou:true}; J.push(j); }
+    j.enf.push(u); u.jonction = j;
+  });
+  J.forEach(j => j.k = Math.max(...j.par.map(p => p.niv)));
+  /* 4. Orientation et encombrement de chaque unité */
+  const rangs = [];
+  U.forEach(u => (rangs[u.niv] = rangs[u.niv] || []).push(u));
+  for (let i = 0; i < rangs.length; i++) rangs[i] = rangs[i] || [];
+  const nb = rangs.length;
+  const horiz = Math.max(...rangs.map(r => r.length)) > 5;
+  // ligne d'info sous le nom : n° IFC, périodes, mention (entrée, libre, déterm., terminus, autre ligne)
+  const metaDe = c => {
+    const ue = C.ue[c], ext = deCode[c] && deCode[c].ext, e = s.ue.find(y => y.code === c) || {}, n = chiffres(ue);
+    const tag = ext ? 'autre ligne' : e.determinante ? '<i>● déterm.</i>' : ue && ue.type === 'ei' ? '<i>terminus</i>' : ue && !(ue.prerequis || []).length ? '<i>' + (LIBRE(ue) ? '▶ libre' : '▶ entrée') + '</i>' : '';
+    const num = ext ? '' : adm(c) ? 'n° ' + adm(c) + ' · ' : admListe(c).length ? 'IFC ' + admListe(c).map(a => a.ab).join('·') + ' · ' : '';
+    return num + (ue ? (ue.statut === 'absent' ? 'périodes ?' : n.etu + ' p.') : c) + (tag ? ' · ' + tag : '');
+  };
+  const hEtq = c => Math.min(8, Math.max(1, Math.ceil(((C.ue[c] && C.ue[c].nom) || c).length / 21))) * 15 + 6 + Math.ceil(metaDe(c).replace(/<[^>]+>/g, '').length / 29) * 14;
+  U.forEach(u => {
+    const m = u.membres.length, hMax = Math.max(...u.membres.map(hEtq));
+    u.rm = Math.max(...u.membres.map(c => rayon(C.ue[c])));
+    u.esp = Math.max(62, hMax) + 8;                       // écart entre UE d'un même groupe « au choix »
+    if (horiz) { const d = m > 1 ? m * u.esp / 2 : Math.max(u.rm, hMax / 2); u.cr0 = d + 4; u.cr1 = d + 4; }
+    else { u.cr0 = u.rm + (m > 1 ? 8 : 0) + 6; u.cr1 = 30 + LW + 6; u.fl = (m - 1) * u.esp / 2 + Math.max(u.rm + (m > 1 ? 8 : 0), hMax / 2); }
+  });
+  const ECART = horiz ? 22 : 44;                          // entre deux unités voisines : place pour une voie de passage
+  /* 5. Placement en travers : barycentre des parents, puis des suites, puis des parents */
+  const ordre = u => s.ue.findIndex(e => e.code === u.membres[0]);
+  const enfants = u => U.filter(v => !v.ei && v.parents.includes(u));
+  const moy = l => l.length ? l.reduce((a, x) => a + x.c, 0) / l.length : null;
+  const disposer = (r, voulu) => {                        // voulu null : l'unité passe en fin de bande
+    r.forEach(u => u.v = voulu(u));
+    r.sort((a, b) => ((a.v == null) - (b.v == null)) || ((a.v != null && a.v !== b.v) ? a.v - b.v : ordre(a) - ordre(b)));
+    const cs = [];
+    r.forEach((u, j) => { const mini = j ? cs[j - 1] + r[j - 1].cr1 + ECART + u.cr0 : -Infinity; cs.push(u.v != null ? Math.max(u.v, mini) : (j ? mini : 0)); });
+    const k = r.map((u, j) => [u.v, cs[j]]).filter(x => x[0] != null);
+    const d = k.length ? k.reduce((a, x) => a + x[0] - x[1], 0) / k.length : 0;
+    r.forEach((u, j) => u.c = cs[j] + d);
+  };
+  const versLeBas = () => rangs.forEach((r, i) => { if (i > 0 && r.length) disposer(r, u => moy(u.parents.filter(x => x.c != null)) ?? u.c ?? null); });
+  if (rangs[0].length) disposer(rangs[0], () => 0);
+  versLeBas();
+  for (let i = nb - 2; i >= 0; i--) if (rangs[i].length) disposer(rangs[i], u => moy(enfants(u)));
+  versLeBas();
+  U.forEach(u => u.c = Math.round(u.c));
+  J.forEach(j => j.c = Math.round(j.par.reduce((a, p) => a + p.c, 0) / j.par.length));
+  /* 6. Routage symbolique (le long du flux, les positions ne sont connues qu'après le calcul des couloirs) */
+  const occupe = b => (rangs[b] || []).map(u => [u.c - u.cr0 - 4, u.c + u.cr1 + 4]);
+  const passages = [], segs = [], voies = [];
+  const libre = (x, b0, b1, k0, k1, cle) => {
+    for (let b = b0; b <= b1; b++) if (occupe(b).some(([a, z]) => x > a && x < z)) return false;
+    if (J.some(j => j.k >= k0 && j.k <= k1 && Math.abs(j.c - x) < 24)) return false;
+    return !passages.some(p => p.cle !== cle && Math.abs(p.x - x) < 11 && p.b0 <= b1 && b0 <= p.b1);
+  };
+  const chercherX = (A, B, b0, b1, k0, k1, cle) => {
+    const cible = (A.c + B.c) / 2, cand = [];
+    for (let b = b0; b <= b1; b++) occupe(b).forEach(([a, z]) => { for (let i = 0; i < 4; i++) cand.push(a - 14 - i * 12, z + 14 + i * 12); });
+    const tout = U.flatMap(u => [u.c - u.cr0, u.c + u.cr1]), lo = Math.min(...tout), hi = Math.max(...tout);
+    for (let i = 0; i < 6; i++) cand.push(lo - 24 - i * 12, hi + 24 + i * 12);
+    cand.sort((p, q) => Math.abs(p - cible) - Math.abs(q - cible));
+    return cand.find(x => libre(x, b0, b1, k0, k1, cle)) ?? lo - 24;
+  };
+  const seg = (k, cote, x1, x2, cle) => { const g = {k, cote, lo:Math.min(x1, x2), hi:Math.max(x1, x2), cle}; segs.push(g); return g; };
+  const file = g => ({t:'file', g});
+  // A, B : {c, f} ; kA : couloir où la voie peut tourner après A ; kB : couloir où elle tourne avant B
+  const router = (A, kA, coteA, B, kB, coteB, cle) => {
+    const pts = [A];
+    if (kA === kB) {
+      if (A.c !== B.c) { const g = seg(kA, coteA === 'out' ? 'out' : (coteB === 'in' ? 'in' : 'mid'), A.c, B.c, cle); pts.push({c:A.c, f:file(g)}, {c:B.c, f:file(g)}); }
+    } else {
+      const b0 = kA + 1, b1 = kB;
+      const X = libre(A.c, b0, b1, kA + 1, kB - 1, cle) ? A.c : libre(B.c, b0, b1, kA + 1, kB - 1, cle) ? B.c : chercherX(A, B, b0, b1, kA + 1, kB - 1, cle);
+      passages.push({x:X, b0, b1, cle});
+      if (X !== A.c) { const g = seg(kA, coteA, A.c, X, cle); pts.push({c:A.c, f:file(g)}, {c:X, f:file(g)}); }
+      if (X !== B.c) { const g = seg(kB, coteB, X, B.c, cle); pts.push({c:X, f:file(g)}, {c:B.c, f:file(g)}); }
+    }
+    pts.push(B);
+    return pts;
+  };
+  const sortie = u => ({c:u.c, f:{t:'sortie', u}}), entree = u => ({c:u.c, f:{t:'entree', u}});
+  J.forEach(j => {
+    const vers = j.enf.flatMap(c => c.membres), de = j.par.flatMap(p => p.membres);
+    j.par.forEach(p => voies.push({pts:router(sortie(p), p.niv, 'mid', {c:j.c, f:{t:'pil', j, d:-11}}, j.k, 'in', 'Jin:' + j.id), de:p.membres, vers, cls:'anim', niv:p.niv}));
+    j.enf.forEach(c => voies.push({pts:router({c:j.c, f:{t:'pil', j, d:11}}, j.k, 'out', entree(c), c.niv - 1, 'mid', 'Jout:' + j.id), de, vers:c.membres, cls:'anim', niv:j.k + .5}));
+  });
+  U.forEach(u => {
+    if (u.ext || u.jonction) return;
+    const faits = new Set();
+    u.groupes.forEach(g => {
+      const ps = [...new Set(g.map(c => deCode[c]).filter(Boolean))];
+      ps.forEach(p => {
+        if (faits.has(p.id)) return; faits.add(p.id);
+        voies.push({pts:router(sortie(p), p.niv, 'mid', entree(u), u.niv - 1, 'mid', 'u:' + p.id), de:p.membres, vers:u.membres, cls:p.ext ? 'ext' : ps.length > 1 ? 'ou' : 'anim', niv:p.niv});
+      });
+    });
+  });
+  /* 7. Files dans chaque couloir : deux voies différentes ne partagent jamais un même tronçon */
+  const nbFiles = {};
+  const groupesSeg = {};
+  segs.forEach(g => (groupesSeg[g.k + '|' + g.cote] = groupesSeg[g.k + '|' + g.cote] || []).push(g));
+  Object.entries(groupesSeg).forEach(([cle, l]) => {
+    const files = [];
+    l.sort((a, b) => (b.hi - b.lo) - (a.hi - a.lo)).forEach(g => {
+      let i = files.findIndex(f => f.every(h => h.cle === g.cle || h.hi + 10 < g.lo || g.hi + 10 < h.lo));
+      if (i < 0) { files.push([]); i = files.length - 1; }
+      files[i].push(g); g.idx = i;
+    });
+    nbFiles[cle] = files.length;
+  });
+  /* 8. Épaisseur des bandes et des couloirs, puis positions le long du flux */
+  const nf = (k, c) => nbFiles[k + '|' + c] || 0;
+  const epBande = b => horiz ? 21 + 8 + 30 + LW + 12 : 2 * Math.max(20, ...rangs[b].map(u => u.fl));
+  const couloir = [];
+  for (let k = 0; k < nb - 1; k++) {
+    const m = nf(k, 'mid'), i = nf(k, 'in'), o = nf(k, 'out'), aJ = J.some(j => j.k === k);
+    couloir[k] = {m, i, o, aJ, ep:Math.max(horiz ? 56 : 44, 16 + (m + i) * LANE + (aJ ? 26 : 0) + o * LANE + 16)};
+  }
+  const debut = [], fin = [];
+  let pos = horiz ? PX : PY;
+  for (let b = 0; b < nb; b++) { debut[b] = pos; pos += epBande(b); fin[b] = pos; if (b < nb - 1) { couloir[b].d = pos; pos += couloir[b].ep; } }
+  const longueur = pos + (horiz ? PX : PY);
+  const centreSt = u => horiz ? debut[u.niv] + 21 + 8 : debut[u.niv] + epBande(u.niv) / 2;
+  const fileF = g => {
+    const K = couloir[g.k], base = K.d + 16 + LANE / 2;
+    if (g.cote === 'mid') return base + g.idx * LANE;
+    if (g.cote === 'in') return base + (K.m + g.idx) * LANE;
+    return base + (K.m + K.i) * LANE + (K.aJ ? 26 : 0) + g.idx * LANE;   // files de sortie : après la pastille « ET »
+  };
+  const pilF = j => { const K = couloir[j.k]; return K.d + 16 + (K.m + K.i) * LANE + 13; };
+  const resoudre = f => {
+    if (f.t === 'file') return fileF(f.g);
+    if (f.t === 'pil') return pilF(f.j) + f.d;
+    const u = f.u, m = u.membres.length, y = centreSt(u);
+    if (horiz) return f.t === 'sortie' ? y + 30 + LW + (m > 1 ? 12 : 4) : y - u.rm - (m > 1 ? 8 : 2);
+    const d = m > 1 ? (m - 1) * u.esp / 2 + u.rm + 8 : u.rm;
+    return f.t === 'sortie' ? y + d : y - d;
+  };
+  const xy = (c, f) => horiz ? {x:f, y:c} : {x:c, y:f};
+  /* 9. Coordonnées finales */
+  U.forEach(u => {
+    const F = centreSt(u), m = u.membres.length;
+    u.st = u.membres.map((code, j) => { const o = (j - (m - 1) / 2) * u.esp; const p = horiz ? {x:F, y:u.c + o} : {x:u.c, y:F + o}; return {code, ue:C.ue[code], r:rayon(C.ue[code]), h:hEtq(code), meta:metaDe(code), x:p.x, y:p.y}; });
+    const a = u.st[0], z = u.st[m - 1];
+    u.caps = m > 1 ? (horiz ? {x:F - u.rm - 8, y:a.y - u.esp / 2, w:u.rm + 8 + 30 + LW + 12, h:z.y - a.y + u.esp, rx:18}
+                            : {x:u.c - u.rm - 8, y:a.y - u.rm - 8, w:(u.rm + 8) * 2, h:z.y - a.y + 2 * (u.rm + 8), rx:u.rm + 8}) : null;
+  });
+  voies.forEach(v => v.xy = v.pts.map(p => xy(p.c, resoudre(p.f))));
+  J.forEach(j => j.xy = xy(j.c, pilF(j)));
+  // étendue en travers (les voies de bord peuvent dépasser à gauche ou en haut)
+  const crs = U.flatMap(u => [u.c - u.cr0, u.c + u.cr1]).concat(passages.map(p => p.x - 10), passages.map(p => p.x + 10));
+  const decal = Math.max(0, (horiz ? PY : PX) - Math.min(...crs));
+  const travers = Math.max(...crs) + decal + (horiz ? PY : PX);
+  return {U, J, voies, horiz, decal, largeur:horiz ? longueur : travers, hauteur:horiz ? travers : longueur};
+}
+// tracé orthogonal, angles arrondis
+function chemin(pts, R) {
+  const p = pts.filter((q, i) => i === 0 || Math.abs(q.x - pts[i - 1].x) > .5 || Math.abs(q.y - pts[i - 1].y) > .5);
+  const q = p.filter((pt, i) => i === 0 || i === p.length - 1 || !((p[i - 1].x === pt.x && pt.x === p[i + 1].x) || (p[i - 1].y === pt.y && pt.y === p[i + 1].y)));
+  let d = 'M' + q[0].x + ',' + q[0].y;
+  for (let i = 1; i < q.length - 1; i++) {
+    const a = q[i - 1], b = q[i], c = q[i + 1];
+    const l1 = Math.hypot(b.x - a.x, b.y - a.y), l2 = Math.hypot(c.x - b.x, c.y - b.y), r = Math.min(R, l1 / 2, l2 / 2);
+    const p1 = {x:b.x - (b.x - a.x) / l1 * r, y:b.y - (b.y - a.y) / l1 * r}, p2 = {x:b.x + (c.x - b.x) / l2 * r, y:b.y + (c.y - b.y) / l2 * r};
+    d += ' L' + p1.x.toFixed(1) + ',' + p1.y.toFixed(1) + ' Q' + b.x + ',' + b.y + ' ' + p2.x.toFixed(1) + ',' + p2.y.toFixed(1);
+  }
+  const z = q[q.length - 1];
+  return d + ' L' + z.x + ',' + z.y;
+}
+function vuePlan(s) {
+  const P = calculPlan(s), col = couleur(s);
+  let voies = '', capsules = '', stations = '', jonctions = '';
+  P.voies.forEach(v => {
+    voies += '<path class="voie' + (v.cls === 'anim' ? ' anim' : ' ' + v.cls) + '" pathLength="1" style="--d:' + Math.min(1.1, .1 + v.niv * .15).toFixed(2) + 's" data-de="' + esc(v.de.join(',')) + '" data-vers="' + esc(v.vers.join(',')) + '" d="' + chemin(v.xy, 14) + '"/>';
+  });
+  P.J.forEach(j => {
+    const codes = j.par.flatMap(p => p.membres).concat(j.enf.flatMap(c => c.membres));
+    jonctions += '<g class="jonction' + (j.ou ? ' ou' : '') + '" data-codes="' + esc(codes.join(',')) + '"><title>' + (j.ou ? 'Une seule des UE qui arrivent ici suffit' : 'Il faut toutes les UE qui arrivent ici') + '</title><rect x="' + (j.xy.x - 18) + '" y="' + (j.xy.y - 11) + '" width="36" height="22" rx="11"/><text x="' + j.xy.x + '" y="' + (j.xy.y + 4) + '" text-anchor="middle">' + (j.ou ? 'OU' : 'ET') + '</text></g>';
+  });
+  P.U.forEach(u => {
+    if (u.caps) {
+      const k = u.caps, codes = esc(u.membres.join(','));
+      capsules += '<rect class="capsule" data-codes="' + codes + '" x="' + k.x + '" y="' + k.y + '" width="' + k.w + '" height="' + k.h + '" rx="' + k.rx + '"/>';
+      u.st.slice(1).forEach((x, j) => {
+        const yOu = P.horiz ? (u.st[j].y + x.y) / 2 + 3.5 : (u.st[j].y + u.st[j].r + x.y - x.r) / 2 + 3.5;
+        capsules += '<text class="mot-ou" data-codes="' + codes + '" x="' + x.x + '" y="' + yOu + '" text-anchor="middle">OU</text>';
+      });
+    }
+    u.st.forEach(x => {
+      const ue = x.ue, e = s.ue.find(y => y.code === x.code) || {}, n = chiffres(ue);
+      const cls = 'st' + (u.ext ? ' ext' : '') + (ue ? ' t-' + ue.type : '') + (ue && ue.statut === 'verifier' ? ' verifier' : '');
+      const forme = ue && ue.type === 'stage'
+        ? '<rect class="anneau" x="' + (x.x - x.r) + '" y="' + (x.y - x.r) + '" width="' + x.r * 2 + '" height="' + x.r * 2 + '" rx="6"/>'
+        : ue && ue.type === 'ei' ? '<circle class="halo" cx="' + x.x + '" cy="' + x.y + '" r="' + (x.r + 7) + '"/><circle class="anneau" cx="' + x.x + '" cy="' + x.y + '" r="' + x.r + '"/>'
+        : '<circle class="anneau" cx="' + x.x + '" cy="' + x.y + '" r="' + x.r + '"/>';
+      const tag = u.ext ? 'autre ligne' : e.determinante ? '<i>● déterm.</i>' : ue && ue.type === 'ei' ? '<i>terminus</i>' : ue && !(ue.prerequis || []).length ? '<i>' + (LIBRE(ue) ? '▶ accès libre' : '▶ entrée') + '</i>' : '';
+      stations += '<g class="' + cls + '" data-code="' + esc(x.code) + '" style="--d:' + Math.min(1.2, .2 + u.niv * .15).toFixed(2) + 's"><g class="pop">' + forme + '</g>' +
+        '<foreignObject x="' + (x.x + 30) + '" y="' + Math.round(x.y - x.h / 2) + '" width="' + LW + '" height="' + x.h + '"><div xmlns="http://www.w3.org/1999/xhtml" class="etq" title="' + esc(ue ? ue.nom : x.code) + '"><b>' + esc(ue ? ue.nom : x.code).replace(/\//g, '/&#8203;') + '</b><span>' + x.meta + '</span></div></foreignObject></g>';
+    });
+  });
+  const L = Math.ceil(P.largeur), H = Math.ceil(P.hauteur);
+  const z = etat.zoom || (window.innerWidth < 700 && L * .6 > window.innerWidth ? .6 : null); // sur téléphone : lisible, on fait glisser
+  const tr = P.horiz ? 'translate(0,' + P.decal + ')' : 'translate(' + P.decal + ',0)';
+  return '<div class="plan" id="plan"><div class="zoom"><button data-z="-" title="Dézoomer">−</button><button class="mot" data-z="fit">Ajuster</button><button data-z="+" title="Zoomer">+</button></div>' +
+    '<svg id="carte" data-l="' + L + '" style="width:' + (z ? Math.round(L * z) + 'px' : '100%') + ';max-width:' + (z ? 'none' : L + 'px') + ';height:auto" viewBox="0 0 ' + L + ' ' + H + '"><g transform="' + tr + '">' + voies + capsules + jonctions + stations + '</g></svg></div>' +
+    '<div class="legende">' +
+    '<span><svg width="34" height="10"><line x1="3" y1="5" x2="31" y2="5" class="voie" style="stroke-width:5"/></svg>prérequis</span>' +
+    '<span><svg width="22" height="22"><circle cx="11" cy="11" r="7" fill="none" stroke="' + col + '" stroke-width="3.5"/></svg>UE de cours (taille = périodes)</span>' +
+    '<span><svg width="22" height="22"><rect x="4" y="4" width="14" height="14" rx="4" fill="' + col + '" fill-opacity=".25" stroke="' + col + '" stroke-width="3"/></svg>stage</span>' +
+    '<span><svg width="24" height="24"><circle cx="12" cy="12" r="10" fill="none" stroke="' + col + '" stroke-opacity=".55" stroke-width="1.5"/><circle cx="12" cy="12" r="6" fill="' + col + '"/></svg>épreuve intégrée (terminus) : toutes les UE de la section réussies</span>' +
+    '<span><svg width="34" height="16"><rect x="2" y="2" width="30" height="12" rx="6" fill="none" stroke="' + col + '" stroke-width="1.5" stroke-dasharray="4 3"/></svg>au choix : une seule UE</span>' +
+    '<span><svg width="38" height="22"><rect x="2" y="2" width="34" height="18" rx="9" style="fill:var(--ink-2)" stroke="' + col + '" stroke-width="2.5"/><text x="19" y="15" text-anchor="middle" style="font:700 9px var(--mono);fill:var(--texte)">ET</text></svg>correspondance : il faut toutes les UE qui y arrivent</span>' +
+    '<span><svg width="38" height="22"><rect x="2" y="2" width="34" height="18" rx="9" style="fill:var(--ink-2)" stroke="' + col + '" stroke-width="2.5" stroke-dasharray="4 3"/><text x="19" y="15" text-anchor="middle" style="font:700 9px var(--mono);fill:var(--texte)">OU</text></svg>correspondance : une seule des UE suffit</span>' +
+    '<span><b style="color:var(--c);font:600 12px var(--mono)">● déterm.</b>&nbsp; UE déterminante : 2/3 du pourcentage final (l\'épreuve intégrée : 1/3)</span>' +
+    '<span><svg width="22" height="22"><circle cx="11" cy="11" r="7" fill="none" style="stroke:var(--pale)" stroke-width="3" stroke-dasharray="3 3"/></svg>UE d\'une autre ligne</span></div>' +
+    '<p class="legende" style="margin-top:6px">Clic sur une station : sa fiche et son itinéraire. Glisser pour déplacer le plan.</p>';
+}
+function surligner(s, code) {
+  const svg = $('#carte'); if (!svg) return;
+  svg.querySelectorAll('.on,.sel').forEach(x => x.classList.remove('on', 'sel'));
+  if (!code) { svg.classList.remove('focus'); return; }
+  const on = new Set([code]), dets = determinantes(s);
+  const monter = c => { const u = C.ue[c]; if (!u) return; (u.type === 'ei' ? s.ue.map(e => e.code).filter(x => x !== c) : (u.prerequis || []).flat()).forEach(p => { if (!on.has(p)) { on.add(p); monter(p); } }); };
+  const descendre = c => s.ue.forEach(e => { const u = C.ue[e.code]; if (u && (u.prerequis || []).flat().includes(c) && !on.has(e.code)) { on.add(e.code); descendre(e.code); } });
+  monter(code); descendre(code);
+  if (s.ue.some(e => e.code === code)) s.ue.forEach(e => { const u = C.ue[e.code]; if (u && u.type === 'ei') on.add(e.code); });
+  svg.classList.add('focus');
+  svg.querySelectorAll('.st').forEach(g => { if (on.has(g.dataset.code)) g.classList.add('on'); if (g.dataset.code === code) g.classList.add('sel'); });
+  svg.querySelectorAll('[data-codes]').forEach(g => { if (g.dataset.codes.split(',').some(c => on.has(c))) g.classList.add('on'); });
+  svg.querySelectorAll('.voie,.liaison').forEach(a => { if (a.dataset.vers.split(',').some(c => on.has(c)) && a.dataset.de.split(',').some(c => on.has(c))) a.classList.add('on'); });
+}
+
+/* ---------- Composition (Section > UE > Cours) ---------- */
+function barreUE(ue, echelle) {
+  const n = chiffres(ue);
+  if (ue.type === 'cours') {
+    return '<div class="barre">' + ue.cours.map((c, i) => '<i class="seg-cours" title="' + esc(c[0] + ' · ' + c[3] + ' p.') + '" style="width:' + (c[3] / echelle * 100) + '%;' + teinte(i) + ';--d:' + (.1 + i * .05) + 's"><em style="color:inherit">' + esc(c[0]) + '</em></i>').join('') +
+      (n.auto ? '<i class="seg-auto" title="Autonomie · ' + n.auto + ' p." style="width:' + (n.auto / echelle * 100) + '%"><em>autonomie</em></i>' : '') + '</div>';
+  }
+  return '<div class="barre"><i class="' + (ue.type === 'ei' ? 'seg-ei' : 'seg-stage') + '" title="Périodes étudiant · ' + n.etu + ' p." style="width:' + (n.etu / echelle * 100) + '%"><em>' + (ue.type === 'ei' ? 'épreuve intégrée' : 'stage') + ' · étudiant</em></i></div>' +
+    '<div class="enc" title="Encadrement professeur · ' + n.prof + ' p." style="width:' + (n.prof / echelle * 100) + '%"></div>';
+}
+function rangeeUE(e, s, echelle, i) {
+  const ue = C.ue[e.code]; if (!ue) return '';
+  const n = chiffres(ue);
+  const lignes = ue.type === 'cours'
+    ? ue.cours.map(c => '<tr><td>' + esc(c[0]) + '</td><td>' + esc(c[1]) + '</td><td>' + esc(c[2]) + '</td><td class="r">' + c[3] + '</td></tr>').join('') + '<tr><td>Part d\'autonomie</td><td></td><td>P</td><td class="r">' + n.auto + '</td></tr>'
+    : '<tr><td>Périodes suivies par l\'étudiant</td><td></td><td>Z</td><td class="r">' + n.etu + '</td></tr>' + (ue.encadrement || []).map(c => '<tr><td>' + esc(c[0]) + ' (professeur)</td><td>' + esc(c[1]) + '</td><td>' + esc(c[2]) + '</td><td class="r">' + c[3] + '</td></tr>').join('');
+  return '<div class="rangee" data-ue="' + esc(ue.code) + '" style="--d:' + (i * .04) + 's"><div class="q"><span class="mono">' + esc(ue.code) + (admTexte(ue.code) ? ' · n° ' + admTexte(ue.code) : '') + '</span><b>' + esc(court(ue)) + '</b>' + htmlPuces(puces(ue, e)) + '</div>' +
+    '<div class="bar-zone">' + barreUE(ue, echelle) + '</div><div class="n"><b class="num">' + n.etu + '</b><small>prof. ' + n.prof + '</small></div>' +
+    '<div class="detail-cours"><table>' + lignes + '</table></div></div>';
+}
+function vueCompo(s) {
+  const echelle = Math.max(...s.ue.map(e => chiffres(C.ue[e.code]).etu), 1);
+  const pas = echelle > 150 ? 50 : echelle > 60 ? 20 : 10;
+  let ticks = '';
+  for (let v = 0; v <= echelle; v += pas) ticks += '<span style="left:' + (v / echelle * 100) + '%">' + v + '</span>';
+  let h = '<div class="bascule"><label><input type="checkbox" id="montreCours"' + (etat.montreCours ? ' checked' : '') + '> Afficher le détail des cours sous chaque barre</label></div>' +
+    '<div class="' + (etat.montreCours ? 'montre-cours' : '') + '" id="compo"><div class="axe"><span>Unité d\'enseignement</span><div class="graduation">' + ticks + '</div><span style="text-align:right">étudiant</span></div>';
+  const faits = {}; let i = 0;
+  s.ue.forEach(e => {
+    if (e.alternative) {
+      if (faits[e.alternative]) return; faits[e.alternative] = 1;
+      const g = s.ue.filter(x => x.alternative === e.alternative);
+      h += '<div class="choix"><span class="lbl">Au choix · une seule</span>' + g.map(x => rangeeUE(x, s, echelle, i++)).join('<div class="ou">OU</div>') + '</div>';
+    } else h += rangeeUE(e, s, echelle, i++);
+  });
+  const t = totauxSection(s);
+  h += '<div class="total-sec"><b>' + (s.isolees ? 'Total des UE' : 'Total de la section') + '</b><div class="barre" style="height:12px">' +
+    [['seg-cours', t.cours], ['seg-auto', t.auto], ['seg-stage', t.stage]].filter(p => p[1]).map(p => '<i class="' + p[0] + '" style="width:' + (p[1] / t.etu * 100) + '%"></i>').join('') +
+    '</div><div style="text-align:right;font-family:var(--mono)"><b style="font:800 26px var(--display);display:block">' + t.etu + '</b><small style="color:var(--doux)">prof. ' + t.prof + '</small></div></div></div>';
+  return h;
+}
+
+/* ---------- Tableau + exports ---------- */
+function lignesExport(s) {
+  const out = [];
+  s.ue.forEach(e => {
+    const ue = C.ue[e.code]; if (!ue) return;
+    const n = chiffres(ue), acces = puces(ue, e).map(b => b[1]).join(', ');
+    const pre = ue.type === 'ei' ? 'Toutes les autres UE de la section (RGE art. 11)' : (ue.prerequis || []).map(g => g.join(' ou ')).join(' et ');
+    const base = {famille:s.famille, section:s.nom, codeSection:s.code, codeUE:ue.code, adm:admTexte(ue.code), ue:ue.nom, niveau:ue.niveau, type:TYPES[ue.type], determinante:e.determinante ? 'oui' : '', choix:e.alternative ? 'oui' : '', autoUE:n.auto, etuUE:n.etu, profUE:n.prof, prerequis:pre, acces};
+    if (ue.type === 'cours') ue.cours.forEach(c => out.push(Object.assign({}, base, {cours:c[0], classement:c[1], codeU:c[2], periodes:c[3]})));
+    else { out.push(Object.assign({}, base, {cours:'Périodes étudiant', classement:'', codeU:'Z', periodes:n.etu})); (ue.encadrement || []).forEach(c => out.push(Object.assign({}, base, {cours:c[0] + ' (professeur)', classement:c[1], codeU:c[2], periodes:c[3]}))); }
+  });
+  return out;
+}
+function vueTable(s) {
+  let h = '<div class="tableau"><table><thead><tr><th>Code UE</th><th>N° adm.</th><th>UE</th><th>Cours</th><th>Cl.</th><th>Code U</th><th style="text-align:right">Pér.</th><th style="text-align:right">Auton.</th><th style="text-align:right">Total UE</th></tr></thead><tbody>';
+  let prec = null;
+  lignesExport(s).forEach(r => {
+    const neuf = r.codeUE !== prec; prec = r.codeUE;
+    h += '<tr class="' + (neuf ? 'debut' : '') + '" data-ue="' + esc(r.codeUE) + '"><td class="mono">' + (neuf ? esc(r.codeUE) : '') + '</td><td class="mono">' + (neuf ? esc(r.adm) : '') + '</td><td>' + (neuf ? '<b>' + esc(r.ue) + '</b>' : '') + '</td><td>' + esc(r.cours) + '</td><td>' + esc(r.classement) + '</td><td>' + esc(r.codeU) + '</td><td class="r">' + r.periodes + '</td><td class="r">' + (neuf ? (r.autoUE || '-') : '') + '</td><td class="r"><b>' + (neuf ? r.etuUE : '') + '</b></td></tr>';
+  });
+  const t = totauxSection(s);
+  return h + '<tr class="total"><td></td><td></td><td colspan="4">' + (s.isolees ? 'Total des UE' : 'Total de la section (étudiant / professeur)') + '</td><td></td><td class="r">' + t.auto + '</td><td class="r">' + t.etu + ' / ' + t.prof + '</td></tr></tbody></table></div>';
+}
+function exporter(sections, nom) {
+  const cols = [['famille','Famille'],['section','Section'],['codeSection','Code section'],['codeUE','Code UE'],['adm','N° admin (IFC)'],['ue','UE'],['niveau','Niveau'],['type','Type'],['determinante','Déterminante'],['choix','Au choix'],
+    ['cours','Cours'],['classement','Classement'],['codeU','Code U'],['periodes','Périodes cours'],['autoUE','Autonomie UE'],['etuUE','Total étudiant UE'],['profUE','Total professeur UE'],['acces','Accès'],['prerequis','Prérequis (codes)']];
+  const q = v => { v = String(v == null ? '' : v); return /[;"\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+  let csv = cols.map(c => c[1]).join(';') + '\r\n';
+  sections.forEach(s => lignesExport(s).forEach(r => csv += cols.map(c => q(r[c[0]])).join(';') + '\r\n'));
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['﻿' + csv], {type:'text/csv;charset=utf-8'}));
+  a.download = nom + '.csv'; document.body.appendChild(a); a.click(); a.remove();
+}
+const jour = () => new Date().toISOString().slice(0, 10);
+$('#csvTout').onclick = () => exporter(C.sections, 'Cartographie_formations_' + jour());
+$('#csvSection').onclick = () => { const s = C.sections.find(x => x.id === etat.sid); if (s && etat.vue === 'section') exporter([s], 'Cartographie_' + s.id + '_' + jour()); else exporter(C.sections, 'Cartographie_formations_' + jour()); };
+
+/* ================= Dossiers pédagogiques sur cpeons.be ================= */
+// Données : Donnees/data/cpeons.js (Donnees/scripts/liens_cpeons.py). Le lien mène à la fiche officielle
+// (fichier, dates, périodes), pas au fichier Word : si le dossier change, seul le numéro de fiche change.
+// Dossier générique de langue (73XX…) : un bouton par langue enseignée, vers le dossier de cette langue (CARTO_CPEONS.langues).
+const CPEONS = () => window.CARTO_CPEONS || {fiches: {}, nouvelles: {}, absents: [], langues: {}};
+const urlCpeons = f => 'https://www.cpeons.be/dossiers-pedagogiques/' + (f.t === 's' ? 'section' : 'unite-enseignement') + '/' + f.id;
+function lienDossier(code, quoi, n) {
+  const L = code && (CPEONS().langues || {})[code];
+  if (L) return '<div class="dossiers">' + LANGUES_XX.filter(l => L[l[0]]).map(l => lienDossier(L[l[0]], quoi + ' · ' + l[1], n)).join('') + '</div>';
+  const f = code && CPEONS().fiches[code]; if (!f) return '';
+  let h = '<a class="dossier" href="' + urlCpeons(f) + '" target="_blank" rel="noopener" title="Ouvrir la fiche officielle sur le site du CPEONS">' +
+    '<span class="doc" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>' +
+    '<span><b>' + quoi + '</b><small>Fiche officielle sur cpeons.be · ' + esc(code) + (f.appro ? ' · approuvé le ' + esc(f.appro) : '') + '</small></span><span class="go"><span>Ouvrir</span><i aria-hidden="true">↗</i></span></a>';
+  const nv = CPEONS().nouvelles[code];
+  if (nv) h += '<span class="etat ecart">Nouvelle version au CPEONS : <a href="' + urlCpeons(nv) + '" target="_blank" rel="noopener">' + esc(nv.code) + '</a>' + (nv.appro ? ', approuvée le ' + esc(nv.appro) : '') + '. La cartographie reste sur ' + esc(code) + ' jusqu\'à sa mise à jour.</span>';
+  if (f.cloture) h += '<span class="etat ecart">Dossier clôturé le ' + esc(f.cloture) + ' selon le CPEONS.</span>';
+  if (n && f.pe != null && (f.pe !== n.etu || f.pp !== n.prof)) h += '<span class="etat ecart">Le CPEONS indique ' + f.pe + ' périodes étudiant et ' + f.pp + ' périodes professeur.</span>';
+  return '<div class="dossier-bloc">' + h + '</div>';
+}
+function etatDossier(code) {
+  if (CPEONS().fiches[code] || (CPEONS().langues || {})[code]) return '';
+  return '<dt>Dossier CPEONS</dt><dd>' + (CPEONS().absents.includes(code) ? 'absent du site du CPEONS (relevé du ' + esc(CPEONS().date) + ')' : 'lien pas encore relevé') + '</dd>';
+}
+
+/* ================= Tiroir : fiche d'une UE ================= */
+function arret(code, s, ici) {
+  const ue = C.ue[code], autre = s && !s.ue.some(e => e.code === code) ? sectionsDe(code)[0] : null;
+  return '<button class="arret' + (ici ? ' ici' : '') + '" data-va="' + esc(code) + '"' + (autre ? ' data-sect="' + esc(autre.id) + '"' : '') + '><small>' + esc(code) + (autre ? ' · ' + esc(autre.nom) : '') + '</small>' + esc(ue ? court(ue) : code) + '</button>';
+}
+// UE finales d'une section : aucune autre UE de la section ne les demande (groupées si « au choix »)
+function finalesSection(s) {
+  const codes = s.ue.map(e => e.code).filter(c => C.ue[c] && C.ue[c].type !== 'ei');
+  const demandees = new Set(codes.flatMap(c => (C.ue[c].prerequis || []).flat()));
+  const groupes = [], vus = {};
+  codes.filter(c => !demandees.has(c)).forEach(c => {
+    const a = (s.ue.find(e => e.code === c) || {}).alternative;
+    if (!a) return groupes.push([c]);
+    if (vus[a]) return vus[a].push(c);
+    vus[a] = [c]; groupes.push(vus[a]);
+  });
+  return groupes;
+}
+function ficheUE(s, code) {
+  const ue = C.ue[code]; if (!ue) return '';
+  const e = s.ue.find(x => x.code === code) || {code}, n = chiffres(ue), col = couleur(s);
+  let h = '<div class="tete"><div class="surtitre"><span class="pastille" style="--lc:' + col + ';display:inline-grid;width:22px;height:22px;font-size:9px;vertical-align:-6px;margin-right:6px">' + esc(sigle(s)) + '</span>' + esc(code) + (admTexte(code) ? ' · n° ' + admTexte(code) : '') + '</div><button class="fermer" id="fermer" title="Fermer (Échap)">×</button></div><div class="corps">' +
+    '<h3>' + esc(ue.nom) + '</h3>' + htmlPuces(puces(ue, e)) + lienDossier(code, 'Dossier pédagogique de l\'UE', n) +
+    '<div class="duo"><div><b class="num" style="color:var(--c)">' + n.etu + '</b><span>périodes étudiant</span></div><div><b class="num">' + n.prof + '</b><span>périodes professeur' + (ue.type !== 'cours' ? ' (encadrement)' : '') + '</span></div></div>';
+  h += '<h4>Composition</h4>' + barreUE(ue, n.etu || 1) + '<ul class="liste-cours">';
+  if (ue.type === 'cours') {
+    ue.cours.forEach((c, i) => h += '<li><i style="' + teinte(i) + '"></i><span>' + esc(c[0]) + '<small>' + esc(c[1]) + (CLASSEMENTS[c[1]] ? ' · ' + CLASSEMENTS[c[1]] : '') + ' · code U ' + esc(c[2]) + '</small></span><b>' + c[3] + '</b></li>');
+    h += '<li><i class="seg-auto"></i><span>Part d\'autonomie<small>P</small></span><b>' + n.auto + '</b></li><li class="tot"><i></i><span>Total de l\'UE</span><b>' + n.etu + '</b></li>';
+  } else {
+    h += '<li><i class="' + (ue.type === 'ei' ? 'seg-ei' : 'seg-stage') + '"></i><span>Périodes suivies par l\'étudiant<small>code U Z</small></span><b>' + n.etu + '</b></li>';
+    (ue.encadrement || []).forEach(c => h += '<li><i style="background:var(--doux)"></i><span>' + esc(c[0]) + '<small>professeur · ' + esc(c[1]) + ' · code U ' + esc(c[2]) + '</small></span><b>' + c[3] + '</b></li>');
+    h += '<li class="tot"><i></i><span>Total professeur</span><b>' + n.prof + '</b></li>';
+  }
+  h += '</ul>';
+  const ec = ecartUE(ue); if (ec) h += '<p class="etat ecart" style="margin-top:10px">' + esc(ec) + '</p>';
+  h += '<h4>Itinéraire</h4><div class="itineraire">';
+  if (ue.type === 'ei') {
+    const g = finalesSection(s);
+    h += '<span class="groupe-ou" style="border-style:solid">' + g.map(x => x.length > 1 ? '<span class="groupe-ou">' + x.map(c => arret(c, s)).join('<em>OU</em>') + '</span>' : arret(x[0], s)).join('<em>ET</em>') + '</span><span class="fleche">→</span>';
+  } else if ((ue.prerequis || []).length) {
+    h += ue.prerequis.map(g => g.length > 1 ? '<span class="groupe-ou">' + g.map(c => arret(c, s)).join('<em>OU</em>') + '</span>' : arret(g[0], s)).join('<span class="fleche" style="font-weight:700">ET</span>') + '<span class="fleche">→</span>';
+  } else h += '<span class="puce ' + (LIBRE(ue) ? 'p-libre">Accès libre' : 'p-entree">Entrée : titre ou test') + '</span><span class="fleche">→</span>';
+  h += arret(code, s, true);
+  const suites = s.ue.filter(x => { const u = C.ue[x.code]; return u && (u.prerequis || []).some(g => g.includes(code)); }).map(x => x.code);
+  if (suites.length) h += '<span class="fleche">→</span>' + (suites.length > 1 ? '<span class="groupe-ou">' + suites.map(c => arret(c, s)).join('') + '</span>' : arret(suites[0], s));
+  const lesEI = s.ue.filter(x => C.ue[x.code] && C.ue[x.code].type === 'ei').map(x => x.code);
+  if (!suites.length && ue.type !== 'ei' && lesEI.length && s.ue.some(x => x.code === code)) h += '<span class="fleche">→</span>' + lesEI.map(c => arret(c, s)).join('');
+  h += '</div>';
+  if (ue.type === 'ei') h += '<p class="legende" style="margin-top:12px">Pour présenter l\'épreuve intégrée, il faut avoir réussi toutes les autres UE de la section (règlement général des études, art. 11). Le plan relie les UE finales : les autres y mènent. Pourcentage final : épreuve intégrée 1/3, UE déterminantes 2/3 (art. 22).</p>';
+  if (e.determinante) h += '<p class="legende" style="margin-top:12px">UE déterminante : avec les autres déterminantes, au prorata des périodes, elle compte pour 2/3 du pourcentage final de la section (règlement général des études, art. 22).</p>';
+  const autres = sectionsDe(code).filter(x => x !== s);
+  h += '<h4>Accès et références</h4><dl class="fiche">' +
+    (admListe(code).length ? '<dt>Codes par langue</dt><dd>' + admListe(code).map(a => '<b>' + esc(a.code) + '</b> ' + esc(a.lg) + ' · n° ' + a.n).join('<br>') + '<br><span class="mono">dossier générique « XX » : seules les langues du catalogue de l\'IFC sont listées</span></dd>' : '') +
+    (ue.remarque ? '<dt>Remarque</dt><dd>' + esc(ue.remarque) + '</dd>' : '') +
+    (admListe(code).length ? '' : '<dt>N° administratif</dt><dd>' + (adm(code) ? '<b>' + adm(code) + '</b> · catalogue de l\'IFC (Gips' + (window.CARTO_ADM.source ? ', ' + esc(window.CARTO_ADM.source.replace(/^gips_|\.json$/g, '')) : '') + '), absent du dossier pédagogique' : 'pas dans le catalogue de l\'IFC') + '</dd>') +
+    '<dt>Capacités préalables</dt><dd>' + esc(ue.capacites || '-') + '</dd>' +
+    (ue.titres ? '<dt>Titre qui en tient lieu</dt><dd>' + esc(ue.titres) + '</dd>' : '') +
+    '<dt>Niveau</dt><dd><b>' + esc(ue.niveau) + '</b>' + (NIVEAUX[ue.niveau] ? ' · ' + esc(NIVEAUX[ue.niveau]) : '') + '</dd>' +
+    (ue.remplace ? '<dt>Remplace</dt><dd>' + esc(ue.remplace) + '</dd>' : '') +
+    '<dt>Approbation</dt><dd>' + esc(ue.approbation || '-') + '</dd>' +
+    (autres.length ? '<dt>Aussi sur</dt><dd>' + autres.map(x => esc(x.nom)).join(', ') + '</dd>' : '') +
+    etatDossier(code) +
+    '<dt>Source</dt><dd class="mono">Dossiers pédagogiques\\' + esc(ue.source || '-') + '</dd></dl></div>';
+  return h;
+}
+function majSelection() {
+  const s = C.sections.find(x => x.id === etat.sid);
+  const t = $('#tiroir'), v = $('#voile');
+  if (s && etat.vue === 'section' && etat.sel && C.ue[etat.sel]) {
+    t.style.setProperty('--c', couleur(s));
+    t.innerHTML = ficheUE(s, etat.sel); t.classList.add('ouvert'); v.classList.add('ouvert'); t.setAttribute('aria-hidden', 'false');
+    $('#fermer').onclick = fermerTiroir;
+    t.querySelectorAll('[data-va]').forEach(b => b.onclick = () => { const autre = b.dataset.sect && b.dataset.sect !== s.id; aller(autre ? b.dataset.sect : s.id, autre ? 'plan' : etat.onglet, b.dataset.va); });
+    t.scrollTop = 0;
+  } else { t.classList.remove('ouvert'); v.classList.remove('ouvert'); t.setAttribute('aria-hidden', 'true'); }
+  if (s) surligner(s, etat.sel);
+}
+function fermerTiroir() { if (etat.sid) aller(etat.sid, etat.onglet); }
+$('#voile').onclick = fermerTiroir;
+
+/* ================= Recherche (Ctrl K) ================= */
+let resultats = [], vise = 0;
+function ouvrirRecherche() { $('#palette').classList.add('ouvert'); $('#q').value = ''; chercher(''); setTimeout(() => $('#q').focus(), 30); }
+function fermerRecherche() { $('#palette').classList.remove('ouvert'); }
+function chercher(q) {
+  const m = sansAccent(q.trim());
+  resultats = [];
+  Object.values(C.ue).forEach(u => {
+    const cours = (u.cours || []).concat(u.encadrement || []).filter(c => m && sansAccent(c[0]).includes(m)).map(c => c[0]);
+    if (!m || sansAccent(u.nom).includes(m) || sansAccent(u.code).includes(m) || cours.length || (adm(u.code) != null && String(adm(u.code)) === m) || admListe(u.code).some(a => String(a.n) === m)) resultats.push({u, cours});
+  });
+  resultats = resultats.slice(0, 40); vise = 0;
+  const mk = t => { const i = m ? sansAccent(t).indexOf(m) : -1; return i < 0 ? esc(t) : esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + m.length)) + '</mark>' + esc(t.slice(i + m.length)); };
+  $('#palRes').innerHTML = resultats.length ? resultats.map((r, i) => {
+    const s = sectionsDe(r.u.code)[0];
+    return '<button class="r' + (i === vise ? ' vise' : '') + '" data-i="' + i + '"><span class="pastille" style="--lc:' + (s ? couleur(s) : '#888') + '">' + esc(s ? sigle(s) : '?') + '</span><span><b>' + mk(r.u.nom) + '</b><small>' + mk(r.u.code) + (admTexte(r.u.code) ? ' · n° ' + admTexte(r.u.code) : '') + ' · ' + chiffres(r.u).etu + ' p. · ' + esc(s ? s.nom : '') + (r.cours.length ? ' · cours : ' + r.cours.map(mk).join(', ') : '') + '</small></span></button>';
+  }).join('') : '<div class="vide">Aucune UE ne correspond.</div>';
+  $('#palRes').querySelectorAll('.r').forEach(b => b.onclick = () => choisir(+b.dataset.i));
+}
+function choisir(i) { const r = resultats[i]; if (!r) return; const s = sectionsDe(r.u.code)[0]; fermerRecherche(); if (s) aller(s.id, etat.sid === s.id ? etat.onglet : 'plan', r.u.code); }
+$('#q').addEventListener('input', e => chercher(e.target.value));
+$('#q').addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); vise = Math.max(0, Math.min(resultats.length - 1, vise + (e.key === 'ArrowDown' ? 1 : -1))); $('#palRes').querySelectorAll('.r').forEach((b, i) => b.classList.toggle('vise', i === vise)); const b = $('#palRes .r.vise'); if (b) b.scrollIntoView({block:'nearest'}); }
+  if (e.key === 'Enter') choisir(vise);
+});
+$('#palette').addEventListener('click', e => { if (e.target.id === 'palette') fermerRecherche(); });
+$('#ouvrirRecherche').onclick = ouvrirRecherche;
+$('#ouvrirLignes').onclick = ouvrirLignes;
+$('#fermerLignes').onclick = fermerLignes;
+$('#lignes').addEventListener('click', e => { if (e.target.id === 'lignes') fermerLignes(); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && $('#lignes').classList.contains('ouvert')) { e.stopImmediatePropagation(); fermerLignes(); }
+  else if ((e.key === 'l' || e.key === 'L') && !e.ctrlKey && !e.metaKey && !/input|textarea/i.test(document.activeElement.tagName) && !$('#palette').classList.contains('ouvert')) { e.preventDefault(); ouvrirLignes(); }
+}, true);
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); ouvrirRecherche(); }
+  else if (e.key === '/' && !/input|textarea/i.test(document.activeElement.tagName)) { e.preventDefault(); ouvrirRecherche(); }
+  else if (e.key === 'Escape') { if ($('#palette').classList.contains('ouvert')) fermerRecherche(); else if (etat.sel) fermerTiroir(); }
+});
+$('#maison').onclick = () => aller(null);
+
+/* ================= Rendu ================= */
+function compter(racine) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !document.documentElement.classList.contains('premiere')) return;
+  racine.querySelectorAll('[data-compte]').forEach(el => {
+    const fin = +el.dataset.compte, t0 = performance.now(), d = 900;
+    const pas = now => { const k = Math.min(1, (now - t0) / d); el.textContent = Math.round(fin * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(pas); };
+    requestAnimationFrame(pas);
+  });
+}
+let glisse = null, aBouge = false;
+window.addEventListener('pointermove', e => {
+  if (!glisse) return;
+  const dx = e.clientX - glisse.x, dy = e.clientY - glisse.y;
+  if (Math.abs(dx) + Math.abs(dy) > 4) { aBouge = true; glisse.el.classList.add('glisse'); }
+  glisse.el.scrollLeft = glisse.l - dx; glisse.el.scrollTop = glisse.t - dy;
+});
+window.addEventListener('pointerup', () => { if (glisse) glisse.el.classList.remove('glisse'); glisse = null; });
+function brancherPlan(s) {
+  const plan = $('#plan'), svg = $('#carte'); if (!plan) return;
+  plan.addEventListener('pointerdown', e => { if (e.target.closest('.st,.zoom')) return; glisse = {el:plan, x:e.clientX, y:e.clientY, l:plan.scrollLeft, t:plan.scrollTop}; aBouge = false; });
+  svg.addEventListener('click', e => { if (aBouge) { aBouge = false; return; } const g = e.target.closest('.st'); if (g) aller(s.id, 'plan', g.dataset.code); else if (etat.sel) aller(s.id, 'plan'); });
+  plan.querySelectorAll('[data-z]').forEach(b => b.onclick = () => {
+    const L = +svg.dataset.l, base = etat.zoom || svg.getBoundingClientRect().width / L;
+    etat.zoom = b.dataset.z === 'fit' ? null : Math.max(.4, Math.min(2, base * (b.dataset.z === '+' ? 1.2 : 1 / 1.2)));
+    svg.style.width = etat.zoom ? Math.round(L * etat.zoom) + 'px' : '100%';
+    svg.style.maxWidth = etat.zoom ? 'none' : L + 'px';
+  });
+}
+function rendre() {
+  rendreNav();
+  const main = $('#main'), s = C.sections.find(x => x.id === etat.sid);
+  if (etat.vue !== 'section' || !s) {
+    main.style.removeProperty('--c');
+    main.innerHTML = vueAccueil();
+    main.querySelectorAll('.bande[data-sid]').forEach(b => b.onclick = () => aller(b.dataset.sid));
+    document.title = 'Réseau des formations';
+  } else {
+    main.style.setProperty('--c', couleur(s));
+    main.innerHTML = vueSection(s);
+    document.title = s.nom + ' · Réseau des formations';
+    main.querySelectorAll('.onglets button').forEach(b => b.onclick = () => aller(s.id, b.dataset.o, etat.sel));
+    main.querySelectorAll('[data-ue]').forEach(r => r.onclick = () => aller(s.id, etat.onglet, r.dataset.ue));
+    const mc = $('#montreCours'); if (mc) mc.onchange = () => { etat.montreCours = mc.checked; $('#compo').classList.toggle('montre-cours', mc.checked); };
+    brancherPlan(s);
+  }
+  main.querySelectorAll('.soeurs [data-sid]').forEach(b => b.onclick = () => aller(b.dataset.sid));
+  compter(main);
+  majSelection();
+  window.scrollTo({top:0});
+}
+function majTheme() {
+  const sombre = document.documentElement.dataset.theme === 'sombre';
+  $('#theme').textContent = sombre ? '☀ Clair' : '☾ Sombre';
+}
+$('#theme').onclick = () => {
+  const t = document.documentElement.dataset.theme === 'sombre' ? 'clair' : 'sombre';
+  document.documentElement.dataset.theme = t;
+  try { localStorage.setItem('carto-theme', t); } catch (e) {}
+  majTheme();
+};
+majTheme();
+lireHash(); rendre();
+setTimeout(() => document.documentElement.classList.remove('premiere'), 2600);
+</script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+{
+  "date": "2026-11-16T16:21:52.350Z",
+  "resultats": [
+    {
+      "nom": "A02 — deux enregistrements rapprochés : la dernière modification est sur le disque",
+      "ok": true,
+      "detail": "disque = SECONDE"
+    },
+    {
+      "nom": "A02 — état final « Enregistré »",
+      "ok": true,
+      "detail": "✓ Enregistré à 17:21"
+    },
+    {
+      "nom": "A03 — panne : enregistrer() renvoie « non enregistré »",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "nom": "A03 — panne : l’indicateur affiche « Non enregistré », pas l’ancienne heure",
+      "ok": true,
+      "detail": "Non enregistré"
+    },
+    {
+      "nom": "A03 — panne : bandeau rouge avec Réessayer et copie de secours",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "nom": "A03 — réessai après panne : enregistré",
+      "ok": true,
+      "detail": "✓ Enregistré à 17:21"
+    },
+    {
+      "nom": "A02 — fichier modifié ailleurs : écriture refusée, rien d’écrasé",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "nom": "A14 — copie publique en panne : l’original est quand même enregistré",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "nom": "A14 — échec de publication visible et persistant",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "nom": "A14 — publication rétablie au prochain enregistrement",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "nom": "Copie publique allégée (ni journal, mot de passe, suspens, disponibilités)",
+      "ok": true,
+      "detail": "{\"publique\":true,\"journal\":false,\"parametres\":false,\"suspens\":false,\"dispo\":false}"
+    },
+    {
+      "nom": "A14 — deux sauvegardes rapprochées ont des noms différents",
+      "ok": true,
+      "detail": "donnees-20261116-172151-afbd.js, donnees-20261116-172151-f261.js"
+    },
+    {
+      "nom": "A05 — version publique : « @test-admin » n’ouvre pas le mode admin",
+      "ok": true,
+      "detail": "{\"admin\":false,\"page\":\"accueil\",\"public\":true}"
+    },
+    {
+      "nom": "A05 — version publique : « test-ajout » n’ouvre pas l’encodage",
+      "ok": true,
+      "detail": "{\"encodage\":false,\"fenetre\":false}"
+    },
+    {
+      "nom": "A05 — version privée livrable : pas de raccourci admin non plus",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "nom": "A05 — aucun marqueur de test dans le fichier livré",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "nom": "Version publique : ajout, fiche et mot de passe inaccessibles",
+      "ok": true,
+      "detail": "{\"fenetre\":false,\"admin\":\"none\"}"
+    },
+    {
+      "nom": "Aucune erreur JavaScript pendant les tests",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Procédure PWA — Le Hub EPEP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&family=Big+Shoulders+Display:wght@700;800;900&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --paper:      #F5EFDD;
+    --paper-top:  #F7F1E0;
+    --paper-bot:  #F2EBD8;
+    --paper-card: rgba(255,251,240,0.85);
+    --ink:        #1F1B16;
+    --ink-2:      #3E3A33;
+    --ink-3:      #6B6453;
+    --ink-4:      #8A8170;
+    --card-border:rgba(31,27,22,0.14);
+    --coral:      #F64B33;
+    --yellow:     #FFC42E;
+    --green:      #1FA06A;
+    --blue:       #2A3A8C;
+    --salle:      #2E2920;
+    --salle-deep: #191510;
+    --salle-text: #ECE5D6;
+    --shadow-sm:  2px 2px 0 rgba(31,27,22,0.86);
+    --shadow:     4px 4px 0 rgba(31,27,22,0.86);
+    --ease-out:   cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Public Sans', system-ui, sans-serif;
+    background: linear-gradient(180deg, var(--paper-top), var(--paper-bot));
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    padding: 28px 18px 60px;
+  }
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.04; mix-blend-mode: multiply;
+  }
+  .wrap { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; }
+
+  /* ── En-tête ── */
+  .hero {
+    background: var(--salle);
+    color: var(--salle-text);
+    border-radius: 20px;
+    padding: 30px 28px;
+    position: relative; overflow: hidden;
+    box-shadow: 0 10px 30px rgba(25,21,16,0.24);
+    margin-bottom: 22px;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(255,255,255,0.5) 1.2px, transparent 1.5px);
+    background-size: 9px 9px; opacity: 0.08; pointer-events: none;
+  }
+  .hero > * { position: relative; }
+  .hero-kicker {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 4px 10px;
+    border: 1.5px solid rgba(236,229,214,0.5);
+    color: var(--salle-text);
+    font-family: 'Big Shoulders Display', sans-serif;
+    font-size: 11px; font-weight: 900;
+    text-transform: uppercase; letter-spacing: 0.08em;
+  }
+  .hero h1 {
+    font-family: 'Newsreader', Georgia, serif;
+    font-weight: 600;
+    font-size: clamp(26px, 5vw, 36px);
+    line-height: 1.1;
+    margin: 14px 0 8px;
+  }
+  .hero h1 em { font-style: italic; color: var(--yellow); }
+  .hero p {
+    font-size: 14px; line-height: 1.6;
+    color: rgba(236,229,214,0.86);
+    margin: 0; max-width: 54ch;
+  }
+
+  /* ── Bouton principal ── */
+  .btn-open-hub {
+    display: inline-flex; align-items: center; gap: 10px;
+    margin-top: 18px;
+    border: 1.5px solid rgba(236,229,214,0.6);
+    background: var(--yellow); color: var(--ink);
+    padding: 13px 20px;
+    font-family: 'Hanken Grotesk', 'Public Sans', system-ui, sans-serif;
+    font-weight: 800; font-size: 14.5px;
+    text-decoration: none;
+    box-shadow: 3px 3px 0 rgba(0,0,0,0.4);
+    transition: transform 0.12s var(--ease-out), box-shadow 0.12s var(--ease-out);
+  }
+  .btn-open-hub:hover { transform: translate(-1px,-1px); box-shadow: 4px 4px 0 rgba(0,0,0,0.4); }
+  .btn-open-hub svg { flex-shrink: 0; }
+
+  /* ── Sections ── */
+  section { margin-bottom: 22px; }
+  .section-label {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: 'Big Shoulders Display', sans-serif; font-weight: 800;
+    font-size: 12px; letter-spacing: 0.09em; text-transform: uppercase;
+    color: var(--salle); border: 1.5px solid var(--salle);
+    padding: 3px 9px; transform: rotate(-1deg);
+    margin: 0 0 12px; background: transparent;
+  }
+  .card {
+    background: var(--paper-card);
+    border: 1.5px solid var(--ink);
+    box-shadow: var(--shadow-sm);
+    padding: 20px 22px;
+  }
+  .card + .card { margin-top: 12px; }
+  .card p { margin: 0 0 10px; font-size: 14px; line-height: 1.65; color: var(--ink-2); }
+  .card p:last-child { margin-bottom: 0; }
+  .card strong { color: var(--ink); }
+
+  .callout {
+    display: flex; gap: 12px; align-items: flex-start;
+    background: rgba(255,196,46,0.16);
+    border: 1.5px solid #E0B85A;
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 13px; line-height: 1.55; color: #6E4C0D;
+    margin-top: 12px;
+  }
+  .callout svg { flex-shrink: 0; margin-top: 1px; }
+
+  .callout.soon {
+    background: rgba(42,58,140,0.10);
+    border-color: rgba(42,58,140,0.35);
+    color: var(--blue);
+  }
+
+  /* ── Étapes numérotées ── */
+  .steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .steps li {
+    display: flex; gap: 13px; align-items: flex-start;
+    font-size: 14px; line-height: 1.55; color: var(--ink-2);
+  }
+  .step-num {
+    flex-shrink: 0;
+    width: 26px; height: 26px;
+    border: 1.5px solid var(--ink);
+    background: var(--yellow);
+    color: var(--ink);
+    display: grid; place-items: center;
+    font-family: 'Big Shoulders Display', sans-serif;
+    font-size: 13px; font-weight: 900;
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+  .steps strong { color: var(--ink); }
+  .steps code {
+    background: rgba(31,27,22,0.08);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-family: 'Hanken Grotesk', 'Public Sans', system-ui, sans-serif;
+    font-size: 13px;
+    color: var(--ink);
+  }
+
+  /* ── OS grid ── */
+  .os-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .os-card {
+    background: var(--paper-card);
+    border: 1.5px solid var(--ink);
+    box-shadow: 4px 4px 0 rgba(31,27,22,0.16);
+    padding: 20px 20px 22px;
+  }
+  .os-head {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px dashed rgba(31,27,22,0.18);
+  }
+  .os-icon {
+    width: 42px; height: 42px;
+    border: 1.5px solid var(--ink);
+    display: grid; place-items: center;
+    color: #fff; flex-shrink: 0;
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+  .os-icon.android { background: var(--green); }
+  .os-icon.ios { background: var(--ink); }
+  .os-title {
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 19px; font-weight: 600; margin: 0; color: var(--ink);
+  }
+  .os-sub { font-size: 11.5px; color: var(--ink-3); font-weight: 600; margin-top: 2px; }
+
+  /* ── Aide ── */
+  .help-card {
+    background: var(--salle);
+    color: var(--salle-text);
+    border-radius: 16px;
+    padding: 20px 22px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .help-icon {
+    width: 44px; height: 44px; flex-shrink: 0;
+    border: 1.5px solid rgba(236,229,214,0.4);
+    border-radius: 12px;
+    display: grid; place-items: center;
+    background: rgba(236,229,214,0.08);
+  }
+  .help-title {
+    font-family: 'Big Shoulders Display', sans-serif;
+    font-size: 15px; font-weight: 900; text-transform: uppercase;
+    letter-spacing: 0.03em; margin: 0 0 3px;
+  }
+  .help-text { font-size: 13px; color: rgba(236,229,214,0.82); margin: 0; line-height: 1.5; }
+
+  footer {
+    text-align: center; margin-top: 30px;
+    font-size: 11.5px; color: var(--ink-4);
+  }
+
+  @media (max-width: 640px) {
+    body { padding: 18px 14px 48px; }
+    .hero { padding: 24px 20px; }
+    .os-grid { grid-template-columns: 1fr; }
+    .help-card { flex-direction: column; align-items: flex-start; text-align: left; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <span class="hero-kicker">Nouveauté — Le Hub</span>
+    <h1>Une nouvelle façon de vous <em>connecter</em></h1>
+    <p>Vous venez de cliquer sur « Accès réservé ». Le Hub a changé : il faut maintenant vous connecter avec votre compte Microsoft professionnel. Cette page explique comment y accéder, puis comment l'installer sur votre téléphone.</p>
+    <a class="btn-open-hub" href="https://epep.ixelles.be/connexion/le-hub-epep/">
+      Ouvrir Le Hub
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+
+  <section>
+    <span class="section-label">Ce qui change</span>
+    <div class="card">
+      <p>Pour ouvrir Le Hub, vous devez maintenant vous connecter avec votre compte Microsoft de l'école — <strong>celui que vous utilisez déjà pour Teams et Outlook</strong> (@secondairexl.com).</p>
+      <p>Une fois la connexion faite, vous retrouvez toutes les applications comme avant : Plateforme EPEP, Conseil de classe, Stages, PIA, et les formulaires.</p>
+      <div class="callout soon">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 8v5M12 16h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>Pour le moment, le menu <strong>Accès réservé</strong> du site vous amène sur cette page plutôt que directement sur Le Hub. C'est temporaire : d'ici peu, <strong>Accès réservé</strong> vous conduira directement au Hub, sans passer par cette page.</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <span class="section-label">Se connecter la première fois</span>
+    <div class="card">
+      <ol class="steps">
+        <li><span class="step-num">1</span><span>Cliquez sur le bouton <strong>« Ouvrir Le Hub »</strong> en haut de cette page.</span></li>
+        <li><span class="step-num">2</span><span>Une fenêtre <strong>« Se connecter avec Microsoft »</strong> apparaît, par-dessus Le Hub.</span></li>
+        <li><span class="step-num">3</span><span>Cliquez sur le bouton, choisissez votre compte <strong>@secondairexl.com</strong> et entrez votre mot de passe habituel (celui de Teams/Outlook).</span></li>
+        <li><span class="step-num">4</span><span>Vous arrivez directement sur Le Hub. Votre session reste active : vous n'aurez pas besoin de vous reconnecter à chaque visite.</span></li>
+      </ol>
+      <div class="callout">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 8v5M12 16h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>Utilisez votre adresse professionnelle <strong>@secondairexl.com</strong>. Un compte personnel (Gmail, Hotmail…) ne fonctionnera pas.</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <span class="section-label">Installer Le Hub sur votre téléphone</span>
+    <div class="card" style="margin-bottom:14px">
+      <p>Une fois connecté·e, vous pouvez ajouter Le Hub sur l'écran d'accueil de votre téléphone. Il s'ouvre alors comme une vraie application, en plein écran, avec sa propre icône.</p>
+    </div>
+
+    <div class="os-grid">
+
+      <div class="os-card">
+        <div class="os-head">
+          <div class="os-icon android">
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 18v-6a6 6 0 0 1 12 0v6M6 18h12M6 18v1.5a1.5 1.5 0 0 0 1.5 1.5M18 18v1.5a1.5 1.5 0 0 1-1.5 1.5M9 8l-1.5-2M15 8l1.5-2" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <p class="os-title">Android</p>
+            <div class="os-sub">Depuis Chrome</div>
+          </div>
+        </div>
+        <ol class="steps">
+          <li><span class="step-num">1</span><span>Ouvrez Le Hub dans <strong>Chrome</strong>.</span></li>
+          <li><span class="step-num">2</span><span>Appuyez sur les <strong>trois points</strong> en haut à droite.</span></li>
+          <li><span class="step-num">3</span><span>Choisissez <strong>« Installer l'application »</strong> (ou « Ajouter à l'écran d'accueil »).</span></li>
+          <li><span class="step-num">4</span><span>Confirmez en appuyant sur <strong>« Installer »</strong> / <strong>« Ajouter »</strong>.</span></li>
+          <li><span class="step-num">5</span><span>L'icône du Hub apparaît sur votre écran d'accueil.</span></li>
+        </ol>
+      </div>
+
+      <div class="os-card">
+        <div class="os-head">
+          <div class="os-icon ios">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M16.7 12.4c0-2.5 2-3.7 2.1-3.8-1.2-1.7-2.9-1.9-3.5-2-1.5-.15-2.9.87-3.6.87-.7 0-1.9-.85-3.1-.83-1.6.02-3.1.94-3.9 2.36-1.7 2.9-.4 7.2 1.2 9.5.8 1.15 1.75 2.42 3 2.38 1.2-.05 1.65-.77 3.1-.77 1.45 0 1.85.77 3.1.75 1.3-.02 2.1-1.15 2.9-2.3.6-.9.9-1.4 1.35-2.5-3.5-1.35-3.6-4.9-3.6-4.9zM14.3 5.1c.65-.8 1.1-1.9 1-3-1 .05-2.15.65-2.8 1.45-.6.7-1.15 1.85-1 2.9 1.1.1 2.15-.55 2.8-1.35z" fill="white"/></svg>
+          </div>
+          <div>
+            <p class="os-title">iPhone / iPad</p>
+            <div class="os-sub">Uniquement depuis Safari</div>
+          </div>
+        </div>
+        <ol class="steps">
+          <li><span class="step-num">1</span><span>Ouvrez Le Hub dans <strong>Safari</strong> (pas Chrome).</span></li>
+          <li><span class="step-num">2</span><span>Appuyez sur l'icône <strong>Partager</strong> <code>⬆</code> en bas de l'écran.</span></li>
+          <li><span class="step-num">3</span><span>Faites défiler et choisissez <strong>« Sur l'écran d'accueil »</strong>.</span></li>
+          <li><span class="step-num">4</span><span>Appuyez sur <strong>« Ajouter »</strong> en haut à droite.</span></li>
+          <li><span class="step-num">5</span><span>L'icône du Hub apparaît sur votre écran d'accueil.</span></li>
+        </ol>
+      </div>
+
+    </div>
+
+    <div class="callout">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 8v5M12 16h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>Sur iPhone, l'installation ne fonctionne que depuis <strong>Safari</strong>. Si vous ouvrez le lien depuis Chrome ou depuis Teams, copiez-le et rouvrez-le dans Safari.</span>
+    </div>
+  </section>
+
+  <section>
+    <div class="help-card">
+      <div class="help-icon">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 18h.01M9.5 9a2.5 2.5 0 0 1 5 0c0 1.5-2 2-2 3.5" stroke="var(--salle-text)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="9" stroke="var(--salle-text)" stroke-width="2"/></svg>
+      </div>
+      <div>
+        <p class="help-title">Un souci ?</p>
+        <p class="help-text">Si la connexion échoue ou qu'un message d'erreur apparaît, contactez [nom / adresse mail à compléter].</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>École Professionnelle Edmond Peeters — EPEP Ixelles</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,5 @@
+const path=require('path'),{pathToFileURL}=require('url');const {chromium}=require(path.join(process.env.USERPROFILE,'.codex/tools/playwright-audit/node_modules/playwright'));
+(async()=>{const b=await chromium.launch({channel:'msedge',headless:true});const p=await b.newPage({viewport:{width:1366,height:768}});await p.goto(pathToFileURL(path.resolve('site/Public/_previews/Index-frise/profs.html')).href);await p.waitForTimeout(700);
+const r=await p.evaluate(async()=>{const o={etu:!!window.ETU,absences:D.absences.length,journal:(D.journal||[]).length,prevenus:!!D.prevenus,notes:D.seances.filter(s=>s.note).length};const txt=[];
+for(const pg of ['accueil','index','ecole','locaux','etudiants','suivi']){if(!PAGES[pg])continue;etat.page=pg;rendre();await new Promise(r=>setTimeout(r,120));txt.push(pg+':'+/absent|prévenir|étudiant|journal/i.test(document.querySelector('#app').innerText)+':'+(document.querySelector('#app').innerText.match(/.{0,30}(absent|prévenir|[ée]tudiant|journal).{0,30}/i)||[''])[0])}
+o.mots=txt;return o});console.log(JSON.stringify(r,null,1));await b.close()})();

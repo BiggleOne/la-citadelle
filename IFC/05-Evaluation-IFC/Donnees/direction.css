@@ -1,0 +1,296 @@
+/* Page unique de la direction sur T: (IFC Evaluations.html). Après tokens.css, interface.css et grilles.css. */
+
+/* En-tête : pastille IFC, nom, onglets soulignés, état du site en texte, thème. */
+.direction .top {grid-template-columns:auto minmax(0,1fr) auto}
+.onglets-direction {display:flex;align-self:stretch;gap:4px;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.onglets-direction a {display:flex;align-items:center;padding:0 10px;border-bottom:2px solid transparent;font-weight:500;font-size:var(--t-14);color:var(--encre-2);text-decoration:none;white-space:nowrap}
+.onglets-direction a:hover {color:var(--encre);background:var(--sel)}
+.onglets-direction a[aria-current=page] {color:var(--encre);font-weight:600;border-bottom-color:var(--encre)}
+.voyants {display:flex;gap:4px 10px;align-items:center;font-size:var(--t-13)}
+.voyant {color:var(--ko);font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.voyant.ok {color:var(--encre-2);font-weight:400;text-decoration:none}
+.voyant:hover {color:var(--encre)}
+
+/* Bandeau : une action précise est impossible (dossier T: non autorisé). */
+.bandeau {display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;justify-content:space-between;margin:0 0 24px;padding:10px 14px;
+  border-left:3px solid var(--warn-dot);border-radius:var(--r);background:var(--warn-bg);color:var(--warn);font-weight:500}
+.bandeau p {margin:0}
+.vue-outils {display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.vue-outils .grille-connexion {margin:0}
+.vue-outils #dossier-options {margin-left:auto}
+.page-title>.btn {flex:none}
+[data-vue=accueil] .page-title h1 {font-size:var(--t-32)}
+
+/* Accueil « À traiter » : l’état en une ligne, puis une action par ligne, triées par échéance. */
+.etat-ligne {margin:-12px 0 24px;font-size:var(--t-13);color:var(--encre-2)}
+.etat-ligne a {color:var(--encre)}
+.a-traiter {list-style:none;margin:0;padding:0}
+.a-traiter li {display:grid;grid-template-columns:7.5rem minmax(0,1fr) auto;gap:16px;align-items:center;min-height:var(--row-h);padding:10px var(--pad);border-bottom:1px solid var(--filet)}
+.a-traiter li:last-child {border-bottom:0}
+.a-traiter .echeance {font:500 var(--t-13) var(--f-mono);color:var(--encre-2)}
+.a-traiter .quoi {display:grid;gap:2px;min-width:0}
+.a-traiter .quoi b {font-weight:500}
+.a-traiter .quoi small {font-size:var(--t-13);color:var(--encre-3)}
+/* Échéance dépassée : rouge fonctionnel, avec la date et le texte « Terminé le… ». */
+.a-traiter .en-retard .echeance {color:var(--ko-fort)}
+.a-traiter .en-retard {box-shadow:inset 3px 0 0 var(--ko)}
+.accueil-plus {margin:0;padding:8px var(--pad);border-top:1px solid var(--filet)}
+.accueil-plus:has([hidden]) {display:none}
+@media (max-width:700px) {.a-traiter li {grid-template-columns:1fr;gap:6px}}
+/* Aides repliables : les explications ne prennent de place que si on les ouvre. */
+.aide-repliable {margin-top:6px;font-size:var(--t-13)}
+.aide-repliable summary {width:max-content;color:var(--encre-3)}
+.aide-repliable summary:hover {color:var(--encre)}
+.aide-repliable .note {margin:4px 0 0;max-width:80ch}
+
+/* Suivi et Conseil */
+.suivi-total {margin:0 0 6px auto;font:400 var(--t-12) var(--f-mono);color:var(--encre-3)}
+.suivi-table th[scope=row] {min-width:15rem}
+.suivi-table th[scope=row] span {display:block}
+.suivi-table th .badge {margin-left:6px}
+.suivi-table td {white-space:nowrap}
+.suivi-table .promotion-ligne th {padding:12px 12px 6px;background:var(--papier);border-bottom:1px solid var(--encre);text-align:left}
+.suivi-table .promotion-ligne:hover {background:none}
+.suivi-table .promotion-ligne b {margin-right:12px;font-size:var(--t-15)}
+.suivi-table .promotion-ligne span {font-weight:400;color:var(--encre-3)}
+.progression {display:flex;align-items:center;gap:8px;font:400 var(--t-12) var(--f-mono)}
+.progression-barre {display:block;width:90px;height:4px;border-radius:2px;overflow:hidden;background:var(--filet)}
+.progression-barre span {display:block;height:100%;background:var(--ok);transition:width .3s}
+#vue-suivi>.message {margin:12px 0}
+/* Conseil des études : grille du groupe (lignes compactes) et panneau de l’étudiant sélectionné. */
+#conseil {--row-h:36px}
+.conseil-entete {display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--encre)}
+.conseil-entete h1 {font-size:var(--t-24)}
+.conseil-entete p {margin-top:4px;color:var(--encre-3);font-size:var(--t-14)}
+.conseil-entete .fil {margin:0 0 4px;font-size:var(--t-13)}
+.conseil-entete .fil .btn.subtle {font-size:inherit}
+.conseil-entete #etat-cloture {margin:4px 0 0}
+/* Actions ordinaires à gauche ; Imprimer et Clôturer à droite, séparés par un espace. */
+.conseil-actions {display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}
+.conseil-actions .sessions {margin:0}
+.conseil-date {display:grid;gap:4px;font-size:var(--t-13)}
+.conseil-date input {font-family:var(--f-mono)}
+.menu-imprimer {position:relative;margin-left:16px}
+.menu-imprimer summary {list-style:none}
+.menu-imprimer summary::-webkit-details-marker {display:none}
+.menu-imprimer[open] summary .chevron {transform:rotate(180deg)}
+.menu-flottant {position:absolute;right:0;top:calc(100% + 6px);z-index:4;display:grid;min-width:280px;padding:4px;border:1px solid var(--filet-2);border-radius:var(--r);background:var(--surface);box-shadow:var(--ombre-flottant)}
+.menu-flottant button {min-height:var(--h-ctrl);padding:0 10px;border:0;border-radius:var(--r);background:none;text-align:left;font-weight:500}
+.menu-flottant button:hover {background:var(--sel)}
+.conseil-barre {display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:8px var(--pad);background:var(--surface);border-top:1px solid var(--filet-2);border-bottom:1px solid var(--encre)}
+.conseil-barre .note {margin:0 0 0 auto;font-size:var(--t-13)}
+.raccourcis-clavier {margin:0;font:400 var(--t-12) var(--f-mono);color:var(--encre-3)}
+kbd {display:inline-block;min-width:1.6em;padding:0 4px;border:1px solid var(--bord);border-radius:var(--r);background:var(--surface);font:500 11px/1.5 var(--f-mono);text-align:center;color:var(--encre-2)}
+.conseil-zone {display:grid;grid-template-columns:minmax(0,1fr) 360px;align-items:start;background:var(--surface);border-bottom:1px solid var(--filet-2)}
+.conseil-grille {min-width:0;max-height:calc(100dvh - 140px);overflow:auto}
+.conseil-table thead th {position:sticky;top:0;z-index:2}
+.conseil-table :is(th,td) {padding:2px 8px;white-space:nowrap}
+.conseil-table th.aa,.conseil-table td:has(> .badge:only-child) {text-align:center}
+.conseil-table .num {text-align:right}
+.conseil-table td.num {font-family:var(--f-mono)}
+.conseil-table .col-etudiant,.conseil-table tbody th[scope=row] {position:sticky;left:0;z-index:1;min-width:190px;background:var(--surface);text-align:left}
+.conseil-table thead .col-etudiant {z-index:3;background:var(--surface-2)}
+.conseil-table tbody tr:hover {background:none}
+.conseil-table tbody tr:hover > * {background:var(--surface-2)}
+.conseil-table tbody tr[aria-current] > * {background:var(--sel)}
+.conseil-table .ligne-etudiant {display:flex;align-items:baseline;gap:8px;width:100%;padding:0;border:0;background:none;text-align:left;color:var(--encre)}
+.conseil-table .ligne-etudiant b {font-weight:500}
+.conseil-table .ligne-etudiant small {font-family:var(--f-mono)}
+.conseil-table .badge {padding:0 6px}
+/* Trois décisions en un groupe de boutons ; un choix impossible est estompé, sa raison au survol. */
+.seg-groupe {display:inline-flex}
+.seg {min-height:28px;padding:0 10px;border:1px solid var(--bord);background:var(--surface);font:500 var(--t-13) var(--f-texte);color:var(--encre)}
+.seg + .seg {margin-left:-1px}
+.seg:first-child {border-radius:var(--r) 0 0 var(--r)}
+.seg:last-child {border-radius:0 var(--r) var(--r) 0}
+.seg:hover {background:var(--sel)}
+.seg[aria-pressed=true] {position:relative;background:var(--encre);border-color:var(--encre);color:var(--sur-encre)}
+.seg[aria-disabled=true] {opacity:.4;cursor:not-allowed}
+.seg[aria-disabled=true]:hover {background:var(--surface)}
+.conseil-panneau {position:sticky;top:0;max-height:calc(100dvh - 72px);overflow:auto;padding:12px var(--pad) 16px;border-left:1px solid var(--filet-2)}
+.conseil-panneau .panneau-tete h2 {font-size:var(--t-18)}
+.conseil-panneau .panneau-tete small {font-family:var(--f-mono)}
+.panneau-section {display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:16px 0 4px;padding-bottom:4px;border-bottom:1px solid var(--encre);font-size:var(--t-15)}
+.panneau-section small {font-weight:400;font-size:var(--t-13);color:var(--encre-2)}
+.conseil-fiches {list-style:none;margin:0;padding:0}
+.conseil-fiches li {display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--filet)}
+.conseil-fiches small {display:block}
+.manques {list-style:none;margin:0;padding:0}
+.manques li {padding:8px 0;border-bottom:1px solid var(--filet);font-size:var(--t-14)}
+.manques .motivation {display:block;margin-top:2px}
+#decision {display:grid;gap:12px}
+#decision label {display:grid;gap:4px}
+#decision input[type=number] {width:9rem}
+#decision fieldset {margin:0;padding:0;border:0}
+#decision fieldset legend {margin-bottom:6px;font-size:var(--t-14);font-weight:500}
+.choix-decision {display:flex}
+.choix-decision label {display:flex !important;flex:1;align-items:center;justify-content:center;gap:6px;min-height:var(--h-ctrl);padding:0 10px;border:1px solid var(--bord);background:var(--surface);font-weight:500;cursor:pointer}
+.choix-decision label + label {margin-left:-1px}
+.choix-decision label:first-child {border-radius:var(--r) 0 0 var(--r)}
+.choix-decision label:last-child {border-radius:0 var(--r) var(--r) 0}
+.choix-decision input {position:absolute;opacity:0;pointer-events:none}
+.choix-decision label:has(:checked) {position:relative;background:var(--sel);border-color:var(--encre);font-weight:600}
+.choix-decision label:has(:focus-visible) {outline:2px solid var(--encre);outline-offset:2px}
+.choix-decision label[data-impossible] {opacity:.4;cursor:not-allowed}
+.decision-etat {margin:0;font-size:var(--t-13);color:var(--encre-2)}
+.decision-etat .motivation {display:block;margin-top:2px}
+#reprises label {display:flex !important;align-items:center;gap:8px;font-weight:400}
+#decision-enregistrer {width:100%;min-height:var(--h-touch)}
+/* Message d’annulation : il flotte en bas de l’écran pendant 5 secondes. */
+.toast {position:fixed;left:50%;bottom:24px;z-index:20;transform:translateX(-50%);display:flex;align-items:center;gap:16px;padding:10px 16px;border-radius:var(--r);background:var(--encre);color:var(--sur-encre);box-shadow:var(--ombre-flottant)}
+.toast .btn.subtle {color:var(--sur-encre)}
+@media (max-width:1100px) {.conseil-zone {grid-template-columns:1fr} .conseil-panneau {position:static;max-height:none;border-left:0;border-top:1px solid var(--encre)}}
+
+/* Année et comptes */
+#annee-message {margin:0 0 16px}
+[data-vue=annee] .briefing>.btn {margin-top:12px}
+.promotions {margin-top:24px}
+.promotions-colonnes {display:grid;grid-template-columns:minmax(220px,1fr) minmax(320px,2fr);gap:24px;align-items:start;margin-top:12px}
+.promotions h3 {margin:0 0 4px;padding-bottom:6px;border-bottom:1px solid var(--encre)}
+.promotions .note {margin:8px 0}
+.promotions-tete {display:flex;gap:8px;align-items:end;margin:8px 0 12px}
+.promotions-tete label {display:grid;gap:4px;flex:1}
+.promotions-tete input {width:100%}
+.promotions-ordre {list-style:none;margin:0;padding:0;counter-reset:promotion}
+.promotions-ordre li {display:flex;align-items:center;gap:10px;min-height:var(--row-h);padding:0 4px;border-bottom:1px solid var(--filet)}
+.promotions-ordre li b::before {counter-increment:promotion;content:counter(promotion) ". ";font:400 var(--t-12) var(--f-mono);color:var(--encre-3)}
+.promotions-ordre small {font-family:var(--f-mono)}
+.promotions-ordre select {margin-left:auto;max-width:22ch;min-height:30px;font-size:var(--t-13)}
+.promotions-fleches {display:flex;gap:4px;margin-left:auto}
+.promotions-fleches .btn {min-width:var(--h-ctrl);padding:0}
+.promotions input[type=text] {width:100%;max-width:240px}
+.promotions-detail {margin-top:16px}
+.promotions-detail summary {font-weight:500}
+.promotions .reglages-actions {align-items:center}
+@media (max-width:800px) {.promotions-colonnes {grid-template-columns:1fr}}
+
+/* Comptes enseignants : une adresse Microsoft par enseignant GIPS. */
+.comptes-enseignants {margin-top:16px}
+.comptes-filtres {margin:12px 0}
+.comptes-table {width:100%;border-collapse:collapse}
+.comptes-table th, .comptes-table td {padding:6px 8px;border-bottom:1px solid var(--filet);text-align:left;vertical-align:middle}
+.comptes-table thead th {font:500 var(--t-12) var(--f-mono);color:var(--encre-3)}
+.comptes-table tbody th {font-weight:500}
+.comptes-table tbody th small {display:block;font:400 var(--t-12) var(--f-mono);color:var(--encre-3)}
+.comptes-table input {width:100%;min-width:24ch;font-family:var(--f-mono);font-size:var(--t-13)}
+.comptes-table td:last-child {white-space:nowrap}
+.comptes-refus {list-style:none;margin:0 0 16px;padding:0}
+.comptes-refus li {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:8px 0;border-bottom:1px solid var(--filet)}
+.comptes-refus small {color:var(--encre-3)}
+.comptes-refus select {max-width:28ch;min-height:30px;font-size:var(--t-13)}
+#comptes-refus h3 {margin:8px 0 4px}
+#comptes-refus h3 small {font:400 var(--t-12) var(--f-mono);color:var(--encre-3)}
+
+/* Répertoire */
+.repertoire-total {padding:10px var(--pad) 0;font:400 var(--t-12) var(--f-mono);color:var(--encre-3)}
+[data-vue=repertoire] .catalogue-detail {padding:12px var(--pad) var(--pad)}
+[data-vue=repertoire] .catalogue-detail h3 {margin:16px 0 6px}
+[data-vue=repertoire] .catalogue-detail>.panel {margin-top:12px}
+.catalogue-open {justify-content:flex-start;padding-inline:0;text-align:left;white-space:normal}
+.repertoire-site {display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:10px}
+
+/* Réglages */
+.reglages label {display:grid;gap:4px;margin-top:12px}
+.reglages input {width:100%}
+.champ-cle {display:flex;gap:8px;align-items:center}
+.champ-cle input {font-family:var(--f-mono);font-size:var(--t-13)}
+.reglages .note {margin:12px 0 0}
+.reglages-actions {display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.reglages .message {margin-top:12px}
+.reglages-gips {margin-top:24px}
+
+/* Aperçu enseignant et grilles d’un groupe : la page enseignant dans un panneau qui flotte. */
+.fiche-actions {display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:10px}
+.apercu {width:min(1320px,calc(100vw - 32px));height:calc(100vh - 32px);max-width:none;max-height:none;padding:0;border:1px solid var(--filet-2);border-radius:var(--r);background:var(--papier);color:var(--encre);box-shadow:var(--ombre-flottant)}
+.apercu[open] {display:flex;flex-direction:column}
+.apercu::backdrop {background:rgb(14 14 14 / .45)}
+.apercu-barre {display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px var(--pad);background:var(--surface);border-bottom:1px solid var(--encre)}
+.apercu-barre h2 {font-size:var(--t-16)}
+.apercu-barre .note {margin:2px 0 0}
+.apercu iframe {flex:1;width:100%;border:0;background:var(--papier)}
+
+@media (max-width:980px) {
+  .direction .top {grid-template-columns:1fr auto}
+  .onglets-direction {grid-column:1/-1;grid-row:2;min-height:40px}
+}
+@media (max-width:560px) {.voyants {display:none}}
+
+/* Procès-verbal du Conseil : invisible à l’écran, seul imprimé quand on le demande. */
+.pv {display:none}
+@media print {
+  @page {size:A4 landscape;margin:12mm}
+  body.impression-pv main>*:not([data-vue=suivi]),body.impression-pv #vue-suivi>*:not(#pv) {display:none !important}
+  body.impression-pv [data-vue=suivi] {display:block !important}
+  body.impression-pv main {padding:0;max-width:none}
+  body.impression-pv .pv {display:block;color:#000;font-size:9pt}
+  .pv-entete p {margin:0 0 2mm}
+  .pv-entete h1 {font-size:17pt;margin:1mm 0 3mm;letter-spacing:0}
+  .pv-table {width:100%;border-collapse:collapse;margin-top:4mm}
+  .pv-table th,.pv-table td {height:auto;border:.6pt solid #000 !important;color:#000;padding:1.2mm 1.5mm;text-align:left;vertical-align:top;font-size:8.5pt}
+  .pv-table thead th {background:#eee}
+  .pv-table .pv-acquis {text-align:center;white-space:nowrap}
+  .pv-table tr {break-inside:avoid}
+  .pv-motivation {max-width:60mm}
+  .pv-legende,.pv-totaux,.pv-pied {margin-top:3mm;font-size:8pt}
+  .pv-signatures {display:grid;grid-template-columns:1fr 1fr;gap:20mm;margin-top:10mm;break-inside:avoid}
+  .pv-signatures div {border-top:.6pt solid #000;padding-top:2mm;min-height:20mm}
+}
+
+/* Motivations d’ajournement et de refus : pages A4 portrait, modifiables à l’écran, seules imprimées quand on le demande. */
+.apercu-actions {display:flex;gap:8px}
+.motivations-pages {flex:1;overflow:auto;padding:24px;background:var(--surface-2)}
+.mot-page {box-sizing:border-box;width:210mm;min-height:297mm;margin:0 auto 24px;padding:16mm 18mm;border:1px solid var(--filet-2);background:var(--surface);color:var(--encre);font-size:10.5pt;line-height:1.45}
+.mot-page:focus {outline:2px solid var(--encre);outline-offset:2px}
+.mot-entete {display:flex;align-items:center;gap:6mm;padding-bottom:4mm;border-bottom:.6pt solid currentColor}
+.mot-entete img {width:22mm;height:auto}
+.mot-entete div {display:grid;gap:1mm;font-size:8.5pt}
+.mot-entete b {font-size:10pt;text-transform:uppercase;letter-spacing:.03em}
+.mot-annee,.mot-date {margin:6mm 0 0;font-weight:600}
+.mot-date {text-align:right}
+.mot-page h1 {margin:6mm 0 5mm;font-size:14pt;text-transform:uppercase;letter-spacing:.02em}
+.mot-page h2 {margin:6mm 0 2mm;font-size:11pt;text-transform:uppercase}
+.mot-infos {display:grid;grid-template-columns:max-content 1fr;gap:1.5mm 5mm;margin:0}
+.mot-infos dt {font-weight:600}
+.mot-infos dt::after {content:" :"}
+.mot-infos dd {margin:0}
+.mot-page ul {margin:1mm 0 3mm;padding-left:6mm}
+.mot-explications {min-height:20mm;white-space:pre-line}
+.mot-signatures {display:grid;grid-template-columns:1fr 1fr;gap:20mm;margin-top:14mm;break-inside:avoid}
+.mot-signatures > div {min-height:24mm;padding-top:2mm;border-top:.6pt solid currentColor}
+/* Signatures des enseignants sous « Le Conseil des études » : image, nom, date ; place vide pour signer à la main. */
+.mot-sig-liste {display:grid;grid-template-columns:repeat(auto-fill,minmax(36mm,1fr));gap:3mm 5mm;margin-top:3mm}
+.mot-sig {display:grid;align-content:start;gap:.5mm;font-size:8pt}
+.mot-sig-zone {display:flex;align-items:center;justify-content:center;height:13mm;border-bottom:.4pt dotted currentColor;font-size:7pt}
+.mot-sig-zone img {max-width:100%;max-height:100%;object-fit:contain}
+.mot-sig small {font-size:7pt}
+.mot-sig-alerte {color:var(--ko-fort)}
+@media print {
+  .mot-sig-alerte {display:none}
+  @page motivation {size:A4 portrait;margin:0}
+  body.impression-motivations main>*:not([data-vue=suivi]),body.impression-motivations #vue-suivi>*:not(#motivations) {display:none !important}
+  body.impression-motivations [data-vue=suivi] {display:block !important}
+  body.impression-motivations main {padding:0;max-width:none}
+  body.impression-motivations #motivations {display:block;position:static;width:auto;height:auto;max-height:none;border:0;padding:0;overflow:visible;background:none}
+  body.impression-motivations #motivations::backdrop {display:none}
+  body.impression-motivations #motivations .apercu-barre {display:none}
+  body.impression-motivations .motivations-pages {padding:0;overflow:visible;background:none}
+  body.impression-motivations .mot-page {page:motivation;width:auto;min-height:0;margin:0;border:0;color:#000;background:#fff;break-after:page}
+  body.impression-motivations .mot-page:last-child {break-after:auto}
+}
+
+/* Grilles vierges : une page A4 paysage par grille, à remplir à la main ; invisibles à l’écran. */
+.vierges {display:none}
+.vierge-cases {white-space:nowrap;font-size:8pt}
+.vierge-ligne {display:inline-block;width:100%;min-height:1.1em;border-bottom:.6pt dotted currentColor}
+.vierge-etudiant span {flex:1}
+.vierge-signatures {display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin-top:5mm}
+.vierge-signatures div {border-top:.6pt solid #000;padding-top:1.5mm;font-size:7.5pt;min-height:12mm}
+body.impression-vierges .vierges {display:block}
+@media print {
+  body.impression-vierges > *:not(main) {display:none !important}
+  body.impression-vierges main>*:not([data-vue=grilles]),body.impression-vierges [data-vue=grilles]>*:not(#vierges) {display:none !important}
+  body.impression-vierges [data-vue=grilles] {display:block !important}
+  body.impression-vierges main {padding:0;max-width:none}
+  .feuille-vierge {break-after:page}
+  .feuille-vierge:last-child {break-after:auto}
+}

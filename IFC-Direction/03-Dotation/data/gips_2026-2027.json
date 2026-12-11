@@ -1,0 +1,2880 @@
+{
+    "meta":  {
+                 "annee":  "2026-2027",
+                 "base":  "W:\\ec262027.mdb",
+                 "extraitLe":  "2026-11-10T11:58:48",
+                 "nb":  149
+             },
+    "ue":  [
+               {
+                   "id":  "014CALFA",
+                   "classe":  "4CALF",
+                   "groupe":  "A",
+                   "intitule":  "Conseiller à la formation",
+                   "admin":  "533",
+                   "code":  "980301U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  0,
+                   "autonomie":  0,
+                   "encadrement":  200,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-08-24",
+                   "fin":  "2026-12-31",
+                   "sections":  [
+
+                                ]
+               },
+               {
+                   "id":  "014EAC3A",
+                   "classe":  "4EAC3",
+                   "groupe":  "A",
+                   "intitule":  "Educateur : approche conceptuelle 3",
+                   "admin":  "577",
+                   "code":  "983023U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  136,
+                   "autonomie":  34,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-08-24",
+                   "fin":  "2026-10-14",
+                   "sections":  [
+                                    "Éducateur"
+                                ]
+               },
+               {
+                   "id":  "014EAM3A",
+                   "classe":  "4EAM3",
+                   "groupe":  "A",
+                   "intitule":  "Educateur : approche méthodologique 3",
+                   "admin":  "578",
+                   "code":  "983024U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  136,
+                   "autonomie":  34,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-08-24",
+                   "fin":  "2026-10-16",
+                   "sections":  [
+                                    "Éducateur"
+                                ]
+               },
+               {
+                   "id":  "014FGFA",
+                   "classe":  "4FGF",
+                   "groupe":  "A",
+                   "intitule":  "Formation générale : expression orale et écrite en français",
+                   "admin":  "439",
+                   "code":  "041701U11D1",
+                   "niveau":  "SI",
+                   "niveauDetail":  "SI",
+                   "cours":  64,
+                   "autonomie":  16,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-08-24",
+                   "fin":  "2026-09-21",
+                   "sections":  [
+                                    "Complément de formation générale avec apprentissage d\u0027une langue étrangère en vue de l\u0027obtention du certificat correspondant au certificat d\u0027enseignement secondaire supérieur",
+                                    "Complément de formation générale en vue de l\u0027obtention du certificat correspondant au certificat d\u0027enseignement secondaire supérieur"
+                                ]
+               },
+               {
+                   "id":  "014FGMA",
+                   "classe":  "4FGM",
+                   "groupe":  "A",
+                   "intitule":  "Formation générale : mathématiques appliquées",
+                   "admin":  "440",
+                   "code":  "011106U11D1",
+                   "niveau":  "SI",
+                   "niveauDetail":  "SI",
+                   "cours":  64,
+                   "autonomie":  16,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-08-24",
+                   "fin":  "2026-09-18",
+                   "sections":  [
+                                    "Complément de formation générale avec apprentissage d\u0027une langue étrangère en vue de l\u0027obtention du certificat correspondant au certificat d\u0027enseignement secondaire supérieur",
+                                    "Complément de formation générale en vue de l\u0027obtention du certificat correspondant au certificat d\u0027enseignement secondaire supérieur"
+                                ]
+               },
+               {
+                   "id":  "014NTB2A",
+                   "classe":  "4NTB2",
+                   "groupe":  "A",
+                   "intitule":  "Langue : Néerlandais technicien de bureau - UE2",
+                   "admin":  "522",
+                   "code":  "730176U21D2",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  80,
+                   "autonomie":  20,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-08-24",
+                   "fin":  "2026-12-19",
+                   "sections":  [
+                                    "\"Technicien de bureau\"",
+                                    "Technicien / technicienne de bureau"
+                                ]
+               },
+               {
+                   "id":  "014PDNRA",
+                   "classe":  "4PDNR",
+                   "groupe":  "A",
+                   "intitule":  "Prise de notes rapide et support technique",
+                   "admin":  "519",
+                   "code":  "726102U21D2",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  96,
+                   "autonomie":  24,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-08-24",
+                   "fin":  "2026-12-15",
+                   "sections":  [
+                                    "\"Technicien de bureau\"",
+                                    "Technicien / technicienne de bureau"
+                                ]
+               },
+               {
+                   "id":  "014PDRA",
+                   "classe":  "4PDR",
+                   "groupe":  "A",
+                   "intitule":  "Personne de référence dans l\u0027enseignement de promotion sociale inclusif",
+                   "admin":  "537",
+                   "code":  "980303U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  0,
+                   "autonomie":  0,
+                   "encadrement":  20,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-08-24",
+                   "fin":  "2026-12-31",
+                   "sections":  [
+
+                                ]
+               },
+               {
+                   "id":  "01NCCA",
+                   "classe":  "NCC",
+                   "groupe":  "A",
+                   "intitule":  "Personnel administratif",
+                   "admin":  "0",
+                   "code":  "",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  0,
+                   "autonomie":  0,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-08-24",
+                   "fin":  "2027-07-02",
+                   "sections":  [
+
+                                ]
+               },
+               {
+                   "id":  "014AEEIA",
+                   "classe":  "4AEEI",
+                   "groupe":  "A",
+                   "intitule":  "Epreuve intégrée de la section : \"Auxiliaire de l\u0027Enfance\"",
+                   "admin":  "457",
+                   "code":  "985210U22D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  0,
+                   "autonomie":  0,
+                   "encadrement":  20,
+                   "stageEtudiant":  40,
+                   "debut":  "2026-08-25",
+                   "fin":  "2026-09-23",
+                   "sections":  [
+                                    "AUXILIAIRE DE L\u0027ENFANCE"
+                                ]
+               },
+               {
+                   "id":  "014TASA",
+                   "classe":  "4TAS",
+                   "groupe":  "A",
+                   "intitule":  "Techniques approfondies de secrétariat",
+                   "admin":  "514",
+                   "code":  "725203U21D2",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  80,
+                   "autonomie":  20,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-08-25",
+                   "fin":  "2026-12-15",
+                   "sections":  [
+                                    "\"Technicien de bureau\""
+                                ]
+               },
+               {
+                   "id":  "014CPDBA",
+                   "classe":  "4CPDB",
+                   "groupe":  "A",
+                   "intitule":  "Compléments de bureautique",
+                   "admin":  "515",
+                   "code":  "725102U21D2",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  64,
+                   "autonomie":  16,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-08-26",
+                   "fin":  "2027-01-07",
+                   "sections":  [
+                                    "\"Technicien de bureau\""
+                                ]
+               },
+               {
+                   "id":  "014DAC2A",
+                   "classe":  "4DAC2",
+                   "groupe":  "A",
+                   "intitule":  "Dactylographie",
+                   "admin":  "518",
+                   "code":  "723202U21D2",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  48,
+                   "autonomie":  12,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-08-26",
+                   "fin":  "2027-01-06",
+                   "sections":  [
+                                    "\"Technicien de bureau\""
+                                ]
+               },
+               {
+                   "id":  "014FGSHA",
+                   "classe":  "4FGSH",
+                   "groupe":  "A",
+                   "intitule":  "Formation générale : sciences humaines",
+                   "admin":  "441",
+                   "code":  "041703U11D1",
+                   "niveau":  "SI",
+                   "niveauDetail":  "SI",
+                   "cours":  32,
+                   "autonomie":  8,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-08-26",
+                   "fin":  "2026-09-21",
+                   "sections":  [
+                                    "Complément de formation générale avec apprentissage d\u0027une langue étrangère en vue de l\u0027obtention du certificat correspondant au certificat d\u0027enseignement secondaire supérieur",
+                                    "Complément de formation générale en vue de l\u0027obtention du certificat correspondant au certificat d\u0027enseignement secondaire supérieur"
+                                ]
+               },
+               {
+                   "id":  "024AEEIA",
+                   "classe":  "4AEEI",
+                   "groupe":  "A",
+                   "intitule":  "Epreuve intégrée de la section : \"Auxiliaire de l\u0027Enfance\"",
+                   "admin":  "457",
+                   "code":  "985210U22D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  0,
+                   "autonomie":  0,
+                   "encadrement":  20,
+                   "stageEtudiant":  40,
+                   "debut":  "2026-08-26",
+                   "fin":  "2026-09-17",
+                   "sections":  [
+                                    "AUXILIAIRE DE L\u0027ENFANCE"
+                                ]
+               },
+               {
+                   "id":  "014ELSA",
+                   "classe":  "4ELS",
+                   "groupe":  "A",
+                   "intitule":  "Eléments de législation sociale",
+                   "admin":  "310",
+                   "code":  "713402U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  32,
+                   "autonomie":  8,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-08-27",
+                   "fin":  "2026-11-05",
+                   "sections":  [
+                                    "\"Technicien de bureau\"",
+                                    "Technicien / technicienne de bureau"
+                                ]
+               },
+               {
+                   "id":  "014EISEA",
+                   "classe":  "4EISE",
+                   "groupe":  "A",
+                   "intitule":  "Épreuve intégrée de la section : \"Éducateur\"",
+                   "admin":  "580",
+                   "code":  "983015U22D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  0,
+                   "autonomie":  0,
+                   "encadrement":  24,
+                   "stageEtudiant":  40,
+                   "debut":  "2026-08-28",
+                   "fin":  "2027-02-05",
+                   "sections":  [
+                                    "Éducateur"
+                                ]
+               },
+               {
+                   "id":  "014EITBA",
+                   "classe":  "4EITB",
+                   "groupe":  "A",
+                   "intitule":  "Epreuve intégrée de la section: technicien de bureau",
+                   "admin":  "528",
+                   "code":  "715501U22D2",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  0,
+                   "autonomie":  0,
+                   "encadrement":  20,
+                   "stageEtudiant":  80,
+                   "debut":  "2026-08-28",
+                   "fin":  "2027-01-28",
+                   "sections":  [
+                                    "\"Technicien de bureau\""
+                                ]
+               },
+               {
+                   "id":  "012LN2A",
+                   "classe":  "2LN2",
+                   "groupe":  "A",
+                   "intitule":  "Langue : néerlandais - UF2 - niveau élémentaire",
+                   "admin":  "464",
+                   "code":  "730112U11D2",
+                   "niveau":  "SI",
+                   "niveauDetail":  "SI",
+                   "cours":  96,
+                   "autonomie":  24,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-08-31",
+                   "fin":  "2027-06-23",
+                   "sections":  [
+                                    "Complément de formation générale avec apprentissage d\u0027une langue étrangère en vue de l\u0027obtention du certificat correspondant au certificat d\u0027enseignement secondaire supérieur"
+                                ]
+               },
+               {
+                   "id":  "014CFHGA",
+                   "classe":  "4CFHG",
+                   "groupe":  "A",
+                   "intitule":  "COMPLEMENT DE FORMATION GENERALE : APPROCHE HISTORIQUE ET GEOGRAPHIQUE",
+                   "admin":  "493",
+                   "code":  "050203U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  80,
+                   "autonomie":  20,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-08-31",
+                   "fin":  "2027-04-01",
+                   "sections":  [
+                                    "Complément de formation générale avec apprentissage d\u0027une langue étrangère en vue de l\u0027obtention du certificat correspondant au certificat d\u0027enseignement secondaire supérieur",
+                                    "Complément de formation générale en vue de l\u0027obtention du certificat correspondant au certificat d\u0027enseignement secondaire supérieur"
+                                ]
+               },
+               {
+                   "id":  "014FCA1A",
+                   "classe":  "4FCA1",
+                   "groupe":  "A",
+                   "intitule":  "LANGUE : Français – ATELIER DE CONVERSATION DE NIVEAU AVANCE – UE 1",
+                   "admin":  "560",
+                   "code":  "730647U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  48,
+                   "autonomie":  12,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-08-31",
+                   "fin":  "2027-01-25",
+                   "sections":  [
+
+                                ]
+               },
+               {
+                   "id":  "014LS3A",
+                   "classe":  "4LS3",
+                   "groupe":  "A",
+                   "intitule":  "LANGUE DES SIGNES - FRANCOPHONE BELGE - LSFB - UE3",
+                   "admin":  "547",
+                   "code":  "843203U21D2",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  96,
+                   "autonomie":  24,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-08-31",
+                   "fin":  "2027-01-25",
+                   "sections":  [
+                                    "LANGUE DES SIGNES - NIVEAU APPROFONDI",
+                                    "LANGUE DES SIGNES - NIVEAU MOYEN"
+                                ]
+               },
+               {
+                   "id":  "014LS8A",
+                   "classe":  "4LS8",
+                   "groupe":  "A",
+                   "intitule":  "LANGUE DES SIGNES - UF8 niveau approfondi",
+                   "admin":  "173",
+                   "code":  "843208U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  96,
+                   "autonomie":  24,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-08-31",
+                   "fin":  "2027-01-25",
+                   "sections":  [
+                                    "LANGUE DES SIGNES - NIVEAU APPROFONDI"
+                                ]
+               },
+               {
+                   "id":  "014LSACA",
+                   "classe":  "4LSAC",
+                   "groupe":  "A",
+                   "intitule":  "LANGUE DES SIGNES FRANCOPHONE BELGE - LSFB – ATELIER DE CONVERSATION DE NIVEAU INTERMEDIAIRE",
+                   "admin":  "568",
+                   "code":  "843214U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  32,
+                   "autonomie":  8,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-08-31",
+                   "fin":  "2027-06-28",
+                   "sections":  [
+
+                                ]
+               },
+               {
+                   "id":  "012FR1A",
+                   "classe":  "2FR1",
+                   "groupe":  "A",
+                   "intitule":  "Langue : Français UF1 - niveau élémentaire",
+                   "admin":  "460",
+                   "code":  "730611U11D2",
+                   "niveau":  "SI",
+                   "niveauDetail":  "SI",
+                   "cours":  96,
+                   "autonomie":  24,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-09-01",
+                   "fin":  "2027-01-21",
+                   "sections":  [
+
+                                ]
+               },
+               {
+                   "id":  "012FRAA",
+                   "classe":  "2FRA",
+                   "groupe":  "A",
+                   "intitule":  "PREPARATION A L\u0027APPRENTISSAGE DU FRANÇAIS LANGUE ETRANGERE - NIVEAU A (UEDA)",
+                   "admin":  "553",
+                   "code":  "730601U11D2",
+                   "niveau":  "SI",
+                   "niveauDetail":  "SI",
+                   "cours":  96,
+                   "autonomie":  24,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-09-01",
+                   "fin":  "2027-01-21",
+                   "sections":  [
+
+                                ]
+               },
+               {
+                   "id":  "012LS1A",
+                   "classe":  "2LS1",
+                   "groupe":  "A",
+                   "intitule":  "LANGUE DES SIGNES - FRANCOPHONE BELGE - LSFB - UE1",
+                   "admin":  "549",
+                   "code":  "843201U11D2",
+                   "niveau":  "SI",
+                   "niveauDetail":  "SI",
+                   "cours":  96,
+                   "autonomie":  24,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-09-01",
+                   "fin":  "2027-01-21",
+                   "sections":  [
+
+                                ]
+               },
+               {
+                   "id":  "014CFMAA",
+                   "classe":  "4CFMA",
+                   "groupe":  "A",
+                   "intitule":  "COMPLEMENT DE FORMATION GENERALE : MATHEMATIQUES APPLIQUEES",
+                   "admin":  "491",
+                   "code":  "011203U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  32,
+                   "autonomie":  8,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-09-01",
+                   "fin":  "2026-11-17",
+                   "sections":  [
+                                    "Complément de formation générale avec apprentissage d\u0027une langue étrangère en vue de l\u0027obtention du certificat correspondant au certificat d\u0027enseignement secondaire supérieur",
+                                    "Complément de formation générale en vue de l\u0027obtention du certificat correspondant au certificat d\u0027enseignement secondaire supérieur"
+                                ]
+               },
+               {
+                   "id":  "014FR3A",
+                   "classe":  "4FR3",
+                   "groupe":  "A",
+                   "intitule":  "Langue : Français UF3 - niveau intermédiaire",
+                   "admin":  "469",
+                   "code":  "730621U21D2",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  96,
+                   "autonomie":  24,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-09-01",
+                   "fin":  "2027-01-21",
+                   "sections":  [
+                                    "Langue : Français - niveau intermédiaire"
+                                ]
+               },
+               {
+                   "id":  "014FR5A",
+                   "classe":  "4FR5",
+                   "groupe":  "A",
+                   "intitule":  "Langue : Français UF5 - niveau intermédiaire",
+                   "admin":  "471",
+                   "code":  "730623U21D2",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  96,
+                   "autonomie":  24,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-09-01",
+                   "fin":  "2027-01-21",
+                   "sections":  [
+                                    "Langue : Français - niveau intermédiaire"
+                                ]
+               },
+               {
+                   "id":  "014LS5A",
+                   "classe":  "4LS5",
+                   "groupe":  "A",
+                   "intitule":  "LANGUE DES SIGNES FRANCOPHONE BELGE - LSFB - UE5",
+                   "admin":  "551",
+                   "code":  "843205U21D2",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  96,
+                   "autonomie":  24,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-09-01",
+                   "fin":  "2027-01-21",
+                   "sections":  [
+                                    "LANGUE DES SIGNES - NIVEAU APPROFONDI",
+                                    "LANGUE DES SIGNES - NIVEAU MOYEN"
+                                ]
+               },
+               {
+                   "id":  "034GOEA",
+                   "classe":  "4GOE",
+                   "groupe":  "A",
+                   "intitule":  "Orientation/Guidance: des étudiants en insertion socioprofessionnelle",
+                   "admin":  "531",
+                   "code":  "971010U21F1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  0,
+                   "autonomie":  0,
+                   "encadrement":  20,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-09-01",
+                   "fin":  "2027-07-02",
+                   "sections":  [
+
+                                ]
+               },
+               {
+                   "id":  "024CFFCA",
+                   "classe":  "4CFFC",
+                   "groupe":  "A",
+                   "intitule":  "COMPLEMENT DE FORMATION GENERALE : FRANCAIS ET COMMUNICATION",
+                   "admin":  "490",
+                   "code":  "033203U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  80,
+                   "autonomie":  20,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-09-02",
+                   "fin":  "2027-06-07",
+                   "sections":  [
+                                    "Complément de formation générale avec apprentissage d\u0027une langue étrangère en vue de l\u0027obtention du certificat correspondant au certificat d\u0027enseignement secondaire supérieur",
+                                    "Complément de formation générale en vue de l\u0027obtention du certificat correspondant au certificat d\u0027enseignement secondaire supérieur"
+                                ]
+               },
+               {
+                   "id":  "012FRBA",
+                   "classe":  "2FRB",
+                   "groupe":  "A",
+                   "intitule":  "PREPARATION A L\u0027APPRENTISSAGE DU FRANÇAIS LANGUE ETRANGERE - NIVEAU B (UEDB)",
+                   "admin":  "552",
+                   "code":  "730602U11D2",
+                   "niveau":  "SI",
+                   "niveauDetail":  "SI",
+                   "cours":  96,
+                   "autonomie":  24,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-09-03",
+                   "fin":  "2026-10-15",
+                   "sections":  [
+
+                                ]
+               },
+               {
+                   "id":  "014EICLA",
+                   "classe":  "4EICL",
+                   "groupe":  "A",
+                   "intitule":  "Epreuve intégrée de la section: \"Complément de formation générale avec apprentissaged\u0027une langue étrangère en vue de l\u0027obtention du certificat correspondant au certificat d\u0027enseignement secondaire supérieur",
+                   "admin":  "545",
+                   "code":  "041704U22D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  0,
+                   "autonomie":  0,
+                   "encadrement":  40,
+                   "stageEtudiant":  80,
+                   "debut":  "2026-09-03",
+                   "fin":  "2027-06-24",
+                   "sections":  [
+                                    "Complément de formation générale avec apprentissage d\u0027une langue étrangère en vue de l\u0027obtention du certificat correspondant au certificat d\u0027enseignement secondaire supérieur"
+                                ]
+               },
+               {
+                   "id":  "014EISSA",
+                   "classe":  "4EISS",
+                   "groupe":  "A",
+                   "intitule":  "Epreuve intégrée de la section: \"Complément de formation générale en vue de l\u0027obtention du certificat correspondant au certificat d\u0027enseignement secondaire supérieur",
+                   "admin":  "496",
+                   "code":  "041700U22D3",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  0,
+                   "autonomie":  0,
+                   "encadrement":  40,
+                   "stageEtudiant":  80,
+                   "debut":  "2026-09-03",
+                   "fin":  "2027-06-24",
+                   "sections":  [
+                                    "Complément de formation générale en vue de l\u0027obtention du certificat correspondant au certificat d\u0027enseignement secondaire supérieur"
+                                ]
+               },
+               {
+                   "id":  "022FR1A",
+                   "classe":  "2FR1",
+                   "groupe":  "A",
+                   "intitule":  "Langue : Français UF1 - niveau élémentaire",
+                   "admin":  "460",
+                   "code":  "730611U11D2",
+                   "niveau":  "SI",
+                   "niveauDetail":  "SI",
+                   "cours":  96,
+                   "autonomie":  24,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-09-03",
+                   "fin":  "2026-10-15",
+                   "sections":  [
+
+                                ]
+               },
+               {
+                   "id":  "022FRAA",
+                   "classe":  "2FRA",
+                   "groupe":  "A",
+                   "intitule":  "PREPARATION A L\u0027APPRENTISSAGE DU FRANÇAIS LANGUE ETRANGERE - NIVEAU A (UEDA)",
+                   "admin":  "553",
+                   "code":  "730601U11D2",
+                   "niveau":  "SI",
+                   "niveauDetail":  "SI",
+                   "cours":  96,
+                   "autonomie":  24,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-09-03",
+                   "fin":  "2026-10-15",
+                   "sections":  [
+
+                                ]
+               },
+               {
+                   "id":  "032FR1A",
+                   "classe":  "2FR1",
+                   "groupe":  "A",
+                   "intitule":  "Langue : Français UF1 - niveau élémentaire",
+                   "admin":  "460",
+                   "code":  "730611U11D2",
+                   "niveau":  "SI",
+                   "niveauDetail":  "SI",
+                   "cours":  96,
+                   "autonomie":  24,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-09-07",
+                   "fin":  "2026-12-01",
+                   "sections":  [
+
+                                ]
+               },
+               {
+                   "id":  "012AF1AA",
+                   "classe":  "2AF1A",
+                   "groupe":  "A",
+                   "intitule":  "ALPHABETISATION – NIVEAU 1 A",
+                   "admin":  "581",
+                   "code":  "031007U11D1",
+                   "niveau":  "SI",
+                   "niveauDetail":  "SI",
+                   "cours":  64,
+                   "autonomie":  16,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-09-14",
+                   "fin":  "2026-12-18",
+                   "sections":  [
+
+                                ]
+               },
+               {
+                   "id":  "012FA2A",
+                   "classe":  "2FA2",
+                   "groupe":  "A",
+                   "intitule":  "ALPHABÉTISATION – NIVEAU 2",
+                   "admin":  "554",
+                   "code":  "031002U11D2",
+                   "niveau":  "SI",
+                   "niveauDetail":  "SI",
+                   "cours":  160,
+                   "autonomie":  40,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-09-15",
+                   "fin":  "2027-05-27",
+                   "sections":  [
+
+                                ]
+               },
+               {
+                   "id":  "012FA3A",
+                   "classe":  "2FA3",
+                   "groupe":  "A",
+                   "intitule":  "ALPHABETISATION – NIVEAU 3",
+                   "admin":  "567",
+                   "code":  "031003U11D1",
+                   "niveau":  "SI",
+                   "niveauDetail":  "SI",
+                   "cours":  160,
+                   "autonomie":  40,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-09-15",
+                   "fin":  "2027-06-01",
+                   "sections":  [
+
+                                ]
+               },
+               {
+                   "id":  "012IFEA",
+                   "classe":  "2IFE",
+                   "groupe":  "A",
+                   "intitule":  "INTRODUCTION A LA LANGUE FRANÇAISE ORALE POUR NON FRANCOPHONE",
+                   "admin":  "583",
+                   "code":  "730678U11E1",
+                   "niveau":  "SI",
+                   "niveauDetail":  "SI",
+                   "cours":  32,
+                   "autonomie":  8,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-09-21",
+                   "fin":  "2027-02-15",
+                   "sections":  [
+
+                                ]
+               },
+               {
+                   "id":  "014SBCA",
+                   "classe":  "4SBC",
+                   "groupe":  "A",
+                   "intitule":  "SUPPORT BUREAUTIQUE A LA COMMUNICATION",
+                   "admin":  "495",
+                   "code":  "754121U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  16,
+                   "autonomie":  4,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-09-21",
+                   "fin":  "2026-10-07",
+                   "sections":  [
+                                    "Complément de formation générale avec apprentissage d\u0027une langue étrangère en vue de l\u0027obtention du certificat correspondant au certificat d\u0027enseignement secondaire supérieur",
+                                    "Complément de formation générale en vue de l\u0027obtention du certificat correspondant au certificat d\u0027enseignement secondaire supérieur"
+                                ]
+               },
+               {
+                   "id":  "014SECOA",
+                   "classe":  "4SECO",
+                   "groupe":  "A",
+                   "intitule":  "SECOURISME",
+                   "admin":  "586",
+                   "code":  "800002U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  24,
+                   "autonomie":  6,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-09-21",
+                   "fin":  "2026-11-18",
+                   "sections":  [
+
+                                ]
+               },
+               {
+                   "id":  "024CFMAA",
+                   "classe":  "4CFMA",
+                   "groupe":  "A",
+                   "intitule":  "COMPLEMENT DE FORMATION GENERALE : MATHEMATIQUES APPLIQUEES",
+                   "admin":  "491",
+                   "code":  "011203U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  32,
+                   "autonomie":  8,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-09-21",
+                   "fin":  "2027-01-06",
+                   "sections":  [
+                                    "Complément de formation générale avec apprentissage d\u0027une langue étrangère en vue de l\u0027obtention du certificat correspondant au certificat d\u0027enseignement secondaire supérieur",
+                                    "Complément de formation générale en vue de l\u0027obtention du certificat correspondant au certificat d\u0027enseignement secondaire supérieur"
+                                ]
+               },
+               {
+                   "id":  "014AEDMA",
+                   "classe":  "4AEDM",
+                   "groupe":  "A",
+                   "intitule":  "Auxiliaire de l\u0027enfance : découverte du métier",
+                   "admin":  "446",
+                   "code":  "985211U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  48,
+                   "autonomie":  12,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-09-22",
+                   "fin":  "2026-10-02",
+                   "sections":  [
+                                    "AUXILIAIRE DE L\u0027ENFANCE"
+                                ]
+               },
+               {
+                   "id":  "014CFASA",
+                   "classe":  "4CFAS",
+                   "groupe":  "A",
+                   "intitule":  "COMPLEMENT DE FORMATION GENERALE : APPROCHE SCIENTIFIQUE",
+                   "admin":  "492",
+                   "code":  "020103U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  64,
+                   "autonomie":  16,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-09-22",
+                   "fin":  "2026-12-08",
+                   "sections":  [
+                                    "Complément de formation générale avec apprentissage d\u0027une langue étrangère en vue de l\u0027obtention du certificat correspondant au certificat d\u0027enseignement secondaire supérieur",
+                                    "Complément de formation générale en vue de l\u0027obtention du certificat correspondant au certificat d\u0027enseignement secondaire supérieur"
+                                ]
+               },
+               {
+                   "id":  "024CFHGA",
+                   "classe":  "4CFHG",
+                   "groupe":  "A",
+                   "intitule":  "COMPLEMENT DE FORMATION GENERALE : APPROCHE HISTORIQUE ET GEOGRAPHIQUE",
+                   "admin":  "493",
+                   "code":  "050203U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  80,
+                   "autonomie":  20,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-09-22",
+                   "fin":  "2027-01-08",
+                   "sections":  [
+                                    "Complément de formation générale avec apprentissage d\u0027une langue étrangère en vue de l\u0027obtention du certificat correspondant au certificat d\u0027enseignement secondaire supérieur",
+                                    "Complément de formation générale en vue de l\u0027obtention du certificat correspondant au certificat d\u0027enseignement secondaire supérieur"
+                                ]
+               },
+               {
+                   "id":  "014AESDA",
+                   "classe":  "4AESD",
+                   "groupe":  "A",
+                   "intitule":  "Auxiliaire de l\u0027enfance : stage d\u0027intégration",
+                   "admin":  "455",
+                   "code":  "985220U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  0,
+                   "autonomie":  0,
+                   "encadrement":  20,
+                   "stageEtudiant":  200,
+                   "debut":  "2026-09-23",
+                   "fin":  "2027-07-02",
+                   "sections":  [
+                                    "AUXILIAIRE DE L\u0027ENFANCE"
+                                ]
+               },
+               {
+                   "id":  "014AESVA",
+                   "classe":  "4AESV",
+                   "groupe":  "A",
+                   "intitule":  "Auxiliaire de l\u0027enfance: stage en centre de vacances",
+                   "admin":  "456",
+                   "code":  "985221U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  0,
+                   "autonomie":  0,
+                   "encadrement":  20,
+                   "stageEtudiant":  180,
+                   "debut":  "2026-09-23",
+                   "fin":  "2027-08-20",
+                   "sections":  [
+                                    "AUXILIAIRE DE L\u0027ENFANCE"
+                                ]
+               },
+               {
+                   "id":  "014EDDMA",
+                   "classe":  "4EDDM",
+                   "groupe":  "A",
+                   "intitule":  "Educateur : découverte du métier",
+                   "admin":  "570",
+                   "code":  "983016U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  48,
+                   "autonomie":  12,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-09-23",
+                   "fin":  "2026-12-16",
+                   "sections":  [
+                                    "Éducateur"
+                                ]
+               },
+               {
+                   "id":  "014ESIA",
+                   "classe":  "4ESI",
+                   "groupe":  "A",
+                   "intitule":  "Educateur : stage d\u0027immersion",
+                   "admin":  "573",
+                   "code":  "983019U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  0,
+                   "autonomie":  0,
+                   "encadrement":  20,
+                   "stageEtudiant":  200,
+                   "debut":  "2026-09-23",
+                   "fin":  "2027-07-02",
+                   "sections":  [
+                                    "Éducateur"
+                                ]
+               },
+               {
+                   "id":  "024ESINA",
+                   "classe":  "4ESIN",
+                   "groupe":  "A",
+                   "intitule":  "Educateur : stage d\u0027insertion",
+                   "admin":  "576",
+                   "code":  "983022U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  0,
+                   "autonomie":  0,
+                   "encadrement":  20,
+                   "stageEtudiant":  240,
+                   "debut":  "2026-09-23",
+                   "fin":  "2027-07-02",
+                   "sections":  [
+                                    "Éducateur"
+                                ]
+               },
+               {
+                   "id":  "014CFFCA",
+                   "classe":  "4CFFC",
+                   "groupe":  "A",
+                   "intitule":  "COMPLEMENT DE FORMATION GENERALE : FRANCAIS ET COMMUNICATION",
+                   "admin":  "490",
+                   "code":  "033203U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  80,
+                   "autonomie":  20,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-09-24",
+                   "fin":  "2027-01-08",
+                   "sections":  [
+                                    "Complément de formation générale avec apprentissage d\u0027une langue étrangère en vue de l\u0027obtention du certificat correspondant au certificat d\u0027enseignement secondaire supérieur",
+                                    "Complément de formation générale en vue de l\u0027obtention du certificat correspondant au certificat d\u0027enseignement secondaire supérieur"
+                                ]
+               },
+               {
+                   "id":  "014EAM1A",
+                   "classe":  "4EAM1",
+                   "groupe":  "A",
+                   "intitule":  "Educateur : approche méthodologique 1",
+                   "admin":  "572",
+                   "code":  "983018U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  96,
+                   "autonomie":  24,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-09-24",
+                   "fin":  "2026-12-10",
+                   "sections":  [
+                                    "Éducateur"
+                                ]
+               },
+               {
+                   "id":  "024SBCA",
+                   "classe":  "4SBC",
+                   "groupe":  "A",
+                   "intitule":  "SUPPORT BUREAUTIQUE A LA COMMUNICATION",
+                   "admin":  "495",
+                   "code":  "754121U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  16,
+                   "autonomie":  4,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-09-24",
+                   "fin":  "2026-11-05",
+                   "sections":  [
+                                    "Complément de formation générale avec apprentissage d\u0027une langue étrangère en vue de l\u0027obtention du certificat correspondant au certificat d\u0027enseignement secondaire supérieur",
+                                    "Complément de formation générale en vue de l\u0027obtention du certificat correspondant au certificat d\u0027enseignement secondaire supérieur"
+                                ]
+               },
+               {
+                   "id":  "014EAC1A",
+                   "classe":  "4EAC1",
+                   "groupe":  "A",
+                   "intitule":  "Educateur : approche conceptuelle 1",
+                   "admin":  "571",
+                   "code":  "983017U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  144,
+                   "autonomie":  36,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-09-25",
+                   "fin":  "2026-12-18",
+                   "sections":  [
+                                    "Éducateur"
+                                ]
+               },
+               {
+                   "id":  "014GOEA",
+                   "classe":  "4GOE",
+                   "groupe":  "A",
+                   "intitule":  "Orientation/Guidance: des étudiants en insertion socioprofessionnelle",
+                   "admin":  "531",
+                   "code":  "971010U21F1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  0,
+                   "autonomie":  0,
+                   "encadrement":  20,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-09-28",
+                   "fin":  "2027-07-02",
+                   "sections":  [
+
+                                ]
+               },
+               {
+                   "id":  "014iDACA",
+                   "classe":  "4iDAC",
+                   "groupe":  "A",
+                   "intitule":  "Initiation à la dactylographie et au traitement de textes",
+                   "admin":  "512",
+                   "code":  "723201U21D2",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  64,
+                   "autonomie":  16,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-09-28",
+                   "fin":  "2027-02-05",
+                   "sections":  [
+                                    "\"Technicien de bureau\"",
+                                    "Technicien / technicienne de bureau"
+                                ]
+               },
+               {
+                   "id":  "014IIIA",
+                   "classe":  "4III",
+                   "groupe":  "A",
+                   "intitule":  "Informatique: introduction à l\u0027informatique",
+                   "admin":  "292",
+                   "code":  "750102U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  16,
+                   "autonomie":  4,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-09-28",
+                   "fin":  "2026-10-08",
+                   "sections":  [
+                                    "TECHNICIEN EN BUREAUTIQUE"
+                                ]
+               },
+               {
+                   "id":  "024EAC1A",
+                   "classe":  "4EAC1",
+                   "groupe":  "A",
+                   "intitule":  "Educateur : approche conceptuelle 1",
+                   "admin":  "571",
+                   "code":  "983017U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  144,
+                   "autonomie":  36,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-09-28",
+                   "fin":  "2026-12-08",
+                   "sections":  [
+                                    "Éducateur"
+                                ]
+               },
+               {
+                   "id":  "014ICAA",
+                   "classe":  "4ICA",
+                   "groupe":  "A",
+                   "intitule":  "INITIATION A LA COMPTABILITÉ APPLIQUÉE",
+                   "admin":  "513",
+                   "code":  "711220U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  48,
+                   "autonomie":  12,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-09-29",
+                   "fin":  "2027-01-26",
+                   "sections":  [
+                                    "\"Technicien de bureau\"",
+                                    "Technicien / technicienne de bureau"
+                                ]
+               },
+               {
+                   "id":  "024EAM1A",
+                   "classe":  "4EAM1",
+                   "groupe":  "A",
+                   "intitule":  "Educateur : approche méthodologique 1",
+                   "admin":  "572",
+                   "code":  "983018U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  96,
+                   "autonomie":  24,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-09-29",
+                   "fin":  "2026-11-26",
+                   "sections":  [
+                                    "Éducateur"
+                                ]
+               },
+               {
+                   "id":  "012LN1A",
+                   "classe":  "2LN1",
+                   "groupe":  "A",
+                   "intitule":  "Langue : néerlandais - UF1 - niveau élémentaire",
+                   "admin":  "463",
+                   "code":  "730111U11D2",
+                   "niveau":  "SI",
+                   "niveauDetail":  "SI",
+                   "cours":  96,
+                   "autonomie":  24,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-09-30",
+                   "fin":  "2027-02-05",
+                   "sections":  [
+                                    "Complément de formation générale avec apprentissage d\u0027une langue étrangère en vue de l\u0027obtention du certificat correspondant au certificat d\u0027enseignement secondaire supérieur"
+                                ]
+               },
+               {
+                   "id":  "024CFESA",
+                   "classe":  "4CFES",
+                   "groupe":  "A",
+                   "intitule":  "COMPLEMENT DE FORMATION GENERALE :APPROCHE ECONOMIQUE ET SOCIALE",
+                   "admin":  "494",
+                   "code":  "715001U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  80,
+                   "autonomie":  20,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-09-30",
+                   "fin":  "2027-01-07",
+                   "sections":  [
+                                    "Complément de formation générale avec apprentissage d\u0027une langue étrangère en vue de l\u0027obtention du certificat correspondant au certificat d\u0027enseignement secondaire supérieur",
+                                    "Complément de formation générale en vue de l\u0027obtention du certificat correspondant au certificat d\u0027enseignement secondaire supérieur"
+                                ]
+               },
+               {
+                   "id":  "014EB1A",
+                   "classe":  "4EB1",
+                   "groupe":  "A",
+                   "intitule":  "Eléments de bureautique",
+                   "admin":  "305",
+                   "code":  "725101U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  96,
+                   "autonomie":  24,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-10-01",
+                   "fin":  "2027-06-03",
+                   "sections":  [
+                                    "\"Technicien de bureau\"",
+                                    "Technicien / technicienne de bureau"
+                                ]
+               },
+               {
+                   "id":  "014MA1A",
+                   "classe":  "4MA1",
+                   "groupe":  "A",
+                   "intitule":  "Mathématiques appliquées",
+                   "admin":  "304",
+                   "code":  "012301U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  48,
+                   "autonomie":  12,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-10-01",
+                   "fin":  "2027-02-04",
+                   "sections":  [
+                                    "\"Technicien de bureau\"",
+                                    "Technicien / technicienne de bureau",
+                                    "TECHNICIEN EN BUREAUTIQUE"
+                                ]
+               },
+               {
+                   "id":  "044GOEA",
+                   "classe":  "4GOE",
+                   "groupe":  "A",
+                   "intitule":  "Orientation/Guidance: des étudiants en insertion socioprofessionnelle",
+                   "admin":  "531",
+                   "code":  "971010U21F1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  0,
+                   "autonomie":  0,
+                   "encadrement":  20,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-10-01",
+                   "fin":  "2027-07-02",
+                   "sections":  [
+
+                                ]
+               },
+               {
+                   "id":  "014AESCA",
+                   "classe":  "4AESC",
+                   "groupe":  "A",
+                   "intitule":  "Accueil des enfants dans une structure collective: bases méthodologiques",
+                   "admin":  "448",
+                   "code":  "985213U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  100,
+                   "autonomie":  20,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-10-05",
+                   "fin":  "2026-11-13",
+                   "sections":  [
+                                    "AUXILIAIRE DE L\u0027ENFANCE"
+                                ]
+               },
+               {
+                   "id":  "024GOEA",
+                   "classe":  "4GOE",
+                   "groupe":  "A",
+                   "intitule":  "Orientation/Guidance: des étudiants en insertion socioprofessionnelle",
+                   "admin":  "531",
+                   "code":  "971010U21F1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  0,
+                   "autonomie":  0,
+                   "encadrement":  20,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-10-05",
+                   "fin":  "2027-07-02",
+                   "sections":  [
+
+                                ]
+               },
+               {
+                   "id":  "022LN1A",
+                   "classe":  "2LN1",
+                   "groupe":  "A",
+                   "intitule":  "Langue : néerlandais - UF1 - niveau élémentaire",
+                   "admin":  "463",
+                   "code":  "730111U11D2",
+                   "niveau":  "SI",
+                   "niveauDetail":  "SI",
+                   "cours":  96,
+                   "autonomie":  24,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-10-06",
+                   "fin":  "2027-04-22",
+                   "sections":  [
+                                    "Complément de formation générale avec apprentissage d\u0027une langue étrangère en vue de l\u0027obtention du certificat correspondant au certificat d\u0027enseignement secondaire supérieur"
+                                ]
+               },
+               {
+                   "id":  "024AESCA",
+                   "classe":  "4AESC",
+                   "groupe":  "A",
+                   "intitule":  "Accueil des enfants dans une structure collective: bases méthodologiques",
+                   "admin":  "448",
+                   "code":  "985213U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  100,
+                   "autonomie":  20,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-10-06",
+                   "fin":  "2026-11-13",
+                   "sections":  [
+                                    "AUXILIAIRE DE L\u0027ENFANCE"
+                                ]
+               },
+               {
+                   "id":  "024EICLA",
+                   "classe":  "4EICL",
+                   "groupe":  "A",
+                   "intitule":  "Epreuve intégrée de la section: \"Complément de formation générale avec apprentissaged\u0027une langue étrangère en vue de l\u0027obtention du certificat correspondant au certificat d\u0027enseignement secondaire supérieur",
+                   "admin":  "545",
+                   "code":  "041704U22D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  0,
+                   "autonomie":  0,
+                   "encadrement":  40,
+                   "stageEtudiant":  80,
+                   "debut":  "2026-10-08",
+                   "fin":  "2027-02-04",
+                   "sections":  [
+                                    "Complément de formation générale avec apprentissage d\u0027une langue étrangère en vue de l\u0027obtention du certificat correspondant au certificat d\u0027enseignement secondaire supérieur"
+                                ]
+               },
+               {
+                   "id":  "024EISSA",
+                   "classe":  "4EISS",
+                   "groupe":  "A",
+                   "intitule":  "Epreuve intégrée de la section: \"Complément de formation générale en vue de l\u0027obtention du certificat correspondant au certificat d\u0027enseignement secondaire supérieur",
+                   "admin":  "496",
+                   "code":  "041700U22D3",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  0,
+                   "autonomie":  0,
+                   "encadrement":  40,
+                   "stageEtudiant":  80,
+                   "debut":  "2026-10-08",
+                   "fin":  "2027-02-04",
+                   "sections":  [
+                                    "Complément de formation générale en vue de l\u0027obtention du certificat correspondant au certificat d\u0027enseignement secondaire supérieur"
+                                ]
+               },
+               {
+                   "id":  "014EDCA",
+                   "classe":  "4EDC",
+                   "groupe":  "A",
+                   "intitule":  "Eléménts de droit civil",
+                   "admin":  "308",
+                   "code":  "713201U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  32,
+                   "autonomie":  8,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-10-12",
+                   "fin":  "2027-01-11",
+                   "sections":  [
+                                    "\"Technicien de bureau\"",
+                                    "Technicien / technicienne de bureau"
+                                ]
+               },
+               {
+                   "id":  "014ESDA",
+                   "classe":  "4ESD",
+                   "groupe":  "A",
+                   "intitule":  "Educateur : stage d\u0027intégration",
+                   "admin":  "579",
+                   "code":  "983025U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  0,
+                   "autonomie":  0,
+                   "encadrement":  20,
+                   "stageEtudiant":  240,
+                   "debut":  "2026-11-03",
+                   "fin":  "2026-12-18",
+                   "sections":  [
+                                    "Éducateur"
+                                ]
+               },
+               {
+                   "id":  "022FRBA",
+                   "classe":  "2FRB",
+                   "groupe":  "A",
+                   "intitule":  "PREPARATION A L\u0027APPRENTISSAGE DU FRANÇAIS LANGUE ETRANGERE - NIVEAU B (UEDB)",
+                   "admin":  "552",
+                   "code":  "730602U11D2",
+                   "niveau":  "SI",
+                   "niveauDetail":  "SI",
+                   "cours":  96,
+                   "autonomie":  24,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-11-03",
+                   "fin":  "2026-12-16",
+                   "sections":  [
+
+                                ]
+               },
+               {
+                   "id":  "032FRAA",
+                   "classe":  "2FRA",
+                   "groupe":  "A",
+                   "intitule":  "PREPARATION A L\u0027APPRENTISSAGE DU FRANÇAIS LANGUE ETRANGERE - NIVEAU A (UEDA)",
+                   "admin":  "553",
+                   "code":  "730601U11D2",
+                   "niveau":  "SI",
+                   "niveauDetail":  "SI",
+                   "cours":  96,
+                   "autonomie":  24,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-11-03",
+                   "fin":  "2026-12-16",
+                   "sections":  [
+
+                                ]
+               },
+               {
+                   "id":  "042FR1A",
+                   "classe":  "2FR1",
+                   "groupe":  "A",
+                   "intitule":  "Langue : Français UF1 - niveau élémentaire",
+                   "admin":  "460",
+                   "code":  "730611U11D2",
+                   "niveau":  "SI",
+                   "niveauDetail":  "SI",
+                   "cours":  96,
+                   "autonomie":  24,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-11-03",
+                   "fin":  "2026-12-16",
+                   "sections":  [
+
+                                ]
+               },
+               {
+                   "id":  "052FR2A",
+                   "classe":  "2FR2",
+                   "groupe":  "A",
+                   "intitule":  "Langue : Français UF2 - niveau élémentaire",
+                   "admin":  "461",
+                   "code":  "730612U11D2",
+                   "niveau":  "SI",
+                   "niveauDetail":  "SI",
+                   "cours":  96,
+                   "autonomie":  24,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-11-03",
+                   "fin":  "2026-12-16",
+                   "sections":  [
+
+                                ]
+               },
+               {
+                   "id":  "044IIIA",
+                   "classe":  "4III",
+                   "groupe":  "A",
+                   "intitule":  "Informatique: introduction à l\u0027informatique",
+                   "admin":  "292",
+                   "code":  "750102U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  16,
+                   "autonomie":  4,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-11-05",
+                   "fin":  "2026-11-12",
+                   "sections":  [
+                                    "TECHNICIEN EN BUREAUTIQUE"
+                                ]
+               },
+               {
+                   "id":  "014STBA",
+                   "classe":  "4STB",
+                   "groupe":  "A",
+                   "intitule":  "Stage : technicien en bureau",
+                   "admin":  "527",
+                   "code":  "715501U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  0,
+                   "autonomie":  0,
+                   "encadrement":  20,
+                   "stageEtudiant":  120,
+                   "debut":  "2026-11-09",
+                   "fin":  "2026-11-27",
+                   "sections":  [
+                                    "\"Technicien de bureau\"",
+                                    "Technicien / technicienne de bureau"
+                                ]
+               },
+               {
+                   "id":  "014AEATA",
+                   "classe":  "4AEAT",
+                   "groupe":  "A",
+                   "intitule":  "Auxiliaire de l\u0027enfance: approfondissement théorique",
+                   "admin":  "451",
+                   "code":  "985216U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  160,
+                   "autonomie":  40,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-11-13",
+                   "fin":  "2027-04-23",
+                   "sections":  [
+                                    "AUXILIAIRE DE L\u0027ENFANCE"
+                                ]
+               },
+               {
+                   "id":  "014EA1A",
+                   "classe":  "4EA1",
+                   "groupe":  "A",
+                   "intitule":  "Informatique : édition assistée par ordinateur - niveau élémentaire",
+                   "admin":  "408",
+                   "code":  "754201U21D2",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  32,
+                   "autonomie":  8,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-11-13",
+                   "fin":  "2026-11-26",
+                   "sections":  [
+                                    "TECHNICIEN EN BUREAUTIQUE"
+                                ]
+               },
+               {
+                   "id":  "014AEDCA",
+                   "classe":  "4AEDC",
+                   "groupe":  "A",
+                   "intitule":  "Auxiliaire de l\u0027enfance: accueil de l\u0027enfant à domicile et en collectivité - approfondissement méthodologique",
+                   "admin":  "452",
+                   "code":  "985217U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  80,
+                   "autonomie":  20,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-11-16",
+                   "fin":  "2027-05-10",
+                   "sections":  [
+                                    "AUXILIAIRE DE L\u0027ENFANCE"
+                                ]
+               },
+               {
+                   "id":  "014AEDPA",
+                   "classe":  "4AEDP",
+                   "groupe":  "A",
+                   "intitule":  "Auxiliaire de l\u0027enfance: déontologie professionnelle",
+                   "admin":  "450",
+                   "code":  "985215U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  32,
+                   "autonomie":  8,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-11-16",
+                   "fin":  "2026-12-17",
+                   "sections":  [
+                                    "AUXILIAIRE DE L\u0027ENFANCE"
+                                ]
+               },
+               {
+                   "id":  "014AESOA",
+                   "classe":  "4AESO",
+                   "groupe":  "A",
+                   "intitule":  "Auxiliaire de l\u0027enfance : stage d\u0027observation",
+                   "admin":  "447",
+                   "code":  "985212U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  0,
+                   "autonomie":  0,
+                   "encadrement":  10,
+                   "stageEtudiant":  24,
+                   "debut":  "2026-11-16",
+                   "fin":  "2026-11-18",
+                   "sections":  [
+                                    "AUXILIAIRE DE L\u0027ENFANCE"
+                                ]
+               },
+               {
+                   "id":  "024IIIA",
+                   "classe":  "4III",
+                   "groupe":  "A",
+                   "intitule":  "Informatique: introduction à l\u0027informatique",
+                   "admin":  "292",
+                   "code":  "750102U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  16,
+                   "autonomie":  4,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-11-18",
+                   "fin":  "2026-12-16",
+                   "sections":  [
+                                    "TECHNICIEN EN BUREAUTIQUE"
+                                ]
+               },
+               {
+                   "id":  "02A",
+                   "classe":  "",
+                   "groupe":  "A",
+                   "intitule":  "",
+                   "admin":  "",
+                   "code":  "",
+                   "niveau":  "",
+                   "niveauDetail":  "",
+                   "cours":  null,
+                   "autonomie":  null,
+                   "encadrement":  null,
+                   "stageEtudiant":  null,
+                   "debut":  "2026-11-18",
+                   "fin":  "2026-12-16",
+                   "sections":  [
+
+                                ]
+               },
+               {
+                   "id":  "014AETLA",
+                   "classe":  "4AETL",
+                   "groupe":  "A",
+                   "intitule":  "Auxiliaire de l\u0027enfance: accueil des enfants durant leur temps libre - approfondissement méthodologique",
+                   "admin":  "453",
+                   "code":  "985218U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  80,
+                   "autonomie":  20,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-11-19",
+                   "fin":  "2027-01-04",
+                   "sections":  [
+                                    "AUXILIAIRE DE L\u0027ENFANCE"
+                                ]
+               },
+               {
+                   "id":  "024AEATA",
+                   "classe":  "4AEAT",
+                   "groupe":  "A",
+                   "intitule":  "Auxiliaire de l\u0027enfance: approfondissement théorique",
+                   "admin":  "451",
+                   "code":  "985216U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  160,
+                   "autonomie":  40,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-11-25",
+                   "fin":  "2027-01-22",
+                   "sections":  [
+                                    "AUXILIAIRE DE L\u0027ENFANCE"
+                                ]
+               },
+               {
+                   "id":  "014TA1A",
+                   "classe":  "4TA1",
+                   "groupe":  "A",
+                   "intitule":  "Informatique : tableur - niveau élémentaire",
+                   "admin":  "409",
+                   "code":  "754501U21D2",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  32,
+                   "autonomie":  8,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-11-27",
+                   "fin":  "2026-12-10",
+                   "sections":  [
+                                    "TECHNICIEN EN BUREAUTIQUE"
+                                ]
+               },
+               {
+                   "id":  "014BCASA",
+                   "classe":  "4BCAS",
+                   "groupe":  "A",
+                   "intitule":  "Bases de communication appliquée au secteur tertiaire",
+                   "admin":  "511",
+                   "code":  "035015U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  84,
+                   "autonomie":  16,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-12-01",
+                   "fin":  "2027-04-19",
+                   "sections":  [
+                                    "\"Technicien de bureau\"",
+                                    "Technicien / technicienne de bureau"
+                                ]
+               },
+               {
+                   "id":  "012FR2A",
+                   "classe":  "2FR2",
+                   "groupe":  "A",
+                   "intitule":  "Langue : Français UF2 - niveau élémentaire",
+                   "admin":  "461",
+                   "code":  "730612U11D2",
+                   "niveau":  "SI",
+                   "niveauDetail":  "SI",
+                   "cours":  96,
+                   "autonomie":  24,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-12-10",
+                   "fin":  "2027-03-18",
+                   "sections":  [
+
+                                ]
+               },
+               {
+                   "id":  "052FR1A",
+                   "classe":  "2FR1",
+                   "groupe":  "A",
+                   "intitule":  "Langue : Français UF1 - niveau élémentaire",
+                   "admin":  "460",
+                   "code":  "730611U11D2",
+                   "niveau":  "SI",
+                   "niveauDetail":  "SI",
+                   "cours":  96,
+                   "autonomie":  24,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-12-10",
+                   "fin":  "2027-03-18",
+                   "sections":  [
+
+                                ]
+               },
+               {
+                   "id":  "014IUOA",
+                   "classe":  "4IUO",
+                   "groupe":  "A",
+                   "intitule":  "Informatique : utilisation d\u0027Outlook (convention)",
+                   "admin":  "486",
+                   "code":  "754798U21W1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  10,
+                   "autonomie":  2,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-12-11",
+                   "fin":  "2026-12-15",
+                   "sections":  [
+
+                                ]
+               },
+               {
+                   "id":  "014IIPA",
+                   "classe":  "4IIP",
+                   "groupe":  "A",
+                   "intitule":  "Informatique : utilisation de Powerpoint (convention CF)",
+                   "admin":  "487",
+                   "code":  "754399U21W2",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  10,
+                   "autonomie":  2,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-12-16",
+                   "fin":  "2026-12-18",
+                   "sections":  [
+
+                                ]
+               },
+               {
+                   "id":  "024CFASA",
+                   "classe":  "4CFAS",
+                   "groupe":  "A",
+                   "intitule":  "COMPLEMENT DE FORMATION GENERALE : APPROCHE SCIENTIFIQUE",
+                   "admin":  "492",
+                   "code":  "020103U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  64,
+                   "autonomie":  16,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2026-12-24",
+                   "fin":  "2027-06-15",
+                   "sections":  [
+                                    "Complément de formation générale avec apprentissage d\u0027une langue étrangère en vue de l\u0027obtention du certificat correspondant au certificat d\u0027enseignement secondaire supérieur",
+                                    "Complément de formation générale en vue de l\u0027obtention du certificat correspondant au certificat d\u0027enseignement secondaire supérieur"
+                                ]
+               },
+               {
+                   "id":  "024CALFA",
+                   "classe":  "4CALF",
+                   "groupe":  "A",
+                   "intitule":  "Conseiller à la formation",
+                   "admin":  "533",
+                   "code":  "980301U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  0,
+                   "autonomie":  0,
+                   "encadrement":  200,
+                   "stageEtudiant":  0,
+                   "debut":  "2027-01-01",
+                   "fin":  "2027-07-02",
+                   "sections":  [
+
+                                ]
+               },
+               {
+                   "id":  "024PDRA",
+                   "classe":  "4PDR",
+                   "groupe":  "A",
+                   "intitule":  "Personne de référence dans l\u0027enseignement de promotion sociale inclusif",
+                   "admin":  "537",
+                   "code":  "980303U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  0,
+                   "autonomie":  0,
+                   "encadrement":  20,
+                   "stageEtudiant":  0,
+                   "debut":  "2027-01-01",
+                   "fin":  "2027-07-02",
+                   "sections":  [
+
+                                ]
+               },
+               {
+                   "id":  "012AF1BA",
+                   "classe":  "2AF1B",
+                   "groupe":  "A",
+                   "intitule":  "ALPHABÉTISATION – NIVEAU 1 B",
+                   "admin":  "585",
+                   "code":  "031008U11D1",
+                   "niveau":  "SI",
+                   "niveauDetail":  "SI",
+                   "cours":  96,
+                   "autonomie":  24,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2027-01-04",
+                   "fin":  "2027-06-02",
+                   "sections":  [
+
+                                ]
+               },
+               {
+                   "id":  "024AETLA",
+                   "classe":  "4AETL",
+                   "groupe":  "A",
+                   "intitule":  "Auxiliaire de l\u0027enfance: accueil des enfants durant leur temps libre - approfondissement méthodologique",
+                   "admin":  "453",
+                   "code":  "985218U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  80,
+                   "autonomie":  20,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2027-01-04",
+                   "fin":  "2027-05-13",
+                   "sections":  [
+                                    "AUXILIAIRE DE L\u0027ENFANCE"
+                                ]
+               },
+               {
+                   "id":  "024ESIA",
+                   "classe":  "4ESI",
+                   "groupe":  "A",
+                   "intitule":  "Educateur : stage d\u0027immersion",
+                   "admin":  "573",
+                   "code":  "983019U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  0,
+                   "autonomie":  0,
+                   "encadrement":  20,
+                   "stageEtudiant":  200,
+                   "debut":  "2027-01-04",
+                   "fin":  "2027-02-05",
+                   "sections":  [
+                                    "Éducateur"
+                                ]
+               },
+               {
+                   "id":  "022FR2A",
+                   "classe":  "2FR2",
+                   "groupe":  "A",
+                   "intitule":  "Langue : Français UF2 - niveau élémentaire",
+                   "admin":  "461",
+                   "code":  "730612U11D2",
+                   "niveau":  "SI",
+                   "niveauDetail":  "SI",
+                   "cours":  96,
+                   "autonomie":  24,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2027-01-06",
+                   "fin":  "2027-02-19",
+                   "sections":  [
+
+                                ]
+               },
+               {
+                   "id":  "032FRBA",
+                   "classe":  "2FRB",
+                   "groupe":  "A",
+                   "intitule":  "PREPARATION A L\u0027APPRENTISSAGE DU FRANÇAIS LANGUE ETRANGERE - NIVEAU B (UEDB)",
+                   "admin":  "552",
+                   "code":  "730602U11D2",
+                   "niveau":  "SI",
+                   "niveauDetail":  "SI",
+                   "cours":  96,
+                   "autonomie":  24,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2027-01-06",
+                   "fin":  "2027-02-19",
+                   "sections":  [
+
+                                ]
+               },
+               {
+                   "id":  "014CFESA",
+                   "classe":  "4CFES",
+                   "groupe":  "A",
+                   "intitule":  "COMPLEMENT DE FORMATION GENERALE :APPROCHE ECONOMIQUE ET SOCIALE",
+                   "admin":  "494",
+                   "code":  "715001U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  80,
+                   "autonomie":  20,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2027-01-11",
+                   "fin":  "2027-06-10",
+                   "sections":  [
+                                    "Complément de formation générale avec apprentissage d\u0027une langue étrangère en vue de l\u0027obtention du certificat correspondant au certificat d\u0027enseignement secondaire supérieur",
+                                    "Complément de formation générale en vue de l\u0027obtention du certificat correspondant au certificat d\u0027enseignement secondaire supérieur"
+                                ]
+               },
+               {
+                   "id":  "024AEDCA",
+                   "classe":  "4AEDC",
+                   "groupe":  "A",
+                   "intitule":  "Auxiliaire de l\u0027enfance: accueil de l\u0027enfant à domicile et en collectivité - approfondissement méthodologique",
+                   "admin":  "452",
+                   "code":  "985217U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  80,
+                   "autonomie":  20,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2027-01-15",
+                   "fin":  "2027-02-09",
+                   "sections":  [
+                                    "AUXILIAIRE DE L\u0027ENFANCE"
+                                ]
+               },
+               {
+                   "id":  "014CDEA",
+                   "classe":  "4CDE",
+                   "groupe":  "A",
+                   "intitule":  "Connaissance de l\u0027entreprise",
+                   "admin":  "516",
+                   "code":  "718101U21D2",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  32,
+                   "autonomie":  8,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2027-01-18",
+                   "fin":  "2027-04-12",
+                   "sections":  [
+                                    "\"Technicien de bureau\"",
+                                    "Technicien / technicienne de bureau"
+                                ]
+               },
+               {
+                   "id":  "024AEDPA",
+                   "classe":  "4AEDP",
+                   "groupe":  "A",
+                   "intitule":  "Auxiliaire de l\u0027enfance: déontologie professionnelle",
+                   "admin":  "450",
+                   "code":  "985215U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  32,
+                   "autonomie":  8,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2027-01-25",
+                   "fin":  "2027-04-22",
+                   "sections":  [
+                                    "AUXILIAIRE DE L\u0027ENFANCE"
+                                ]
+               },
+               {
+                   "id":  "012LS2A",
+                   "classe":  "2LS2",
+                   "groupe":  "A",
+                   "intitule":  "LANGUE DES SIGNES - FRANCOPHONE BELGE - LSFB - UE2",
+                   "admin":  "548",
+                   "code":  "843202U11D2",
+                   "niveau":  "SI",
+                   "niveauDetail":  "SI",
+                   "cours":  96,
+                   "autonomie":  24,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2027-01-26",
+                   "fin":  "2027-06-22",
+                   "sections":  [
+
+                                ]
+               },
+               {
+                   "id":  "014FR4A",
+                   "classe":  "4FR4",
+                   "groupe":  "A",
+                   "intitule":  "Langue : Français UF4 - niveau intermédiaire",
+                   "admin":  "470",
+                   "code":  "730622U21D2",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  96,
+                   "autonomie":  24,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2027-01-26",
+                   "fin":  "2027-06-22",
+                   "sections":  [
+                                    "Langue : Français - niveau intermédiaire"
+                                ]
+               },
+               {
+                   "id":  "014FR6A",
+                   "classe":  "4FR6",
+                   "groupe":  "A",
+                   "intitule":  "Langue Français UF6 - niveau intermédiaire",
+                   "admin":  "472",
+                   "code":  "730624U21D2",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  96,
+                   "autonomie":  24,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2027-01-26",
+                   "fin":  "2027-06-22",
+                   "sections":  [
+                                    "Langue : Français - niveau intermédiaire"
+                                ]
+               },
+               {
+                   "id":  "014LS6A",
+                   "classe":  "4LS6",
+                   "groupe":  "A",
+                   "intitule":  "LANGUE DES SIGNES FRANCOPHONE BELGE - LSFB - UE6",
+                   "admin":  "550",
+                   "code":  "843206U21D2",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  96,
+                   "autonomie":  24,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2027-01-26",
+                   "fin":  "2027-06-22",
+                   "sections":  [
+                                    "LANGUE DES SIGNES - NIVEAU APPROFONDI",
+                                    "LANGUE DES SIGNES - NIVEAU MOYEN"
+                                ]
+               },
+               {
+                   "id":  "032FR2A",
+                   "classe":  "2FR2",
+                   "groupe":  "A",
+                   "intitule":  "Langue : Français UF2 - niveau élémentaire",
+                   "admin":  "461",
+                   "code":  "730612U11D2",
+                   "niveau":  "SI",
+                   "niveauDetail":  "SI",
+                   "cours":  96,
+                   "autonomie":  24,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2027-01-26",
+                   "fin":  "2027-06-22",
+                   "sections":  [
+
+                                ]
+               },
+               {
+                   "id":  "042FRBA",
+                   "classe":  "2FRB",
+                   "groupe":  "A",
+                   "intitule":  "PREPARATION A L\u0027APPRENTISSAGE DU FRANÇAIS LANGUE ETRANGERE - NIVEAU B (UEDB)",
+                   "admin":  "552",
+                   "code":  "730602U11D2",
+                   "niveau":  "SI",
+                   "niveauDetail":  "SI",
+                   "cours":  96,
+                   "autonomie":  24,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2027-01-26",
+                   "fin":  "2027-06-22",
+                   "sections":  [
+
+                                ]
+               },
+               {
+                   "id":  "024SECOA",
+                   "classe":  "4SECO",
+                   "groupe":  "A",
+                   "intitule":  "SECOURISME",
+                   "admin":  "586",
+                   "code":  "800002U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  24,
+                   "autonomie":  6,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2027-01-27",
+                   "fin":  "2027-04-21",
+                   "sections":  [
+
+                                ]
+               },
+               {
+                   "id":  "034SECOA",
+                   "classe":  "4SECO",
+                   "groupe":  "A",
+                   "intitule":  "SECOURISME",
+                   "admin":  "586",
+                   "code":  "800002U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  24,
+                   "autonomie":  6,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2027-01-27",
+                   "fin":  "2027-02-17",
+                   "sections":  [
+
+                                ]
+               },
+               {
+                   "id":  "014LS4A",
+                   "classe":  "4LS4",
+                   "groupe":  "A",
+                   "intitule":  "LANGUE DES SIGNES - FRANCOPHONE BELGE - LSFB - UE4",
+                   "admin":  "546",
+                   "code":  "843204U21D2",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  96,
+                   "autonomie":  24,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2027-01-28",
+                   "fin":  "2027-06-28",
+                   "sections":  [
+                                    "LANGUE DES SIGNES - NIVEAU APPROFONDI",
+                                    "LANGUE DES SIGNES - NIVEAU MOYEN"
+                                ]
+               },
+               {
+                   "id":  "014LS9A",
+                   "classe":  "4LS9",
+                   "groupe":  "A",
+                   "intitule":  "LANGUE DES SIGNES - UF9 niveau approfondi",
+                   "admin":  "174",
+                   "code":  "843209U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  96,
+                   "autonomie":  24,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2027-01-28",
+                   "fin":  "2027-06-28",
+                   "sections":  [
+                                    "LANGUE DES SIGNES - NIVEAU APPROFONDI"
+                                ]
+               },
+               {
+                   "id":  "014FCA2A",
+                   "classe":  "4FCA2",
+                   "groupe":  "A",
+                   "intitule":  "LANGUE : Français – ATELIER DE CONVERSATION DE NIVEAU AVANCE – UE 2",
+                   "admin":  "559",
+                   "code":  "730648U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  48,
+                   "autonomie":  12,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2027-02-01",
+                   "fin":  "2027-06-28",
+                   "sections":  [
+
+                                ]
+               },
+               {
+                   "id":  "014EAM2A",
+                   "classe":  "4EAM2",
+                   "groupe":  "A",
+                   "intitule":  "Educateur : approche méthodologique 2",
+                   "admin":  "575",
+                   "code":  "983021U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  136,
+                   "autonomie":  34,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2027-02-08",
+                   "fin":  "2027-04-23",
+                   "sections":  [
+                                    "Éducateur"
+                                ]
+               },
+               {
+                   "id":  "024AESIA",
+                   "classe":  "4AESI",
+                   "groupe":  "A",
+                   "intitule":  "Auxiliaire de l\u0027enfance : stage d\u0027insertion",
+                   "admin":  "454",
+                   "code":  "985219U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  0,
+                   "autonomie":  0,
+                   "encadrement":  20,
+                   "stageEtudiant":  200,
+                   "debut":  "2027-02-08",
+                   "fin":  "2027-03-26",
+                   "sections":  [
+                                    "AUXILIAIRE DE L\u0027ENFANCE"
+                                ]
+               },
+               {
+                   "id":  "034CFMAA",
+                   "classe":  "4CFMA",
+                   "groupe":  "A",
+                   "intitule":  "COMPLEMENT DE FORMATION GENERALE : MATHEMATIQUES APPLIQUEES",
+                   "admin":  "491",
+                   "code":  "011203U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  32,
+                   "autonomie":  8,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2027-02-08",
+                   "fin":  "2027-05-26",
+                   "sections":  [
+                                    "Complément de formation générale avec apprentissage d\u0027une langue étrangère en vue de l\u0027obtention du certificat correspondant au certificat d\u0027enseignement secondaire supérieur",
+                                    "Complément de formation générale en vue de l\u0027obtention du certificat correspondant au certificat d\u0027enseignement secondaire supérieur"
+                                ]
+               },
+               {
+                   "id":  "034SBCA",
+                   "classe":  "4SBC",
+                   "groupe":  "A",
+                   "intitule":  "SUPPORT BUREAUTIQUE A LA COMMUNICATION",
+                   "admin":  "495",
+                   "code":  "754121U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  16,
+                   "autonomie":  4,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2027-02-08",
+                   "fin":  "2027-03-10",
+                   "sections":  [
+                                    "Complément de formation générale avec apprentissage d\u0027une langue étrangère en vue de l\u0027obtention du certificat correspondant au certificat d\u0027enseignement secondaire supérieur",
+                                    "Complément de formation générale en vue de l\u0027obtention du certificat correspondant au certificat d\u0027enseignement secondaire supérieur"
+                                ]
+               },
+               {
+                   "id":  "014EAC2A",
+                   "classe":  "4EAC2",
+                   "groupe":  "A",
+                   "intitule":  "Educateur : approche conceptuelle 2",
+                   "admin":  "574",
+                   "code":  "983020U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  128,
+                   "autonomie":  32,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2027-02-10",
+                   "fin":  "2027-04-22",
+                   "sections":  [
+                                    "Éducateur"
+                                ]
+               },
+               {
+                   "id":  "034CFFCA",
+                   "classe":  "4CFFC",
+                   "groupe":  "A",
+                   "intitule":  "COMPLEMENT DE FORMATION GENERALE : FRANCAIS ET COMMUNICATION",
+                   "admin":  "490",
+                   "code":  "033203U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  80,
+                   "autonomie":  20,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2027-02-11",
+                   "fin":  "2027-05-27",
+                   "sections":  [
+                                    "Complément de formation générale avec apprentissage d\u0027une langue étrangère en vue de l\u0027obtention du certificat correspondant au certificat d\u0027enseignement secondaire supérieur",
+                                    "Complément de formation générale en vue de l\u0027obtention du certificat correspondant au certificat d\u0027enseignement secondaire supérieur"
+                                ]
+               },
+               {
+                   "id":  "014NTB1A",
+                   "classe":  "4NTB1",
+                   "groupe":  "A",
+                   "intitule":  "Langue : Néerlandais technicien de bureau - UE1",
+                   "admin":  "521",
+                   "code":  "730175U21D2",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  80,
+                   "autonomie":  20,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2027-02-12",
+                   "fin":  "2027-05-26",
+                   "sections":  [
+                                    "\"Technicien de bureau\"",
+                                    "Technicien / technicienne de bureau"
+                                ]
+               },
+               {
+                   "id":  "034EICLA",
+                   "classe":  "4EICL",
+                   "groupe":  "A",
+                   "intitule":  "Epreuve intégrée de la section: \"Complément de formation générale avec apprentissaged\u0027une langue étrangère en vue de l\u0027obtention du certificat correspondant au certificat d\u0027enseignement secondaire supérieur",
+                   "admin":  "545",
+                   "code":  "041704U22D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  0,
+                   "autonomie":  0,
+                   "encadrement":  40,
+                   "stageEtudiant":  80,
+                   "debut":  "2027-02-12",
+                   "fin":  "2027-06-24",
+                   "sections":  [
+                                    "Complément de formation générale avec apprentissage d\u0027une langue étrangère en vue de l\u0027obtention du certificat correspondant au certificat d\u0027enseignement secondaire supérieur"
+                                ]
+               },
+               {
+                   "id":  "034EISSA",
+                   "classe":  "4EISS",
+                   "groupe":  "A",
+                   "intitule":  "Epreuve intégrée de la section: \"Complément de formation générale en vue de l\u0027obtention du certificat correspondant au certificat d\u0027enseignement secondaire supérieur",
+                   "admin":  "496",
+                   "code":  "041700U22D3",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  0,
+                   "autonomie":  0,
+                   "encadrement":  40,
+                   "stageEtudiant":  80,
+                   "debut":  "2027-02-12",
+                   "fin":  "2027-06-24",
+                   "sections":  [
+                                    "Complément de formation générale en vue de l\u0027obtention du certificat correspondant au certificat d\u0027enseignement secondaire supérieur"
+                                ]
+               },
+               {
+                   "id":  "024EAM2A",
+                   "classe":  "4EAM2",
+                   "groupe":  "A",
+                   "intitule":  "Educateur : approche méthodologique 2",
+                   "admin":  "575",
+                   "code":  "983021U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  136,
+                   "autonomie":  34,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2027-02-15",
+                   "fin":  "2027-04-23",
+                   "sections":  [
+                                    "Éducateur"
+                                ]
+               },
+               {
+                   "id":  "034CFASA",
+                   "classe":  "4CFAS",
+                   "groupe":  "A",
+                   "intitule":  "COMPLEMENT DE FORMATION GENERALE : APPROCHE SCIENTIFIQUE",
+                   "admin":  "492",
+                   "code":  "020103U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  64,
+                   "autonomie":  16,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2027-02-15",
+                   "fin":  "2027-05-18",
+                   "sections":  [
+                                    "Complément de formation générale avec apprentissage d\u0027une langue étrangère en vue de l\u0027obtention du certificat correspondant au certificat d\u0027enseignement secondaire supérieur",
+                                    "Complément de formation générale en vue de l\u0027obtention du certificat correspondant au certificat d\u0027enseignement secondaire supérieur"
+                                ]
+               },
+               {
+                   "id":  "034CFHGA",
+                   "classe":  "4CFHG",
+                   "groupe":  "A",
+                   "intitule":  "COMPLEMENT DE FORMATION GENERALE : APPROCHE HISTORIQUE ET GEOGRAPHIQUE",
+                   "admin":  "493",
+                   "code":  "050203U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  80,
+                   "autonomie":  20,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2027-02-16",
+                   "fin":  "2027-06-02",
+                   "sections":  [
+                                    "Complément de formation générale avec apprentissage d\u0027une langue étrangère en vue de l\u0027obtention du certificat correspondant au certificat d\u0027enseignement secondaire supérieur",
+                                    "Complément de formation générale en vue de l\u0027obtention du certificat correspondant au certificat d\u0027enseignement secondaire supérieur"
+                                ]
+               },
+               {
+                   "id":  "014TTXA",
+                   "classe":  "4TTX",
+                   "groupe":  "A",
+                   "intitule":  "Traitement de textes",
+                   "admin":  "594",
+                   "code":  "724102U21D3",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  96,
+                   "autonomie":  24,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2027-02-18",
+                   "fin":  "2027-06-18",
+                   "sections":  [
+                                    "Technicien / technicienne de bureau"
+                                ]
+               },
+               {
+                   "id":  "034CFESA",
+                   "classe":  "4CFES",
+                   "groupe":  "A",
+                   "intitule":  "COMPLEMENT DE FORMATION GENERALE :APPROCHE ECONOMIQUE ET SOCIALE",
+                   "admin":  "494",
+                   "code":  "715001U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  80,
+                   "autonomie":  20,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2027-02-18",
+                   "fin":  "2027-06-03",
+                   "sections":  [
+                                    "Complément de formation générale avec apprentissage d\u0027une langue étrangère en vue de l\u0027obtention du certificat correspondant au certificat d\u0027enseignement secondaire supérieur",
+                                    "Complément de formation générale en vue de l\u0027obtention du certificat correspondant au certificat d\u0027enseignement secondaire supérieur"
+                                ]
+               },
+               {
+                   "id":  "014RCSEA",
+                   "classe":  "4RCSE",
+                   "groupe":  "A",
+                   "intitule":  "FORMATION CONTINUE : REANIMATION CARDIOPULMONAIRE ET DESOBSTRUCTION CHEZ LE NOURRISSON ET L’ENFANT JUSQU’A 3 ANS",
+                   "admin":  "587",
+                   "code":  "800005U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  8,
+                   "autonomie":  2,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2027-02-19",
+                   "fin":  "2027-04-23",
+                   "sections":  [
+
+                                ]
+               },
+               {
+                   "id":  "012FCCFA",
+                   "classe":  "2FCCF",
+                   "groupe":  "A",
+                   "intitule":  "Remise à niveau: Français - Communication : Correction phonétique",
+                   "admin":  "584",
+                   "code":  "032006U11D1",
+                   "niveau":  "SI",
+                   "niveauDetail":  "SI",
+                   "cours":  20,
+                   "autonomie":  0,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2027-03-08",
+                   "fin":  "2027-05-31",
+                   "sections":  [
+
+                                ]
+               },
+               {
+                   "id":  "014TAOBA",
+                   "classe":  "4TAOB",
+                   "groupe":  "A",
+                   "intitule":  "Techniques d\u0027accueil et organisation de bureau",
+                   "admin":  "307",
+                   "code":  "725201U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  32,
+                   "autonomie":  8,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2027-03-09",
+                   "fin":  "2027-04-06",
+                   "sections":  [
+                                    "\"Technicien de bureau\"",
+                                    "Technicien / technicienne de bureau"
+                                ]
+               },
+               {
+                   "id":  "024EAC2A",
+                   "classe":  "4EAC2",
+                   "groupe":  "A",
+                   "intitule":  "Educateur : approche conceptuelle 2",
+                   "admin":  "574",
+                   "code":  "983020U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  128,
+                   "autonomie":  32,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2027-03-09",
+                   "fin":  "2027-04-23",
+                   "sections":  [
+                                    "Éducateur"
+                                ]
+               },
+               {
+                   "id":  "042FR2A",
+                   "classe":  "2FR2",
+                   "groupe":  "A",
+                   "intitule":  "Langue : Français UF2 - niveau élémentaire",
+                   "admin":  "461",
+                   "code":  "730612U11D2",
+                   "niveau":  "SI",
+                   "niveauDetail":  "SI",
+                   "cours":  96,
+                   "autonomie":  24,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2027-03-25",
+                   "fin":  "2027-06-22",
+                   "sections":  [
+
+                                ]
+               },
+               {
+                   "id":  "044SECOA",
+                   "classe":  "4SECO",
+                   "groupe":  "A",
+                   "intitule":  "SECOURISME",
+                   "admin":  "586",
+                   "code":  "800002U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  24,
+                   "autonomie":  6,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2027-03-26",
+                   "fin":  "2027-04-22",
+                   "sections":  [
+
+                                ]
+               },
+               {
+                   "id":  "034IIIA",
+                   "classe":  "4III",
+                   "groupe":  "A",
+                   "intitule":  "Informatique: introduction à l\u0027informatique",
+                   "admin":  "292",
+                   "code":  "750102U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  16,
+                   "autonomie":  4,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2027-04-12",
+                   "fin":  "2027-04-21",
+                   "sections":  [
+                                    "TECHNICIEN EN BUREAUTIQUE"
+                                ]
+               },
+               {
+                   "id":  "024RCSEA",
+                   "classe":  "4RCSE",
+                   "groupe":  "A",
+                   "intitule":  "FORMATION CONTINUE : REANIMATION CARDIOPULMONAIRE ET DESOBSTRUCTION CHEZ LE NOURRISSON ET L’ENFANT JUSQU’A 3 ANS",
+                   "admin":  "587",
+                   "code":  "800005U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  8,
+                   "autonomie":  2,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2027-04-21",
+                   "fin":  "2027-05-14",
+                   "sections":  [
+
+                                ]
+               },
+               {
+                   "id":  "014ICDAA",
+                   "classe":  "4ICDA",
+                   "groupe":  "A",
+                   "intitule":  "Courrier d\u0027affaires",
+                   "admin":  "592",
+                   "code":  "727101U21D3",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  32,
+                   "autonomie":  8,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2027-05-10",
+                   "fin":  "2027-06-08",
+                   "sections":  [
+                                    "Technicien / technicienne de bureau"
+                                ]
+               },
+               {
+                   "id":  "014ESINA",
+                   "classe":  "4ESIN",
+                   "groupe":  "A",
+                   "intitule":  "Educateur : stage d\u0027insertion",
+                   "admin":  "576",
+                   "code":  "983022U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  0,
+                   "autonomie":  0,
+                   "encadrement":  20,
+                   "stageEtudiant":  240,
+                   "debut":  "2027-05-12",
+                   "fin":  "2027-06-25",
+                   "sections":  [
+                                    "Éducateur"
+                                ]
+               },
+               {
+                   "id":  "024AESDA",
+                   "classe":  "4AESD",
+                   "groupe":  "A",
+                   "intitule":  "Auxiliaire de l\u0027enfance : stage d\u0027intégration",
+                   "admin":  "455",
+                   "code":  "985220U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  0,
+                   "autonomie":  0,
+                   "encadrement":  20,
+                   "stageEtudiant":  200,
+                   "debut":  "2027-05-18",
+                   "fin":  "2027-06-18",
+                   "sections":  [
+                                    "AUXILIAIRE DE L\u0027ENFANCE"
+                                ]
+               },
+               {
+                   "id":  "012ILN3A",
+                   "classe":  "2ILN3",
+                   "groupe":  "A",
+                   "intitule":  "INITIATION A LA LANGUE NEERLANDAISE EN SITUATION-UF3",
+                   "admin":  "588",
+                   "code":  "730108U11D2",
+                   "niveau":  "SI",
+                   "niveauDetail":  "SI",
+                   "cours":  32,
+                   "autonomie":  8,
+                   "encadrement":  0,
+                   "stageEtudiant":  0,
+                   "debut":  "2027-05-31",
+                   "fin":  "2027-06-21",
+                   "sections":  [
+
+                                ]
+               },
+               {
+                   "id":  "014AESIA",
+                   "classe":  "4AESI",
+                   "groupe":  "A",
+                   "intitule":  "Auxiliaire de l\u0027enfance : stage d\u0027insertion",
+                   "admin":  "454",
+                   "code":  "985219U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  0,
+                   "autonomie":  0,
+                   "encadrement":  20,
+                   "stageEtudiant":  200,
+                   "debut":  "2027-06-13",
+                   "fin":  "2027-07-02",
+                   "sections":  [
+                                    "AUXILIAIRE DE L\u0027ENFANCE"
+                                ]
+               },
+               {
+                   "id":  "024AESVA",
+                   "classe":  "4AESV",
+                   "groupe":  "A",
+                   "intitule":  "Auxiliaire de l\u0027enfance: stage en centre de vacances",
+                   "admin":  "456",
+                   "code":  "985221U21D1",
+                   "niveau":  "SS",
+                   "niveauDetail":  "SS",
+                   "cours":  0,
+                   "autonomie":  0,
+                   "encadrement":  20,
+                   "stageEtudiant":  180,
+                   "debut":  "2027-07-05",
+                   "fin":  "2027-08-20",
+                   "sections":  [
+                                    "AUXILIAIRE DE L\u0027ENFANCE"
+                                ]
+               }
+           ]
+}

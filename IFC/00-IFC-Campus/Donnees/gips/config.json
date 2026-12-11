@@ -1,0 +1,13 @@
+{
+  "_note": "Réglages GIPS communs à IFC Campus. Nouvelle année : changer base et annee ici (ou lancer « Changer la base GIPS »). Chemins relatifs = depuis le dossier IFC Campus.",
+  "base": "W:\\ec262027.mdb",
+  "annee": "2026-2027",
+  "dossierBases": "W:\\",
+  "anneesSuivi": 5,
+  "sorties": {
+    "evaluation": "05. Evaluation IFC\\Donnees\\GIPS",
+    "suivi": "04. Suivi des élèves\\Donnees\\data",
+    "pilotage": "T:\\Ecole_IFC_Direction\\02 - Gips Dir\\Donnees\\data",
+    "hub": "T:\\Ecole_IFC_Direction\\04 - App IFC\\Fichiers du hub\\data"
+  }
+}

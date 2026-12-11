@@ -1,0 +1,5 @@
+Nouvelle version de l'application (nouvelle DA), en un seul fichier, issue de la preview stabilisée du 19/11/2026.
+Point de départ : output/preview-index-frise/index.html (moteur app/index.html + couches _import/index-frise*.js/.css + stabilisation).
+Nettoyage en cours : retrait des styles et du code inutiles, sans changement visible ni fonctionnel (vérifié par captures pixel à pixel et par _tests/index-frise-stabilisation.cjs).
+La version en service reste app/index.html (installée sur T:). Rien n'est copié sur T: sans accord du Directeur.
+Tester : node _tests/copier-preview-stabilisation.cjs app-nouvelle/index.html output/essai-T puis node _tests/index-frise-stabilisation.cjs output/essai-T

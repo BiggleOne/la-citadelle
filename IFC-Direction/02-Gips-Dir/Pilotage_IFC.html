@@ -1,0 +1,39 @@
+﻿<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>Gestion IFC</title><link rel="stylesheet" href="Donnees/assets/style.css"><link rel="stylesheet" href="Donnees/assets/queries.css"><link rel="stylesheet" href="Donnees/assets/gestion.css"><link rel="stylesheet" href="Donnees/assets/director.css"><link rel="stylesheet" href="Donnees/assets/parcours.css"></head>
+<body>
+<a class="skip" href="#content">Aller au contenu</a>
+<aside class="sidebar">
+ <a class="brand" href="#overview" aria-label="Gestion IFC, accueil"><span class="brandmark">ifc<span>↗</span></span><span>GESTION<br><small>L’information à portée de main.</small></span></a>
+ <div class="nav-label">VOTRE ESPACE</div>
+ <nav aria-label="Navigation principale"><button data-view="parcours">Parcours des formations</button>
+  <button data-view="overview"><span>◫</span> Pilotage</button>
+  <button data-view="teachers"><span>◉</span> Enseignants</button>
+  <button data-view="students"><span>◎</span> Étudiants</button>
+  <button data-view="groups"><span>▦</span> Pilotage des UE</button>
+  <button data-view="sections"><span>⊞</span> Sections</button>
+  <button data-view="staff"><span>↗</span> Cours & attributions</button>
+  <button data-view="queries"><span>⌘</span> Requêtes</button>
+ </nav>
+ <div class="sidebar-note"><span class="pulse"></span> Consultation locale<p>Une photographie de l’école,<br>à votre rythme.</p></div>
+ <button id="help" class="help">ⓘ &nbsp; Repères & définitions</button>
+ <div class="sidebar-foot">IFC · PROMOTION SOCIALE<span id="yearSide"></span></div>
+</aside>
+<main id="content" tabindex="-1">
+ <header class="topbar"><span>ESPACE DE PILOTAGE <span class="separator">/</span> <strong id="crumb">Vue d’ensemble</strong></span><span class="year" id="year"></span></header>
+ <div id="status" role="status" hidden></div>
+ <div class="pageheading"><div><div class="eyebrow" id="eyebrow">L’ÉCOLE EN UN REGARD</div><h1 id="title">Vue d’ensemble<span>.</span></h1><p id="subtitle">Des repères clairs pour suivre l’activité de l’IFC.</p></div><button id="refreshInfo" class="button secondary">↻ &nbsp; Actualiser les données</button></div>
+ <div class="snapshot"><span class="dot"></span><span id="snapshot">Aucune extraction chargée</span><span class="source" id="source"></span></div>
+ <section id="parcoursPanel" hidden></section><section id="dashboard" aria-label="Vue d’ensemble"></section>
+ <section id="queryPanel" aria-label="Requêtes prêtes à lancer" hidden></section>
+ <section id="listing" hidden>
+  <div class="toolbar"><div class="search"><span aria-hidden="true">⌕</span><label class="sr-only" for="search">Rechercher dans la liste</label><input id="search" type="search" placeholder="Rechercher…" autocomplete="off"></div><label class="sr-only" for="section">Section</label><select id="section"><option value="">Toutes les sections</option></select><label class="sr-only" for="filter">Afficher</label><select id="filter"></select><button id="reset" class="button secondary">Réinitialiser</button></div>
+  <p id="listNote" class="list-note"></p>
+  <div class="tablecard"><div class="tabletop"><div><strong id="resultCount" aria-live="polite"></strong><span id="resultLabel"></span></div><button id="export" class="button primary">↓ &nbsp; Exporter Excel</button></div><div class="table-scroll"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div><div class="pagination"><span id="pageCount"></span><div><button id="previous" class="button secondary">← Précédent</button><button id="next" class="button secondary">Suivant →</button></div></div></div>
+ </section>
+ <footer>IFC · Pilotage local <span>Les données évoluent dans Gips. Cette vue conserve la photographie affichée.</span></footer>
+</main>
+<dialog id="detail"><div class="dialog-header"><span class="eyebrow">LE DÉTAIL, SIMPLEMENT</span><button id="closeDialog" class="close" aria-label="Fermer">×</button></div><div id="dialogContent"></div></dialog>
+<script src="Donnees/data/status.js"></script><script src="Donnees/data/data.js"></script><script src="Donnees/assets/export.js"></script><script src="Donnees/assets/queries.js"></script><script src="Donnees/assets/gestion.js"></script><script src="Donnees/assets/parcours-formations.js"></script><script src="Donnees/assets/parcours.js"></script><script src="Donnees/assets/app.js"></script>
+</body></html>
+

@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8">
+<script src="../Donnees/copie-travail.js"></script><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>IFC Évaluations · Direction</title>
+<link rel="stylesheet" href="Donnees/tokens.css">
+<link rel="stylesheet" href="Donnees/interface.css">
+<link rel="stylesheet" href="Donnees/grilles.css">
+<link rel="stylesheet" href="Donnees/direction.css">
+<script defer src="Donnees/data/referentiel.js"></script>
+<script defer src="Donnees/data/catalogue-ue-gips.js"></script>
+<script defer src="Donnees/data/referentiel-officiel.js"></script>
+<script defer src="Donnees/GIPS/actif.js"></script>
+<script defer src="Donnees/grilles-etat.js"></script>
+<script defer src="Donnees/gips-actif.js"></script>
+<script defer src="Donnees/evaluation.js"></script>
+<script defer src="Donnees/promotions-reglage.js"></script>
+<script defer src="Donnees/direction.js"></script>
+<script defer src="Donnees/promotions.js"></script>
+<script defer src="Donnees/grilles.js"></script>
+<script defer src="Donnees/direction-t.js"></script>
+<script defer src="Donnees/conseil-t.js"></script>
+</head>
+<body class="direction">
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="app-header"><div class="top">
+  <div class="top-left"><a class="brand" href="#accueil"><b aria-hidden="true">IFC</b> Évaluations</a></div>
+  <nav class="onglets-direction" aria-label="Sections">
+    <a href="#accueil">Accueil</a>
+    <a href="#grilles">Grilles des UE</a>
+    <a href="#suivi">Suivi et Conseil</a>
+    <a href="#annee">Année et comptes</a>
+    <a href="#repertoire">Répertoire</a>
+    <a href="#reglages">Réglages</a>
+  </nav>
+  <div class="top-right">
+    <span class="voyants" id="voyants"></span>
+    <button type="button" class="theme-toggle" id="theme" aria-pressed="false">Mode sombre</button>
+  </div>
+</div></header>
+
+<main id="contenu">
+<div id="bandeau-t" class="bandeau" hidden>
+  <p>Le dossier sur T: n’est pas encore autorisé dans cette session : les grilles ne peuvent pas être enregistrées.</p>
+  <button type="button" class="btn primary" id="bandeau-autoriser">Autoriser l’accès à T:</button>
+</div>
+
+<!-- Accueil -->
+<section data-vue="accueil" aria-labelledby="titre-accueil">
+  <div class="page-title"><div>
+    <div class="edition">Institut Fernand Cocq · <span id="accueil-annee">année à charger</span></div>
+    <h1 id="titre-accueil">À traiter</h1>
+  </div></div>
+  <p class="etat-ligne" id="accueil-etat" aria-live="polite">Ouvre la page avec le raccourci « Ouvrir IFC Évaluations ».</p>
+  <section class="panel accueil-liste" aria-labelledby="titre-afaire">
+    <div class="panel-top"><h2 id="titre-afaire">Par échéance</h2><small id="afaire-compte"></small></div>
+    <ol class="a-traiter" id="afaire"></ol>
+    <p class="accueil-plus"><button type="button" class="btn subtle" id="afaire-tout" hidden>Voir tout</button></p>
+  </section>
+</section>
+
+<!-- Grilles des UE -->
+<section data-vue="grilles" hidden>
+<div class="vue-outils">
+  <p id="etat-t" class="grille-connexion" role="status"></p>
+  <details id="dossier-options">
+    <summary class="btn">Dossier sur T:</summary>
+    <div class="panel grille-outils">
+      <button type="button" class="btn" id="ouvrir-t">Choisir le dossier sur T:</button>
+      <label>Reprendre une grille téléchargée depuis WordPress
+        <input id="reprendre-grille" type="file" accept=".json,application/json">
+      </label>
+    </div>
+  </details>
+</div>
+<section id="bibliotheque">
+  <div class="grille-entete catalogue-titre">
+    <div><h1>Grilles des UE</h1><p id="gips-compte" role="status"></p></div>
+    <button type="button" class="btn" id="nouvelle-ue">+ UE hors catalogue</button>
+  </div>
+  <section class="panel avancement" aria-labelledby="titre-avancement">
+    <div class="panel-top"><h2 id="titre-avancement">Avancement par section</h2><small id="avancement-total"></small></div>
+    <div id="avancement-sections" class="avancement-sections"></div>
+  </section>
+  <div class="panel">
+    <div class="filters catalogue-filtres">
+      <label>Rechercher une UE<input type="search" id="gips-recherche" placeholder="Intitulé, code ou cours"></label>
+      <label>Section<select id="gips-section"><option value="">Toutes les sections</option></select></label>
+      <label>État de la grille<select id="gips-etat">
+        <option value="">Tous les états</option><option value="vide">À préparer</option>
+        <option value="brouillon">Brouillon</option><option value="publiee">Publiée</option>
+      </select></label>
+      <label class="grille-check"><input type="checkbox" id="gips-organisees" checked> UE organisées cette année</label>
+    </div>
+    <div class="table-wrap">
+      <table class="catalogue-ue"><thead><tr>
+        <th scope="col">UE</th><th scope="col">Sections communes</th><th scope="col">Groupes GIPS</th>
+        <th scope="col">Grille</th><th scope="col"><span class="sr-only">Action</span></th>
+      </tr></thead></table>
+    </div>
+    <p id="gips-vide" class="empty" hidden>Aucune UE ne correspond à ces filtres.</p>
+  </div>
+</section>
+
+<section id="fiche-ue" hidden>
+  <button type="button" class="btn subtle" id="retour-ues">← Toutes les UE</button>
+  <div class="fiche-titre">
+    <h1 id="fiche-nom" tabindex="-1"></h1>
+    <p id="fiche-identite"></p>
+    <p id="etat-version"></p>
+    <p class="fiche-actions"><button type="button" class="btn" id="apercu-ouvrir">Aperçu enseignant</button>
+      <span class="note">La grille telle que l’enseignant la verra, avec des étudiants fictifs.</span></p>
+  </div>
+  <div class="grille-onglets" role="tablist" aria-label="Fiche de l’UE">
+    <button type="button" role="tab" id="onglet-identite" aria-controls="vue-identite">Cours et identité</button>
+    <button type="button" role="tab" id="onglet-acquis" aria-controls="vue-acquis">Acquis et critères</button>
+    <button type="button" role="tab" id="onglet-maitrise" aria-controls="vue-maitrise">Degré de maîtrise</button>
+    <button type="button" role="tab" id="onglet-publication" aria-controls="vue-publication">Relire et publier</button>
+  </div>
+  <form id="grille-form" novalidate>
+    <div class="panel grille-bande" id="vue-identite" role="tabpanel" aria-labelledby="onglet-identite">
+      <h2>Identité de l’UE</h2>
+      <div class="grille-champs">
+        <label>Intitulé<input id="grille-titre" required maxlength="200"></label>
+        <label>Section<input id="grille-section" required maxlength="180"></label>
+        <label>Numéro du dossier pédagogique<input id="grille-dossier" maxlength="60"></label>
+        <label>Code de la grille<input id="grille-code" required maxlength="60"></label>
+        <label>Code interne GIPS<input id="grille-gips" maxlength="30" readonly></label>
+        <label>Périodes d’autonomie<input id="grille-autonomie" type="number" min="0" max="2000" step="1" required></label>
+      </div>
+      <section id="officiel" class="officiel" hidden>
+        <h3>Dossier pédagogique</h3>
+        <div id="officiel-detail"></div>
+        <button type="button" class="btn" id="reprendre-officiel">Reprendre les intitulés officiels</button>
+      </section>
+      <datalist id="cours-officiels"></datalist>
+      <details id="gips-volume"><summary>Périodes et groupes GIPS</summary>
+        <label>Groupe <select id="gips-groupe"></select></label>
+        <div id="gips-detail"></div>
+      </details>
+      <div class="grille-entete grille-sous-section"><h2>Cours de la grille</h2>
+        <button type="button" class="btn" data-ajouter="cours">Ajouter un cours</button>
+      </div>
+      <div id="grille-cours"></div>
+    </div>
+    <div class="panel grille-bande" id="vue-acquis" role="tabpanel" aria-labelledby="onglet-acquis" hidden>
+      <div class="grille-entete"><h2>Acquis et critères</h2>
+        <div class="grille-actions">
+          <button type="button" class="btn" data-coller="acquis">Coller plusieurs acquis</button>
+          <button type="button" class="btn" data-ajouter="acquis">Ajouter un acquis</button>
+        </div>
+      </div>
+      <div id="coller-acquis" class="coller" hidden>
+        <label>Un acquis par ligne. Pour donner un titre court : <em>Titre | Texte officiel</em>
+          <textarea rows="5" id="coller-acquis-texte"></textarea></label>
+        <div class="grille-actions"><button type="button" class="btn" id="coller-acquis-ajouter">Ajouter ces acquis</button>
+          <button type="button" class="btn subtle" data-fermer-coller>Annuler</button></div>
+      </div>
+      <details class="copie-grille" id="copie-grille"><summary>Partir d’une autre grille</summary>
+        <div class="filters">
+          <label>Grille à copier<select id="copie-source"></select></label>
+          <button type="button" class="btn" id="copie-appliquer">Copier les acquis, critères et la maîtrise</button>
+        </div>
+        <p class="note">Les cours de la grille actuelle sont conservés. Un critère dont le cours n’existe pas ici reste à rattacher.</p>
+      </details>
+      <div class="grille-champs">
+        <label>Cours responsable<select id="filtre-cours"><option value="">Tous les cours</option></select></label>
+        <details class="critere-details grille-large"><summary>Introduction aux acquis</summary>
+          <label>Texte d’introduction<textarea id="grille-intro" rows="2"></textarea></label>
+        </details>
+      </div>
+      <p id="cours-unique-info" hidden></p>
+      <p id="acquis-vide" class="note">Ajoutez un acquis du dossier pédagogique pour y rattacher des critères.</p>
+      <div id="grille-acquis"></div>
+      <p id="aucun-critere-filtre" class="note" hidden>Aucun critère pour ce cours : ajoutez-les sous les acquis.</p>
+      <section id="criteres-orphelins" hidden><h3>Critères à rattacher à un acquis</h3><div></div></section>
+    </div>
+    <div class="panel grille-bande" id="vue-maitrise" role="tabpanel" aria-labelledby="onglet-maitrise" hidden>
+      <h2>Degré de maîtrise</h2>
+      <label>Un critère par ligne. Si la grille les pondère, ajoutez les points en fin de ligne, par exemple « /20 ». Le total doit faire 50.<textarea id="grille-dimensions" rows="5"></textarea></label>
+      <p id="grille-barreme"></p>
+    </div>
+    <div id="vue-publication" role="tabpanel" aria-labelledby="onglet-publication" hidden>
+      <section class="panel grille-bande">
+        <div class="grille-entete"><h2>Aperçu de la grille</h2><p id="etat-grille" role="status"></p></div>
+        <ul id="grille-manquants"></ul>
+        <div id="grille-apercu"></div>
+      </section>
+      <section class="panel grille-bande">
+        <h2>Publication</h2>
+        <p id="grille-groupes"></p>
+        <p class="note">La publication part avec le site et la clé des <a href="#reglages">Réglages</a>.</p>
+        <div class="grille-champs">
+          <label class="grille-check grille-large"><input id="appliquer-groupe" type="checkbox" checked> Appliquer aux groupes dont la grille est encore modifiable</label>
+        </div>
+        <button type="submit" id="publier-grille" class="btn primary" value="publier">Publier pour les enseignants</button>
+      </section>
+    </div>
+    <div class="grille-pied">
+      <p id="grille-message" class="message" role="status"></p>
+      <button type="submit" class="btn" value="local">Enregistrer sur T:</button>
+    </div>
+  </form>
+  <dialog id="apercu-enseignant" class="apercu" aria-labelledby="apercu-titre">
+    <div class="apercu-barre">
+      <div><h2 id="apercu-titre">Aperçu enseignant</h2>
+        <p class="note">Étudiants fictifs. La saisie d’essai n’est pas enregistrée. <b>Vue simulée</b>, en haut à droite, passe de la direction à chaque cours.</p></div>
+      <button type="button" class="btn" id="apercu-fermer">Fermer l’aperçu</button>
+    </div>
+    <iframe id="apercu-cadre" title="Aperçu de la grille côté enseignant"></iframe>
+  </dialog>
+</section>
+</section>
+
+<!-- Suivi et Conseil -->
+<section data-vue="suivi" id="vue-suivi" hidden>
+  <div id="suivi-liste">
+    <div class="page-title"><div>
+      <h1>Suivi et Conseil</h1>
+      <details class="aide-repliable" data-aide="suivi"><summary>À propos de cette page</summary><p class="note">Ce que les enseignants ont encodé sur le site, groupe par groupe. Ouvre un groupe pour voir les bilans et les décisions, déjà enregistrées d’après les fiches des enseignants, et les modifier si besoin.</p></details>
+    </div>
+    <button type="button" class="btn" id="suivi-actualiser">Actualiser depuis le site</button></div>
+    <section class="panel">
+      <div class="filters">
+        <label>Rechercher<input type="search" id="suivi-recherche" placeholder="Groupe ou intitulé"></label>
+        <label>Promotion<select id="suivi-promotion"><option value="">Toutes</option></select></label>
+        <label>Afficher<select id="suivi-filtre">
+          <option value="">Tous les groupes</option>
+          <option value="encours">Encodage commencé</option>
+          <option value="termines">Groupes terminés</option>
+          <option value="adecider">Décisions à prendre</option>
+          <option value="sansgrille">Sans grille publiée</option>
+        </select></label>
+        <p id="suivi-total" class="suivi-total"></p>
+      </div>
+      <div class="table-wrap"><table class="suivi-table">
+        <thead><tr><th scope="col">Groupe</th><th scope="col">Fin</th><th scope="col">Étudiants</th>
+          <th scope="col">Fiches validées</th><th scope="col">Brouillons</th><th scope="col">Décisions</th>
+          <th scope="col">Grille</th><th scope="col"><span class="sr-only">Action</span></th></tr></thead>
+        <tbody id="suivi-groupes"></tbody>
+      </table></div>
+      <p id="suivi-vide" class="empty" hidden></p>
+    </section>
+  </div>
+  <p id="suivi-message" class="message" role="status"></p>
+  <div id="conseil" hidden>
+    <div class="conseil-entete">
+      <div>
+        <p class="fil"><button type="button" class="btn subtle" id="conseil-retour">Suivi et Conseil</button> / <span id="fil-groupe"></span></p>
+        <h1 id="titre-groupe" tabindex="-1"></h1>
+        <p id="resume-groupe"></p>
+        <p id="etat-cloture" class="note"></p>
+      </div>
+      <div class="conseil-actions">
+        <div class="sessions filtres-grille" id="sessions" role="group" aria-label="Session"></div>
+        <label class="conseil-date">Date du Conseil<input type="date" id="conseil-date"></label>
+        <button type="button" class="btn" id="conseil-saisie">Saisir les fiches</button>
+        <details class="menu-imprimer" id="conseil-imprimer"><summary class="btn">Imprimer <svg class="chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></summary>
+          <div class="menu-flottant">
+            <button type="button" id="conseil-pv">Procès-verbal du Conseil</button>
+            <button type="button" id="conseil-grilles">Grilles du groupe (une feuille par étudiant)</button>
+            <button type="button" id="conseil-motivations-ajourne">Motivations d’ajournement</button>
+            <button type="button" id="conseil-motivations-refus">Motivations de refus</button>
+          </div>
+        </details>
+        <button type="button" class="btn" id="conseil-cloture">Clôturer l’encodage</button>
+        <button type="button" class="btn subtle" id="conseil-zero">Remettre à zéro</button>
+      </div>
+    </div>
+    <div class="conseil-barre">
+      <div class="filtres-grille" role="group" aria-label="Afficher" id="conseil-filtres"></div>
+      <p class="raccourcis-clavier"><kbd>↑</kbd> <kbd>↓</kbd> étudiant · <kbd>R</kbd> réussite · <kbd>A</kbd> ajournement · <kbd>F</kbd> refus</p>
+      <p class="note">Les décisions s’enregistrent d’elles-mêmes quand l’enseignant valide ses fiches, avec sa motivation. Une décision choisie ici la remplace.</p>
+    </div>
+    <div class="conseil-zone">
+      <div class="conseil-grille"><table class="conseil-table">
+        <thead id="conseil-entetes"></thead>
+        <tbody id="etudiants"></tbody>
+      </table><p class="empty" id="conseil-vide" hidden>Aucun étudiant dans ce filtre. Choisis « Tous ».</p></div>
+      <aside class="conseil-panneau" id="detail" aria-labelledby="detail-nom" hidden>
+        <div class="panneau-tete"><div><h2 id="detail-nom" tabindex="-1"></h2><small id="detail-matricule"></small></div>
+          <div class="panneau-fleches">
+            <button type="button" class="btn" data-voisin="-1" aria-label="Étudiant précédent"><svg class="chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 10l4-4 4 4"/></svg></button>
+            <button type="button" class="btn" data-voisin="1" aria-label="Étudiant suivant"><svg class="chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
+          </div></div>
+        <h3 class="panneau-section">Fiches des cours</h3>
+        <ul class="conseil-fiches" id="detail-fiches"></ul>
+        <details class="aide-repliable"><summary>Rouvrir une fiche</summary><p class="note">L’enseignant peut alors la corriger, même après la décision. Sa version validée reste dans l’historique.</p></details>
+        <div id="detail-manques"></div>
+        <form id="decision">
+          <h3 class="panneau-section">Décision <small id="decision-proposition"></small></h3>
+          <fieldset class="choix-decision" id="choix-decision"><legend class="sr-only">Décision</legend>
+            <label data-decision="reussite"><input type="radio" name="decision" value="reussite"> Réussite</label>
+            <label data-decision="ajourne" data-ajournement><input type="radio" name="decision" value="ajourne"> Ajournement</label>
+            <label data-decision="refus"><input type="radio" name="decision" value="refus"> Refus</label>
+          </fieldset>
+          <p class="decision-etat" id="decision-actuelle"></p>
+          <label data-cote>Cote retenue sur 100<input type="number" name="cote" min="50" max="100" step="0.01"></label>
+          <fieldset data-reprises><legend>Acquis à représenter en seconde session</legend><div id="reprises"></div></fieldset>
+          <label data-motivation>Motivation <small>(obligatoire pour un ajournement ou un refus)</small><textarea name="motivation" rows="3" maxlength="4000"></textarea></label>
+          <button type="submit" class="btn primary" id="decision-enregistrer">Enregistrer et suivant</button>
+        </form>
+      </aside>
+    </div>
+  </div>
+  <div class="toast" id="conseil-toast" role="status" hidden><span id="toast-texte"></span><button type="button" class="btn subtle" id="toast-annuler">Annuler</button></div>
+  <!-- Procès-verbal : construit au moment d’imprimer, visible seulement à l’impression. -->
+  <article id="pv" class="pv" aria-hidden="true"></article>
+  <dialog id="grilles-groupe" class="apercu" aria-labelledby="grilles-groupe-titre">
+    <div class="apercu-barre">
+      <div><h2 id="grilles-groupe-titre">Grilles du groupe</h2>
+        <p class="note" id="grilles-groupe-note"></p></div>
+      <button type="button" class="btn" id="grilles-groupe-fermer">Fermer</button>
+    </div>
+    <iframe id="grilles-groupe-cadre" title="Grilles individuelles du groupe"></iframe>
+  </dialog>
+  <dialog id="motivations" class="apercu" aria-labelledby="motivations-titre">
+    <div class="apercu-barre">
+      <div><h2 id="motivations-titre">Motivations</h2>
+        <p class="note">Une page par étudiant. Les textes se corrigent directement ici avant d’imprimer ; rien n’est enregistré.</p></div>
+      <div class="apercu-actions"><button type="button" class="btn primary" id="motivations-imprimer">Imprimer / PDF</button>
+        <button type="button" class="btn" id="motivations-fermer">Fermer</button></div>
+    </div>
+    <div class="motivations-pages" id="motivations-pages"></div>
+  </dialog>
+</section>
+
+<!-- Année et comptes -->
+<section data-vue="annee" hidden>
+  <div class="page-title"><div>
+    <h1>Année et comptes</h1>
+    <details class="aide-repliable" data-aide="annee"><summary>À propos de cette page</summary><p class="note">Publier l’année GIPS sur le site, valider les comptes enseignants, régler les promotions et repérer ce qui manque dans GIPS.</p></details>
+  </div>
+  <button type="button" class="btn" id="annee-actualiser">Actualiser depuis le site</button></div>
+  <div class="overview">
+    <section class="panel briefing">
+      <h2>Année scolaire</h2>
+      <p id="apercu" aria-live="polite"></p>
+      <p id="annee-publiee"></p>
+      <div id="comparaison"></div>
+      <button type="button" class="btn primary" id="publier-organisation" disabled>Publier l’année sur le site</button>
+    </section>
+    <section class="panel briefing">
+      <h2>Comptes enseignants</h2>
+      <details class="aide-repliable" data-aide="comptes"><summary>D’où viennent les demandes</summary><p class="note">Une demande arrive après une première connexion Microsoft, quand l’adresse école correspond à une seule fiche GIPS.</p></details>
+      <div id="demandes"></div>
+      <button type="button" class="btn" id="publier-validations" disabled>Publier les validations</button>
+    </section>
+  </div>
+  <p id="annee-message" class="message" role="status"></p>
+  <section class="panel briefing promotions" aria-labelledby="titre-promotions">
+    <h2 id="titre-promotions">Promotions de l’école</h2>
+    <details class="aide-repliable" data-aide="promotions"><summary>Comment ça marche</summary><p class="note">Les promotions (TB1, AUXI4…) viennent du commentaire des organisations dans GIPS. Corrige-les, regroupe-les et mets-les dans l’ordre de l’école, sans toucher à GIPS. Le réglage s’enregistre sur T: et part sur le site à la prochaine publication de l’année.</p></details>
+    <div id="promotions"></div>
+    <div class="reglages-actions">
+      <button type="button" class="btn" id="promotions-enregistrer">Enregistrer sur T:</button>
+      <p id="promotions-message" class="message" role="status"></p>
+    </div>
+  </section>
+  <section class="panel briefing anomalies" aria-labelledby="titre-anomalies">
+    <h2 id="titre-anomalies">À corriger dans GIPS</h2>
+    <details class="aide-repliable" data-aide="anomalies"><summary>Qui corrige</summary><p class="note">Le secrétariat corrige ces points dans GIPS. Ils disparaissent à la prochaine ouverture par le raccourci.</p></details>
+    <div id="anomalies"></div>
+  </section>
+</section>
+
+<!-- Répertoire -->
+<section data-vue="repertoire" hidden>
+  <div class="page-title"><div>
+    <h1>Répertoire</h1>
+    <p id="repertoire-source">Groupes, cours, étudiants et enseignants de l’extrait GIPS.</p>
+  </div></div>
+  <section class="panel">
+    <div class="controls">
+      <div class="catalogue-modes filtres-grille" role="group" aria-label="Parcourir">
+        <button type="button" class="btn" data-repertoire="groupes" aria-pressed="true">Groupes</button>
+        <button type="button" class="btn" data-repertoire="etudiants" aria-pressed="false">Étudiants</button>
+        <button type="button" class="btn" data-repertoire="enseignants" aria-pressed="false">Enseignants</button>
+      </div>
+      <label class="picker">Rechercher<input id="repertoire-recherche" type="search" placeholder="Nom, matricule, code…"></label>
+    </div>
+    <div id="repertoire-resultats"></div>
+  </section>
+</section>
+
+<!-- Réglages -->
+<section data-vue="reglages" hidden>
+  <div class="page-title"><div>
+    <h1>Réglages</h1>
+    <details class="aide-repliable" data-aide="reglages"><summary>À propos de cette page</summary><p class="note">Une seule fois sur ce poste : le navigateur retient le site, la clé et le dossier sur T:.</p></details>
+  </div></div>
+  <div class="overview">
+    <form class="panel briefing reglages" id="reglages-form">
+      <h2>Site et clé Direction</h2>
+      <label>Site WordPress<input id="reglage-site" type="url" spellcheck="false" autocomplete="off"></label>
+      <label>Clé Direction<span class="champ-cle"><input id="reglage-cle" type="password" autocomplete="off" spellcheck="false" maxlength="64">
+        <button type="button" class="btn subtle" id="reglage-voir" aria-pressed="false">Afficher</button></span></label>
+      <p class="note">La même clé publie l’année, les grilles et les décisions du Conseil. Elle reste dans ce navigateur, sur ce poste.
+        Pour en créer une : <a href="https://ifc.ixelles.be/wp-admin/admin.php?page=ifc-evaluations" target="_blank" rel="noopener">IFC Évaluations dans WordPress</a> (nouvel onglet).</p>
+      <p class="note">Sur le site : <a href="https://ifc.ixelles.be/evaluation-ifc/" target="_blank" rel="noopener">page des enseignants</a> (connexion Microsoft, encodage) ·
+        <a href="https://ifc.ixelles.be/wp-admin/admin.php?page=ifc-evaluations" target="_blank" rel="noopener">administration WordPress</a> (installer une version, créer la clé).</p>
+      <div class="reglages-actions">
+        <button type="submit" class="btn primary">Enregistrer et tester</button>
+        <button type="button" class="btn subtle" id="reglage-oublier">Oublier la clé</button>
+      </div>
+      <p id="reglage-message" class="message" role="status"></p>
+    </form>
+    <section class="panel briefing">
+      <h2>Dossier sur T:</h2>
+      <p id="reglage-dossier">Les grilles s’enregistrent dans <code>Donnees/grilles-locales.json</code>. Choisis une fois le dossier <b>05. Evaluation IFC</b>.</p>
+      <button type="button" class="btn" id="reglage-choisir-t">Choisir le dossier sur T:</button>
+      <h2 class="reglages-gips">Base GIPS</h2>
+      <details class="aide-repliable" data-aide="gips"><summary>Relire ou changer la base</summary><p class="note">Le raccourci <b>Ouvrir IFC Évaluations</b> relit la base (une dizaine de secondes) puis ouvre cette page. Pour changer de base en début d’année : <code>Donnees/GIPS/Changer la base GIPS</code>.</p></details>
+    </section>
+    <section class="panel briefing reglages" id="essai">
+      <h2>Compte d’essai : se connecter comme un professeur</h2>
+      <p>Pour vérifier la connexion Microsoft et voir exactement l’espace d’un professeur. Lecture seule, 7 jours au plus.</p>
+      <label>Ton adresse Microsoft<input id="essai-adresse" type="email" autocomplete="off" spellcheck="false"></label>
+      <label>Professeur à doubler<select id="essai-prof"><option value="">Choisir un professeur</option></select></label>
+      <div class="reglages-actions">
+        <button type="button" class="btn" id="essai-activer">Activer pour 7 jours</button>
+        <button type="button" class="btn subtle" id="essai-arreter">Arrêter l’essai</button>
+      </div>
+      <p id="essai-etat" class="message" role="status"></p>
+      <details class="aide-repliable" data-aide="essai"><summary>Comment l’utiliser</summary><p class="note">Ouvre une fenêtre de navigation privée (Ctrl+Maj+N), va sur le lien des professeurs et connecte-toi avec Microsoft. Tu vois son espace comme lui ; rien n’y est enregistré.</p></details>
+    </section>
+  </div>
+</section>
+</main>
+<noscript>Active JavaScript pour utiliser la page.</noscript>
+</body></html>

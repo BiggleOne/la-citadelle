@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>La Copie — Référence ARRONDI (HTML/CSS pur)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  /* ════════════════════════════════════════════════════════════
+     DESIGN SYSTEM « LA COPIE » — REGISTRE ARRONDI / DOUX
+     HTML/CSS 100% standard, copiable tel quel.
+     La couleur de l'app = les 3 variables --salle en haut.
+     ════════════════════════════════════════════════════════════ */
+  :root{
+    /* Substrat commun (ne change jamais) */
+    --bg:        #EFE8DC;   /* fond général chaud */
+    --card:      #FFFDFA;   /* cartes blanches crème */
+    --field:     #FBF7EF;   /* champ au repos */
+    --field-bd:  #E7DFCF;   /* bordure de champ */
+    --ink:       #22302E;   /* texte principal */
+    --ink-2:     #6E685C;   /* texte secondaire */
+    --ink-3:     #9A9082;   /* labels, méta */
+    --hairline:  #F0E9DC;
+    /* Accents système partagés */
+    --coral:     #F2994A;   /* CTA, alertes (orange doux) */
+    --yellow:    #FFC42E;
+    /* Couleur MAÎTRE — change selon l'app. Ici : Décisions CC (teal) */
+    --salle:        #119C92;
+    --salle-deep:   #0C7A72;
+    --salle-ink:    #0C6B64;   /* texte teal lisible sur clair */
+    --salle-tintbg: #E3F4F2;   /* pastille/fond teal très clair */
+    --salle-tintbd: #9FD9D3;
+    --salle-text:   #EAF6F4;   /* texte clair sur sidebar */
+    --ease: cubic-bezier(0.23, 1, 0.32, 1);
+    /* Rayons */
+    --r-lg: 20px;  /* sidebar, gros blocs */
+    --r-md: 16px;  /* cartes-lignes */
+    --r-sm: 11px;  /* champs, items de nav */
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:'Public Sans',system-ui,sans-serif;color:var(--ink);background:var(--bg);}
+
+  /* ════ LAYOUT ════ */
+  .app{display:grid;grid-template-columns:224px 1fr;min-height:100vh;}
+
+  /* ════ SIDEBAR ARRONDIE & FLOTTANTE ════ */
+  .side-wrap{padding:16px 14px;display:flex;}
+  .sidebar{
+    flex:1;border-radius:var(--r-lg);padding:20px 15px;
+    background:linear-gradient(178deg, var(--salle) 0%, var(--salle-deep) 100%);
+    color:var(--salle-text);
+    box-shadow:0 10px 30px rgba(12,107,100,0.22);
+    position:relative;overflow:hidden;display:flex;flex-direction:column;
+  }
+  .sidebar::before{               /* trame de points discrète */
+    content:'';position:absolute;inset:0;pointer-events:none;
+    background-image:radial-gradient(rgba(255,255,255,0.5) 1.2px, transparent 1.5px);
+    background-size:10px 10px;opacity:0.10;
+  }
+  .sidebar > *{position:relative;}
+  .brand{display:flex;align-items:center;gap:11px;}
+  .brand-logo{                    /* logo = pastille claire (PAS la couleur maître) */
+    width:42px;height:42px;border-radius:13px;background:var(--card);
+    display:grid;place-items:center;font-family:'Hanken Grotesk',sans-serif;
+    font-weight:800;font-size:15px;color:var(--salle);
+    box-shadow:0 3px 10px rgba(0,0,0,0.12);
+  }
+  .brand h1{font-family:'Hanken Grotesk',sans-serif;font-weight:800;font-size:16px;margin:0;line-height:1;}
+  .brand .sub{font-size:9.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:rgba(255,255,255,0.72);margin-top:3px;}
+  .nav-group{font-size:9px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.55);margin:20px 0 8px 4px;}
+  .nav{display:flex;flex-direction:column;gap:3px;}
+  .nav a{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    font-size:12.5px;color:rgba(255,255,255,0.82);text-decoration:none;
+    padding:9px 12px;border-radius:var(--r-sm);transition:background-color .2s var(--ease);
+  }
+  .nav a:hover{background:rgba(255,255,255,0.10);}
+  .nav a.active{background:rgba(255,255,255,0.18);color:#fff;font-family:'Hanken Grotesk',sans-serif;font-weight:700;}
+  .nav a .dot{width:6px;height:6px;border-radius:50%;background:var(--yellow);}
+  .nav a .count{font-weight:800;font-size:11px;color:rgba(255,255,255,0.7);}
+  .side-foot{margin-top:auto;background:rgba(255,255,255,0.12);border-radius:13px;padding:11px 13px;text-align:center;}
+  .side-foot .t{font-family:'Hanken Grotesk',sans-serif;font-weight:800;font-size:12px;color:#fff;}
+  .side-foot .s{font-size:9px;font-weight:600;color:rgba(255,255,255,0.7);margin-top:3px;}
+
+  /* ════ MAIN ════ */
+  .main{padding:24px 32px 32px;}
+  .kicker{font-size:11px;font-weight:700;color:var(--salle);letter-spacing:0.04em;margin-bottom:4px;}
+  .title{font-family:'Hanken Grotesk',sans-serif;font-weight:800;font-size:32px;line-height:1;letter-spacing:-0.02em;margin:0;}
+  .subtitle{font-size:13px;color:var(--ink-2);margin:6px 0 0;}
+
+  /* pastille statistique */
+  .stat{background:var(--card);border-radius:14px;box-shadow:0 4px 16px rgba(42,38,32,0.07);padding:10px 16px;text-align:center;}
+  .stat .l{font-size:9.5px;color:var(--ink-3);font-weight:600;text-transform:uppercase;letter-spacing:0.06em;}
+  .stat .v{font-family:'Hanken Grotesk',sans-serif;font-weight:800;font-size:26px;line-height:1;color:var(--salle);}
+
+  /* bouton CTA arrondi */
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;border:none;border-radius:13px;cursor:pointer;
+    font-family:'Hanken Grotesk',sans-serif;font-weight:700;font-size:12.5px;padding:11px 17px;
+    background:var(--coral);color:#fff;box-shadow:0 5px 16px rgba(242,153,74,0.32);
+    transition:transform .16s var(--ease),box-shadow .16s var(--ease);
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(242,153,74,0.42);}
+
+  /* chips de filtre */
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 12px;}
+  .chip{padding:7px 15px;border-radius:999px;border:1.5px solid var(--field-bd);background:var(--field);
+        color:var(--ink-2);font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;
+        transition:all .2s var(--ease);}
+  .chip:hover{border-color:var(--salle);}
+  .chip.active{background:var(--salle);color:#fff;border-color:var(--salle);}
+
+  /* ════ TABLEAU DE SAISIE — lignes-cartes arrondies ════ */
+  .tbl-head{display:grid;grid-template-columns:166px 1fr 1fr 1fr 1fr 56px;gap:14px;
+    padding:4px 18px 10px;font-family:'Hanken Grotesk',sans-serif;font-weight:700;
+    font-size:11px;letter-spacing:0.04em;text-transform:uppercase;color:var(--ink-3);}
+  .rows{display:flex;flex-direction:column;gap:10px;}
+  .row{
+    display:grid;grid-template-columns:166px 1fr 1fr 1fr 1fr 56px;gap:14px;align-items:start;
+    background:var(--field);border:1.5px solid var(--field-bd);border-radius:var(--r-md);
+    padding:14px 18px;box-shadow:0 4px 16px rgba(42,38,32,0.06);
+    transition:box-shadow .18s var(--ease),transform .18s var(--ease);
+  }
+  .row:hover{box-shadow:0 8px 24px rgba(42,38,32,0.10);transform:translateY(-1px);}
+  .row.done{background:var(--card);border-color:var(--salle-tintbd);}
+  .stu{padding-top:5px;display:flex;align-items:flex-start;gap:11px;}
+  .avatar{width:34px;height:34px;border-radius:11px;background:#EAE2D2;display:grid;place-items:center;
+          font-family:'Hanken Grotesk',sans-serif;font-weight:800;font-size:13px;color:var(--ink-3);flex-shrink:0;}
+  .row.done .avatar{background:var(--salle);color:#fff;}
+  .stu .last{font-family:'Hanken Grotesk',sans-serif;font-size:14px;font-weight:700;line-height:1.1;}
+  .stu .first{font-size:12.5px;color:var(--ink-2);}
+  .badge{display:inline-flex;align-items:center;gap:5px;margin-top:6px;font-size:10px;font-weight:700;
+         color:var(--salle-ink);background:var(--salle-tintbg);border-radius:999px;padding:2px 9px;cursor:pointer;}
+
+  /* ════ LISTE DÉROULANTE DOUCE — état vide vs rempli ════ */
+  .ssel{
+    -webkit-appearance:none;appearance:none;font-family:'Public Sans',sans-serif;font-size:13px;
+    width:100%;cursor:pointer;background:var(--field);border:1.5px solid var(--field-bd);
+    border-radius:var(--r-sm);padding:9px 30px 9px 13px;color:var(--ink-3);font-weight:500;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='7' fill='none'%3E%3Cpath d='M1 1.5l4.5 4 4.5-4' stroke='%239A9082' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 12px center;
+    transition:all .18s var(--ease);
+  }
+  .ssel.filled{           /* JS ajoute .filled quand une valeur est choisie */
+    background:var(--salle-tintbg);border-color:var(--salle-tintbd);color:var(--salle-ink);font-weight:600;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='7' fill='none'%3E%3Cpath d='M1 1.5l4.5 4 4.5-4' stroke='%230C6B64' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+  .ssel:hover{border-color:var(--salle);}
+  .ssel:focus{outline:none;border-color:var(--salle);box-shadow:0 0 0 3px rgba(17,156,146,0.16);}
+
+  /* champ remarque — spellcheck="false" OBLIGATOIRE (sinon vagues rouges) */
+  .srem{font-family:'Public Sans',sans-serif;font-size:12.5px;line-height:1.45;color:#3E4A47;width:100%;
+        background:var(--field);border:1.5px solid var(--field-bd);border-radius:var(--r-sm);resize:none;padding:8px 12px;
+        transition:all .18s var(--ease);}
+  .srem::placeholder{color:#B3AB99;}
+  .srem:focus{outline:none;border-color:var(--salle);box-shadow:0 0 0 3px rgba(17,156,146,0.16);background:#fff;}
+
+  /* bouton enregistrer (rond) */
+  .save{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;border:none;cursor:pointer;
+        font-size:15px;background:var(--bg);color:#B8AE99;transition:transform .16s var(--ease);}
+  .save:hover{transform:translateY(-2px);}
+  .row.done .save{background:var(--salle);color:#fff;box-shadow:0 4px 12px rgba(17,156,146,0.32);}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ═══ SIDEBAR ═══ -->
+  <div class="side-wrap">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">CC</div>
+        <div><h1>Décisions</h1><div class="sub">Conseil de classe</div></div>
+      </div>
+      <div class="nav-group">Observation</div>
+      <nav class="nav">
+        <a class="active" href="#"><span style="display:flex;align-items:center;gap:9px;"><span class="dot"></span>OBSA</span><span class="count">2/10</span></a>
+        <a href="#"><span>OBSB</span><span class="count">0/11</span></a>
+      </nav>
+      <div class="nav-group">Orientation</div>
+      <nav class="nav">
+        <a href="#"><span>ORA</span><span class="count">0/14</span></a>
+        <a href="#"><span>ORB</span><span class="count">0/13</span></a>
+      </nav>
+      <div class="side-foot">
+        <div class="t">Session de juin</div>
+        <div class="s">Bilal Ben Issa · Admin</div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ═══ MAIN ═══ -->
+  <main class="main">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap;">
+      <div>
+        <div class="kicker">Observation · OBSA · 2025–2026</div>
+        <h2 class="title">Classe OBSA</h2>
+        <p class="subtitle">10 élèves · 2 décisions enregistrées</p>
+      </div>
+      <div style="display:flex;gap:10px;align-items:stretch;">
+        <div class="stat"><div class="l">Saisies</div><div class="v">2<span style="color:#C7BFB0;">/10</span></div></div>
+        <button class="btn" type="button">Verrouiller l'année</button>
+      </div>
+    </div>
+
+    <div class="chips">
+      <button class="chip active" type="button">Tous · 10</button>
+      <button class="chip" type="button">Décision posée · 2</button>
+      <button class="chip" type="button">Sans décision · 8</button>
+    </div>
+
+    <div class="tbl-head">
+      <span>Élève</span><span>Décision du conseil</span><span>Certification</span><span>Projet</span><span>Orientation &amp; remarque</span><span style="text-align:center;">Enr.</span>
+    </div>
+
+    <div class="rows">
+      <!-- LIGNE REMPLIE (.done) -->
+      <div class="row done">
+        <div class="stu">
+          <div class="avatar">MB</div>
+          <div><div class="last">Buzon</div><div class="first">Mohamed</div><span class="badge">PIA</span></div>
+        </div>
+        <select class="ssel filled"><option>Réussite de phase</option></select>
+        <select class="ssel filled"><option>Obtention du CEB</option></select>
+        <select class="ssel filled"><option>Immersion autre secteur</option></select>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <select class="ssel"><option>Orientation</option></select>
+          <textarea class="srem" rows="2" spellcheck="false" placeholder="Remarque…"></textarea>
+        </div>
+        <div style="display:flex;justify-content:center;padding-top:4px;"><button class="save" type="button">✓</button></div>
+      </div>
+      <!-- LIGNE VIDE -->
+      <div class="row">
+        <div class="stu">
+          <div class="avatar">EM</div>
+          <div><div class="last">Madeira Akhtar</div><div class="first">Eiliyah</div><span class="badge">PIA</span></div>
+        </div>
+        <select class="ssel"><option>Pas de décision</option></select>
+        <select class="ssel"><option>Certification</option></select>
+        <select class="ssel"><option>Projet</option></select>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <select class="ssel"><option>Orientation</option></select>
+          <textarea class="srem" rows="2" spellcheck="false" placeholder="Remarque…"></textarea>
+        </div>
+        <div style="display:flex;justify-content:center;padding-top:4px;"><button class="save" type="button">✓</button></div>
+      </div>
+    </div>
+
+    <p style="font-size:12px;color:var(--ink-3);margin-top:18px;line-height:1.6;max-width:640px;">
+      <strong style="color:var(--ink-2);">Règle clé :</strong> toutes les listes déroulantes restent en ligne.
+      En JS, ajoute la classe <code>filled</code> au <code>&lt;select&gt;</code> dès qu'une valeur est choisie,
+      et la classe <code>done</code> à la ligne dès que la décision principale est posée. Pour une autre app,
+      change seulement les variables <code>--salle*</code> en haut.
+    </p>
+  </main>
+</div>
+</body>
+</html>

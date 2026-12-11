@@ -1,0 +1,30 @@
+const { chromium } = require('playwright');
+const path = require('path');
+
+(async () => {
+  const browser = await chromium.launch({ headless: true });
+  const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.addInitScript(() => { window.EPEP_PREVIEW_MODE = true; });
+  await page.goto(`file:///${path.resolve(__dirname, 'Plateforme-v2.html').replace(/\\/g, '/')}`);
+  await page.waitForSelector('#epep-app .app', { timeout: 30000 });
+  await page.getByText('Ressources pédagogiques', { exact: true }).first().click();
+  await page.getByRole('tab', { name: /Programme CECP/ }).click();
+  const rootFolders = await page.locator('.cecp-folder-card').count();
+  const rootFiles = await page.locator('.cecp-file-row').count();
+  await page.locator('.cecp-folder-card').filter({ has: page.getByText('P1', { exact: true }) }).click();
+  await page.waitForTimeout(300);
+  const levelTwoFolders = await page.locator('.cecp-folder-card').count();
+  const levelTwoText = await page.locator('.cecp-browser').innerText();
+  if (levelTwoFolders) await page.locator('.cecp-folder-card').filter({ has: page.getByText('01 - Français', { exact: true }) }).click();
+  const frenchFiles = await page.locator('.cecp-file-row').count();
+  await page.locator('.cecp-search-wrap input').fill('raconter');
+  const searchResults = await page.locator('.cecp-file-row').count();
+  await page.screenshot({ path: path.resolve(__dirname, '_previews', 'Programme-CECP-desktop.png'), fullPage: false });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.waitForTimeout(500);
+  await page.screenshot({ path: path.resolve(__dirname, '_previews', 'Programme-CECP-mobile.png'), fullPage: false });
+  console.log(JSON.stringify({ rootFolders, rootFiles, levelTwoFolders, levelTwoText, frenchFiles, searchResults, errors }, null, 2));
+  await browser.close();
+})();

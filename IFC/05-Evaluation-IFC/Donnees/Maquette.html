@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Évaluations IFC</title>
+<meta name="description" content="Évaluations et délibérations de l’Institut Fernand Cocq. Maquette de l’UE pilote.">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="interface.css">
+<script defer src="data/referentiel.js"></script><script defer src="data/demonstration.js"></script>
+<script defer src="evaluation.js"></script><script defer src="interface.js"></script></head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="app-header">
+  <div class="top">
+    <div class="top-left">
+      <button type="button" class="brand" id="accueil-ifc" aria-label="Accueil Évaluations IFC"><b aria-hidden="true">IFC</b> Évaluations</button>
+      <details class="nav-menu" id="menu"><summary>Menu <svg class="chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></summary>
+        <nav id="navigation" aria-label="Navigation principale"></nav>
+      </details>
+    </div>
+    <form id="recherche-globale" class="global-search" role="search">
+      <input type="search" id="q" aria-label="Rechercher un étudiant par nom ou matricule" placeholder="Étudiant ou matricule" autocomplete="off">
+      <button type="submit" class="btn">Chercher</button>
+    </form>
+    <div class="top-right">
+      <label><span class="profile-label">Vue simulée</span><select id="profile" aria-label="Vue simulée"></select></label>
+      <button type="button" class="theme-toggle" id="theme" aria-pressed="false">Mode sombre</button>
+    </div>
+  </div>
+</header>
+<main id="contenu" tabindex="-1"></main>
+<noscript>Activez JavaScript pour ouvrir la maquette.</noscript></body></html>
+

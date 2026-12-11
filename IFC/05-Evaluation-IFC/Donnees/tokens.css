@@ -1,0 +1,89 @@
+/* IFC Évaluations : variables communes (design « système pragmatique », 28/11/2026, Donnees/sources/design-2026-11-28).
+   Toutes les feuilles de style de l’outil s’appuient sur ces valeurs : aucune couleur en dur ailleurs, sauf l’impression. */
+
+/* Polices embarquées (licence OFL, voir assets/fonts). Aucun appel à un service externe. */
+@font-face {font-family:"Bricolage Grotesque";font-style:normal;font-weight:400 600;font-stretch:100%;font-display:swap;
+  src:url("assets/fonts/bricolage-grotesque-latin.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face {font-family:"Bricolage Grotesque";font-style:normal;font-weight:400 600;font-stretch:100%;font-display:swap;
+  src:url("assets/fonts/bricolage-grotesque-latin-ext.woff2") format("woff2");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face {font-family:"JetBrains Mono";font-style:normal;font-weight:400 500;font-display:swap;
+  src:url("assets/fonts/jetbrains-mono-latin.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face {font-family:"JetBrains Mono";font-style:normal;font-weight:400 500;font-display:swap;
+  src:url("assets/fonts/jetbrains-mono-latin-ext.woff2") format("woff2");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+:root {
+  color-scheme:light;
+  /* surfaces */
+  --papier:#F2F0EA;      /* fond de l’application, identique aux Horaires */
+  --surface:#FBFAF7;     /* zones de travail, champs, boutons secondaires */
+  --surface-2:#F6F4EF;   /* ligne en lecture seule, en-têtes de tableau */
+  --sel:#ECE9E1;         /* ligne survolée ou sélectionnée, segment actif neutre */
+  /* encre */
+  --encre:#0E0E0E;       /* texte, bouton primaire, filet sous les titres de section */
+  --encre-2:#3A3832;     /* texte secondaire fort */
+  --encre-3:#5E5A52;     /* métadonnées, aides (contraste au moins 4,5:1 sur papier) */
+  --filet:#E6E2D8;       /* séparateurs de lignes */
+  --filet-2:#D9D5CB;     /* séparateurs de zones */
+  --bord:#BEB9AD;        /* bordures de champs et de boutons */
+  --sur-encre:#FBFAF7;   /* texte sur le bouton primaire */
+  /* statuts : la couleur porte un sens, toujours accompagnée d’un libellé */
+  --ok:#1E6B3A;  --ok-bg:#E4F1E8;  --ok-dot:#2E8B4E;
+  --ko:#C42A1F;  --ko-bg:#FBE3DF;  --ko-fort:#9E2218;
+  --warn:#7A5000; --warn-bg:#FBEFD6; --warn-dot:#C98A0B;
+  --neutre-dot:#ADA89C;  --verrou-dot:#8C877C;
+  --marque:#E5372B;      /* rouge IFC : pastille de marque uniquement, jamais un bouton */
+  /* typographie */
+  --f-texte:"Bricolage Grotesque",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;  /* codes, matricules, heures, raccourcis */
+  --t-12:12px; --t-13:13px; --t-14:14px; --t-15:15px; --t-16:16px; --t-18:18px; --t-22:22px; --t-24:24px; --t-28:28px; --t-32:32px;
+  /* forme et densité */
+  --r:4px;               /* rayon unique : boutons, champs, badges, bandeaux */
+  --h-ctrl:36px;         /* contrôles sur ordinateur */
+  --h-touch:44px;        /* cible tactile minimale */
+  --h-touch-l:48px;      /* actions principales sur téléphone */
+  --row-h:44px;          /* hauteur de ligne : confort (enseignant) ; le Conseil passe en compact (36px) */
+  --pad:16px;            /* marge intérieure des zones */
+  --ombre-flottant:0 6px 20px rgba(14,14,14,.18);  /* seulement ce qui flotte : menu, toast */
+  --voile:rgba(14,14,14,.45);                      /* derrière une fenêtre (pop-up de signature) */
+  /* zone de signature : papier blanc et encre noire, comme la feuille imprimée, dans les deux modes */
+  --feuille:#FFFFFF; --feuille-encre:#3A3832; --feuille-aide:#8C877C;
+  /* espacements : 4 · 8 · 12 · 16 · 24 · 32 · 48 */
+}
+/* Mode sombre : mêmes rôles, autres valeurs (réglage du thème gardé, la refonte se concentre sur le clair). */
+:root[data-theme=sombre] {
+  color-scheme:dark;
+  --papier:#111110; --surface:#191917; --surface-2:#1F1F1C; --sel:#2A2925;
+  --encre:#F2F0EA; --encre-2:#D9D5CB; --encre-3:#ABA597;
+  --filet:#2E2D29; --filet-2:#3A3934; --bord:#5E5A52; --sur-encre:#111110;
+  --ok:#8FD3A4; --ok-bg:#16301F; --ok-dot:#4FB873;
+  --ko:#F4A196; --ko-bg:#3A1A16; --ko-fort:#F6B9B0;
+  --warn:#F0C979; --warn-bg:#33270F; --warn-dot:#D9A23A;
+  --neutre-dot:#7D786D; --verrou-dot:#9A958A;
+  --ombre-flottant:0 6px 20px rgba(0,0,0,.55);
+}
+
+/* Base commune */
+*,*::before,*::after {box-sizing:border-box}
+html {font:400 var(--t-15)/1.5 var(--f-texte);color:var(--encre);background:var(--papier);-webkit-text-size-adjust:100%}
+body {margin:0;min-height:100dvh}
+button,select,input,textarea {font:inherit;color:inherit}
+button,summary {cursor:pointer}
+a {color:inherit;text-underline-offset:3px}
+:focus-visible {outline:2px solid var(--encre);outline-offset:2px}
+h1,h2,h3 {margin:0;line-height:1.2;font-weight:600;letter-spacing:-.01em}
+h1 {font-size:var(--t-28)}
+h2 {font-size:var(--t-18)}
+h3 {font-size:var(--t-15)}
+p {margin:6px 0 0}
+small {font-size:var(--t-12);color:var(--encre-3)}
+b,strong {font-weight:600}
+code,kbd,.mono {font-family:var(--f-mono);font-size:.92em}
+.chiffres,table,progress,input[type=number] {font-variant-numeric:tabular-nums}
+[hidden] {display:none !important}
+.sr-only,.skip {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip:focus {top:8px;left:8px;width:auto;height:auto;padding:8px 12px;background:var(--surface);border:1px solid var(--encre);z-index:10;clip-path:none}
+@media (prefers-reduced-motion:reduce) {*,*::before,*::after {transition:none !important;animation:none !important}}

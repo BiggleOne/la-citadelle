@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Encoder vos évaluations · Institut Fernand Cocq</title>
+<style>
+  /* Fiche pratique à imprimer (A4) ou à envoyer : mêmes couleurs que l’outil (design du 28/11/2026). */
+  @page {size:A4;margin:13mm}
+  :root {--papier:#FBFAF7;--encre:#0E0E0E;--encre-2:#3A3832;--encre-3:#5E5A52;--filet:#E6E2D8;--bord:#BEB9AD;--marque:#E5372B;
+    --ok:#1E6B3A;--ok-bg:#E4F1E8;--ko:#C42A1F;--ko-fort:#9E2218;--ko-bg:#FBE3DF;--sel:#ECE9E1}
+  body {font:10.5pt/1.45 "Bricolage Grotesque",system-ui,"Segoe UI",sans-serif;color:var(--encre);background:#fff;max-width:184mm;margin:0 auto;padding:8mm 0}
+  header {display:flex;gap:12px;align-items:center;padding-bottom:8px;margin-bottom:10px;border-bottom:1px solid var(--encre)}
+  header img {height:46px}
+  .marque {display:inline-grid;place-items:center;height:20px;padding:0 6px;border-radius:4px;background:var(--marque);color:#fff;font:500 9pt ui-monospace,Consolas,monospace}
+  h1 {font-size:18pt;font-weight:600;margin:0}
+  header p {margin:2px 0 0;color:var(--encre-3)}
+  h2 {font-size:12pt;font-weight:600;margin:12px 0 5px;padding-bottom:3px;border-bottom:1px solid var(--encre)}
+  p {margin:4px 0}
+  ol,ul {padding-left:18px;margin:4px 0} li {margin:3px 0}
+  .deux {display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .geste {display:grid;grid-template-columns:22px 1fr;gap:6px;margin:5px 0}
+  .geste b.num {display:inline-grid;place-items:center;width:20px;height:20px;border:1px solid var(--encre);border-radius:4px;font:500 9pt ui-monospace,Consolas,monospace}
+  .bouton {display:inline-block;padding:0 7px;border:1px solid var(--bord);border-radius:4px;background:var(--papier);font-weight:500;white-space:nowrap}
+  .bouton.plein {background:var(--encre);border-color:var(--encre);color:#fff}
+  .case {display:inline-grid;place-items:center;min-width:22px;height:18px;padding:0 3px;border:1px solid var(--bord);border-radius:4px;font:500 8pt ui-monospace,Consolas,monospace}
+  .case.A {background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+  .case.NA {background:var(--ko-bg);border-color:var(--ko);color:var(--ko-fort)}
+  kbd {display:inline-block;min-width:16px;padding:0 3px;border:1px solid var(--bord);border-radius:4px;font:500 8.5pt ui-monospace,Consolas,monospace;text-align:center}
+  .regle {padding:6px 10px;margin:10px 0;border-left:3px solid var(--ko);background:var(--ko-bg);color:var(--ko-fort)}
+  footer {margin-top:12px;padding-top:6px;border-top:1px solid var(--filet);color:var(--encre-3);font-size:9pt}
+</style></head>
+<body>
+<header>
+  <img src="https://ifc.ixelles.be/wp-content/uploads/2021/09/cropped-LOGO-IFC-202-150h-1.png" alt="Logo de l’Institut Fernand Cocq">
+  <div><h1>Encoder vos évaluations</h1><p><span class="marque">IFC</span> Évaluations · Institut Fernand Cocq</p></div>
+</header>
+
+<h2>Se connecter</h2>
+<p>Ouvrez <b>ifc.ixelles.be/evaluation-ifc</b> et connectez-vous avec votre compte Microsoft de l’école, comme pour les horaires. Vous voyez vos groupes, rangés par promotion, et vos cours. Choisissez le cours en haut de la page si vous en avez plusieurs.</p>
+<p>Avant de valider, indiquez la <b>date de l’examen</b> juste au-dessus de la grille, une fois par cours et par session. Elle date la grille de l’étudiant.</p>
+
+<div class="deux">
+  <section>
+    <h2>Sur ordinateur : la grille du groupe</h2>
+    <div class="geste"><b class="num">1</b><span>Une ligne par étudiant, une case par critère, regroupés par acquis. Le libellé complet du critère s’affiche au-dessus de la grille.</span></div>
+    <div class="geste"><b class="num">2</b><span>Cliquez une case : vide, puis <span class="case A">A</span>, puis <span class="case NA">NA</span>. Au clavier : <kbd>A</kbd>, <kbd>N</kbd> ou <kbd>Suppr</kbd>, et la case suivante est prête.</span></div>
+    <div class="geste"><b class="num">3</b><span>À droite, dans la fiche de l’étudiant : la justification d’un NA, les points de maîtrise (tapez-les ; Entrée passe au suivant ; sur téléphone, faites glisser la jauge), puis <span class="bouton plein">Valider et suivant</span>.</span></div>
+    <p><span class="bouton">Tout en Acquis</span> ou <span class="bouton">Tout en Non acquis</span> met d’un coup tous les critères du cours dans cet état ; chaque non acquis demande ensuite sa justification.</p>
+  </section>
+  <section>
+    <h2>Sur téléphone : une fiche par étudiant</h2>
+    <div class="geste"><b class="num">1</b><span><span class="bouton plein">Continuer</span> ouvre le prochain étudiant à évaluer.</span></div>
+    <div class="geste"><b class="num">2</b><span>Pour chaque critère : <span class="bouton">Acquis</span> ou <span class="bouton">Non acquis</span>. Les critères sont rangés par acquis ; <span class="bouton">Aller à la case vide</span> mène au premier oublié.</span></div>
+    <div class="geste"><b class="num">3</b><span>Les points de maîtrise, puis <span class="bouton plein">Valider et suivant</span>, toujours en bas de l’écran.</span></div>
+  </section>
+</div>
+
+<p class="regle"><b>Un seul non acquis</b> rend l’acquis non atteint : l’étudiant est ajourné, sans points de maîtrise. La partie maîtrise disparaît et la case <b>Motivation de l’ajournement</b> apparaît (en seconde session : <b>Motivation du refus</b>). Elle est obligatoire et figure telle quelle sur la motivation remise à l’étudiant.</p>
+
+<h2>Bon à savoir</h2>
+<ul>
+  <li><b>Tout s’enregistre tout seul</b> : « Enregistrement… », puis « Enregistré à 14:32 ». Vous pouvez fermer la page et reprendre plus tard.</li>
+  <li><b>Un bandeau rouge « Non enregistré »</b> ? Votre saisie reste à l’écran : cliquez sur <span class="bouton">Réessayer</span>. Si la session a expiré, <span class="bouton">Se reconnecter</span> : à votre retour, la page propose de reprendre la saisie.</li>
+  <li><b>Une erreur après validation ?</b> Ouvrez la fiche, cliquez sur <span class="bouton">Modifier cette fiche</span>, corrigez, puis validez de nouveau. C’est possible jusqu’à ce que la direction clôture l’encodage du groupe.</li>
+  <li><b>Une remarque sur la maîtrise ?</b> « + Ajouter une remarque » sous le critère. C’est facultatif.</li>
+  <li><b>Votre validation vaut décision du Conseil des études</b> : quand toutes les fiches de l’étudiant sont validées, la réussite ou l’ajournement est enregistré. Si la direction modifie la décision, ou si la seconde session de l’étudiant a commencé, ses fiches de première session sont figées. Pour une correction, adressez-vous à la direction.</li>
+</ul>
+
+<footer>Une question, ou un cours qui n’apparaît pas ? Contactez la direction : vos cours viennent des attributions GIPS de l’école.</footer>
+</body></html>

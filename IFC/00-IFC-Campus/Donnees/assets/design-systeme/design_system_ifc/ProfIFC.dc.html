@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%}
+*{box-sizing:border-box}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid #0E0E0E;outline-offset:1px}
+a{color:#0E0E0E}a:hover{color:#33312C}
+input[type=number]::-webkit-inner-spin-button{opacity:.4}
+</style>
+</helmet>
+<div ref="{{ rootRef }}" style="height:100%;display:flex;flex-direction:column;font-family:'Bricolage Grotesque',system-ui,sans-serif;color:#0E0E0E;background:#F2F0EA;font-size:14px;line-height:1.45;font-variant-numeric:tabular-nums">
+  <header style="flex:none;display:flex;align-items:center;gap:16px;padding:0 20px;height:52px;background:#FBFAF7;border-bottom:1.5px solid #0E0E0E">
+    <div style="display:flex;align-items:center;gap:8px;font-weight:600;white-space:nowrap"><span style="display:inline-flex;align-items:center;height:22px;padding:0 7px;background:#E5372B;color:#FFFFFF;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;letter-spacing:0.04em">IFC</span><span style="font-weight:400;color:#5E5A52">Évaluations</span></div>
+    <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}"><span style="color:#5E5A52;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><b style="color:#0E0E0E;font-weight:500">Communication professionnelle</b> · Groupe AS-2 · Session 1</span></sc-if>
+    <span style="margin-left:auto;display:inline-flex;align-items:center;gap:8px;padding:4px 10px;border:1px solid #D9D5CB;border-radius:4px;font-size:13px;white-space:nowrap"><span style="width:7px;height:7px;border-radius:50%;background:#2E8B4E"></span>Enseignant · M. Lambrechts</span>
+  </header>
+
+  <sc-if value="{{ showToolbar }}" hint-placeholder-val="{{ true }}"><div style="flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding:12px 20px;background:#FBFAF7;border-bottom:1px solid #D9D5CB">
+    <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}"><h1 style="margin:0;font-size:16px;font-weight:600">Encodage en grille</h1></sc-if>
+    <div style="display:flex;align-items:center;gap:10px;font-size:13px">
+      <span><b style="font-weight:600">{{ nbValides }}</b> / {{ nbTotal }} validées</span>
+      <div style="width:120px;height:4px;background:#E6E2D8;border-radius:2px;overflow:hidden"><div style="height:100%;width:{{ progressPct }};background:#1E6B3A"></div></div>
+    </div>
+    <input type="search" value="{{ q }}" onInput="{{ onSearch }}" placeholder="Filtrer : nom ou matricule" aria-label="Filtrer les étudiants" style="height:36px;flex:1 1 180px;min-width:0;max-width:320px;padding:0 10px;border:1px solid #BEB9AD;border-radius:4px;background:#FBFAF7">
+    <span aria-live="polite" style="margin-left:auto;font-size:13px;font-weight:500;color:{{ saveColor }}">{{ saveLabel }}</span>
+  </div></sc-if>
+
+  <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}"><div style="flex:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:4px 24px;padding:10px 20px;font-size:13px;color:#3A3832;border-bottom:1px solid #D9D5CB;background:#F6F4EF">
+    <sc-for list="{{ legende }}" as="l" hint-placeholder-count="5">
+      <span style="display:flex;gap:8px"><b style="font-family:'JetBrains Mono',monospace;font-weight:500;color:#0E0E0E">{{ l.id }}</b><span style="text-wrap:pretty">{{ l.texte }}</span></span>
+    </sc-for>
+  </div>
+
+  <div style="flex:1;min-height:0;overflow:auto">
+    <table style="border-collapse:separate;border-spacing:0;min-width:100%;background:#FBFAF7">
+      <thead>
+        <tr>
+          <th scope="col" style="position:sticky;top:0;left:0;z-index:3;min-width:200px;padding:8px 14px;background:#F2F0EA;border-bottom:1px solid #0E0E0E;border-right:1px solid #D9D5CB;text-align:left;font-weight:600">Étudiant</th>
+          <sc-for list="{{ colsCrit }}" as="h" hint-placeholder-count="5">
+            <th scope="col" title="{{ h.texte }}" style="position:sticky;top:0;z-index:2;padding:6px 8px;background:#F2F0EA;border-bottom:1px solid #0E0E0E;text-align:center;font-weight:600;white-space:nowrap">
+              <div style="display:flex;flex-direction:column;align-items:center;gap:4px"><span style="font-family:'JetBrains Mono',monospace">{{ h.id }}</span>
+              <button type="button" onClick="{{ h.toutA }}" style="height:24px;padding:0 8px;border:1px solid #BEB9AD;border-radius:4px;background:#FBFAF7;font-size:12px;font-weight:500;cursor:pointer" title="Mettre Acquis aux cases vides de cette colonne">Vides en A</button></div>
+            </th>
+          </sc-for>
+          <sc-for list="{{ colsDim }}" as="h" hint-placeholder-count="4">
+            <th scope="col" style="position:sticky;top:0;z-index:2;padding:6px 8px;background:#F2F0EA;border-bottom:1px solid #0E0E0E;border-left:1px solid #D9D5CB;text-align:center;font-weight:600;font-size:13px;white-space:nowrap">{{ h.court }}<div style="font-weight:400;font-size:12px;color:#5E5A52">/ 12,5</div></th>
+          </sc-for>
+          <th scope="col" style="position:sticky;top:0;z-index:2;padding:6px 10px;background:#F2F0EA;border-bottom:1px solid #0E0E0E;border-left:1px solid #D9D5CB;text-align:right;font-weight:600">Total<div style="font-weight:400;font-size:12px;color:#5E5A52">/ 50</div></th>
+          <th scope="col" style="position:sticky;top:0;z-index:2;padding:6px 14px;background:#F2F0EA;border-bottom:1px solid #0E0E0E;text-align:left;font-weight:600;min-width:150px">Fiche</th>
+        </tr>
+      </thead>
+      <sc-for list="{{ rows }}" as="r" hint-placeholder-count="10">
+        <tbody>
+          <tr style="background:{{ r.bg }}">
+            <th scope="row" style="position:sticky;left:0;z-index:1;padding:6px 14px;background:{{ r.bg }};border-bottom:1px solid #E6E2D8;border-right:1px solid #D9D5CB;text-align:left;font-weight:500;white-space:nowrap">{{ r.nom }}<div style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:400;color:#5E5A52">{{ r.matricule }}</div></th>
+            <sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="5">
+              <td style="padding:4px 6px;border-bottom:1px solid #E6E2D8;text-align:center">
+                <div role="radiogroup" aria-label="{{ c.aria }}" style="display:inline-flex;border-radius:4px;outline:{{ c.outline }};outline-offset:1px">
+                  <button type="button" role="radio" aria-checked="{{ c.isA }}" aria-label="Acquis" onClick="{{ c.onA }}" disabled="{{ r.ro }}" style="width:40px;height:40px;border:1px solid {{ c.aBd }};border-radius:4px 0 0 5px;background:{{ c.aBg }};color:{{ c.aFg }};font-weight:600;cursor:pointer">A</button>
+                  <button type="button" role="radio" aria-checked="{{ c.isNA }}" aria-label="Non acquis" onClick="{{ c.onNA }}" disabled="{{ r.ro }}" style="width:40px;height:40px;border:1px solid {{ c.nBd }};border-left:0;border-radius:0 4px 4px 0;background:{{ c.nBg }};color:{{ c.nFg }};font-weight:600;cursor:pointer">NA</button>
+                </div>
+              </td>
+            </sc-for>
+            <sc-for list="{{ r.pts }}" as="p" hint-placeholder-count="4">
+              <td style="padding:4px 6px;border-bottom:1px solid #E6E2D8;border-left:1px solid #E6E2D8;text-align:center">
+                <input type="number" inputMode="decimal" min="0" max="12.5" step="0.5" value="{{ p.value }}" onInput="{{ p.onInput }}" onKeyDown="{{ p.onKey }}" data-cell="{{ p.cell }}" disabled="{{ p.off }}" placeholder="{{ p.ph }}" aria-label="{{ p.aria }}" style="width:64px;height:40px;padding:0 6px;border:1px solid {{ p.bd }};border-radius:4px;background:{{ p.bgIn }};text-align:right;font-size:14px">
+              </td>
+            </sc-for>
+            <td style="padding:4px 10px;border-bottom:1px solid #E6E2D8;border-left:1px solid #E6E2D8;text-align:right;font-weight:600;white-space:nowrap">{{ r.total }}</td>
+            <td style="padding:4px 14px;border-bottom:1px solid #E6E2D8;white-space:nowrap">
+              <sc-if value="{{ r.canValidate }}" hint-placeholder-val="{{ true }}">
+                <button type="button" onClick="{{ r.valider }}" style="height:34px;padding:0 14px;border:0;border-radius:4px;background:{{ r.btnBg }};color:{{ r.btnFg }};font-weight:600;cursor:pointer">Valider</button>
+              </sc-if>
+              <sc-if value="{{ r.done }}" hint-placeholder-val="{{ false }}">
+                <span style="display:inline-flex;align-items:center;gap:10px"><span style="display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border-radius:4px;font-size:12.5px;font-weight:500;color:{{ r.fg }};background:{{ r.badgeBg }}"><span style="width:6px;height:6px;border-radius:50%;background:{{ r.dot }}"></span>{{ r.label }}</span>
+                <sc-if value="{{ r.canReopen }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ r.rouvrir }}" style="height:28px;padding:0 6px;border:0;background:transparent;color:#0E0E0E;font-weight:500;text-decoration:underline;cursor:pointer">Modifier</button></sc-if></span>
+              </sc-if>
+            </td>
+          </tr>
+          <sc-if value="{{ r.showDetail }}" hint-placeholder-val="{{ false }}">
+            <tr style="background:{{ r.bg }}">
+              <td colspan="12" style="padding:4px 14px 12px 214px;border-bottom:1px solid #D9D5CB">
+                <div style="display:flex;flex-direction:column;gap:8px;max-width:720px">
+                  <sc-for list="{{ r.justifs }}" as="j" hint-placeholder-count="1">
+                    <label style="display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:500">Justification du non acquis {{ j.id }}
+                      <textarea rows="2" value="{{ j.obs }}" onInput="{{ j.onObs }}" readOnly="{{ r.ro }}" placeholder="Ce qui manque, en une phrase." style="padding:6px 8px;border:1px solid {{ j.bd }};border-radius:4px;background:#FBFAF7;font-weight:400;resize:vertical"></textarea>
+                    </label>
+                  </sc-for>
+                  <sc-if value="{{ r.hasErr }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;font-weight:500;color:#C42A1F">{{ r.errText }}</span></sc-if>
+                </div>
+              </td>
+            </tr>
+          </sc-if>
+        </tbody>
+      </sc-for>
+    </table>
+  </div>
+  <div style="flex:none;padding:8px 20px;border-top:1px solid #D9D5CB;background:#FBFAF7;font-size:12px;color:#5E5A52;font-family:'JetBrains Mono',monospace">Entrée dans une case de points : étudiant suivant, même colonne · Un NA désactive la maîtrise de la ligne</div>
+  </sc-if>
+  <sc-if value="{{ narrow }}" hint-placeholder-val="{{ false }}">
+  <sc-if value="{{ mList }}" hint-placeholder-val="{{ false }}">
+    <sc-if value="{{ hasContinuer }}" hint-placeholder-val="{{ true }}">
+      <div style="flex:none;padding:12px 16px;background:#FBFAF7;border-bottom:1px solid #D9D5CB">
+        <button type="button" onClick="{{ continuer }}" style="width:100%;height:48px;border:0;border-radius:4px;background:#0E0E0E;color:#FBFAF7;font-weight:600;font-size:15px;cursor:pointer">{{ continuerLabel }}</button>
+      </div>
+    </sc-if>
+    <ul style="flex:1;min-height:0;overflow:auto;list-style:none;margin:0;padding:0;background:#FBFAF7">
+      <sc-for list="{{ rows }}" as="r" hint-placeholder-count="8">
+        <li style="border-bottom:1px solid #E6E2D8">
+          <button type="button" onClick="{{ r.ouvrir }}" style="width:100%;display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 16px;border:0;background:transparent;text-align:left;cursor:pointer">
+            <span style="flex:1;min-width:0;display:flex;flex-direction:column"><span style="font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.nom }}</span><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#5E5A52">{{ r.matricule }}</span></span>
+            <span style="flex:none;display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border-radius:4px;font-size:12.5px;font-weight:500;color:{{ r.sFg }};background:{{ r.sBg }}"><span style="width:6px;height:6px;border-radius:50%;background:{{ r.sDot }}"></span>{{ r.sLabel }}</span>
+            <span style="flex:none;color:#5E5A52"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="display:block;margin:auto"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+          </button>
+        </li>
+      </sc-for>
+    </ul>
+  </sc-if>
+  <sc-if value="{{ mFiche }}" hint-placeholder-val="{{ false }}">
+    <div style="flex:none;display:flex;align-items:center;gap:8px;padding:8px 12px;background:#FBFAF7;border-bottom:1px solid #D9D5CB">
+      <button type="button" onClick="{{ retourListe }}" style="flex:none;white-space:nowrap;height:44px;padding:0 12px;border:1px solid #BEB9AD;border-radius:4px;background:#FBFAF7;cursor:pointer">Liste</button>
+      <span style="flex:1;text-align:center;font-size:13px;color:#5E5A52">{{ fPosition }}</span>
+      <button type="button" onClick="{{ fPrec }}" disabled="{{ fNoPrec }}" aria-label="Étudiant précédent" style="width:44px;height:44px;border:1px solid #BEB9AD;border-radius:4px;background:#FBFAF7;cursor:pointer"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="display:block;margin:auto"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+      <button type="button" onClick="{{ fSuiv }}" disabled="{{ fNoSuiv }}" aria-label="Étudiant suivant" style="width:44px;height:44px;border:1px solid #BEB9AD;border-radius:4px;background:#FBFAF7;cursor:pointer"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="display:block;margin:auto"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+    </div>
+    <div data-fiche-scroll="" style="flex:1;min-height:0;overflow:auto;background:#FBFAF7">
+      <div style="display:flex;flex-direction:column;gap:18px;padding:16px">
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <h2 style="margin:0;font-size:22px;font-weight:600;line-height:1.2">{{ f.nom }}</h2>
+          <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:#5E5A52"><span style="font-family:'JetBrains Mono',monospace">{{ f.matricule }}</span><span style="flex:none;display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border-radius:4px;font-size:12.5px;font-weight:500;color:{{ f.sFg }};background:{{ f.sBg }}"><span style="width:6px;height:6px;border-radius:50%;background:{{ f.sDot }}"></span>{{ f.sLabel }}</span></div>
+        </div>
+        <sc-if value="{{ f.hasErr }}" hint-placeholder-val="{{ false }}">
+          <p role="alert" style="margin:0;padding:10px 12px;background:#FBE3DF;color:#9E2218;border-radius:4px;font-size:14px;font-weight:500">{{ f.errText }}</p>
+        </sc-if>
+        <section style="display:flex;flex-direction:column">
+          <h3 style="margin:0;padding-bottom:8px;border-bottom:1px solid #0E0E0E;font-size:15px;font-weight:600">Critères</h3>
+          <sc-for list="{{ f.cells }}" as="c" hint-placeholder-count="5">
+            <div style="display:flex;flex-direction:column;gap:10px;padding:14px 0;border-bottom:1px solid #E6E2D8">
+              <div style="display:flex;gap:10px"><b style="flex:none;width:24px;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:500;color:#5E5A52;padding-top:1px">{{ c.code }}</b><span style="font-weight:500;text-wrap:pretty">{{ c.texte }}</span></div>
+              <div role="radiogroup" aria-label="{{ c.aria }}" style="display:flex;border-radius:4px;outline:{{ c.outline }};outline-offset:1px">
+                <button type="button" role="radio" aria-checked="{{ c.isA }}" onClick="{{ c.onA }}" disabled="{{ f.ro }}" style="flex:1;height:48px;border:1px solid {{ c.aBd }};border-radius:4px 0 0 6px;background:{{ c.aBg }};color:{{ c.aFg }};font-weight:600;font-size:15px;cursor:pointer">Acquis</button>
+                <button type="button" role="radio" aria-checked="{{ c.isNA }}" onClick="{{ c.onNA }}" disabled="{{ f.ro }}" style="flex:1;height:48px;border:1px solid {{ c.nBd }};border-left:0;border-radius:0 4px 4px 0;background:{{ c.nBg }};color:{{ c.nFg }};font-weight:600;font-size:15px;cursor:pointer">Non acquis</button>
+              </div>
+              <sc-if value="{{ c.showObs }}" hint-placeholder-val="{{ false }}">
+                <textarea rows="2" value="{{ c.obs }}" onInput="{{ c.onObs }}" readOnly="{{ f.ro }}" aria-label="Justification du non acquis" placeholder="Justification : ce qui manque, en une phrase." style="padding:8px 10px;border:1px solid {{ c.obsBd }};border-radius:4px;background:#FBFAF7;font-size:15px;resize:vertical"></textarea>
+              </sc-if>
+            </div>
+          </sc-for>
+        </section>
+        <section style="display:flex;flex-direction:column">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;padding-bottom:8px;border-bottom:1px solid #0E0E0E"><h3 style="margin:0;font-size:15px;font-weight:600">Degré de maîtrise</h3><span style="font-size:13px;font-weight:600">{{ f.total }}</span></div>
+          <sc-if value="{{ f.na }}" hint-placeholder-val="{{ false }}">
+            <p style="margin:0;padding:14px 0;font-size:14px;color:#3A3832;text-wrap:pretty">Un critère est non acquis : la maîtrise n’est pas notée. Résultat proposé : ajournement.</p>
+          </sc-if>
+          <sc-if value="{{ f.showDims }}" hint-placeholder-val="{{ true }}">
+            <sc-for list="{{ f.pts }}" as="p" hint-placeholder-count="4">
+              <div style="display:flex;flex-direction:column;gap:8px;padding:14px 0;border-bottom:1px solid #E6E2D8">
+                <div style="display:flex;align-items:center;gap:10px">
+                  <span style="flex:1;font-weight:500">{{ p.label }}</span>
+                  <label style="display:flex;align-items:center;gap:6px;font-size:13px;color:#5E5A52"><input type="number" inputMode="decimal" min="0" max="12.5" step="0.5" value="{{ p.value }}" onInput="{{ p.onInput }}" disabled="{{ p.off }}" aria-label="{{ p.aria }}" style="width:72px;height:44px;padding:0 8px;border:1px solid {{ p.bd }};border-radius:4px;background:{{ p.bgIn }};text-align:right;font-size:16px;color:#0E0E0E">/ 12,5</label>
+                </div>
+                <div role="group" aria-label="Points rapides" style="display:flex;gap:6px">
+                  <sc-for list="{{ p.chips }}" as="k" hint-placeholder-count="5">
+                    <button type="button" onClick="{{ k.onClick }}" aria-pressed="{{ k.on }}" disabled="{{ p.off }}" style="flex:1;height:44px;border:1px solid {{ k.bd }};border-radius:4px;background:{{ k.bg }};color:{{ k.fg }};font-weight:600;cursor:pointer">{{ k.label }}</button>
+                  </sc-for>
+                </div>
+              </div>
+            </sc-for>
+          </sc-if>
+        </section>
+      </div>
+    </div>
+    <div style="flex:none;display:flex;align-items:center;gap:10px;padding:10px 16px;background:#FBFAF7;border-top:1px solid #D9D5CB">
+      <span aria-live="polite" style="flex:1;min-width:0;font-size:13px;font-weight:500;color:{{ saveColor }}">{{ saveLabel }}</span>
+      <sc-if value="{{ f.canValidate }}" hint-placeholder-val="{{ true }}">
+        <button type="button" onClick="{{ fValider }}" style="flex:none;height:48px;padding:0 18px;border:0;border-radius:4px;background:#0E0E0E;color:#FBFAF7;font-weight:600;font-size:15px;cursor:pointer">{{ fValiderLabel }}</button>
+      </sc-if>
+      <sc-if value="{{ f.canReopen }}" hint-placeholder-val="{{ false }}">
+        <button type="button" onClick="{{ f.rouvrir }}" style="flex:none;height:48px;padding:0 16px;border:1px solid #BEB9AD;border-radius:4px;background:#FBFAF7;font-weight:500;cursor:pointer">Modifier la fiche</button>
+      </sc-if>
+    </div>
+  </sc-if>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const CRITERES = [
+  {id:'C1', texte:'Adapte son langage à l’interlocuteur (patient, famille, équipe)'},
+  {id:'C2', texte:'Transmet oralement une information de soin complète et exacte'},
+  {id:'C3', texte:'Rédige une transmission écrite lisible et structurée'},
+  {id:'C4', texte:'Respecte la confidentialité des informations'},
+  {id:'C5', texte:'Pratique une écoute active face à une situation difficile'}
+];
+const DIMS = [['Précision','Précision'],['Autonomie','Autonomie'],['Structuration','Structure'],['Vocabulaire professionnel','Vocabulaire']];
+const MAX = 12.5;
+const ETU = [
+  ['e01','Amrani Yasmina','IFC-24117'],['e02','Bertrand Julie','IFC-24132'],['e03','Diallo Mamadou','IFC-24140'],
+  ['e04','El Idrissi Karim','IFC-24151'],['e05','Fontaine Sophie','IFC-24163'],['e06','Gomes Ana','IFC-24170'],
+  ['e07','Janssens Pieter','IFC-24188'],['e08','Kabongo Grâce','IFC-24194'],['e09','Lambert Nicolas','IFC-24203'],
+  ['e10','Moreau Claire','IFC-24219'],['e11','Nowak Agnieszka','IFC-24226'],['e12','Petit Thomas','IFC-24238']
+].map(([id,nom,matricule]) => ({id,nom,matricule}));
+const fmt = new Intl.NumberFormat('fr-BE',{maximumFractionDigits:2}).format;
+const LINE = '#BEB9AD';
+const vide = () => ({notes:{}, points:{}, valide:false, verrou:false, rouverte:false, showErr:false});
+const complet = (pts, na) => ({...vide(), valide:true,
+  notes:Object.fromEntries(CRITERES.map(c => [c.id, na && na[c.id] ? {etat:'NA', obs:na[c.id]} : {etat:'A', obs:''}])),
+  points: na ? {} : Object.fromEntries(pts.map((p,i) => [i, String(p)]))});
+function init() {
+  const d = Object.fromEntries(ETU.map(e => [e.id, vide()]));
+  d.e01 = {...complet([9.5,12.5,9.5,9.5]), verrou:true};
+  d.e02 = complet([9.5,6.5,9.5,12.5]);
+  d.e03 = complet([], {C3:'Transmission incomplète : heure du soin et constantes manquantes.'});
+  d.e05 = complet([12.5,9.5,9.5,9.5]);
+  d.e06 = {...vide(), notes:{C1:{etat:'A',obs:''}, C2:{etat:'A',obs:''}}};
+  return d;
+}
+const pointOk = v => v !== '' && v != null && !isNaN(Number(v)) && Number(v) >= 0 && Number(v) <= MAX;
+const hasNA = d => CRITERES.some(c => d.notes[c.id]?.etat === 'NA');
+function erreurs(d) {
+  const crit = CRITERES.filter(c => !d.notes[c.id]?.etat).map(c => c.id);
+  const obs = CRITERES.filter(c => d.notes[c.id]?.etat === 'NA' && !d.notes[c.id].obs?.trim()).map(c => c.id);
+  const dims = hasNA(d) ? [] : DIMS.map((_, i) => i).filter(i => !pointOk(d.points[i]));
+  return {crit, obs, dims, count:crit.length + obs.length + dims.length};
+}
+const norm = s => s.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'');
+const sel = (on, fg, bg) => on ? {bd:fg, bg, fg} : {bd:LINE, bg:'#FBFAF7', fg:'#5E5A52'};
+
+const RAPIDES = [...new Set([0,.25,.5,.75,1].map(x => Math.round(MAX*x*2)/2))];
+const STAT = {verrou:['Conseil passé','#3A3832','#E6E2D8','#8C877C'], valide:['Validée','#1E6B3A','#E4F1E8','#2E8B4E'],
+  rouverte:['En modification','#7A5000','#FBEFD6','#C98A0B'], commencee:['Commencée','#7A5000','#FBEFD6','#C98A0B'], afaire:['À faire','#3A3832','#ECE9E1','#ADA89C']};
+const statut = d => d.verrou ? 'verrou' : d.valide ? 'valide' : d.rouverte ? 'rouverte'
+  : (Object.values(d.notes).some(n => n.etat) || Object.values(d.points).some(p => p !== '' && p != null)) ? 'commencee' : 'afaire';
+const fait = d => d.valide || d.verrou;
+
+class Component extends DCLogic {
+  state = {dossiers:init(), q:'', save:'idle', heure:'', narrow:false, mId:null};
+  rootRef = React.createRef();
+  componentDidMount() {
+    const el = this.rootRef.current; if (!el || !window.ResizeObserver) return;
+    this.obs = new ResizeObserver(([e]) => { const n = e.contentRect.width < 720; if (n !== this.state.narrow) this.setState({narrow:n}); });
+    this.obs.observe(el);
+  }
+  componentWillUnmount() { clearTimeout(this.t); this.obs?.disconnect(); }
+  editable(d) { return !d.verrou && !d.valide; }
+  enregistrer() {
+    this.setState({save:'pending'}); clearTimeout(this.t);
+    this.t = setTimeout(() => this.setState({save:'saved', heure:new Date().toLocaleTimeString('fr-BE',{hour:'2-digit',minute:'2-digit'})}), 700);
+  }
+  modifier(id, fn) {
+    const d = this.state.dossiers[id]; if (!this.editable(d)) return;
+    const n = structuredClone(d); fn(n);
+    this.setState(s => ({dossiers:{...s.dossiers, [id]:n}})); this.enregistrer();
+  }
+  toutA(cid) {
+    const dossiers = {...this.state.dossiers};
+    for (const e of ETU) { const d = dossiers[e.id]; if (this.editable(d) && !d.notes[cid]?.etat) dossiers[e.id] = {...d, notes:{...d.notes, [cid]:{etat:'A', obs:''}}}; }
+    this.setState({dossiers}); this.enregistrer();
+  }
+  valider(id, ensuite) {
+    const d = this.state.dossiers[id];
+    if (erreurs(d).count) { this.setState(s => ({dossiers:{...s.dossiers, [id]:{...d, showErr:true}}})); this.haut(); return; }
+    this.setState(s => ({dossiers:{...s.dossiers, [id]:{...d, valide:true, rouverte:false, showErr:false}}}), () => {
+      if (!ensuite) return;
+      const p = this.prochain(id); this.setState({mId:p}); this.haut();
+    });
+    this.enregistrer();
+  }
+  prochain(id) {
+    const i = ETU.findIndex(e => e.id === id);
+    return [...ETU.slice(i + 1), ...ETU.slice(0, Math.max(i, 0))].find(e => !fait(this.state.dossiers[e.id]))?.id || null;
+  }
+  haut() { setTimeout(() => { const el = this.rootRef.current?.querySelector('[data-fiche-scroll]'); if (el) el.scrollTop = 0; }, 0); }
+  ouvrir(id) { this.setState({mId:id}); this.haut(); }
+  rouvrir(id) { const d = this.state.dossiers[id]; if (d.verrou) return; this.setState(s => ({dossiers:{...s.dossiers, [id]:{...d, valide:false, rouverte:true}}})); }
+  renderVals() {
+    const s = this.state, q = norm(s.q.trim());
+    const liste = ETU.filter(e => !q || norm(e.nom + ' ' + e.matricule).includes(q));
+    const nbValides = ETU.filter(e => fait(s.dossiers[e.id])).length;
+    const save = {idle:['', '#5E5A52'], pending:['Enregistrement…', '#5E5A52'], saved:['Enregistré à ' + s.heure, '#1E6B3A']}[s.save];
+    const ligne = (e, ri) => {
+      const d = s.dossiers[e.id], ro = !this.editable(d), na = hasNA(d), err = d.showErr ? erreurs(d) : {crit:[], obs:[], dims:[], count:0};
+      const complete = erreurs(d).count === 0;
+      const pts = DIMS.map((_, i) => d.points[i]);
+      const total = na ? 'Non noté' : pts.every(pointOk) ? fmt(pts.reduce((a, v) => a + Number(v), 0)) + ' / 50' : '— / 50';
+      const st = d.verrou ? ['Conseil passé', '#3A3832', '#E6E2D8', '#8C877C'] : ['Validée', '#1E6B3A', '#E4F1E8', '#2E8B4E'];
+      const ss = STAT[statut(d)];
+      return {...e, ro, na, bg:ro ? '#F6F4EF' : '#FBFAF7', total, sLabel:ss[0], sFg:ss[1], sBg:ss[2], sDot:ss[3], ouvrir:() => this.ouvrir(e.id),
+        cells:CRITERES.map(c => {
+          const n = d.notes[c.id] || {}, a = sel(n.etat === 'A', '#1E6B3A', '#E4F1E8'), k = sel(n.etat === 'NA', '#C42A1F', '#FBE3DF');
+          return {code:c.id, texte:c.texte, aria:c.id + ' · ' + e.nom, isA:n.etat === 'A', isNA:n.etat === 'NA', aBd:a.bd, aBg:a.bg, aFg:a.fg, nBd:k.bd, nBg:k.bg, nFg:k.fg,
+            outline:err.crit.includes(c.id) ? '2px solid #C42A1F' : 'none',
+            showObs:n.etat === 'NA', obs:n.obs || '', obsBd:err.obs.includes(c.id) ? '#C42A1F' : LINE,
+            onObs:ev => this.modifier(e.id, x => { x.notes[c.id].obs = ev.target.value; }),
+            onA:() => this.modifier(e.id, x => { x.notes[c.id] = {...(x.notes[c.id] || {obs:''}), etat:'A'}; }),
+            onNA:() => this.modifier(e.id, x => { x.notes[c.id] = {...(x.notes[c.id] || {obs:''}), etat:'NA'}; })};
+        }),
+        pts:DIMS.map(([label], i) => ({
+          label, value:na ? '' : (d.points[i] ?? ''), off:ro || na, ph:na ? '—' : '', cell:ri + '-' + i, aria:label + ' · ' + e.nom,
+          bd:err.dims.includes(i) ? '#C42A1F' : LINE, bgIn:ro || na ? '#F2F0EA' : '#FBFAF7',
+          onInput:ev => this.modifier(e.id, x => { x.points[i] = ev.target.value; }),
+          onKey:ev => { if (ev.key === 'Enter') { ev.preventDefault(); document.querySelector('[data-cell="' + (ri + 1) + '-' + i + '"]')?.focus(); } },
+          chips:RAPIDES.map(v => { const on = d.points[i] != null && d.points[i] !== '' && Number(d.points[i]) === v, t = sel(on, '#0E0E0E', '#E4E0D5');
+            return {label:fmt(v), on, ...t, onClick:() => this.modifier(e.id, x => { x.points[i] = String(v); })}; })
+        })),
+        showDims:!na, canValidate:!ro, valider:() => this.valider(e.id),
+        btnBg:complete ? '#0E0E0E' : '#E6E2D8', btnFg:complete ? '#FBFAF7' : '#3A3832',
+        done:ro, label:st[0], fg:st[1], badgeBg:st[2], dot:st[3], canReopen:d.valide && !d.verrou, rouvrir:() => this.rouvrir(e.id),
+        showDetail:na || err.count > 0,
+        justifs:CRITERES.filter(c => d.notes[c.id]?.etat === 'NA').map(c => ({id:c.id, obs:d.notes[c.id].obs || '',
+          bd:err.obs.includes(c.id) ? '#C42A1F' : LINE, onObs:ev => this.modifier(e.id, x => { x.notes[c.id].obs = ev.target.value; })})),
+        hasErr:err.count > 0,
+        errText:[err.crit.length ? 'Critères à renseigner : ' + err.crit.join(', ') + '.' : '', err.obs.length ? 'Justification manquante : ' + err.obs.join(', ') + '.' : '', err.dims.length ? err.dims.length + ' case(s) de points à remplir.' : ''].filter(Boolean).join(' ')
+      };
+    };
+    const rows = liste.map(ligne);
+    const mId = s.narrow ? s.mId : null;
+    const fi = mId ? ETU.findIndex(e => e.id === mId) : -1;
+    const f = fi >= 0 ? ligne(ETU[fi], fi) : {cells:[], pts:[], chips:[]};
+    const restants = ETU.length - nbValides, prochain = this.prochain(mId || ETU[ETU.length - 1].id);
+    return {
+      rootRef:this.rootRef, wide:!s.narrow, narrow:s.narrow, showToolbar:!s.narrow || !mId,
+      nbValides, nbTotal:ETU.length, progressPct:Math.round(nbValides / ETU.length * 100) + '%',
+      q:s.q, onSearch:ev => this.setState({q:ev.target.value}), saveLabel:save[0], saveColor:save[1],
+      legende:CRITERES, colsCrit:CRITERES.map(c => ({...c, toutA:() => this.toutA(c.id)})),
+      colsDim:DIMS.map(([l, court]) => ({court})), rows,
+      mList:s.narrow && !mId, mFiche:s.narrow && Boolean(mId),
+      hasContinuer:restants > 0, continuerLabel:'Continuer : ' + restants + ' à évaluer',
+      continuer:() => { const p = this.prochain(ETU[ETU.length - 1].id); if (p) this.ouvrir(p); },
+      retourListe:() => this.setState({mId:null}),
+      f, fPosition:(fi + 1) + ' sur ' + ETU.length,
+      fPrec:() => fi > 0 && this.ouvrir(ETU[fi - 1].id), fSuiv:() => fi < ETU.length - 1 && this.ouvrir(ETU[fi + 1].id),
+      fNoPrec:fi <= 0, fNoSuiv:fi >= ETU.length - 1,
+      fValider:() => mId && this.valider(mId, true),
+      fValiderLabel:mId && this.prochain(mId) ? 'Valider et suivant' : 'Valider'
+    };
+  }
+}
+</script>
+</body>
+</html>

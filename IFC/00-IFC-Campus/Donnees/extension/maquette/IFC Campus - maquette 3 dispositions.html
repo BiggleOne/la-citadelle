@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IFC Campus · maquette</title>
+<!-- Maquette de l'appli des enseignants (02/12/2026). Données de l'accueil fictives. DA IFC : tokens.css + composants.css.
+     Trois dispositions à comparer : ?d=haut (menu en haut), ?d=cote (menu sur le côté), ?d=lanceur (accueil + espaces plein écran). -->
+<link rel="stylesheet" href="../../assets/design-systeme/design_system_ifc/tokens.css">
+<link rel="stylesheet" href="../../assets/design-systeme/design_system_ifc/composants.css">
+<style>
+html,body{height:100%}
+body{overflow:hidden}
+[hidden]{display:none!important}
+a.btn{text-decoration:none}
+a.btn--primaire,a.btn--primaire:hover{color:var(--surface)}
+svg.ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ---------- connexion ---------- */
+.connexion{height:100dvh;display:grid;place-items:center;padding:var(--e-24)}
+.connexion-bloc{width:min(400px,100%);display:flex;flex-direction:column;gap:var(--e-16)}
+.connexion-marque{display:flex;align-items:center;gap:var(--e-12)}
+.connexion-marque h1{margin:0;font-size:var(--t-28);font-weight:var(--g-fort);line-height:1.1}
+.connexion p{margin:0;color:var(--encre-2);font-size:var(--t-15)}
+.connexion .btn--primaire{height:var(--h-touch-l);justify-content:center;font-size:var(--t-15)}
+.connexion .meta{font-size:var(--t-13);color:var(--encre-3);border-top:1px solid var(--filet-2);padding-top:var(--e-12)}
+
+/* ---------- appli : zones ---------- */
+.appli{height:100dvh;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);
+  grid-template-areas:"cote entete" "cote bandeau" "cote vue"}
+.ifc-entete{grid-area:entete}
+.bandeau-maquette{grid-area:bandeau;border-radius:0;justify-content:center;font-size:var(--t-13);padding:6px 12px}
+.vue{grid-area:vue;overflow:auto;min-height:0}
+.vue--cadre{overflow:hidden}
+.vue--cadre iframe{display:block;width:100%;height:100%;border:0;background:var(--papier)}
+.cote-nav{grid-area:cote}
+.dispo{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center}
+.dispo a{padding:2px 8px;border:1px solid var(--bord);border-radius:var(--r);text-decoration:none;background:var(--surface)}
+.dispo a[aria-current]{background:var(--encre);color:var(--surface);border-color:var(--encre)}
+
+/* en-tête */
+.ifc-entete .ifc-nav{margin-left:var(--e-16)}
+.ifc-nav a{gap:8px}
+.compte{margin-left:auto;display:flex;align-items:center;gap:var(--e-12);font-size:var(--t-13);color:var(--encre-2);white-space:nowrap}
+.initiales{display:inline-grid;place-items:center;width:32px;height:32px;border:1px solid var(--bord);border-radius:50%;font-family:var(--f-mono);font-size:var(--t-12);font-weight:var(--g-fort);background:var(--surface);color:var(--encre)}
+.compte .initiales{display:none}
+
+/* B : menu sur le côté */
+.cote-nav{display:none;flex-direction:column;width:88px;padding:var(--e-12) 0;background:var(--surface);border-right:1px solid var(--encre)}
+.cote-nav .ifc-marque{align-self:center;margin:2px 0 var(--e-24)}
+.cote-nav a{display:flex;flex-direction:column;align-items:center;gap:5px;padding:12px 4px;text-decoration:none;color:var(--encre-3);font-size:var(--t-12);font-weight:var(--g-moyen);text-align:center;border-left:2px solid transparent}
+.cote-nav a[aria-current="page"]{color:var(--encre);font-weight:var(--g-fort);border-left-color:var(--encre);background:var(--sel)}
+.cote-nav .bas{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:var(--e-8);font-size:var(--t-12)}
+
+/* C : lanceur */
+.espaces{display:none}
+.espace{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:var(--e-16);min-height:64px;padding:var(--e-12) var(--e-4);border-bottom:1px solid var(--filet);text-decoration:none;color:var(--encre)}
+.espace:hover{background:var(--sel)}
+.espace .titre{font-size:var(--t-16);font-weight:var(--g-fort)}
+.espace .detail{display:block;font-size:var(--t-13);color:var(--encre-3);margin-top:2px}
+.retour{display:none;position:fixed;left:var(--e-16);bottom:var(--e-16);z-index:20;align-items:center;gap:8px;height:var(--h-touch);padding:0 var(--e-16) 0 var(--e-12);background:var(--encre);color:var(--surface);border-radius:var(--r);box-shadow:var(--ombre-flottant);text-decoration:none;font-weight:var(--g-fort)}
+.retour:hover{color:var(--surface);background:var(--encre-2)}
+.retour .ifc-marque{height:20px;font-size:10px}
+
+.appli[data-dispo="cote"] .cote-nav{display:flex}
+.appli[data-dispo="cote"] .ifc-entete{display:none}
+.appli[data-dispo="lanceur"] .ifc-nav{display:none}
+.appli[data-dispo="lanceur"] .espaces{display:flex}
+.appli:not([data-dispo="lanceur"]) .espaces.bloc{display:none}
+.appli[data-dispo="lanceur"]:not([data-vue="accueil"]) .ifc-entete{display:none}
+.appli[data-dispo="lanceur"]:not([data-vue="accueil"]) .retour{display:inline-flex}
+
+/* ---------- accueil ---------- */
+.accueil{max-width:1180px;margin:0 auto;padding-bottom:var(--e-48)}
+.accueil .page-tete{border-bottom:0;padding-top:var(--e-24)}
+.accueil .page-titre{font-size:var(--t-32)}
+.accueil .page-actions{display:none;align-items:center;gap:var(--e-12);font-size:var(--t-13);color:var(--encre-2)}
+.appli[data-dispo="cote"] .accueil .page-actions{display:flex}
+.colonnes{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:var(--e-32);padding:0 var(--e-16)}
+.bloc{display:flex;flex-direction:column;margin-bottom:var(--e-32)}
+.espaces.bloc{padding:0 var(--e-16)}
+.bloc .section-titre a{font-size:var(--t-13);font-weight:var(--g-moyen)}
+.jour{margin:var(--e-16) 0 0;padding-bottom:6px;font-size:var(--t-13);font-weight:var(--g-moyen);color:var(--encre-3);border-bottom:1px solid var(--filet-2)}
+.jour b{color:var(--encre);font-weight:var(--g-fort)}
+.ligne{display:grid;grid-template-columns:118px minmax(0,1fr) auto;align-items:center;gap:var(--e-4) var(--e-16);min-height:var(--row-h-confort);padding:var(--e-8) 0;border-bottom:1px solid var(--filet)}
+.heure{font-family:var(--f-mono);font-size:var(--t-13);font-variant-numeric:tabular-nums}
+.cours-nom{font-size:var(--t-15);font-weight:var(--g-moyen)}
+.cours-meta{display:block;font-size:var(--t-12);color:var(--encre-3);margin-top:2px}
+.local{font-family:var(--f-mono);font-size:var(--t-13);text-align:right}
+.ligne .badge{grid-column:2 / 4;justify-self:start}
+.a-traiter{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--e-8) var(--e-16);padding:var(--e-12) 0;border-bottom:1px solid var(--filet)}
+.a-traiter .titre{font-size:var(--t-15);font-weight:var(--g-moyen)}
+.a-traiter .detail{display:flex;flex-wrap:wrap;align-items:center;gap:var(--e-8);margin-top:6px;font-size:var(--t-13);color:var(--encre-3)}
+.a-traiter .progression{grid-column:1 / -1}
+.vide{padding:var(--e-12) 0;color:var(--encre-3);font-size:var(--t-13)}
+.conge{display:flex;justify-content:space-between;gap:var(--e-16);padding:var(--e-12) 0;border-bottom:1px solid var(--filet);font-size:var(--t-14)}
+
+.onglets{display:none}
+
+@media (max-width: 720px){
+  .appli{grid-template-columns:minmax(0,1fr);grid-template-areas:"entete" "bandeau" "vue"}
+  .ifc-entete .ifc-nav,.cote-nav{display:none!important}
+  .appli[data-dispo="cote"] .ifc-entete{display:flex}
+  .appli:not([data-vue="accueil"]) .ifc-entete{display:none!important}   /* dans un espace : une seule barre en haut, celle de l'appli */
+  .compte .nom,.compte .etat{display:none}
+  .compte .initiales{display:inline-grid}
+  .accueil .page-actions{display:none!important}
+  .colonnes{grid-template-columns:1fr;gap:0}
+  .cote{order:-1}
+  .accueil .page-titre{font-size:var(--t-24)}
+  .accueil{padding-bottom:calc(64px + var(--e-24))}
+  .ligne{grid-template-columns:96px minmax(0,1fr) auto}
+  .onglets{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;z-index:10;height:calc(60px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:var(--surface);border-top:1px solid var(--encre)}
+  .appli[data-dispo="lanceur"] .onglets{display:none}
+  .onglets a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:var(--h-touch-l);text-decoration:none;color:var(--encre-3);font-size:var(--t-12);font-weight:var(--g-moyen);border-top:2px solid transparent;margin-top:-1px}
+  .onglets a[aria-current="page"]{color:var(--encre);font-weight:var(--g-fort);border-top-color:var(--encre)}
+  .appli:not([data-dispo="lanceur"]) .vue--cadre{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
+  .appli[data-dispo="lanceur"] .accueil{padding-bottom:var(--e-24)}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-accueil" viewBox="0 0 24 24"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-horaires" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="1"/><path d="M4 10h16M9 3v4M15 3v4"/></symbol>
+  <symbol id="i-evaluations" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-retour" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+</svg>
+
+<main class="connexion" id="ecran-connexion">
+  <div class="connexion-bloc">
+    <div class="connexion-marque"><span class="ifc-marque">IFC</span><h1>IFC Campus</h1></div>
+    <p>Ton espace enseignant : ton horaire, tes évaluations, ce qu’il reste à faire.</p>
+    <button type="button" class="btn btn--primaire" id="se-connecter">Se connecter avec Microsoft</button>
+    <p class="meta">Réservé au personnel de l’IFC, avec le compte Microsoft de l’école. Une seule connexion pour tous les espaces.</p>
+  </div>
+</main>
+
+<div class="appli" id="ecran-appli" data-dispo="haut" data-vue="accueil" hidden>
+  <nav class="cote-nav" aria-label="Espaces">
+    <span class="ifc-marque">IFC</span>
+    <a href="#accueil" data-vue="accueil"><svg class="ico"><use href="#i-accueil"/></svg>Accueil</a>
+    <a href="#horaires" data-vue="horaires"><svg class="ico"><use href="#i-horaires"/></svg>Horaires</a>
+    <a href="#evaluations" data-vue="evaluations"><svg class="ico"><use href="#i-evaluations"/></svg>Évaluations</a>
+    <div class="bas"><span class="initiales" title="Claire Dumont">CD</span><button type="button" class="btn btn--lien se-deconnecter">Sortir</button></div>
+  </nav>
+
+  <header class="ifc-entete">
+    <span class="ifc-marque">IFC</span><span class="ifc-app">IFC Campus</span>
+    <nav class="ifc-nav" aria-label="Espaces">
+      <a href="#accueil" data-vue="accueil"><svg class="ico"><use href="#i-accueil"/></svg>Accueil</a>
+      <a href="#horaires" data-vue="horaires"><svg class="ico"><use href="#i-horaires"/></svg>Mes horaires</a>
+      <a href="#evaluations" data-vue="evaluations"><svg class="ico"><use href="#i-evaluations"/></svg>Mes évaluations</a>
+    </nav>
+    <div class="compte">
+      <span class="etat">Connectée ·</span><span class="nom">Claire Dumont</span>
+      <span class="initiales" aria-label="Claire Dumont">CD</span>
+      <button type="button" class="btn btn--lien se-deconnecter">Se déconnecter</button>
+    </div>
+  </header>
+
+  <div class="bandeau bandeau-maquette" role="status">
+    <span>Maquette, données fictives.</span>
+    <span class="dispo">Disposition :
+      <a href="?d=haut" data-d="haut">A · menu en haut</a>
+      <a href="?d=cote" data-d="cote">B · menu sur le côté</a>
+      <a href="?d=lanceur" data-d="lanceur">C · lanceur</a></span>
+  </div>
+
+  <section class="vue" id="vue-accueil" aria-labelledby="titre-accueil">
+    <div class="accueil">
+      <div class="page-tete">
+        <div><div class="fil">Mercredi 2 décembre 2026</div>
+        <h1 class="page-titre" id="titre-accueil">Bonjour Claire</h1></div>
+        <div class="page-actions"><span>Connectée · Claire Dumont</span></div>
+      </div>
+
+      <div class="bloc espaces" aria-labelledby="t-espaces">
+        <h2 class="section-titre" id="t-espaces">Mes espaces</h2>
+        <a class="espace" href="#horaires" data-vue="horaires"><svg class="ico"><use href="#i-horaires"/></svg>
+          <span><span class="titre">Mes horaires</span><span class="detail">Mes cours, mes locaux, l’horaire de toute l’école</span></span><svg class="ico"><use href="#i-chevron"/></svg></a>
+        <a class="espace" href="#evaluations" data-vue="evaluations"><svg class="ico"><use href="#i-evaluations"/></svg>
+          <span><span class="titre">Mes évaluations</span><span class="detail">Les grilles de mes groupes · 2 à compléter</span></span><svg class="ico"><use href="#i-chevron"/></svg></a>
+      </div>
+
+      <div class="colonnes">
+        <div class="bloc" aria-labelledby="t-cours">
+          <h2 class="section-titre" id="t-cours">Mes prochains cours <a href="#horaires" data-vue="horaires">Tout mon horaire</a></h2>
+          <h3 class="jour"><b>Aujourd’hui</b> · mer. 02/12</h3>
+          <div class="ligne"><span class="heure">18:00–21:20</span><span><span class="cours-nom">Bases de communication</span><span class="cours-meta"><span class="mono">4AESC</span> · Aide-soignant · groupe A</span></span><span class="local">B2.04</span>
+            <span class="badge badge--warn">Local changé : était A1.12</span></div>
+          <h3 class="jour"><b>Demain</b> · jeu. 03/12</h3>
+          <div class="ligne"><span class="heure">13:30–16:50</span><span><span class="cours-nom">Méthodologie de la communication</span><span class="cours-meta"><span class="mono">4AESC</span> · Aide-soignant · groupe B</span></span><span class="local">A1.12</span></div>
+          <h3 class="jour">Lundi · 07/12</h3>
+          <div class="ligne"><span class="heure">18:00–21:20</span><span><span class="cours-nom">Bases de communication</span><span class="cours-meta"><span class="mono">4AESC</span> · Aide-soignant · groupe A</span></span><span class="local">A1.12</span></div>
+          <div class="ligne"><span class="heure">09:00–12:20</span><span><span class="cours-nom">Communication professionnelle</span><span class="cours-meta"><span class="mono">7CPRO</span> · Secrétariat · groupe unique</span></span><span class="local">C0.03</span></div>
+        </div>
+
+        <div class="cote">
+          <div class="bloc" aria-labelledby="t-traiter">
+            <h2 class="section-titre" id="t-traiter">À traiter <span class="fil">2</span></h2>
+            <div class="a-traiter">
+              <div><div class="titre">Bases de communication · <span class="mono">024AESCA</span></div>
+                <div class="detail"><span class="badge badge--warn">À compléter</span><span><span class="num">6</span> fiches sur <span class="num">25</span></span><span>avant le <span class="mono">18/12</span></span></div></div>
+              <a class="btn btn--primaire" href="#evaluations" data-vue="evaluations">Compléter</a>
+              <div class="progression" aria-hidden="true"><span style="width:76%"></span></div>
+            </div>
+            <div class="a-traiter">
+              <div><div class="titre">Méthodologie · <span class="mono">024AESCB</span></div>
+                <div class="detail"><span class="badge badge--warn">À compléter</span><span><span class="num">25</span> fiches, pas commencées</span><span>avant le <span class="mono">18/12</span></span></div></div>
+              <a class="btn" href="#evaluations" data-vue="evaluations">Ouvrir</a>
+              <div class="progression" aria-hidden="true"><span style="width:0%"></span></div>
+            </div>
+            <p class="vide">Rien d’autre à faire pour tes autres groupes.</p>
+          </div>
+          <div class="bloc" aria-labelledby="t-conges">
+            <h2 class="section-titre" id="t-conges">Prochains congés</h2>
+            <div class="conge"><span>Vacances d’hiver</span><span class="mono">21/12 → 01/01</span></div>
+            <div class="conge"><span>Congé de détente</span><span class="mono">15/02 → 26/02</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="vue vue--cadre" id="vue-horaires" hidden aria-label="Mes horaires"><iframe title="Mes horaires" data-src="../../../02. Horaire/Public/index.html"></iframe></section>
+  <section class="vue vue--cadre" id="vue-evaluations" hidden aria-label="Mes évaluations"><iframe title="Mes évaluations" data-src="../../../05. Evaluation IFC/Donnees/Maquette.html"></iframe></section>
+
+  <a class="retour" href="#accueil" data-vue="accueil"><svg class="ico"><use href="#i-retour"/></svg><span class="ifc-marque">IFC</span>Campus</a>
+
+  <nav class="onglets" aria-label="Espaces">
+    <a href="#accueil" data-vue="accueil"><svg class="ico"><use href="#i-accueil"/></svg>Accueil</a>
+    <a href="#horaires" data-vue="horaires"><svg class="ico"><use href="#i-horaires"/></svg>Horaires</a>
+    <a href="#evaluations" data-vue="evaluations"><svg class="ico"><use href="#i-evaluations"/></svg>Évaluations</a>
+  </nav>
+</div>
+
+<script>
+(function () {
+  var connexion = document.getElementById('ecran-connexion'), appli = document.getElementById('ecran-appli');
+  var vues = ['accueil', 'horaires', 'evaluations'];
+  var d = new URLSearchParams(location.search).get('d');
+  appli.dataset.dispo = ['haut', 'cote', 'lanceur'].indexOf(d) >= 0 ? d : 'haut';
+  document.querySelectorAll('.dispo a').forEach(function (a) {
+    if (a.dataset.d === appli.dataset.dispo) a.setAttribute('aria-current', 'true');
+    a.addEventListener('click', function (e) { e.preventDefault(); location.href = '?d=' + a.dataset.d + (location.hash || '#accueil'); });
+  });
+  function montrer(v) {
+    if (vues.indexOf(v) < 0) v = 'accueil';
+    appli.dataset.vue = v;
+    vues.forEach(function (n) {
+      var s = document.getElementById('vue-' + n); s.hidden = n !== v;
+      var f = s.querySelector('iframe'); if (n === v && f && !f.src) f.src = encodeURI(f.dataset.src);
+    });
+    document.querySelectorAll('.ifc-nav a, .onglets a, .cote-nav a').forEach(function (a) {
+      if (a.dataset.vue === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+  }
+  function entrer() { connexion.hidden = true; appli.hidden = false; montrer(location.hash.slice(1)); }
+  document.getElementById('se-connecter').onclick = function () { if (!location.hash) location.hash = 'accueil'; entrer(); };
+  document.querySelectorAll('.se-deconnecter').forEach(function (b) { b.onclick = function () { appli.hidden = true; connexion.hidden = false; history.replaceState(null, '', location.pathname + location.search); }; });
+  addEventListener('hashchange', function () { if (!appli.hidden) montrer(location.hash.slice(1)); });
+  if (location.hash) entrer();
+})();
+</script>
+</body>
+</html>

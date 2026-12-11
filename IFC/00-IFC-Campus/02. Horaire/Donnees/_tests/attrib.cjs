@@ -1,0 +1,17 @@
+const path=require('path'),{pathToFileURL}=require('url');
+const {chromium}=require(path.join(process.env.USERPROFILE,'.codex/tools/playwright-audit/node_modules/playwright'));
+const S=process.argv[2];
+(async()=>{const nav=await chromium.launch({channel:'msedge',headless:true});
+const ctx=await nav.newContext({viewport:{width:1440,height:1000}});await ctx.clock.setFixedTime(new Date('2026-10-07T09:00:00+02:00'));
+const p=await ctx.newPage();const err=[];p.on('pageerror',e=>err.push(e.message));
+await p.goto(pathToFileURL(path.join(__dirname,'../app/index.html')).href);
+const r=await p.evaluate(()=>{etat.admin=true;document.body.classList.add('admin');etat.page='attributions';rendre();
+ const n=document.querySelectorAll('.at-ligne.tous').length; const tot=document.querySelector('.at-total')?.innerText;
+ document.querySelector('.at-ligne.tous[data-nav]').click(); return {n,tot,page:etat.page,id:etat.id,bloc:!!document.querySelector('.carte.attrib')};});
+console.log(JSON.stringify(r));
+await p.evaluate(()=>{etat.page='attributions';rendre();});await p.screenshot({path:S+'/attrib-tous.png'});
+await p.evaluate(()=>{ouvrir('prof','PARIS N.');});await p.evaluate(()=>document.querySelector('.carte.attrib').scrollIntoView());await p.screenshot({path:S+'/attrib-prof.png'});
+await p.evaluate(()=>{etat.vue='annee';rendre();});await p.emulateMedia({media:'print'});
+await p.pdf({path:S+'/annee-paris.pdf',format:'A4',landscape:true});
+await p.evaluate(()=>{ouvrir('section','Educ 1A');etat.vue='annee';rendre();});await p.pdf({path:S+'/annee-educ1a.pdf',format:'A4',landscape:true});
+console.log('erreurs',err);await nav.close();})();

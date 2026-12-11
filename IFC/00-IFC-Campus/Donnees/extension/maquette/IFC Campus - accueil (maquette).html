@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>IFC Campus : accueil (maquette)</title>
+<!-- Maquette sans site, données fictives. Écrans : ?e=connexion, ?e=accueil (défaut), ?e=calme (journée sans tâche). -->
+<link rel="stylesheet" href="../../assets/design-systeme/design_system_ifc/tokens.css">
+<link rel="stylesheet" href="../../assets/design-systeme/design_system_ifc/composants.css">
+<style>
+@font-face{font-family:'Bricolage Grotesque';font-weight:200 800;font-display:swap;src:url('../../../05.%20Evaluation%20IFC/Donnees/assets/fonts/bricolage-grotesque-latin.woff2') format('woff2')}
+@font-face{font-family:'Bricolage Grotesque';font-weight:200 800;font-display:swap;src:url('../../../05.%20Evaluation%20IFC/Donnees/assets/fonts/bricolage-grotesque-latin-ext.woff2') format('woff2');unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:'JetBrains Mono';font-weight:100 800;font-display:swap;src:url('../../../05.%20Evaluation%20IFC/Donnees/assets/fonts/jetbrains-mono-latin.woff2') format('woff2')}
+
+html,body{height:100%}
+body{overflow:hidden}
+[hidden]{display:none!important}
+a.btn{text-decoration:none}
+a.btn--primaire,a.btn--primaire:hover{color:var(--surface)}
+svg.ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.visuel-cache{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* barre de la maquette (absente de l'appli) */
+.maq{position:fixed;z-index:50;right:12px;bottom:12px;display:flex;gap:4px;padding:4px;background:var(--encre);border-radius:var(--r);box-shadow:var(--ombre-flottant);font-size:var(--t-12)}
+.maq a{padding:6px 10px;color:#cfcac0;text-decoration:none;border-radius:3px}
+.maq a[aria-current]{background:var(--surface);color:var(--encre);font-weight:var(--g-fort)}
+
+/* ---------- badge « En développement » ---------- */
+/* Ambre = « en cours » dans la DA. Bordure en tirets : ce n'est pas une tâche, c'est un état de l'outil. */
+.dev{display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border:1px dashed var(--warn-dot);border-radius:var(--r);font-size:var(--t-12);font-weight:var(--g-moyen);color:var(--warn);background:transparent;white-space:nowrap;line-height:1.5}
+.dev::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--warn-dot)}
+.service{display:inline-flex;align-items:center;gap:6px;font-size:var(--t-12);font-weight:var(--g-moyen);color:var(--ok);white-space:nowrap}
+.service::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ok-dot)}
+
+/* ---------- connexion ---------- */
+.connexion{height:100dvh;overflow:auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(360px,.9fr)}
+.connexion-une{display:flex;flex-direction:column;padding:var(--e-32) clamp(24px,5vw,72px);border-right:1px solid var(--encre)}
+.connexion-une .tete{display:flex;align-items:center;gap:var(--e-12);padding-bottom:var(--e-12);border-bottom:2px solid var(--encre);font-size:var(--t-13);color:var(--encre-2)}
+.connexion-une .tete .mono{margin-left:auto}
+.connexion-une h1{margin:auto 0 0;padding-top:var(--e-48);font-size:clamp(56px,9vw,132px);font-weight:var(--g-fort);line-height:.9;letter-spacing:-.045em}
+.connexion-une h1 span{display:block}
+.connexion-une .accroche{max-width:34ch;margin:var(--e-24) 0 var(--e-32);font-size:clamp(17px,1.6vw,21px);line-height:1.35;color:var(--encre-2)}
+.connexion-une ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;padding:var(--e-16) 0 0;list-style:none;border-top:1px solid var(--encre)}
+.connexion-une li{padding-right:var(--e-16);font-size:var(--t-14);line-height:1.35}
+.connexion-une li+li{padding-left:var(--e-16);border-left:1px solid var(--filet-2)}
+.connexion-une li .mono{display:block;margin-bottom:var(--e-8);font-size:var(--t-12);color:var(--encre-3)}
+.connexion-une li b{display:block;font-size:var(--t-16);font-weight:var(--g-fort)}
+.connexion-acces{display:flex;flex-direction:column;justify-content:center;gap:var(--e-16);padding:var(--e-48) clamp(24px,4vw,56px);background:var(--surface)}
+.connexion-acces h2{margin:0;font-size:var(--t-24);font-weight:var(--g-fort)}
+.connexion-acces p{margin:0;color:var(--encre-2);font-size:var(--t-15)}
+.connexion-acces .btn{height:var(--h-touch-l);justify-content:center;font-size:var(--t-15)}
+.connexion-acces .meta{font-size:var(--t-13);color:var(--encre-3);border-top:1px solid var(--filet-2);padding-top:var(--e-12)}
+.connexion-acces .etat{font-size:var(--t-13);color:var(--encre-3)}
+
+/* ---------- appli ---------- */
+.appli{height:100dvh;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"cote entete" "cote vue"}
+.ifc-entete{grid-area:entete;display:none}
+.vue{grid-area:vue;overflow:auto;min-height:0}
+.cote-nav{grid-area:cote;display:flex;flex-direction:column;width:88px;padding:var(--e-12) 0;background:var(--surface);border-right:1px solid var(--encre)}
+.cote-nav .ifc-marque{align-self:center;margin:2px 0 var(--e-24)}
+.cote-nav a{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;padding:12px 4px;text-decoration:none;color:var(--encre-3);font-size:var(--t-12);font-weight:var(--g-moyen);text-align:center;border-left:2px solid transparent}
+.cote-nav a:hover{color:var(--encre)}
+.cote-nav a[aria-current="page"]{color:var(--encre);font-weight:var(--g-fort);border-left-color:var(--encre);background:var(--sel)}
+.cote-nav .marque-dev{font-size:var(--t-12);font-weight:var(--g-normal);color:var(--warn);line-height:1}
+.cote-nav .bas{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:var(--e-8);font-size:var(--t-12)}
+.initiales{display:inline-grid;place-items:center;width:32px;height:32px;border:1px solid var(--bord);border-radius:50%;font-family:var(--f-mono);font-size:var(--t-12);font-weight:var(--g-fort);background:var(--surface);color:var(--encre)}
+.compte{margin-left:auto;display:flex;align-items:center;gap:var(--e-12);font-size:var(--t-13)}
+.compteur{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--ko);color:#fff;font-family:var(--f-mono);font-size:11px;font-weight:var(--g-fort);line-height:1}
+.cote-nav .compteur{position:absolute;top:6px;right:14px}
+.onglets{display:none}
+
+/* ---------- accueil : la une ---------- */
+.une{max-width:1240px;margin:0 auto;padding:var(--e-24) clamp(16px,3.5vw,48px) var(--e-48)}
+.manchette{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--e-8) var(--e-24);padding-bottom:var(--e-8);border-bottom:2px solid var(--encre);font-size:var(--t-13);color:var(--encre-2)}
+.manchette b{font-weight:var(--g-fort);color:var(--encre)}
+.manchette .droite{margin-left:auto;font-family:var(--f-mono);font-size:var(--t-12)}
+.manchette+.filet-fin{height:0;border-top:1px solid var(--encre);margin-top:3px}
+
+.salut{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:var(--e-24);padding:var(--e-48) 0 var(--e-32)}
+.salut h1{margin:0;font-size:clamp(48px,7.2vw,104px);font-weight:var(--g-fort);line-height:.92;letter-spacing:-.04em}
+.salut p{max-width:46ch;margin:var(--e-16) 0 0;font-size:clamp(17px,1.5vw,20px);line-height:1.4;color:var(--encre-2)}
+.salut p b{color:var(--encre);font-weight:var(--g-fort)}
+.salut .compte-ligne{font-size:var(--t-13);color:var(--encre-3);text-align:right}
+
+/* le prochain cours, en grand */
+.prochain{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:var(--e-16) clamp(20px,3vw,40px);padding:var(--e-24) 0;border-top:1px solid var(--encre);border-bottom:1px solid var(--encre)}
+.prochain .quand{display:flex;flex-direction:column;gap:var(--e-4)}
+.prochain .etiquette{font-size:var(--t-12);font-weight:var(--g-moyen);color:var(--encre-3);text-transform:none}
+.prochain .heure-xl{font-family:var(--f-mono);font-size:clamp(44px,5.4vw,76px);font-weight:var(--g-moyen);line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.prochain .jusqu{font-size:var(--t-14);color:var(--encre-2)}
+.prochain .jusqu .mono{color:var(--encre)}
+.prochain .quoi h2{margin:0 0 var(--e-8);font-size:clamp(22px,2.3vw,30px);font-weight:var(--g-fort);line-height:1.1;letter-spacing:-.015em}
+.prochain .quoi .meta{display:flex;flex-wrap:wrap;gap:var(--e-4) var(--e-16);font-size:var(--t-14);color:var(--encre-2)}
+.prochain .quoi .actions{display:flex;flex-wrap:wrap;gap:var(--e-8);margin-top:var(--e-16)}
+.prochain .ou{display:flex;flex-direction:column;align-items:flex-end;gap:var(--e-4);text-align:right}
+.prochain .local-xl{font-family:var(--f-mono);font-size:clamp(28px,3vw,42px);font-weight:var(--g-moyen);line-height:1;padding:10px 14px;border:1px solid var(--encre);border-radius:var(--r);background:var(--surface)}
+.prochain .dans{font-size:var(--t-13);color:var(--encre-3)}
+
+/* trois colonnes séparées par des filets */
+.trois{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,.8fr);border-bottom:1px solid var(--encre)}
+.trois>section{padding:var(--e-24) var(--e-24) var(--e-32)}
+.trois>section:first-child{padding-left:0}
+.trois>section:last-child{padding-right:0}
+.trois>section+section{border-left:1px solid var(--filet-2)}
+.col-titre{display:flex;align-items:baseline;justify-content:space-between;gap:var(--e-8);margin:0 0 var(--e-12);font-size:var(--t-15);font-weight:var(--g-fort)}
+.col-titre .num{font-family:var(--f-mono);font-size:var(--t-12);font-weight:var(--g-moyen);color:var(--encre-3)}
+
+.tache{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--e-8) var(--e-16);padding:var(--e-12) 0;border-bottom:1px solid var(--filet)}
+.tache:last-of-type{border-bottom:0}
+.tache .titre{font-size:var(--t-15);font-weight:var(--g-moyen);line-height:1.3}
+.tache .detail{display:flex;flex-wrap:wrap;align-items:center;gap:var(--e-8);margin-top:6px;font-size:var(--t-13);color:var(--encre-3)}
+.tache .progression{grid-column:1 / -1}
+.rien{margin:0;padding:var(--e-12) 0 0;font-size:var(--t-15);color:var(--encre-2)}
+.rien b{display:block;margin-bottom:var(--e-4);font-size:clamp(22px,2vw,26px);font-weight:var(--g-fort);color:var(--encre);letter-spacing:-.01em}
+
+/* la semaine en un coup d'oeil */
+.semaine{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:var(--e-4) 0 var(--e-16)}
+.semaine .j{display:flex;flex-direction:column;gap:6px;text-align:center}
+.semaine .j>span{font-size:var(--t-12);color:var(--encre-3)}
+.semaine .j .mono{font-size:var(--t-13);color:var(--encre-2)}
+.semaine .case-j{height:64px;display:flex;flex-direction:column;justify-content:flex-end;gap:3px;padding:4px;border:1px solid var(--filet-2);border-radius:var(--r);background:var(--surface)}
+.semaine .case-j i{display:block;height:14px;border-radius:2px;background:var(--encre)}
+.semaine .case-j i.matin{margin-bottom:auto}
+.semaine .j.aujourdhui .case-j{border-color:var(--encre);border-width:1px;box-shadow:inset 0 0 0 1px var(--encre)}
+.semaine .j.aujourdhui>span{color:var(--encre);font-weight:var(--g-fort)}
+.semaine .j.passe{opacity:.45}
+.liste-semaine{margin:0;padding:0;list-style:none;font-size:var(--t-13)}
+.liste-semaine li{display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:var(--e-8);padding:7px 0;border-top:1px solid var(--filet)}
+.liste-semaine .mono{color:var(--encre-2);white-space:nowrap}
+.liste-semaine .lieu{font-family:var(--f-mono);color:var(--encre-3)}
+.lien-fleche{display:inline-flex;align-items:center;gap:6px;margin-top:var(--e-12);font-size:var(--t-13);font-weight:var(--g-moyen)}
+.lien-fleche svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.75}
+
+/* prochain congé */
+.conge-xl{font-size:clamp(52px,5vw,72px);font-weight:var(--g-fort);line-height:.9;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.conge-xl small{display:block;margin-top:var(--e-8);font-size:var(--t-15);font-weight:var(--g-moyen);letter-spacing:0;color:var(--encre-2)}
+.conge-nom{margin:var(--e-16) 0 var(--e-4);font-size:var(--t-15);font-weight:var(--g-fort)}
+.conge-dates{font-family:var(--f-mono);font-size:var(--t-13);color:var(--encre-3)}
+.conges-suivants{margin:var(--e-16) 0 0;padding:0;list-style:none;font-size:var(--t-13)}
+.conges-suivants li{display:flex;justify-content:space-between;gap:var(--e-8);padding:7px 0;border-top:1px solid var(--filet);color:var(--encre-2)}
+
+/* tes espaces : un sommaire */
+.espaces{padding-top:var(--e-48)}
+.espaces-tete{display:flex;align-items:baseline;justify-content:space-between;gap:var(--e-16);padding-bottom:var(--e-8);border-bottom:2px solid var(--encre)}
+.espaces-tete h2{margin:0;font-size:var(--t-15);font-weight:var(--g-fort)}
+.espaces-tete p{margin:0;font-size:var(--t-13);color:var(--encre-3)}
+.espace{display:grid;grid-template-columns:56px minmax(0,1.1fr) minmax(0,1.4fr) 150px 28px;align-items:center;gap:var(--e-16) var(--e-24);min-height:96px;padding:var(--e-16) 0;border-bottom:1px solid var(--encre);color:var(--encre);text-decoration:none}
+.espace .n{font-family:var(--f-mono);font-size:var(--t-13);color:var(--encre-3)}
+.espace .nom{font-size:clamp(26px,2.8vw,38px);font-weight:var(--g-fort);line-height:1;letter-spacing:-.025em}
+.espace .desc{font-size:var(--t-14);line-height:1.4;color:var(--encre-2)}
+.espace .etat{justify-self:end}
+.espace .fleche{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.espace:hover .nom{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.espace:focus-visible{outline-offset:4px}
+
+.pied{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--e-8) var(--e-24);margin-top:var(--e-32);font-size:var(--t-12);color:var(--encre-3)}
+
+/* espace ouvert (simulation) */
+.vue-espace{display:flex;flex-direction:column;height:100%}
+.vue-espace .bandeau-dev{display:flex;flex-wrap:wrap;align-items:center;gap:var(--e-8) var(--e-16);padding:10px var(--e-16);background:var(--warn-bg);color:var(--warn);font-size:var(--t-14);border-bottom:1px solid var(--warn-dot)}
+.vue-espace .bandeau-dev b{font-weight:var(--g-fort)}
+.vue-espace .bandeau-dev .btn--lien{color:var(--warn);font-size:var(--t-13);margin-left:auto}
+.vue-espace .faux{flex:1;display:grid;place-items:center;padding:var(--e-32);color:var(--encre-3);font-size:var(--t-14);text-align:center}
+.vue-espace .faux b{display:block;margin-bottom:var(--e-8);font-size:var(--t-24);color:var(--encre)}
+
+/* ---------- téléphone ---------- */
+@media (max-width: 720px){
+  .connexion{grid-template-columns:1fr;grid-template-rows:auto auto}
+  .connexion-une{border-right:0;border-bottom:1px solid var(--encre);padding:var(--e-16) var(--e-16) var(--e-24)}
+  .connexion-une h1{padding-top:var(--e-32);font-size:clamp(48px,15vw,72px)}
+  .connexion-une .accroche{margin:var(--e-16) 0 var(--e-24);font-size:var(--t-16)}
+  .connexion-une ol{grid-template-columns:1fr;gap:var(--e-12)}
+  .connexion-une li+li{padding-left:0;border-left:0;padding-top:var(--e-12);border-top:1px solid var(--filet-2)}
+  .connexion-une li .mono{display:inline;margin:0 var(--e-8) 0 0}
+  .connexion-une li b{display:inline}
+  .connexion-acces{padding:var(--e-24) var(--e-16) var(--e-32)}
+
+  .appli{grid-template-columns:minmax(0,1fr);grid-template-areas:"entete" "vue"}
+  .cote-nav{display:none}
+  .ifc-entete{display:flex}
+  .une{padding:var(--e-16) var(--e-16) calc(64px + var(--e-32))}
+  .manchette .droite,.manchette b{display:none}
+  .salut{grid-template-columns:1fr;padding:var(--e-32) 0 var(--e-24)}
+  .salut h1{font-size:clamp(44px,13vw,60px)}
+  .salut p{font-size:var(--t-16)}
+  .salut .compte-ligne{display:none}
+  .prochain{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"quand ou" "quoi quoi";padding:var(--e-16) 0 var(--e-24)}
+  .prochain .quand{grid-area:quand}
+  .prochain .ou{grid-area:ou}
+  .prochain .quoi{grid-area:quoi}
+  .prochain .heure-xl{font-size:48px}
+  .prochain .local-xl{font-size:26px}
+  .prochain .quoi .actions .btn{flex:1;justify-content:center;min-height:var(--h-touch-l);font-size:var(--t-15)}
+  .trois{grid-template-columns:1fr;border-bottom:0}
+  .trois>section{padding:var(--e-24) 0;border-bottom:1px solid var(--encre)}
+  .trois>section+section{border-left:0}
+  .tache{grid-template-columns:1fr}
+  .tache .btn{width:100%;justify-content:center;min-height:var(--h-touch-l);font-size:var(--t-15)}
+  .espaces{padding-top:var(--e-32)}
+  .espaces-tete p{display:none}
+  .espace{grid-template-columns:minmax(0,1fr) 24px;grid-template-areas:"nom fleche" "desc fleche" "etat fleche";gap:6px var(--e-12);min-height:0;padding:var(--e-16) 0}
+  .espace .n{display:none}
+  .espace .nom{grid-area:nom;font-size:28px}
+  .espace .desc{grid-area:desc;font-size:var(--t-14)}
+  .espace .etat{grid-area:etat;justify-self:start}
+  .espace .fleche{grid-area:fleche;align-self:center}
+  .onglets{display:grid;grid-template-columns:repeat(var(--n,4),1fr);position:fixed;left:0;right:0;bottom:0;z-index:10;height:calc(60px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:var(--surface);border-top:1px solid var(--encre)}
+  .onglets a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:var(--h-touch-l);text-decoration:none;color:var(--encre-3);font-size:var(--t-12);font-weight:var(--g-moyen);border-top:2px solid transparent;margin-top:-1px}
+  .onglets a[aria-current="page"]{color:var(--encre);font-weight:var(--g-fort);border-top-color:var(--encre)}
+  .onglets .compteur{position:absolute;top:4px;left:calc(50% + 6px)}
+  .onglets .point-dev{position:absolute;top:8px;left:calc(50% + 10px);width:7px;height:7px;border-radius:50%;background:var(--warn-dot)}
+  .maq{bottom:auto;top:8px;right:8px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-accueil" viewBox="0 0 24 24"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-horaires" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="1"/><path d="M4 10h16M9 3v4M15 3v4"/></symbol>
+  <symbol id="i-evaluations" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></symbol>
+  <symbol id="i-presences" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M8 4v16M4 9h16M12 12v5M15 14.5h3"/></symbol>
+  <symbol id="i-fleche" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<nav class="maq" aria-label="Écrans de la maquette">
+  <a href="?e=connexion" data-e="connexion">Connexion</a>
+  <a href="?e=accueil" data-e="accueil">Accueil</a>
+  <a href="?e=calme" data-e="calme">Journée calme</a>
+</nav>
+
+<!-- ======================= CONNEXION ======================= -->
+<main class="connexion" id="ecran-connexion" hidden>
+  <section class="connexion-une" aria-labelledby="titre-connexion">
+    <div class="tete"><span class="ifc-marque">IFC</span><span>Institut de Formation Continue · Ixelles</span><span class="mono">2026-2027</span></div>
+    <h1 id="titre-connexion"><span>IFC</span><span>Campus</span></h1>
+    <p class="accroche">L’espace des enseignants de l’IFC. Ton horaire, tes évaluations, tes listes de présence : au même endroit, avec une seule connexion.</p>
+    <ol>
+      <li><span class="mono">01</span><b>Horaires</b>Tes cours, tes locaux, les congés.</li>
+      <li><span class="mono">02</span><b>Évaluations</b>Les fiches de tes groupes, à compléter en ligne.</li>
+      <li><span class="mono">03</span><b>Présences</b>L’appel en classe, depuis le téléphone. <span class="dev">En développement</span></li>
+    </ol>
+  </section>
+  <section class="connexion-acces" aria-labelledby="titre-acces">
+    <h2 id="titre-acces">Se connecter</h2>
+    <p>Utilise ton compte Microsoft de l’école, le même que pour Teams et ta messagerie.</p>
+    <button type="button" class="btn btn--primaire" data-entrer>Se connecter avec Microsoft</button>
+    <p class="etat" role="status">Connexion prête.</p>
+    <button type="button" class="btn">Ouvrir seulement mon horaire</button>
+    <p class="meta">Réservé au personnel de l’IFC. Une seule connexion pour tous les espaces.</p>
+  </section>
+</main>
+
+<!-- ======================= APPLI ======================= -->
+<div class="appli" id="ecran-appli" data-vue="accueil" hidden>
+  <nav class="cote-nav" aria-label="Espaces">
+    <span class="ifc-marque">IFC</span>
+    <a href="#accueil" data-vue="accueil"><svg class="ico" aria-hidden="true"><use href="#i-accueil"/></svg>Accueil</a>
+    <a href="#horaires" data-vue="horaires"><svg class="ico" aria-hidden="true"><use href="#i-horaires"/></svg>Horaires</a>
+    <a href="#evaluations" data-vue="evaluations"><svg class="ico" aria-hidden="true"><use href="#i-evaluations"/></svg>Évaluations</a>
+    <a href="#presences" data-vue="presences"><svg class="ico" aria-hidden="true"><use href="#i-presences"/></svg>Présences<span class="marque-dev">en dév.</span><span class="compteur num" data-taches aria-label="1 à encoder">1</span></a>
+    <div class="bas"><span class="initiales" title="Claire Fictive">CF</span><button type="button" class="btn btn--lien" data-sortir>Sortir</button></div>
+  </nav>
+
+  <header class="ifc-entete">
+    <span class="ifc-marque">IFC</span><span class="ifc-app">IFC Campus</span>
+    <div class="compte"><span class="initiales" aria-label="Claire Fictive">CF</span><button type="button" class="btn btn--lien" data-sortir>Se déconnecter</button></div>
+  </header>
+
+  <section class="vue" id="vue-accueil" aria-labelledby="titre-accueil">
+    <div class="une">
+      <div class="manchette"><b>IFC Campus</b><span>Lundi 7 décembre 2026</span><span>Semaine du 7 au 12 décembre</span><span class="droite">Année 2026-2027</span></div>
+      <div class="filet-fin"></div>
+
+      <div class="salut">
+        <div>
+          <h1 id="titre-accueil">Bonjour Claire.</h1>
+          <p data-taches><b>Ce soir, cours à 18:00 en B2.04.</b> Une liste de présence et un groupe d’évaluations t’attendent.</p>
+          <p data-calme hidden><b>Ce soir, cours à 18:00 en B2.04.</b> Rien d’autre à faire pour le moment.</p>
+        </div>
+        <div class="compte-ligne">Connectée : Claire Fictive</div>
+      </div>
+
+      <section class="prochain" aria-labelledby="titre-prochain">
+        <div class="quand">
+          <span class="etiquette">Prochain cours · aujourd’hui</span>
+          <span class="heure-xl">18:00</span>
+          <span class="jusqu">jusqu’à <span class="mono">21:20</span></span>
+        </div>
+        <div class="quoi">
+          <h2 id="titre-prochain">Bases de communication</h2>
+          <div class="meta"><span class="mono">4AESC</span><span>Aide-soignant</span><span>groupe A</span><span>18 étudiants</span></div>
+          <div class="actions">
+            <a class="btn btn--primaire" href="#presences" data-vue="presences" data-taches>Faire l’appel</a>
+            <a class="btn" href="#horaires" data-vue="horaires">Voir ma semaine</a>
+          </div>
+        </div>
+        <div class="ou">
+          <span class="etiquette">Local</span>
+          <span class="local-xl">B2.04</span>
+          <span class="dans">dans 3 h 20</span>
+        </div>
+      </section>
+
+      <div class="trois">
+        <section aria-labelledby="t-faire">
+          <h2 class="col-titre" id="t-faire">À faire <span class="num" data-taches>2</span></h2>
+          <div data-taches>
+            <div class="tache">
+              <div><div class="titre">Liste de présence du jeudi 03/12</div>
+                <div class="detail"><span class="badge badge--warn">À encoder</span><span>encore <span class="num">3</span> jours</span><span class="mono">4AESC</span></div></div>
+              <a class="btn" href="#presences" data-vue="presences">Encoder</a>
+            </div>
+            <div class="tache">
+              <div><div class="titre">Évaluations · Bases de communication</div>
+                <div class="detail"><span class="badge badge--warn">À compléter</span><span><span class="num">12</span> fiches sur <span class="num">18</span></span><span>fin du groupe le <span class="mono">18/12</span></span></div></div>
+              <a class="btn" href="#evaluations" data-vue="evaluations">Compléter</a>
+              <div class="progression" aria-hidden="true"><span style="width:67%"></span></div>
+            </div>
+          </div>
+          <p class="rien" data-calme hidden><b>Tout est à jour.</b>Aucune liste ni fiche en attente. Bonne semaine.</p>
+        </section>
+
+        <section aria-labelledby="t-semaine">
+          <h2 class="col-titre" id="t-semaine">Ma semaine <span class="num">4 cours</span></h2>
+          <div class="semaine" aria-hidden="true">
+            <div class="j aujourdhui"><span>lun.</span><div class="case-j"><i></i></div><span class="mono">07</span></div>
+            <div class="j"><span>mar.</span><div class="case-j"></div><span class="mono">08</span></div>
+            <div class="j"><span>mer.</span><div class="case-j"><i style="margin-bottom:22px"></i></div><span class="mono">09</span></div>
+            <div class="j"><span>jeu.</span><div class="case-j"><i></i></div><span class="mono">10</span></div>
+            <div class="j"><span>ven.</span><div class="case-j"></div><span class="mono">11</span></div>
+            <div class="j"><span>sam.</span><div class="case-j"><i class="matin"></i></div><span class="mono">12</span></div>
+          </div>
+          <ul class="liste-semaine">
+            <li><span class="mono">lun. 18:00</span><span>Bases de communication</span><span class="lieu">B2.04</span></li>
+            <li><span class="mono">mer. 13:30</span><span>Méthodologie de la communication</span><span class="lieu">A1.12</span></li>
+            <li><span class="mono">jeu. 18:00</span><span>Bases de communication</span><span class="lieu">A1.12</span></li>
+            <li><span class="mono">sam. 09:00</span><span>Communication professionnelle</span><span class="lieu">C0.03</span></li>
+          </ul>
+          <a class="lien-fleche" href="#horaires" data-vue="horaires">Tout mon horaire<svg aria-hidden="true"><use href="#i-fleche"/></svg></a>
+        </section>
+
+        <section aria-labelledby="t-conge">
+          <h2 class="col-titre" id="t-conge">Prochain congé</h2>
+          <div class="conge-xl">14<small>jours avant les vacances</small></div>
+          <p class="conge-nom">Vacances d’hiver</p>
+          <span class="conge-dates">21/12 → 01/01</span>
+          <ul class="conges-suivants">
+            <li><span>Congé de détente</span><span class="mono">15/02 → 26/02</span></li>
+          </ul>
+        </section>
+      </div>
+
+      <section class="espaces" aria-labelledby="t-espaces">
+        <div class="espaces-tete"><h2 id="t-espaces">Tes espaces</h2><p>Les espaces marqués « en développement » fonctionnent, mais peuvent encore changer.</p></div>
+        <a class="espace" href="#horaires" data-vue="horaires">
+          <span class="n">01</span><span class="nom">Horaires</span>
+          <span class="desc">Tes cours semaine par semaine, tes locaux, les congés de l’année.</span>
+          <span class="etat"><span class="service">En service</span></span>
+          <svg class="fleche" aria-hidden="true"><use href="#i-fleche"/></svg>
+        </a>
+        <a class="espace" href="#evaluations" data-vue="evaluations">
+          <span class="n">02</span><span class="nom">Évaluations</span>
+          <span class="desc">Les fiches de tes groupes : acquis, non acquis, commentaires. Enregistrement automatique.</span>
+          <span class="etat"><span class="service">En service</span></span>
+          <svg class="fleche" aria-hidden="true"><use href="#i-fleche"/></svg>
+        </a>
+        <a class="espace" href="#presences" data-vue="presences">
+          <span class="n">03</span><span class="nom">Présences</span>
+          <span class="desc">L’appel en classe, depuis ton téléphone ou ton ordinateur, jusqu’à 7 jours après la séance.</span>
+          <span class="etat"><span class="dev">En développement</span></span>
+          <svg class="fleche" aria-hidden="true"><use href="#i-fleche"/></svg>
+        </a>
+      </section>
+
+      <div class="pied"><span>IFC Campus · Institut de Formation Continue d’Ixelles</span><span>Une question, un souci : le secrétariat de l’IFC.</span></div>
+    </div>
+  </section>
+
+  <!-- espaces : simulation -->
+  <section class="vue" id="vue-horaires" hidden aria-label="Mes horaires"><div class="vue-espace"><div class="faux"><div><b>Mes horaires</b>Ici s’ouvre l’horaire actuel, sans changement.</div></div></div></section>
+  <section class="vue" id="vue-evaluations" hidden aria-label="Mes évaluations"><div class="vue-espace"><div class="faux"><div><b>Mes évaluations</b>Ici s’ouvre l’espace Évaluations actuel, sans changement.</div></div></div></section>
+  <section class="vue" id="vue-presences" hidden aria-label="Présences"><div class="vue-espace">
+    <div class="bandeau-dev" role="status"><span class="dev">En développement</span><span><b>Cet espace est encore en rodage.</b> Il fonctionne, mais il peut changer. Un souci : préviens le secrétariat.</span><button type="button" class="btn btn--lien" data-fermer-dev>Masquer</button></div>
+    <div class="faux"><div><b>Présences</b>Ici s’ouvre l’espace Présences actuel, avec ce bandeau en haut.</div></div>
+  </div></section>
+
+  <nav class="onglets" aria-label="Espaces" style="--n:4">
+    <a href="#accueil" data-vue="accueil"><svg class="ico" aria-hidden="true"><use href="#i-accueil"/></svg>Accueil</a>
+    <a href="#horaires" data-vue="horaires"><svg class="ico" aria-hidden="true"><use href="#i-horaires"/></svg>Horaires</a>
+    <a href="#evaluations" data-vue="evaluations"><svg class="ico" aria-hidden="true"><use href="#i-evaluations"/></svg>Évaluations</a>
+    <a href="#presences" data-vue="presences"><svg class="ico" aria-hidden="true"><use href="#i-presences"/></svg>Présences<span class="compteur num" data-taches aria-label="1 à encoder">1</span><span class="point-dev" data-calme hidden></span><span class="visuel-cache">, en développement</span></a>
+  </nav>
+</div>
+
+<script>
+(function () {
+  var e = new URLSearchParams(location.search).get('e') || 'accueil';
+  if (['connexion', 'accueil', 'calme'].indexOf(e) < 0) e = 'accueil';
+  document.querySelectorAll('.maq a').forEach(function (a) { if (a.dataset.e === e) a.setAttribute('aria-current', 'page'); });
+  var connexion = document.getElementById('ecran-connexion');
+  var appli = document.getElementById('ecran-appli');
+  connexion.hidden = e !== 'connexion';
+  appli.hidden = e === 'connexion';
+  var calme = e === 'calme';
+  document.querySelectorAll('[data-taches]').forEach(function (n) { n.hidden = calme; });
+  document.querySelectorAll('[data-calme]').forEach(function (n) { n.hidden = !calme; });
+
+  function montrer(vue) {
+    appli.dataset.vue = vue;
+    document.querySelectorAll('.appli .vue').forEach(function (s) { s.hidden = s.id !== 'vue-' + vue; });
+    document.querySelectorAll('.cote-nav a, .onglets a').forEach(function (a) {
+      if (a.dataset.vue === vue) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+  }
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest('[data-vue]');
+    if (a && appli.contains(a)) { ev.preventDefault(); montrer(a.dataset.vue); history.replaceState(null, '', '#' + a.dataset.vue); }
+    if (ev.target.closest('[data-entrer]')) { location.search = '?e=accueil'; }
+    if (ev.target.closest('[data-sortir]')) { location.search = '?e=connexion'; }
+    if (ev.target.closest('[data-fermer-dev]')) { ev.target.closest('.bandeau-dev').hidden = true; }
+  });
+  var h = location.hash.slice(1);
+  montrer(['horaires', 'evaluations', 'presences'].indexOf(h) >= 0 ? h : 'accueil');
+})();
+</script>
+</body>
+</html>

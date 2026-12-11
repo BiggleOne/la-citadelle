@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App IFC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Expletus+Sans:wght@400;700&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,300&display=swap" rel="stylesheet">
+<script src="../assets/xlsx.full.min.js"></script>
+<style>
+:root{
+  --teal:#00928E; --deep:#006B68; --night:#004A47; --pale:#E0F4F3; --paper:#F7F5F2; --ink:#2C2C2C; --gray:#6B6B6B; --sand:#E8DCC8;
+  --card:#fff; --line:#E3DED5; --line2:#EFEBE4; --mute:#8D8A85;
+  --bad:#A8322A; --bad-bg:#FBE9E6; --warn:#8A5A00; --warn-bg:#F6EEDC; --new:#3F4FA0; --new-bg:#E9ECF8;
+  --r:14px; --sh:0 1px 2px rgba(44,44,44,.05),0 4px 16px rgba(44,44,44,.05);
+  --f-t:"Expletus Sans",system-ui,sans-serif; --f-b:Montserrat,"Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:13.5px/1.45 var(--f-b);font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit}
+.num{text-align:right;white-space:nowrap}
+.wrap{max-width:1760px;margin:0 auto;padding:0 24px}
+
+header{background:var(--night);color:#fff}
+header .wrap{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.brand{font:700 20px/1 var(--f-t);display:flex;align-items:center;gap:10px}
+.brand i{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--teal);font-style:normal;font-size:14px;font-family:var(--f-b);font-weight:700}
+.brand small{font:400 14px var(--f-t);color:#A9D6D3}
+.hsel{display:flex;align-items:center;gap:8px;color:#BFDCDA;font-size:13px}
+.hsel input,.hsel select{background:#0E5B58;border:1px solid #2B7471;color:#fff;border-radius:9px;padding:6px 10px}.hsel input{width:130px}
+.hsp{flex:1}
+.src{font-size:12px;color:#A9D6D3;text-align:right;line-height:1.4}
+.src b{color:#fff;font-weight:600}
+.save{font-size:12px;padding:5px 10px;border-radius:99px;background:#0E5B58;color:#BFDCDA;white-space:nowrap}
+.save.ok{background:#E0F4F3;color:var(--night)}.save.busy{background:var(--sand);color:#5C4A2A}.save.err{background:var(--bad-bg);color:var(--bad)}
+
+.btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 14px;cursor:pointer;font-weight:600;font-size:13px;display:inline-flex;align-items:center;gap:6px;transition:background .15s,border-color .15s}
+.btn:hover{border-color:#CFC8BC;background:#FCFBF9}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}.btn.pri:hover{background:var(--deep)}
+.btn:disabled{opacity:.45;cursor:default}
+
+#gate{max-width:660px;margin:60px auto;padding:36px;background:var(--card);border-radius:20px;box-shadow:var(--sh)}
+#gate h1{font:700 28px/1.15 var(--f-t);margin:0 0 10px;color:var(--deep)}
+#gate p,#gate ol{color:var(--gray)}
+#gate ol{padding-left:20px;margin:0 0 22px}
+.err{color:var(--bad);font-weight:600;margin-top:14px}
+
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin:22px 0 16px}
+.k{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:16px 20px}
+.k h3{margin:0 0 10px;font:600 12px/1 var(--f-b);text-transform:uppercase;letter-spacing:.06em;color:var(--gray)}
+.k .big{font:700 30px/1 var(--f-t);color:var(--deep)}
+.k .big small{font:500 13px var(--f-b);color:var(--mute);margin-left:4px}
+.k .row{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--gray);padding:2px 0}
+.k .row b{color:var(--ink);font-weight:600}
+.k .row b.w{color:var(--warn)}.k .row b.x{color:var(--bad)}
+.vsw{display:inline-flex;gap:4px;background:#fff;border-radius:12px;box-shadow:var(--sh);padding:4px;margin-top:18px}
+.vsw button{border:0;background:transparent;border-radius:9px;padding:7px 14px;font-weight:600;cursor:pointer;color:var(--gray)}
+.vsw button[aria-pressed=true]{background:var(--deep);color:#fff}
+.env{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--gray);margin:2px 0 8px}
+.env input{width:100px;border:1px solid var(--line);border-radius:8px;padding:5px 8px;text-align:right;font-weight:700}
+.env input:focus{outline:2px solid var(--teal);border-color:transparent}
+.k .big.x{color:var(--bad)}
+th.gd{background:var(--pale)!important;color:var(--deep)!important;text-align:center}
+
+.bar2{display:flex;flex-wrap:wrap;gap:12px;align-items:end;background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:14px 16px;margin-bottom:14px}
+.f{display:flex;flex-direction:column;gap:4px;font-size:11px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.f input,.f select{border:1px solid var(--line);border-radius:9px;padding:7px 9px;background:#fff;font-size:13px;text-transform:none;letter-spacing:0;color:var(--ink);font-weight:500}
+.f input[type=search]{width:220px}
+#fSec{max-width:220px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer;color:var(--gray)}
+.chip[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.chip .c{opacity:.65;margin-left:4px;font-weight:500}
+.tools{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
+
+.tw{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);overflow:auto;max-height:calc(100vh - 140px)}
+table{border-collapse:separate;border-spacing:0;width:100%;min-width:1480px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line2);vertical-align:top}
+thead th{position:sticky;background:#FAF8F5;font-size:11px;font-weight:700;color:var(--gray);text-transform:uppercase;letter-spacing:.04em;text-align:left;white-space:nowrap;z-index:2;vertical-align:bottom}
+thead tr:first-child th{top:0;height:30px}
+thead tr:nth-child(2) th{top:30px;border-bottom:1px solid var(--line)}
+th.grp{text-align:center;background:var(--pale);color:var(--deep)}
+th.sort{cursor:pointer}th.sort:hover{color:var(--ink)}
+th .ar{opacity:.5;font-size:10px}
+td.sep,th.sep{border-left:1px solid var(--line)}
+tbody tr:hover td{background:#FCFBF8}
+td.code{white-space:nowrap}
+td.code b{font-weight:700}
+td.code .g{font-size:11.5px;color:var(--mute)}
+td.ue{min-width:220px;max-width:300px}
+td.ue .t{font-weight:600;line-height:1.3}
+td.ue .s{font-size:11.5px;color:var(--mute);margin-top:2px}
+.tag{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:5px;margin-right:3px;vertical-align:1px;background:var(--line2);color:var(--gray)}
+.tag.fin{background:var(--pale);color:var(--deep)}
+.tag.x{background:var(--warn-bg);color:var(--warn)}
+td.d{white-space:nowrap;font-size:12.5px;color:var(--gray);line-height:1.6}
+td.d .h{font-size:11px;color:var(--mute);white-space:normal;max-width:150px;line-height:1.3;margin-top:2px}
+td.in input,td.in select{border:1px solid transparent;background:#F5F9F9;border-radius:7px;padding:4px 6px;font-weight:600;transition:border-color .12s,background .12s}
+td.in input:hover,td.in select:hover{border-color:var(--line)}
+td.in input:focus,td.in select:focus{outline:none;border-color:var(--teal);background:#fff;box-shadow:0 0 0 3px rgba(0,146,142,.15)}
+td.in input.set,td.in select.set{background:#FFF8EA;border-color:#E9D9B5}
+td.in input[type=date]{width:132px;display:block;margin-bottom:3px;font-size:12px}
+td.in input.n{width:58px;text-align:right}
+td.in input.e{width:40px;text-align:right}
+td.in input.note{width:150px;font-weight:500;font-size:12px}
+td.p{font-weight:600;white-space:nowrap}
+td.p .h{display:block;font-size:11px;color:var(--mute);font-weight:500}
+.dif{background:var(--sand)!important;border-radius:6px;padding:1px 5px}
+.dif2{color:var(--warn);font-weight:700}
+.st{display:inline-block;font-weight:700;font-size:12px;padding:3px 8px;border-radius:8px;white-space:nowrap}
+.st.ok{background:var(--pale);color:var(--deep)}.st.corriger{background:var(--bad-bg);color:var(--bad)}.st.revoir{background:var(--warn-bg);color:var(--warn)}.st.creer{background:var(--new-bg);color:var(--new)}.st.sans,.st.verif{background:var(--line2);color:var(--gray)}
+td.stc{min-width:200px;max-width:280px}
+td.stc ul{margin:4px 0 0;padding-left:16px;font-size:11.5px;color:var(--gray)}
+td.act{white-space:nowrap}
+.ib{border:0;background:transparent;border-radius:7px;width:28px;height:28px;cursor:pointer;color:var(--gray);font-size:14px}
+.ib:hover{background:var(--line2);color:var(--ink)}
+tfoot td{position:sticky;bottom:0;background:#F1EEE8;font-weight:700;border-top:1px solid var(--line);z-index:1}
+.empty-state{padding:50px;text-align:center;color:var(--mute)}
+
+details.box{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:12px 18px;margin:0 0 12px}
+details.box summary{cursor:pointer;font-weight:600}
+details.box li{margin:3px 0;color:var(--gray)}
+details.help{margin:18px 0 40px}
+
+.ov{position:fixed;inset:0;background:rgba(44,44,44,.35);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.ov.on{display:flex}
+.dlg{background:#fff;border-radius:18px;max-width:520px;width:100%;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+.dlg h2{font:700 20px/1.2 var(--f-t);margin:0 0 8px;color:var(--deep)}
+.dlg p{color:var(--gray);margin:0 0 18px}
+.dlg .b{display:flex;gap:8px;justify-content:flex-end}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--night);color:#fff;padding:10px 18px;border-radius:12px;font-weight:600;font-size:13px;opacity:0;transition:.25s;z-index:60;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.toast .u{color:#9FE0DC;margin-left:10px;cursor:pointer;pointer-events:auto;text-decoration:underline}
+
+@media print{
+  header .hsel,header .save,.bar2,.tools,td.act,th.act,details,#gate{display:none!important}
+  body{background:#fff}.tw{max-height:none;overflow:visible;box-shadow:none}.k{box-shadow:none;border:1px solid var(--line)}
+  table{min-width:0;font-size:9.5px}td.in input,td.in select{border:0;background:transparent!important;padding:0}
+}
+@media (max-width:700px){.wrap{padding:0 16px}.f input[type=search]{width:100%}.src{text-align:left}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><i>IFC</i>App IFC <small>Contrôle de l'année</small></div>
+  <label class="hsel">Horaire <select id="selSource"></select></label>
+  <label class="hsel">Votre nom <input id="who" placeholder="Prénom"></label>
+  <div class="hsp"></div>
+  <div class="src" id="src"></div>
+  <span class="save" id="saveState">Non connecté</span>
+</div></header>
+
+<main class="wrap">
+  <section id="gate">
+    <h1>Ouvrir le dossier App IFC</h1>
+    <p>La page compare l'horaire en service et Gips, UE par UE. Elle enregistre vos choix dans <b>App_IFC.xlsx</b>, dans le même dossier. L'outil horaires et Gips ne sont jamais modifiés.</p>
+    <ol>
+      <li>Pour des données récentes, lancez d'abord <b>Mettre à jour les données.bat</b>.</li>
+      <li>Cliquez sur le bouton ci-dessous et choisissez <b>T:\Ecole_IFC_Direction\04 - App IFC</b>.</li>
+      <li>Acceptez la modification des fichiers (Edge le demande une fois par session).</li>
+    </ol>
+    <button class="btn pri" id="btnOpen">Ouvrir le dossier</button>
+    <div class="err" id="gateErr"></div>
+  </section>
+
+  <section id="app" hidden>
+    <div class="vsw" id="vsw"><button data-v="ctrl" aria-pressed="true">Contrôle horaire / Gips</button><button data-v="dot" aria-pressed="false">Dotation</button></div>
+    <div class="kpis" id="kpis"></div>
+    <div class="kpis" id="dotk" hidden></div>
+    <div id="notices"></div>
+
+    <div class="bar2">
+      <label class="f">Recherche<input type="search" id="q" placeholder="Code, UE, groupe Gips"></label>
+      <label class="f">Section<select id="fSec"><option value="">Toutes</option></select></label>
+      <label class="f">Financement Gips<select id="fFin"><option value="">Tous</option><option>D</option><option>C</option><option>F</option><option>E</option><option value="-">Pas dans Gips</option></select></label>
+      <div class="f">Statut<div class="chips" id="chips"></div></div>
+      <div class="tools">
+        <button class="btn" id="btnReset">Effacer les filtres</button>
+        <button class="btn" id="btnExport" title="Tableau des UE affichées, avec le détail par cours Gips">Tableau d'encodage Gips (Excel)</button>
+        <button class="btn" id="btnPrint">Imprimer</button>
+      </div>
+    </div>
+
+    <div class="tw" id="twc"><table id="tbl"></table></div>
+    <div class="tw" id="twd" hidden><table id="tdot"></table></div>
+    <details class="box help" id="helpd" hidden>
+      <summary>Comment la dotation est calculée</summary>
+      <ul>
+        <li>Périodes à couvrir = périodes <b>retenues</b> de chaque année civile × 1,25 en SS, × 1 en SI (même règle que l'outil Dotation). Niveau lu dans le catalogue Gips.</li>
+        <li><b>D</b> : tout en dotation. <b>F</b> (FSE) : la part FSE vaut le % Gips (50 % par défaut), le reste en dotation. <b>C</b> (convention) : la part convention vaut le % Gips (100 % par défaut), le reste en dotation. <b>K</b> : heures cabinet, enveloppe à part.</li>
+        <li>Financement = financement interne saisi dans l'onglet contrôle, sinon celui de la préparation, sinon le code Gips.</li>
+        <li>La dotation d'une année civile additionne deux années scolaires : la fin de l'année précédente et le début de la suivante. La page les reprend quand elles existent (horaire en service et préparations).</li>
+        <li>Enveloppes : reprises de l'outil Dotation (copie faite par « Mettre à jour les données.bat »), sauf si vous en saisissez une ici. Celles saisies ici sont enregistrées dans App_IFC.xlsx (onglet Enveloppes).</li>
+      </ul>
+    </details>
+
+    <details class="box help">
+      <summary>Comment ça marche</summary>
+      <ul>
+        <li><b>Une ligne = une organisation</b> (code école <i>4EAC1-2-A</i> = groupe Gips <i>024EAC1A</i>). Les lignes de l'horaire qui portent le même code sont regroupées.</li>
+        <li><b>Officiel</b> = périodes du catalogue Gips (cours + autonomie, sans les périodes « étudiant » des stages et épreuves intégrées : codes ETUD, STET, PEET) × nombre d'encadrants. Les encadrants valent 1 par défaut, ou le multiple déjà encodé dans Gips (épreuve intégrée confiée à 2 professeurs).</li>
+        <li><b>Proposé</b> = officiel × part des périodes planifiées dans chaque année civile. Les séances de 2e session ne comptent pas. Pour un stage, chaque séance compte pour 1.</li>
+        <li><b>Retenu</b> = ce qui doit être dans Gips. Par défaut : ce qui est déjà encodé dans Gips, sinon la proposition. Vous pouvez saisir l'année N : N+1 se calcule (officiel moins N). Les cases saisies sont en jaune.</li>
+        <li><b>Dates retenues</b> : par défaut les dates Gips, sinon la première et la dernière séance de l'horaire. Modifiables.</li>
+        <li><b>Statuts</b> : <span class="st ok">Conforme</span> <span class="st revoir">Horaire ≠ Gips</span> (l'horaire ne correspond plus à ce qui est encodé) <span class="st corriger">À corriger dans Gips</span> (votre choix diffère de Gips) <span class="st creer">Pas dans Gips</span> (organisation à créer).</li>
+        <li>Bouton <b>✓</b> : garder ce qui est dans Gips malgré l'écart. Si l'horaire change encore, la ligne revient en « Horaire ≠ Gips ». Bouton <b>↺</b> : reprendre la proposition de l'horaire. Bouton <b>⌫</b> : effacer vos saisies sur la ligne.</li>
+        <li>Chaque modification est enregistrée dans App_IFC.xlsx, avec une copie dans _archives à chaque session. Fermez App_IFC.xlsx dans Excel, sinon la page ne peut pas écrire.</li>
+      </ul>
+    </details>
+  </section>
+</main>
+
+<div class="ov" id="ov"><div class="dlg"><h2 id="ovT"></h2><p id="ovP"></p><div class="b"><button class="btn" id="ovNo">Annuler</button><button class="btn pri" id="ovYes">Confirmer</button></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+const FILE='App_IFC.xlsx', ETUD=new Set(['ETUD','STET','PEET']);
+const S={dir:null,H:null,G:null,annee:null,N:0,orgs:[],extra:{},rows:{},fileMod:0,dirty:false,saving:false,archived:false,filter:{st:'all'},sort:{k:'code',d:1},view:'ctrl',env:{},autres:{}};
+const $=id=>document.getElementById(id);
+const fmt=(v,d)=>v==null||v===''||isNaN(v)?'':Number(v).toLocaleString('fr-BE',{maximumFractionDigits:d==null?1:d});
+const fdate=s=>s?s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(0,4):'';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const num=v=>{if(v==null||v==='')return null;const n=typeof v==='number'?v:parseFloat(String(v).replace(',','.'));return isNaN(n)?null:n};
+const norm=c=>String(c||'').replace(/\s+/g,'').toUpperCase();
+const mins=h=>{const[a,b]=String(h).split(':');return(+a)*60+(+b)};
+const round=x=>Math.round(x);
+
+/* ---------- Clé de liaison ---------- */
+function cle(code){
+  // « 4LS8 - 1 - A » se lit 4LS8-1-A ; « 4AEDM 1-A » (espace au lieu du tiret) se lit 4AEDM-1-A et est signalé
+  const t=String(code||'').trim().toUpperCase().replace(/\s*-\s*/g,'-'),corrige=/\s/.test(t);
+  const m=/^([0-9][A-Z0-9]+)-(\d+)-([A-Z])$/.exec(t.replace(/\s+/g,'-'));if(!m)return null;
+  return{classe:m[1],org:+m[2],grp:m[3],gid:String(+m[2]).padStart(2,'0')+m[1]+m[3],corrige};
+}
+
+/* ---------- Construction des organisations (horaire + Gips) ---------- */
+function build(){
+  const H=S.H,G=S.G,N=S.N,cut=(N+1)+'-01-01';
+  const up=(arr,k)=>{const m={};for(const x of arr)m[String(x[k]).toUpperCase()]=x;return m};
+  const classes=up(G.classes,'id'),groupes=up(G.groupes,'id'),cours={};G.cours.forEach(c=>cours[c.id]=c);
+  const orgs={};G.organisations.forEach(o=>orgs[o.formOrg]=o);
+  const cc={};G.classesCours.forEach(x=>{const k=x.classe.toUpperCase();(cc[k]=cc[k]||[]).push(x)});
+  const oc={};G.coursOrganises.forEach(x=>{const k=x.groupe.toUpperCase();(oc[k]=oc[k]||[]).push(x)});
+  const secNom={};H.sections.forEach(s=>secNom[s.id]=s.court||s.nom||s.id);
+  const parUe={};H.seances.forEach(s=>{(parUe[s.ue]=parUe[s.ue]||[]).push(s)});
+  const groupesCodes={},verif=[],ueIds=new Set(H.ues.map(u=>u.id));
+  for(const u of H.ues){
+    const k=cle(u.code);
+    if(!k){const n=(parUe[u.id]||[]).length;verif.push({sec:secNom[u.section]||u.section,code:u.code||'(vide)',nom:u.nom,txt:`code école absent ou mal formé, ${n} séance(s)`});continue}
+    const key=k.classe+'-'+k.org+'-'+k.grp;
+    if(k.corrige)verif.push({sec:secNom[u.section]||u.section,code:u.code,nom:u.nom,txt:`espace à la place d'un tiret, lu comme ${key} (à corriger dans l'horaire)`});
+    (groupesCodes[key]=groupesCodes[key]||{k,lines:[]}).lines.push(u);
+  }
+  const orph={};let orph2=0;
+  for(const s of H.seances)if(!ueIds.has(s.ue)){if(s.type==='2e session'){orph2++;continue}const kk=(s.code||'(vide)')+'|'+s.date+'|'+s.type;orph[kk]=(orph[kk]||0)+1}
+  for(const [kk,n] of Object.entries(orph)){const[c,d,t]=kk.split('|');verif.push({sec:'',code:c,nom:'',txt:`${n} séance(s) du ${fdate(d)} (${t}) sans lien avec une ligne de cours`})}
+  if(orph2)verif.push({sec:'',code:'2e session',nom:'',txt:`${orph2} séance(s) sans lien avec une ligne de cours (sans effet sur les périodes)`});
+  const out=[],vus=new Set();
+  for(const [code,{k,lines}] of Object.entries(groupesCodes)){
+    const seen=new Set(),seances=[];
+    for(const u of lines)for(const s of parUe[u.id]||[])if(!seen.has(s.id)){seen.add(s.id);seances.push(s)}
+    const comptees=seances.filter(s=>s.type!=='2e session'),s2=seances.filter(s=>s.type==='2e session');
+    const stage=comptees.some(s=>s.type==='stage');
+    const poids=s=>stage?1:(mins(s.fin)-mins(s.debut))/50;
+    let p26=0,p27=0;for(const s of comptees){if(s.date<cut)p26+=poids(s);else p27+=poids(s)}
+    const dates=comptees.map(s=>s.date).sort();
+    const cat=classes[k.classe],g=groupes[k.gid],org=g?orgs[g.formOrg]:null;
+    const lc=(cc[k.classe]||[]).filter(x=>!ETUD.has(String(x.cours).trim().toUpperCase()));
+    const csum=lc.reduce((a,x)=>a+(x.periodes||0),0),auto=cat?.autonomie||0;
+    const ocg=g?(oc[k.gid]||[]):[];
+    const coursL=lc.map(x=>{const o=ocg.find(y=>y.cours===x.cours)||{};return{id:x.cours,lib:(cours[x.cours]?.libelle||'').trim(),c:x.periodes||0,a:csum?auto*(x.periodes||0)/csum:0,
+      SD:o.VPSD||0,ASD:o.VPASD||0,JJ:o.VPJJ||0,AJJ:o.VPAJJ||0,dansGips:!!o.id}});
+    const g26=ocg.reduce((a,x)=>a+(x.VPSD||0)+(x.VPASD||0),0),g27=ocg.reduce((a,x)=>a+(x.VPJJ||0)+(x.VPAJJ||0),0);
+    if(g)vus.add(k.gid);
+    out.push({code,k,lines,secs:[...new Set(lines.map(u=>secNom[u.section]||u.section))],
+      nom:(cat?.libelle||lines[0].nom||'').replace(/\s+/g,' ').trim(),hp:periodesHoraire(lines,parUe),
+      nSeances:comptees.length,n2s:s2.length,stage,p26,p27,premiere:dates[0]||null,derniere:dates[dates.length-1]||null,
+      der2s:s2.map(s=>s.date).sort().pop()||null,
+      cat:!!cat,base:csum+auto,coursL,g:g||null,fin:org?.financement||null,pc:org?.pourcent??null,g26,g27,gHas:(g26+g27)>0});
+  }
+  const absents=G.groupes.filter(g=>!vus.has(g.id.toUpperCase())).map(g=>g.id);
+  S.orgs=out;S.extra={verif,absents};
+}
+
+// Périodes annoncées par l'horaire : somme des lignes qui ont des séances (une UE peut être découpée en plusieurs cours),
+// sinon la plus grande valeur (lignes sans séance, par ex. une même UE notée dans deux sections)
+function periodesHoraire(lines,parUe){const avec=lines.filter(u=>(parUe[u.id]||[]).length);
+  return avec.length?avec.reduce((a,u)=>a+(num(u.periodes)||0),0):Math.max(0,...lines.map(u=>num(u.periodes)||0))}
+
+/* ---------- Règles ---------- */
+function row(o){const k=S.annee+'|'+o.code;return S.rows[k]||(S.rows[k]={key:k,annee:S.annee,code:o.code})}
+function encDefaut(o){const pp=S.prep&&S.prep[norm(o.code)];if(pp&&pp.enc>1)return pp.enc;const t=o.g26+o.g27;if(o.gHas&&o.base>0&&t%o.base===0&&t/o.base>=2)return t/o.base;return 1}
+function calc(o){
+  const r=row(o),enc=num(r.enc)??encDefaut(o);
+  const off=o.cat&&o.base>0?o.base*enc:o.hp;
+  const tp=o.p26+o.p27;
+  const prop26=tp>0?round(off*o.p26/tp):null,prop27=prop26==null?null:off-prop26;
+  let R26,R27,src;
+  if(num(r.r26)!=null){R26=num(r.r26);R27=off-R26;src='saisi'}
+  else if(o.gHas){R26=o.g26;R27=o.g27;src='gips'}
+  else{R26=prop26;R27=prop27;src='prop'}
+  const gd=o.g?.debut||null,gf=o.g?.fin||null;
+  const dDeb=r.deb||gd||o.premiere,dFin=r.fin||gf||o.derniere;
+  const sig=[prop26,o.premiere,o.derniere,off,o.g26,o.g27,gd,gf].join('|');
+  const why=[];let st;
+  if(!o.g){st='creer';why.push('Organisation absente de Gips')}
+  else if(!o.cat){st='verif';why.push('UE absente du catalogue Gips')}
+  else{
+    const saisi=num(r.r26)!=null||r.deb||r.fin;
+    const corr=[];
+    if(o.gHas&&(R26!==o.g26||R27!==o.g27))corr.push(`Périodes : retenu ${R26} / ${R27}, Gips ${o.g26} / ${o.g27}`);
+    if(!o.gHas&&R26!=null)corr.push(`Périodes non encodées dans Gips : ${R26} / ${R27}`);
+    if(dDeb!==gd)corr.push(`Début : retenu ${fdate(dDeb)}, Gips ${fdate(gd)}`);
+    if(dFin!==gf)corr.push(`Fin : retenue ${fdate(dFin)}, Gips ${fdate(gf)}`);
+    if(corr.length&&(saisi||!o.gHas)){st='corriger';why.push(...corr)}
+    else{
+      const rv=[];
+      if(!o.nSeances)rv.push('Aucune séance dans l\'horaire');
+      else{
+        if(prop26!=null&&Math.abs(prop26-o.g26)>1)rv.push(`Répartition : l'horaire donne ${prop26} / ${prop27}, Gips ${o.g26} / ${o.g27}`);
+        if(o.premiere!==gd)rv.push(`Première séance ${fdate(o.premiere)}, début Gips ${fdate(gd)}`);
+        if(o.derniere!==gf)rv.push(`Dernière séance ${fdate(o.derniere)}, fin Gips ${fdate(gf)}`);
+      }
+      if(o.g26+o.g27!==off)rv.push(`Total Gips ${o.g26+o.g27}, officiel ${off}`);
+      if(!rv.length)st='ok';
+      else if(r.ok===sig){st='ok';why.push('Écart accepté : '+rv.join(' ; '))}
+      else if(!o.nSeances){st='sans';why.push(...rv)}
+      else{st='revoir';why.push(...rv)}
+    }
+  }
+  if(o.hp&&o.hp!==off&&o.cat)why.push(`L'horaire indique ${o.hp} périodes`);
+  return{r,enc,off,prop26,prop27,R26,R27,src,dDeb,dFin,gd,gf,st,why,sig,cheval:o.p26>0&&o.p27>0};
+}
+
+/* ---------- Fichiers ---------- */
+const idb=()=>new Promise((ok,ko)=>{const q=indexedDB.open('app-ifc',1);q.onupgradeneeded=()=>q.result.createObjectStore('h');q.onsuccess=()=>ok(q.result);q.onerror=()=>ko(q.error)});
+async function idbGet(k){try{const d=await idb();return await new Promise(ok=>{const q=d.transaction('h').objectStore('h').get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(null)})}catch(e){return null}}
+async function idbSet(k,v){try{const d=await idb();d.transaction('h','readwrite').objectStore('h').put(v,k)}catch(e){}}
+async function sub(dir,name,create){return dir.getDirectoryHandle(name,{create:!!create})}
+
+// Source de l'horaire : l'horaire en service, ou une préparation (Preparation_AAAA-AAAA.xlsx écrit par « Préparation de l'année.html »)
+async function lireSource(src){ // lit une source sans toucher à l'état de la page
+  let H,prep=null;
+  if(src==='service')H=S.Hservice;
+  else{
+    const f=await S.preps[src].getFile(),wb=XLSX.read(await f.arrayBuffer(),{type:'array',cellDates:true});
+    const rows=n=>wb.Sheets[n]?XLSX.utils.sheet_to_json(wb.Sheets[n],{defval:null}):[];
+    const xd=v=>v instanceof Date?new Date(v.getTime()-v.getTimezoneOffset()*6e4).toISOString().slice(0,10):(v?String(v).slice(0,10):null);
+    const sp=v=>String(v??'').split('/').map(x=>x.trim()).filter(Boolean);
+    const lines=rows('Cours').filter(r=>r['Id']).map(r=>({id:String(r['Id']),section:String(r['Section']),code:r['Code école']||'',nom:r['Libellé']||'',periodes:r['Périodes'],profs:sp(r['Professeurs'])}));
+    const sec={};lines.forEach(l=>sec[l.id]=l.section);
+    H={annee:src,maj:new Date(f.lastModified).toISOString(),sections:rows('Sections').filter(r=>r['Id']).map(r=>({id:String(r['Id']),court:r['Nom court']||String(r['Id']),nom:r['Nom']||''})),ues:lines,
+      seances:rows('Séances').filter(r=>r['Date']&&r['Cours']).map(r=>({id:r['Id'],date:xd(r['Date']),debut:String(r['Début']),fin:String(r['Fin']),ue:String(r['Cours']),sections:[sec[String(r['Cours'])]||''],type:r['Type']||'cours',code:r['Code école']||''}))};
+    prep={};rows('Organisations').forEach(r=>{if(r['Code école'])prep[norm(r['Code école'])]={finInt:r['Financement interne']||'',codeGips:r['Code Gips']||'',pc:+(r['%']||0),enc:+(r['Encadrants']||1)}});
+  }
+  const annee=H.annee,ys=Object.keys(S.gips).sort();let G;
+  const lire=async f=>JSON.parse((await (await f.getFile()).text()).replace(/^\uFEFF/,''));
+  if(S.gips[annee])G=await lire(S.gips[annee]);
+  else if(src!=='service'&&ys.length){ // année pas encore dans Gips : catalogue seul (le plus récent), aucune organisation
+    const g=await lire(S.gips[ys[ys.length-1]]);
+    G={...g,groupes:[],organisations:[],coursOrganises:[],meta:{...g.meta,base:'catalogue '+ys[ys.length-1]+' (année pas encore dans Gips)'}};
+  }else throw new Error(`Pas d'extraction Gips pour ${annee} (data\\gips_${annee}.json). Lancez « Mettre à jour les données.bat » et choisissez la base de cette année.`);
+  return{H,G,prep};
+}
+async function chargerSource(src){
+  const d=await lireSource(src);
+  S.H=d.H;S.G=d.G;S.prep=d.prep;S.annee=S.H.annee;S.N=parseInt(S.annee,10);S.autres={};
+  localStorage.setItem('appifc-source',src);
+  build();await loadBook();
+}
+async function openDir(){
+  $('gateErr').textContent='';
+  try{
+    let h=await idbGet('dir');
+    if(h&&(await h.requestPermission({mode:'readwrite'}))!=='granted')h=null;
+    if(!h)h=await window.showDirectoryPicker({id:'app-ifc',mode:'readwrite'});
+    let data;try{data=await sub(h,'data')}catch(e){throw new Error("Ce dossier ne contient pas de sous-dossier « data ». Choisissez T:\\Ecole_IFC_Direction\\04 - App IFC.")}
+    let ht;try{ht=await (await (await data.getFileHandle('horaire_donnees.js')).getFile()).text()}catch(e){throw new Error("Horaire introuvable (data\horaire_donnees.js). Lancez d'abord « Mettre à jour les données.bat ».")}
+    S.Hservice=JSON.parse(ht.slice(ht.indexOf('{'),ht.lastIndexOf('}')+1));
+    S.gips={};for await(const [n,f] of data.entries()){const m=/^gips_(\d{4}-\d{4})\.json$/.exec(n);if(m&&f.kind==='file')S.gips[m[1]]=f}
+    S.preps={};for await(const [n,f] of h.entries()){const m=/^Preparation_(\d{4}-\d{4})\.xlsx$/.exec(n);if(m&&f.kind==='file')S.preps[m[1]]=f}
+    S.envDot={};try{const f=await (await data.getFileHandle('dotation_ifc_copie.xlsx')).getFile(),wb=XLSX.read(await f.arrayBuffer(),{type:'array'}); // copie lue seule
+      if(wb.Sheets['Enveloppes'])for(const x of XLSX.utils.sheet_to_json(wb.Sheets['Enveloppes'],{defval:null})){const y=num(x['Année civile']),v=num(x['Dotation (périodes)']);if(y&&v!=null)S.envDot[y]=v}}catch(e){}
+    S.dir=h;await idbSet('dir',h);
+    const srcs=['service',...Object.keys(S.preps).sort()],pref=localStorage.getItem('appifc-source');
+    $('selSource').innerHTML=`<option value="service">Horaire en service ${esc(S.Hservice.annee)}</option>`+Object.keys(S.preps).sort().map(a=>`<option value="${a}">Préparation ${a}</option>`).join('');
+    $('selSource').value=srcs.includes(pref)?pref:'service';
+    await chargerSource($('selSource').value);
+    $('gate').hidden=true;$('app').hidden=false;setSave('ok','Enregistré');
+    render();
+  }catch(e){if(e.name!=='AbortError')$('gateErr').textContent=e.message||String(e)}
+}
+
+const COLS_XL=['Année scolaire','Code école','Groupe Gips','UE','Encadrants','Retenu N','Début retenu','Fin retenue','Financement interne','Écart accepté','Note','Modifié par','Modifié le'];
+async function loadBook(){
+  S.rows={};S.env={};S.fileMod=0;
+  let fh;try{fh=await S.dir.getFileHandle(FILE)}catch(e){return}
+  const f=await fh.getFile();S.fileMod=f.lastModified;
+  const wb=XLSX.read(await f.arrayBuffer(),{type:'array',cellDates:true});
+  const iso=d=>d instanceof Date?new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10):(d||null);
+  const we=wb.Sheets['Enveloppes'];if(we)for(const x of XLSX.utils.sheet_to_json(we,{defval:null})){const y=num(x['Année civile']);if(y)S.env[y]={dot:num(x['Dotation (périodes)']),cab:num(x['Heures cabinet (périodes)'])}}
+  const ws=wb.Sheets['Saisies'];if(!ws)return;
+  for(const x of XLSX.utils.sheet_to_json(ws,{defval:null})){
+    const annee=x['Année scolaire'],code=x['Code école'];if(!annee||!code)continue;const k=annee+'|'+code;
+    S.rows[k]={key:k,annee,code,gid:x['Groupe Gips'],ue:x['UE'],enc:num(x['Encadrants']),r26:num(x['Retenu N']),deb:iso(x['Début retenu']),fin:iso(x['Fin retenue']),finInt:x['Financement interne']||'',ok:x['Écart accepté']||'',note:x['Note']||'',par:x['Modifié par']||'',le:x['Modifié le']||''};
+  }
+}
+function vide(r){return num(r.enc)==null&&num(r.r26)==null&&!r.deb&&!r.fin&&!r.finInt&&!r.ok&&!r.note}
+function buildBook(){
+  const wb=XLSX.utils.book_new(),aoa=[COLS_XL];
+  const dt=x=>x?new Date(x+'T00:00:00'):null;
+  for(const k of Object.keys(S.rows).sort()){const r=S.rows[k];if(vide(r))continue;
+    const o=S.orgs.find(x=>x.code===r.code&&r.annee===S.annee);
+    aoa.push([r.annee,r.code,o?.g?.id||o?.k.gid||r.gid||'',o?.nom||r.ue||'',num(r.enc),num(r.r26),dt(r.deb),dt(r.fin),r.finInt||'',r.ok||'',r.note||'',r.par||'',r.le||''])}
+  const ws=XLSX.utils.aoa_to_sheet(aoa,{cellDates:true});
+  for(let i=2;i<=aoa.length;i++)for(const c of 'GH')if(ws[c+i])ws[c+i].z='dd/mm/yyyy';
+  ws['!cols']=[11,12,12,44,10,9,12,12,10,30,40,14,18].map(w=>({wch:w}));ws['!autofilter']={ref:'A1:M'+aoa.length};
+  XLSX.utils.book_append_sheet(wb,ws,'Saisies');
+  const ea=[['Année civile','Dotation (périodes)','Heures cabinet (périodes)'],...Object.keys(S.env||{}).sort().map(y=>[+y,S.env[y].dot??null,S.env[y].cab??null])];
+  const we=XLSX.utils.aoa_to_sheet(ea);we['!cols']=[{wch:12},{wch:20},{wch:24}];XLSX.utils.book_append_sheet(wb,we,'Enveloppes');
+  const info=XLSX.utils.aoa_to_sheet([['Fichier écrit par la page « App IFC.html ». Saisir de préférence dans la page.'],['Une ligne = une organisation dont au moins une valeur a été choisie à la main. Les autres lignes suivent Gips ou la proposition de l\'horaire.'],['Retenu N = périodes retenues pour la première année civile (2026 pour 2026-2027). N+1 = officiel - N.'],['Écart accepté : empreinte technique de la situation acceptée. Ne pas modifier.']]);
+  info['!cols']=[{wch:110}];XLSX.utils.book_append_sheet(wb,info,'Lisez-moi');
+  return XLSX.write(wb,{type:'array',bookType:'xlsx'});
+}
+let saveTimer=null;
+function queueSave(){S.dirty=true;setSave('busy','Modifications…');clearTimeout(saveTimer);saveTimer=setTimeout(save,900)}
+async function save(){
+  if(S.saving){queueSave();return}
+  S.saving=true;S.dirty=false;setSave('busy','Enregistrement…');
+  try{
+    let fh=null;try{fh=await S.dir.getFileHandle(FILE)}catch(e){}
+    if(fh){
+      const f=await fh.getFile();
+      if(S.fileMod&&f.lastModified!==S.fileMod){const mine=S.rows,myEnv=S.env;await loadBook();for(const k in mine)if(mine[k]._t)S.rows[k]=mine[k];for(const y in myEnv)if(myEnv[y]._t)S.env[y]=myEnv[y];toast('Le fichier avait été modifié ailleurs : vos changements ont été ajoutés.');render()}
+      if(!S.archived){const a=await sub(S.dir,'_archives',true),st=new Date().toISOString().slice(0,16).replace(/[-:]/g,'').replace('T','_');
+        const w=await (await a.getFileHandle(`App_IFC_${st}.xlsx`,{create:true})).createWritable();await w.write(await f.arrayBuffer());await w.close();S.archived=true}
+    }else fh=await S.dir.getFileHandle(FILE,{create:true});
+    const w=await fh.createWritable();await w.write(buildBook());await w.close();
+    S.fileMod=(await fh.getFile()).lastModified;
+    setSave('ok','Enregistré '+new Date().toLocaleTimeString('fr-BE',{hour:'2-digit',minute:'2-digit'}));
+  }catch(e){S.dirty=true;setSave('err','Non enregistré');
+    toast(/lock|busy|NoModification|InvalidState|denied/i.test(e.name+e.message)?'Impossible d\'écrire : fermez App_IFC.xlsx dans Excel, puis modifiez une case.':'Erreur d\'enregistrement : '+e.message)}
+  finally{S.saving=false}
+}
+function setSave(c,t){const e=$('saveState');e.className='save '+c;e.textContent=t}
+window.addEventListener('beforeunload',e=>{if(S.dirty){e.preventDefault();e.returnValue=''}});
+
+/* ---------- Rendu ---------- */
+const ST={all:'Toutes',revoir:'Horaire ≠ Gips',corriger:'À corriger dans Gips',creer:'Pas dans Gips',ok:'Conformes',sans:'Sans séance',verif:'Hors catalogue',cheval:'À cheval'};
+const STL={ok:'Conforme',revoir:'Horaire ≠ Gips',corriger:'À corriger dans Gips',creer:'Pas dans Gips',sans:'Sans séance',verif:'Hors catalogue'};
+function filtered(){
+  const F=S.filter,q=(F.q||'').toLowerCase();
+  const l=S.orgs.map(o=>({o,c:calc(o)})).filter(({o,c})=>{
+    if(F.sec&&!o.secs.includes(F.sec))return false;
+    if(F.fin){if(F.fin==='-'?!!o.g:o.fin!==F.fin)return false}
+    if(F.st==='cheval'){if(!c.cheval)return false}else if(F.st!=='all'&&c.st!==F.st)return false;
+    if(q&&!(o.code+' '+o.nom+' '+o.k.gid+' '+o.secs.join(' ')).toLowerCase().includes(q))return false;
+    return true;
+  });
+  const{k,d}=S.sort,ord={corriger:0,revoir:1,creer:2,verif:3,sans:4,ok:5};
+  const val=({o,c})=>k==='code'?o.code:k==='ue'?o.nom:k==='debut'?(c.dDeb||'9'):k==='st'?ord[c.st]:k==='off'?c.off:o.code;
+  l.sort((a,b)=>{const x=val(a),y=val(b);return(x<y?-1:x>y?1:0)*d||(a.o.code<b.o.code?-1:1)});
+  return l;
+}
+function renderKpis(){
+  const all=S.orgs.map(o=>({o,c:calc(o)})),n=s=>all.filter(x=>x.c.st===s).length,N=S.N;
+  const sum=(f)=>all.reduce((a,x)=>a+(f(x)||0),0);
+  const yr=(y,kR,kP,kG)=>`<div class="k"><h3>Périodes ${y}</h3><div class="big">${fmt(sum(kR))}<small>retenues</small></div>
+    <div class="row">Proposées par l'horaire <b>${fmt(sum(kP))}</b></div><div class="row">Encodées dans Gips <b>${fmt(sum(kG))}</b></div></div>`;
+  $('kpis').innerHTML=`<div class="k"><h3>Organisations ${esc(S.annee)}</h3><div class="big">${S.orgs.length}<small>dans l'horaire</small></div>
+      <div class="row">Liées à Gips <b>${S.orgs.filter(o=>o.g).length}</b></div><div class="row">Pas dans Gips <b class="${n('creer')?'w':''}">${n('creer')}</b></div></div>
+    <div class="k"><h3>À traiter</h3><div class="big">${n('revoir')+n('corriger')}<small>organisations</small></div>
+      <div class="row">Horaire ≠ Gips <b class="${n('revoir')?'w':''}">${n('revoir')}</b></div><div class="row">À corriger dans Gips <b class="${n('corriger')?'x':''}">${n('corriger')}</b></div></div>
+    ${yr(N,x=>x.c.R26,x=>x.c.prop26,x=>x.o.g26)}${yr(N+1,x=>x.c.R27,x=>x.c.prop27,x=>x.o.g27)}`;
+}
+function renderChips(){
+  const c={all:S.orgs.length};for(const o of S.orgs){const x=calc(o);c[x.st]=(c[x.st]||0)+1;if(x.cheval)c.cheval=(c.cheval||0)+1}
+  $('chips').innerHTML=Object.keys(ST).filter(k=>k==='all'||c[k]).map(k=>`<button class="chip" data-st="${k}" aria-pressed="${S.filter.st===k}">${ST[k]}<span class="c">${c[k]||0}</span></button>`).join('');
+}
+function renderNotices(){
+  const{verif,absents}=S.extra,out=[];
+  if(verif.length)out.push(`<details class="box"><summary>${verif.length} ligne(s) de l'horaire à vérifier (code absent ou mal formé, séances sans cours)</summary><ul>${verif.map(v=>`<li><b>${esc(v.code)}</b>${v.sec?' · '+esc(v.sec):''}${v.nom?' · '+esc(v.nom):''} : ${esc(v.txt)}</li>`).join('')}</ul></details>`);
+  if(absents.length)out.push(`<details class="box"><summary>${absents.length} groupe(s) Gips absents de l'horaire</summary><ul><li>${absents.map(esc).join(', ')}</li><li>Souvent normal : personnel, guidance, épreuves sans séance. À vérifier si une UE manque dans l'horaire.</li></ul></details>`);
+  $('notices').innerHTML=out.join('');
+}
+function renderTable(){
+  if(S.view==='dot'){renderDot();return}
+  const N=S.N,l=filtered(),ar=k=>S.sort.k===k?`<span class="ar">${S.sort.d>0?'▲':'▼'}</span>`:'';
+  const th=(k,t,cl='')=>`<th class="sort ${cl}" data-k="${k}" rowspan="2">${t} ${ar(k)}</th>`;
+  let h=`<thead><tr>${th('code','Code école')}${th('ue','UE')}<th rowspan="2">Fin.<br>interne</th>${th('off','Officiel','num')}
+    <th class="grp sep" colspan="3">Dates</th><th class="grp sep" colspan="3">${N}</th><th class="grp sep" colspan="3">${N+1}</th>${th('st','Statut','sep')}<th rowspan="2">Note</th><th class="act" rowspan="2"></th></tr>
+    <tr><th class="sep sort" data-k="debut">Horaire ${ar('debut')}</th><th>Retenues</th><th>Gips</th><th class="sep num">Proposé</th><th class="num">Retenu</th><th class="num">Gips</th><th class="sep num">Proposé</th><th class="num">Retenu</th><th class="num">Gips</th></tr></thead><tbody>`;
+  h+=l.map(rowHtml).join('');
+  if(!l.length)h+=`<tr><td colspan="16" class="empty-state">Aucune organisation ne correspond aux filtres.</td></tr>`;
+  const t=k=>l.reduce((a,x)=>a+(k(x)||0),0);
+  h+=`</tbody><tfoot><tr><td colspan="3">${l.length} organisation(s) affichée(s)</td><td class="num">${fmt(t(x=>x.c.off))}</td><td class="sep" colspan="3"></td>
+    <td class="num sep">${fmt(t(x=>x.c.prop26))}</td><td class="num">${fmt(t(x=>x.c.R26))}</td><td class="num">${fmt(t(x=>x.o.g26))}</td>
+    <td class="num sep">${fmt(t(x=>x.c.prop27))}</td><td class="num">${fmt(t(x=>x.c.R27))}</td><td class="num">${fmt(t(x=>x.o.g27))}</td><td class="sep" colspan="3"></td></tr></tfoot>`;
+  $('tbl').innerHTML=h;
+}
+function rowHtml({o,c}){
+  const r=c.r,id=esc(o.code),cls=v=>v?' set':'',pp=S.prep&&S.prep[norm(o.code)];
+  const fin=o.g?`<span class="tag fin">${esc(o.fin||'?')}${o.pc?' '+o.pc+' %':''}</span>`:`<span class="tag x">pas dans Gips${pp&&pp.codeGips?' · prévu '+esc(pp.codeGips)+(pp.pc?' '+pp.pc+' %':''):''}</span>`;
+  const finDef=pp?pp.finInt:(['D','C','F'].includes(o.fin)?o.fin:'');
+  const sel=`<select data-c="finInt" data-id="${id}" class="${cls(r.finInt)}">${['','D','C','F','K'].map(v=>`<option${(r.finInt||finDef)===v?' selected':''}>${v}</option>`).join('')}</select>`;
+  const det=o.cat?`${fmt(o.base)}${c.enc>1?' × '+c.enc+' encadrants':''}`:'hors catalogue';
+  const p=v=>v==null?'–':fmt(v);
+  const gd=c.gd!==c.dDeb,gf=c.gf!==c.dFin;
+  const plan=o.stage?`${o.p26} / ${o.p27} séances de stage`:`planifié ${fmt(o.p26)} / ${fmt(o.p27)}`;
+  return `<tr data-id="${id}">
+    <td class="code"><b>${esc(o.code)}</b><div class="g">${o.g?esc(o.g.id):esc(o.k.gid)+' ?'}</div></td>
+    <td class="ue"><div class="t">${esc(o.nom)||'<i>Sans libellé</i>'}</div><div class="s">${fin}${c.cheval?'<span class="tag x">à cheval</span>':''}${o.stage?'<span class="tag">stage</span>':''}${esc(o.secs.join(', '))}</div></td>
+    <td class="in">${sel}</td>
+    <td class="num in p">${fmt(c.off)}<span class="h">${det}</span><span class="h">Encadr. <input class="e${cls(num(r.enc)!=null)}" data-c="enc" data-id="${id}" value="${c.enc}" inputmode="numeric"></span></td>
+    <td class="d sep">${fdate(o.premiere)||'–'}<br>${fdate(o.derniere)||''}${o.n2s?`<div class="h">2e session : ${o.n2s} séance(s)${o.der2s?', jusqu\'au '+fdate(o.der2s):''}</div>`:''}</td>
+    <td class="in"><input type="date" data-c="deb" data-id="${id}" value="${c.dDeb||''}" class="${cls(r.deb)}"><input type="date" data-c="fin" data-id="${id}" value="${c.dFin||''}" class="${cls(r.fin)}"></td>
+    <td class="d">${o.g?`<span class="${gd?'dif':''}">${fdate(c.gd)}</span><br><span class="${gf?'dif':''}">${fdate(c.gf)}</span>`:'–'}</td>
+    <td class="num p sep"><span class="${o.gHas&&c.prop26!=null&&Math.abs(c.prop26-o.g26)>1?'dif2':''}">${p(c.prop26)}</span><span class="h">${plan}</span></td>
+    <td class="num in"><input class="n${cls(num(r.r26)!=null)}" data-c="r26" data-id="${id}" value="${c.R26??''}" inputmode="numeric" title="${c.src==='gips'?'Repris de Gips':c.src==='prop'?'Proposition de l\'horaire':'Saisi'}"></td>
+    <td class="num p">${o.g?`<span class="${o.gHas&&o.g26!==c.R26?'dif':''}">${p(o.g26)}</span>`:'–'}</td>
+    <td class="num p sep">${p(c.prop27)}</td>
+    <td class="num p">${p(c.R27)}</td>
+    <td class="num p">${o.g?`<span class="${o.gHas&&o.g27!==c.R27?'dif':''}">${p(o.g27)}</span>`:'–'}</td>
+    <td class="stc sep"><span class="st ${c.st}">${STL[c.st]}</span>${c.why.length?`<ul>${c.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`:''}</td>
+    <td class="in"><input class="note${cls(r.note)}" data-c="note" data-id="${id}" value="${esc(r.note||'')}" placeholder="Raison, remarque"></td>
+    <td class="act">${c.st==='revoir'||c.st==='sans'?`<button class="ib" data-a="ok" data-id="${id}" title="Garder ce qui est dans Gips (accepter l'écart)">✓</button>`:''}${o.nSeances?`<button class="ib" data-a="prop" data-id="${id}" title="Reprendre la proposition de l'horaire (périodes et dates)">↺</button>`:''}<button class="ib" data-a="clear" data-id="${id}" title="Effacer mes saisies sur cette ligne">⌫</button></td></tr>`;
+}
+function render(){
+  const H=S.H,m=S.G.meta||{};
+  $('src').innerHTML=`${S.prep?'Préparation':'Horaire'} du <b>${esc(fdate((H.maj||'').slice(0,10)))}</b> · Gips <b>${esc(m.base||'')}</b><br>extrait le ${m.extraitLe?fdate(m.extraitLe.slice(0,10))+' à '+m.extraitLe.slice(11,16):'?'}`;
+  const all=[...new Set(S.orgs.flatMap(o=>o.secs))].sort((a,b)=>a.localeCompare(b,'fr')),cur=S.filter.sec||'';
+  $('fSec').innerHTML='<option value="">Toutes</option>'+all.map(x=>`<option${x===cur?' selected':''}>${esc(x)}</option>`).join('');
+  renderNotices();renderKpis();renderChips();renderTable();
+}
+
+/* ---------- Actions ---------- */
+function who(){return $('who').value.trim()||'?'}
+function touch(r){r._t=1;r.par=who();r.le=new Date().toLocaleString('fr-BE')}
+let undo=null;
+function toast(t,canUndo){const e=$('toast');e.innerHTML=esc(t)+(canUndo?'<span class="u" id="tu">Annuler</span>':'');e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),canUndo?6000:3500);if(canUndo)$('tu').onclick=()=>{if(undo){undo();undo=null;render();queueSave();e.classList.remove('on')}}}
+function snapshot(r){const v=JSON.stringify(r);return()=>{const o=JSON.parse(v);for(const k of Object.keys(r))delete r[k];Object.assign(r,o);r._t=1}}
+function ask(t,p,yes){$('ovT').textContent=t;$('ovP').textContent=p;$('ov').classList.add('on');$('ovYes').onclick=()=>{$('ov').classList.remove('on');yes()}}
+$('ovNo').onclick=()=>$('ov').classList.remove('on');
+const orgOf=id=>S.orgs.find(o=>o.code===id);
+function refreshRow(o){const tr=document.querySelector(`#tbl tr[data-id="${CSS.escape(o.code)}"]`);if(tr){const t=document.createElement('tbody');t.innerHTML=rowHtml({o,c:calc(o)});tr.replaceWith(t.firstElementChild)}renderKpis();renderChips()}
+
+$('btnOpen').onclick=openDir;
+$('selSource').onchange=async e=>{try{if(S.dirty)await save();await chargerSource(e.target.value);S.filter={st:'all'};['fSec','q','fFin'].forEach(i=>$(i).value='');render();if(S.view==='dot')renderDot()}catch(err){toast(err.message)}};
+$('who').value=localStorage.getItem('appifc-who')||'';$('who').onchange=e=>localStorage.setItem('appifc-who',e.target.value.trim());
+$('tbl').addEventListener('change',e=>{
+  const i=e.target,c=i.dataset.c;if(!c)return;const o=orgOf(i.dataset.id);if(!o)return;const r=row(o),before=calc(o);
+  undo=snapshot(r);
+  if(c==='r26'||c==='enc'){
+    const v=i.value.trim()===''?null:num(i.value);
+    if(i.value.trim()!==''&&(v==null||v<0||!Number.isInteger(v))){toast('Nombre entier positif attendu');refreshRow(o);return}
+    if(c==='enc'&&v!=null&&v<1){toast('Au moins 1 encadrant');refreshRow(o);return}
+    if(c==='r26'&&v!=null&&v>before.off){toast(`Au plus ${before.off} périodes (officiel)`);refreshRow(o);return}
+    if(c==='enc')r.enc=v==null||v===encDefaut(o)?null:v;
+    else r.r26=v;
+  }else if(c==='deb'||c==='fin'){r[c]=i.value||null}
+  else r[c]=i.value.trim()||'';
+  if(c==='finInt'&&r.finInt===(['D','C','F'].includes(o.fin)?o.fin:''))r.finInt='';
+  touch(r);refreshRow(o);queueSave();
+});
+$('tbl').addEventListener('keydown',e=>{const i=e.target;if(e.key==='Enter'&&i.dataset&&i.dataset.c){e.preventDefault();i.blur()}});
+$('tbl').addEventListener('click',e=>{
+  const th=e.target.closest('th.sort');if(th){const k=th.dataset.k;S.sort=S.sort.k===k?{k,d:-S.sort.d}:{k,d:1};renderTable();return}
+  const b=e.target.closest('button.ib');if(!b)return;const o=orgOf(b.dataset.id),r=row(o),c=calc(o);undo=snapshot(r);
+  if(b.dataset.a==='ok'){r.ok=c.sig;r.r26=null;r.deb=null;r.fin=null;touch(r);toast('Écart accepté : Gips reste la référence pour cette ligne',true)}
+  if(b.dataset.a==='prop'){r.r26=c.prop26;r.deb=o.premiere;r.fin=o.derniere;r.ok='';touch(r);toast('Proposition de l\'horaire reprise',true)}
+  if(b.dataset.a==='clear'){for(const k of ['enc','r26','deb','fin','finInt','ok','note'])r[k]=null;touch(r);toast('Saisies effacées',true)}
+  refreshRow(o);queueSave();
+});
+$('chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;S.filter.st=c.dataset.st;renderChips();renderTable()});
+for(const [id,k] of[['fSec','sec'],['q','q'],['fFin','fin']])$(id).addEventListener('input',e=>{S.filter[k]=e.target.value;renderTable()});
+$('btnReset').onclick=()=>{S.filter={st:'all'};['fSec','q','fFin'].forEach(i=>$(i).value='');renderChips();renderTable()};
+$('btnPrint').onclick=()=>window.print();
+
+/* ---------- Dotation ---------- */
+const NIVC={'2':'SS','3':'SI','1':'SU'},nivMemo=new WeakMap();
+function niveauDe(classe){let m=nivMemo.get(S.G);if(!m){m={};const u={},n={};(S.G.ues||[]).forEach(x=>u[x.id]=x);(S.G.niveaux||[]).forEach(x=>n[String(x.id)]=x);
+  S.G.classes.forEach(c=>{const b=u[c.form],nv=b&&n[String(b.niveau)];m[c.id.toUpperCase()]=nv?(NIVC[String(nv.cat)]||nv.libelle):''});nivMemo.set(S.G,m)}return m[classe]||''}
+function ventiler(o,c){
+  const niv=niveauDe(o.k.classe),coef=niv==='SS'?1.25:1,pp=S.prep&&S.prep[norm(o.code)];
+  const fin=c.r.finInt||(pp?pp.finInt:(['D','C','F'].includes(o.fin)?o.fin:''));
+  const pc=o.g?(o.pc||0):(pp?pp.pc:0);
+  let dot=0,conv=0,fse=0,cab=0;const notes=[];
+  if(!niv)notes.push('Niveau inconnu : coefficient 1');
+  if(fin==='D'){dot=1;if(pc)notes.push(`D ${pc} % : sens à confirmer, compté en dotation`)}
+  else if(fin==='C'){conv=pc?pc/100:1;dot=1-conv;if(pc&&pc<100)notes.push(`C ${pc} % : le reste est compté en dotation (hypothèse)`)}
+  else if(fin==='F'){fse=pc?pc/100:.5;dot=1-fse}
+  else if(fin==='K')cab=1;
+  else notes.push('Financement interne à compléter : non ventilé');
+  const a=(c.R26||0)*coef,b=(c.R27||0)*coef;
+  return{niv,coef,fin,pc,parts:[dot,conv,fse,cab],notes,aN:a,aN1:b,dotN:a*dot,dotN1:b*dot,convN:a*conv,convN1:b*conv,fseN:a*fse,fseN1:b*fse,cabN:a*cab,cabN1:b*cab,nv:fin?0:a,nv1:fin?0:b};
+}
+const DK=['aN','aN1','dotN','dotN1','convN','convN1','fseN','fseN1','cabN','cabN1','nv','nv1'];
+function sommes(list){const t={};DK.forEach(k=>t[k]=0);for(const x of list)DK.forEach(k=>t[k]+=x.v[k]);return t}
+function ventilerTout(){return S.orgs.map(o=>{const c=calc(o);return{o,c,v:ventiler(o,c)}})}
+async function partAnnee(annee){ // totaux d'une autre année scolaire (horaire en service ou préparation), sans changer la page
+  if(S.autres[annee]!==undefined)return S.autres[annee];
+  const src=S.Hservice.annee===annee?'service':(S.preps[annee]?annee:null);
+  if(!src){S.autres[annee]=null;return null}
+  let d;try{d=await lireSource(src)}catch(e){S.autres[annee]=null;return null}
+  const snap={H:S.H,G:S.G,prep:S.prep,annee:S.annee,N:S.N,orgs:S.orgs,extra:S.extra}; // partie synchrone : rien ne peut s'intercaler
+  try{S.H=d.H;S.G=d.G;S.prep=d.prep;S.annee=annee;S.N=parseInt(annee,10);build();S.autres[annee]=sommes(ventilerTout())}
+  catch(e){S.autres[annee]=null}
+  finally{Object.assign(S,snap)}
+  return S.autres[annee];
+}
+async function renderDot(){
+  const N=S.N,all=ventilerTout(),cur=sommes(all),tok=S.renderTok=(S.renderTok||0)+1;
+  const prev=await partAnnee(`${N-1}-${N}`),next=await partAnnee(`${N+1}-${N+2}`);if(tok!==S.renderTok)return;
+  const carte=(y,mine,autre,autreLab,kD,kC)=>{const e=S.env[y]||{},envD=e.dot??(S.envDot||{})[y]??null,deDot=e.dot==null&&envD!=null,used=mine.dot+(autre?autre[kD]:0),cab=mine.cab+(autre?autre[kC]:0),rest=envD!=null?envD-used:null,restC=e.cab!=null?e.cab-cab:null;
+    return`<div class="k"><h3>Dotation ${y}</h3>
+      <div class="env">Enveloppe <input data-env="${y}" data-f="dot" value="${envD??''}" inputmode="decimal" placeholder="à saisir"> périodes${deDot?' <span class="tag" title="Reprise de 03 - Dotation (copie faite par Mettre à jour les données.bat)">outil Dotation</span>':''}</div>
+      <div class="big${rest!=null&&rest<0?' x':''}">${rest==null?'–':fmt(rest,2)}<small>p restantes</small></div>
+      <div class="row">Utilisée <b>${fmt(used,2)}</b></div>
+      <div class="row">dont ${esc(S.annee)} <b>${fmt(mine.dot,2)}</b></div>
+      <div class="row">dont ${esc(autreLab)} <b>${autre?fmt(autre[kD],2):'<span title="Année non disponible dans App IFC">non disponible</span>'}</b></div>
+      <div class="row">Hors dotation : convention <b>${fmt(mine.conv+(autre?autre[kD.replace('dot','conv')]:0),2)}</b></div>
+      <div class="row">Hors dotation : FSE <b>${fmt(mine.fse+(autre?autre[kD.replace('dot','fse')]:0),2)}</b></div>
+      <div class="env" style="margin-top:8px">Heures cabinet (K) <input data-env="${y}" data-f="cab" value="${e.cab??''}" inputmode="decimal" placeholder="enveloppe"> utilisées <b style="color:var(--ink)">${fmt(cab,2)}</b>${restC!=null?` · reste <b style="color:${restC<0?'var(--bad)':'var(--ink)'}">${fmt(restC,2)}</b>`:''}</div></div>`};
+  const nv=all.filter(x=>!x.v.fin&&(x.v.aN||x.v.aN1)).length;
+  $('dotk').innerHTML=carte(N,{dot:cur.dotN,conv:cur.convN,fse:cur.fseN,cab:cur.cabN},prev,`${N-1}-${N} (fin)`,'dotN1','cabN1')+carte(N+1,{dot:cur.dotN1,conv:cur.convN1,fse:cur.fseN1,cab:cur.cabN1},next,`${N+1}-${N+2} (début)`,'dotN','cabN')+
+    `<div class="k"><h3>${esc(S.annee)} · à couvrir</h3><div class="big">${fmt(cur.aN+cur.aN1,2)}<small>p pondérées</small></div><div class="row">${N} <b>${fmt(cur.aN,2)}</b></div><div class="row">${N+1} <b>${fmt(cur.aN1,2)}</b></div><div class="row">Organisations sans financement interne <b class="${nv?'w':''}">${nv}</b></div><div class="row">Non ventilé <b class="${nv?'w':''}">${fmt(cur.nv+cur.nv1,2)}</b></div></div>`;
+  const ids=new Set(filtered().map(x=>x.o.code)),l=all.filter(x=>ids.has(x.o.code)).sort((a,b)=>a.o.code<b.o.code?-1:1),t=sommes(l);
+  const n=v=>v?fmt(v,2):'';
+  let h=`<thead><tr><th rowspan="2">Code école</th><th rowspan="2">UE</th><th rowspan="2">Niv.</th><th rowspan="2">Fin.</th><th class="grp sep" colspan="2">Retenu × coef.</th><th class="grp sep" colspan="2">Dotation</th><th class="grp sep" colspan="2">Convention</th><th class="grp sep" colspan="2">FSE</th><th class="grp sep" colspan="2">Cabinet (K)</th><th rowspan="2" class="sep">Remarque</th></tr>
+    <tr>${[0,1,2,3,4].map(()=>`<th class="num sep">${N}</th><th class="num">${N+1}</th>`).join('')}</tr></thead><tbody>`;
+  h+=l.map(({o,c,v})=>`<tr><td class="code"><b>${esc(o.code)}</b><div class="g">${esc(o.g?o.g.id:o.k.gid)}</div></td><td class="ue"><div class="t">${esc(o.nom)}</div><div class="s">${esc(o.secs.join(', '))} · retenu ${c.R26??0} / ${c.R27??0}</div></td>
+    <td>${v.niv?`<span class="tag">${v.niv}</span>`:'<span class="tag x">?</span>'}</td><td>${v.fin?`<span class="tag fin">${v.fin}${v.pc?' '+v.pc+' %':''}</span>`:'<span class="tag x">?</span>'}</td>
+    <td class="num sep">${n(v.aN)}</td><td class="num">${n(v.aN1)}</td><td class="num sep p">${n(v.dotN)}</td><td class="num p">${n(v.dotN1)}</td><td class="num sep">${n(v.convN)}</td><td class="num">${n(v.convN1)}</td><td class="num sep">${n(v.fseN)}</td><td class="num">${n(v.fseN1)}</td><td class="num sep">${n(v.cabN)}</td><td class="num">${n(v.cabN1)}</td>
+    <td class="sep" style="font-size:11.5px;color:var(--gray);max-width:260px">${esc(v.notes.join(' ; '))}</td></tr>`).join('');
+  if(!l.length)h+='<tr><td colspan="15" class="empty-state">Aucune organisation ne correspond aux filtres.</td></tr>';
+  h+=`</tbody><tfoot><tr><td colspan="4">${l.length} organisation(s) affichée(s)</td>${['aN','aN1','dotN','dotN1','convN','convN1','fseN','fseN1','cabN','cabN1'].map((k,i)=>`<td class="num${i%2?'':' sep'}">${fmt(t[k],2)}</td>`).join('')}<td class="sep"></td></tr></tfoot>`;
+  $('tdot').innerHTML=h;
+}
+function setView(v){S.view=v;document.querySelectorAll('#vsw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+  const d=v==='dot';$('kpis').hidden=d;$('notices').hidden=d;$('twc').hidden=d;document.querySelector('details.help:not(#helpd)').hidden=d;$('dotk').hidden=!d;$('twd').hidden=!d;$('helpd').hidden=!d;
+  $('btnExport').textContent=d?'Exporter la dotation (Excel)':'Tableau d\'encodage Gips (Excel)';renderTable()}
+$('vsw').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setView(b.dataset.v)});
+$('dotk').addEventListener('change',e=>{const y=e.target.dataset.env;if(!y)return;const v=e.target.value.trim()===''?null:num(e.target.value);
+  if(e.target.value.trim()!==''&&(v==null||v<0)){toast('Nombre positif attendu');renderDot();return}
+  const en=S.env[y]=S.env[y]||{};en[e.target.dataset.f]=v;en._t=1;renderDot();queueSave()});
+function exportDot(){
+  const N=S.N,ids=new Set(filtered().map(x=>x.o.code)),l=ventilerTout().filter(x=>ids.has(x.o.code)).sort((a,b)=>a.o.code<b.o.code?-1:1);
+  const A=[['Code école','Groupe Gips','UE','Section(s)','Niveau','Coefficient','Financement','%',`Retenu ${N}`,`Retenu ${N+1}`,'Part dotation','Part convention','Part FSE','Part cabinet',
+    `Dotation ${N}`,`Dotation ${N+1}`,`Convention ${N}`,`Convention ${N+1}`,`FSE ${N}`,`FSE ${N+1}`,`Cabinet ${N}`,`Cabinet ${N+1}`,'Remarque']];
+  for(const{o,c,v}of l)A.push([o.code,o.g?o.g.id:o.k.gid,o.nom,o.secs.join(' / '),v.niv,v.coef,v.fin,v.pc,c.R26??0,c.R27??0,...v.parts,null,null,null,null,null,null,null,null,v.notes.join(' ; ')]);
+  const ws=XLSX.utils.aoa_to_sheet(A),n=A.length+1,f2='#,##0.00';
+  for(let i=2;i<=A.length;i++){[['O','I','K'],['P','J','K'],['Q','I','L'],['R','J','L'],['S','I','M'],['T','J','M'],['U','I','N'],['V','J','N']].forEach(([c,r,pt])=>ws[c+i]={t:'n',z:f2,f:`ROUND(${r}${i}*F${i}*${pt}${i},2)`});for(const c of 'KLMN')if(ws[c+i])ws[c+i].z='0%'}
+  ws['C'+n]={t:'s',v:'Total (lignes visibles)'};for(const c of 'IJOPQRSTUV')ws[c+n]={t:'n',z:f2,f:`SUBTOTAL(9,${c}2:${c}${n-1})`};
+  ws['!ref']='A1:W'+n;ws['!cols']=[12,12,40,22,7,9,10,6,9,9,9,9,9,9,11,11,11,11,10,10,10,10,40].map(w=>({wch:w}));ws['!autofilter']={ref:'A1:W'+(n-1)};
+  const info=XLSX.utils.aoa_to_sheet([['Ventilation de la dotation '+S.annee+', produite par App IFC le '+new Date().toLocaleString('fr-BE')+'.'],['Montants = retenu × coefficient (1,25 en SS, 1 en SI) × part. Les parts sont modifiables pour tester une hypothèse.'],['D : dotation. F : % FSE (50 % par défaut), reste en dotation. C : % convention (100 % par défaut), reste en dotation. K : heures cabinet.'],['La dotation d\'une année civile additionne aussi la part de l\'autre année scolaire (voir la page).']]);info['!cols']=[{wch:110}];
+  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Dotation');XLSX.utils.book_append_sheet(wb,info,'Lisez-moi');XLSX.writeFile(wb,`Dotation_${S.annee}_${new Date().toISOString().slice(0,10)}.xlsx`);
+}
+
+/* ---------- Export : tableau d'encodage Gips ---------- */
+function repartir(total,poids){ // plus forts restes : la somme des parts arrondies vaut le total
+  const s=poids.reduce((a,b)=>a+b,0);if(!s||total==null)return poids.map(()=>0);
+  const brut=poids.map(p=>total*p/s),base=brut.map(Math.floor);let reste=total-base.reduce((a,b)=>a+b,0);
+  brut.map((b,i)=>[b-base[i],i]).sort((a,b)=>b[0]-a[0]).forEach(([,i])=>{if(reste>0){base[i]++;reste--}});
+  return base;
+}
+function detailCours(o,c){
+  const L=o.coursL;if(!L.length)return[];
+  if(o.gHas&&c.R26===o.g26&&c.R27===o.g27)return L.map(x=>({...x,cSD:x.SD,cASD:x.ASD,cJJ:x.JJ,cAJJ:x.AJJ,repris:true}));
+  const poids=L.flatMap(x=>[x.c,x.a]);
+  const a=repartir(c.R26,poids),b=repartir(c.R27,poids);
+  return L.map((x,i)=>({...x,cSD:a[2*i],cASD:a[2*i+1],cJJ:b[2*i],cAJJ:b[2*i+1],repris:false}));
+}
+$('btnExport').onclick=()=>{if(S.view==='dot'){exportDot();return}
+  const l=filtered(),N=S.N,dt=x=>x?new Date(x+'T00:00:00'):null;
+  const act=c=>c.st==='creer'?'Créer':c.st==='corriger'?'Modifier':c.st==='revoir'?'À revoir':c.st==='ok'?'Conforme':STL[c.st];
+  const A=[['Action','Code école','Groupe Gips','Classe','N° org','UE','Section(s)','Financement Gips','Financement interne','Cours Gips','Libellé du cours','Début retenu','Fin retenue',
+    `VPSD (cours ${N})`,`VPASD (auto ${N})`,`VPJJ (cours ${N+1})`,`VPAJJ (auto ${N+1})`,'Total','Gips VPSD','Gips VPASD','Gips VPJJ','Gips VPAJJ','Écart','Origine du partage']];
+  for(const{o,c}of l){for(const x of detailCours(o,c))A.push([act(c),o.code,o.g?.id||o.k.gid,o.k.classe,o.k.org,o.nom,o.secs.join(' / '),o.fin?`${o.fin} ${o.pc||0} %`:(S.prep&&S.prep[norm(o.code)]?.codeGips?`${S.prep[norm(o.code)].codeGips} ${S.prep[norm(o.code)].pc||0} % (prévu)`:''),c.r.finInt||(S.prep&&S.prep[norm(o.code)]?S.prep[norm(o.code)].finInt:(['D','C','F'].includes(o.fin)?o.fin:'')),x.id,x.lib,dt(c.dDeb),dt(c.dFin),
+    x.cSD,x.cASD,x.cJJ,x.cAJJ,null,o.g?x.SD:null,o.g?x.ASD:null,o.g?x.JJ:null,o.g?x.AJJ:null,null,x.repris?'Repris de Gips':'Proportions du catalogue'])}
+  const w1=XLSX.utils.aoa_to_sheet(A,{cellDates:true});
+  for(let i=2;i<=A.length;i++){for(const k of 'LM')if(w1[k+i])w1[k+i].z='dd/mm/yyyy';w1['R'+i]={t:'n',f:`SUM(N${i}:Q${i})`};w1['W'+i]={t:'n',f:`IF(S${i}="","",ABS(N${i}-S${i})+ABS(O${i}-T${i})+ABS(P${i}-U${i})+ABS(Q${i}-V${i}))`}}
+  w1['!ref']='A1:X'+A.length;w1['!cols']=[10,12,12,8,6,40,22,10,10,9,36,11,11,10,10,10,10,8,9,9,9,9,7,22].map(w=>({wch:w}));w1['!autofilter']={ref:'A1:X'+A.length};
+  const B=[['Code école','Groupe Gips','UE','Section(s)','Statut','Officiel','Encadrants',`Proposé ${N}`,`Proposé ${N+1}`,`Retenu ${N}`,`Retenu ${N+1}`,`Gips ${N}`,`Gips ${N+1}`,`Écart retenu - Gips ${N}`,'Première séance','Dernière séance','Début retenu','Fin retenue','Début Gips','Fin Gips','Constats','Note','Modifié par']];
+  for(const{o,c}of l)B.push([o.code,o.g?.id||'',o.nom,o.secs.join(' / '),STL[c.st],c.off,c.enc,c.prop26,c.prop27,c.R26,c.R27,o.g?o.g26:null,o.g?o.g27:null,null,dt(o.premiere),dt(o.derniere),dt(c.dDeb),dt(c.dFin),dt(c.gd),dt(c.gf),c.why.join(' ; '),c.r.note||'',c.r.par||'']);
+  const w2=XLSX.utils.aoa_to_sheet(B,{cellDates:true});const n=B.length+1;
+  for(let i=2;i<=B.length;i++){for(const k of 'OPQRST')if(w2[k+i])w2[k+i].z='dd/mm/yyyy';w2['N'+i]={t:'n',f:`IF(L${i}="","",J${i}-L${i})`}}
+  w2['C'+n]={t:'s',v:'Total (lignes visibles)'};for(const k of 'FHIJKLM')w2[k+n]={t:'n',f:`SUBTOTAL(9,${k}2:${k}${n-1})`};
+  w2['!ref']='A1:W'+n;w2['!cols']=[12,12,40,22,18,8,8,9,9,9,9,8,8,9,11,11,11,11,11,11,60,30,14].map(w=>({wch:w}));w2['!autofilter']={ref:'A1:W'+(n-1)};
+  const w3=XLSX.utils.aoa_to_sheet([['Tableau produit par App IFC le '+new Date().toLocaleString('fr-BE')+' pour '+S.annee+'.'],['Horaire du '+fdate((S.H.maj||'').slice(0,10))+', Gips extrait le '+fdate((S.G.meta?.extraitLe||'').slice(0,10))+'.'],[''],
+    ['Onglet « Encodage Gips » : une ligne par cours Gips. Les colonnes VPSD à VPAJJ donnent les périodes à encoder.'],['Quand le retenu est égal à Gips, le partage déjà encodé est repris tel quel. Sinon, il suit les proportions du catalogue (cours et autonomie), arrondi pour que le total de l\'UE tombe juste.'],
+    ['Onglet « Par UE » : proposition de l\'horaire, retenu et Gips, dates et constats.'],['Action : Créer = organisation absente de Gips ; Modifier = le retenu diffère de Gips ; À revoir = l\'horaire ne correspond plus à Gips ; Conforme = rien à faire.']]);
+  w3['!cols']=[{wch:120}];
+  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,w1,'Encodage Gips');XLSX.utils.book_append_sheet(wb,w2,'Par UE');XLSX.utils.book_append_sheet(wb,w3,'Lisez-moi');
+  XLSX.writeFile(wb,`Encodage_Gips_${S.annee}_${new Date().toISOString().slice(0,10)}.xlsx`);
+};
+if(!window.showDirectoryPicker){$('gateErr').textContent="Ce navigateur ne permet pas d'enregistrer sur T:. Ouvrez la page avec Microsoft Edge ou Google Chrome.";$('btnOpen').disabled=true}
+</script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<script src="../Donnees/copie-travail.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Présences · IFC Campus</title>
+<!-- Listes de présence du secrétariat (07/12/2026). Les présences vivent sur le site (encodées par les profs dans IFC Campus).
+     Cette page les lit et les corrige avec la clé Direction d'IFC Évaluations, gardée dans ce navigateur. Rien n'est écrit sur T:. -->
+<link rel="stylesheet" href="../Donnees/assets/design-systeme/design_system_ifc/tokens.css">
+<link rel="stylesheet" href="../Donnees/assets/design-systeme/design_system_ifc/composants.css">
+<link rel="stylesheet" href="Donnees/presences-t.css">
+</head>
+<body>
+<div class="appli" id="appli">
+  <header class="ifc-entete">
+    <span class="ifc-marque">IFC</span><span class="ifc-app">Présences</span>
+    <nav class="ifc-nav" aria-label="Présences">
+      <a href="#suivi" data-vue="suivi">Suivi des encodages</a>
+      <a href="#ue" data-vue="ue">Listes par UE</a>
+      <a href="#correspondances" data-vue="correspondances">Correspondances <span class="num" id="nb-corr"></span></a>
+      <a href="#reglages" data-vue="reglages">Réglages</a>
+    </nav>
+    <span class="ifc-etat" id="etat-site" role="status"></span>
+  </header>
+  <main id="contenu" tabindex="-1"><p class="vide">Chargement…</p></main>
+</div>
+<aside class="panneau" id="panneau" hidden aria-labelledby="panneau-titre"></aside>
+<div class="toast" id="toast" role="status" hidden></div>
+<div id="impression" aria-hidden="true"></div>
+<script src="Donnees/presences-t.js"></script>
+</body>
+</html>

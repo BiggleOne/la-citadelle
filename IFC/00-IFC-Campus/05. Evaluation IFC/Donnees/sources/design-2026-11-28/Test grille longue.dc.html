@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:#E4E0D5}a{color:#0E0E0E}a:hover{color:#3A3832}</style>
+</helmet>
+<section style="padding:48px;display:flex;flex-direction:column;gap:20px;font-family:'Bricolage Grotesque',system-ui,sans-serif;color:#0E0E0E">
+  <div style="display:flex;flex-direction:column;gap:6px;max-width:900px">
+    <h1 style="margin:0;font-size:28px;font-weight:600">Grille maximale : 25 critères, 7 degrés de maîtrise</h1>
+    <p style="margin:0;font-size:16px;color:#3A3832;text-wrap:pretty">Même composant, deux largeurs. 14 étudiants, dont un nom long. Sur ordinateur, l’encodage se fait en deux passes : critères, puis maîtrise. Sur téléphone, les AA entièrement acquis se replient. Changer le nombre de critères ou de degrés dans les Tweaks de <span style="font-family:'JetBrains Mono',monospace;font-size:14px">ProfIFC Grille longue</span>.</p>
+  </div>
+  <div style="display:flex;gap:40px;align-items:flex-start">
+    <div id="4a" style="display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;align-items:baseline;gap:10px"><span style="padding:3px 9px;background:#0E0E0E;color:#FBFAF7;border-radius:4px;font-weight:600;font-size:14px">4a</span><b style="font-size:18px">Ordinateur portable · 1366 × 768</b></div>
+      <div style="width:1366px;height:768px;transform:translateZ(0);overflow:hidden;border:1px solid #0E0E0E;background:#F2F0EA">
+        <dc-import name="ProfIFC Grille longue" nb-criteres="25" nb-dims="7" hint-size="1366px,768px" style="width:100%;height:100%"></dc-import>
+      </div>
+    </div>
+    <div id="4b" style="display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;align-items:baseline;gap:10px"><span style="padding:3px 9px;background:#0E0E0E;color:#FBFAF7;border-radius:4px;font-weight:600;font-size:14px">4b</span><b style="font-size:18px">Téléphone · 390 × 844</b></div>
+      <div style="width:390px;height:844px;transform:translateZ(0);overflow:hidden;border:8px solid #0E0E0E;border-radius:36px;background:#FBFAF7">
+        <dc-import name="ProfIFC Grille longue" nb-criteres="25" nb-dims="7" eleve-ouvert="e03" hint-size="374px,828px" style="width:100%;height:100%"></dc-import>
+      </div>
+    </div>
+  </div>
+</section>
+</x-dc>
+</body>
+</html>

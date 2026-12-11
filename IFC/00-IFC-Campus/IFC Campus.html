@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<script src="Donnees/copie-travail.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IFC Campus</title>
+<!-- Portail du secrétariat IFC Campus (02/12/2026) : même disposition que l'appli des profs (menu sur le côté).
+     Les dates viennent des fichiers de données des modules, en lecture seule. Aucun nom n'est affiché sur l'accueil.
+     07/12/2026 : Présences ajouté (ouvert dans la page ; « À traiter » reprend les chiffres laissés par la page Présences). -->
+<link rel="stylesheet" href="Donnees/assets/design-systeme/design_system_ifc/tokens.css">
+<link rel="stylesheet" href="Donnees/assets/design-systeme/design_system_ifc/composants.css">
+<style>
+html,body{height:100%}
+body{overflow:hidden}
+[hidden]{display:none!important}
+a.btn{text-decoration:none;color:var(--encre)}
+a.btn--primaire,a.btn--primaire:hover{color:var(--surface)}
+svg.ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+svg.ico--petit{width:14px;height:14px}
+
+.appli{height:100dvh;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:minmax(0,1fr);grid-template-areas:"cote vue"}
+.vue{grid-area:vue;overflow:auto;min-height:0}
+.vue--cadre{overflow:hidden}
+.vue--cadre iframe{display:block;width:100%;height:100%;border:0;background:var(--papier)}
+
+/* menu sur le côté */
+.cote-nav{grid-area:cote;display:flex;flex-direction:column;width:96px;padding:var(--e-12) 0;background:var(--surface);border-right:1px solid var(--encre);overflow-y:auto}
+.cote-nav .ifc-marque{align-self:center;margin:2px 0 var(--e-16)}
+.cote-nav a,.cote-nav .bientot{display:flex;flex-direction:column;align-items:center;gap:5px;padding:11px 4px;text-decoration:none;color:var(--encre-3);font-size:var(--t-12);font-weight:var(--g-moyen);text-align:center;border-left:2px solid transparent}
+.cote-nav a:hover{color:var(--encre)}
+.cote-nav a[aria-current="page"]{color:var(--encre);font-weight:var(--g-fort);border-left-color:var(--encre);background:var(--sel)}
+.cote-nav .separe{margin:var(--e-12) var(--e-12) 4px;padding-top:var(--e-12);border-top:1px solid var(--filet-2);font-size:11px;color:var(--encre-3);text-align:center}
+.cote-nav .externe{position:relative}
+.cote-nav .externe .ico--petit{position:absolute;top:8px;right:16px}
+.cote-nav .bientot{opacity:.55;cursor:default}
+.cote-nav .bas{margin-top:auto;padding-top:var(--e-12);font-size:11px;color:var(--encre-3);text-align:center}
+
+/* accueil */
+.accueil{max-width:1180px;margin:0 auto;padding-bottom:var(--e-48)}
+.accueil .page-tete{border-bottom:0;padding-top:var(--e-24)}
+.accueil .page-titre{font-size:var(--t-32)}
+.colonnes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:var(--e-32);padding:0 var(--e-16)}
+.bloc{display:flex;flex-direction:column;margin-bottom:var(--e-32)}
+.tache{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--e-8) var(--e-16);padding:var(--e-12) 0;border-bottom:1px solid var(--filet)}
+.tache .titre{font-size:var(--t-15);font-weight:var(--g-moyen)}
+.tache .detail{display:flex;flex-wrap:wrap;align-items:center;gap:var(--e-8);margin-top:6px;font-size:var(--t-13);color:var(--encre-3)}
+.tache .aide{grid-column:1 / -1;font-size:var(--t-12);color:var(--encre-3)}
+.tache .aide code{font-family:var(--f-mono);font-size:var(--t-12);color:var(--encre-2)}
+.outil{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:var(--e-4) var(--e-16);padding:var(--e-12) 0;border-bottom:1px solid var(--filet)}
+.outil .nom{font-size:var(--t-15);font-weight:var(--g-fort)}
+.outil .role{display:block;font-size:var(--t-13);color:var(--encre-3);margin-top:1px}
+.outil .etat{display:block;font-size:var(--t-12);color:var(--encre-2);margin-top:4px}
+.outil .actions{display:flex;flex-wrap:wrap;gap:var(--e-8);justify-content:flex-end}
+.outil[data-bientot] .nom{color:var(--encre-3)}
+.vide{margin:0;padding:var(--e-12) 0;color:var(--encre-3);font-size:var(--t-13)}
+.pied{margin:0 var(--e-16);padding-top:var(--e-12);border-top:1px solid var(--filet-2);color:var(--encre-3);font-size:var(--t-12)}
+.copie{position:fixed;left:50%;bottom:var(--e-24);transform:translateX(-50%)}
+
+@media (max-width: 720px){
+  .appli{grid-template-columns:minmax(0,1fr);grid-template-areas:"vue"}
+  .cote-nav{display:none}
+  .colonnes{grid-template-columns:1fr;gap:0}
+  .outil{grid-template-columns:auto minmax(0,1fr)}
+  .outil .actions{grid-column:2;justify-content:flex-start}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-accueil" viewBox="0 0 24 24"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-horaire" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="1"/><path d="M4 10h16M9 3v4M15 3v4"/></symbol>
+  <symbol id="i-encoder" viewBox="0 0 24 24"><path d="M4 20h4l10-10-4-4L4 16zM13 7l4 4"/></symbol>
+  <symbol id="i-organisation" viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 8h6M9 12h6M9 16h3"/></symbol>
+  <symbol id="i-suivi" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M16 5a3 3 0 0 1 0 6M18 15c2 .5 3 2.5 3 5"/></symbol>
+  <symbol id="i-evaluation" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></symbol>
+  <symbol id="i-presence" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M8 12l3 3 5-6"/></symbol>
+  <symbol id="i-externe" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+</svg>
+
+<div class="appli" id="appli" data-vue="accueil">
+  <nav class="cote-nav" aria-label="Outils">
+    <span class="ifc-marque">IFC</span>
+    <a href="#accueil" data-vue="accueil"><svg class="ico"><use href="#i-accueil"/></svg>Accueil</a>
+    <a href="#horaire" data-vue="horaire"><svg class="ico"><use href="#i-horaire"/></svg>Horaire</a>
+    <a href="#suivi" data-vue="suivi"><svg class="ico"><use href="#i-suivi"/></svg>Suivi des élèves</a>
+    <a href="#presences" data-vue="presences"><svg class="ico"><use href="#i-presence"/></svg>Présences</a>
+    <div class="separe">Dans un onglet</div>
+    <a class="externe" href="02.%20Horaire/Prive/index.html" target="_blank" rel="noopener"><svg class="ico"><use href="#i-encoder"/></svg><svg class="ico ico--petit"><use href="#i-externe"/></svg>Encoder l’horaire</a>
+    <a class="externe" href="03.%20Organisation%20de%20l'ann%C3%A9e/Suivi%20IFC.html" target="_blank" rel="noopener"><svg class="ico"><use href="#i-organisation"/></svg><svg class="ico ico--petit"><use href="#i-externe"/></svg>Organisation</a>
+    <a class="externe" href="05.%20Evaluation%20IFC/IFC%20Evaluations.html" target="_blank" rel="noopener"><svg class="ico"><use href="#i-evaluation"/></svg><svg class="ico ico--petit"><use href="#i-externe"/></svg>Évaluation</a>
+    <div class="bas">Secrétariat<br><span class="mono">T:</span></div>
+  </nav>
+
+  <section class="vue" id="vue-accueil" aria-labelledby="titre-accueil">
+    <div class="accueil">
+      <div class="page-tete"><div><div class="fil" id="date-jour"></div><h1 class="page-titre" id="titre-accueil">Secrétariat IFC</h1></div></div>
+      <div class="colonnes">
+        <div class="bloc" aria-labelledby="t-traiter">
+          <h2 class="section-titre" id="t-traiter">À traiter <span class="fil num" id="nb-taches"></span></h2>
+          <div id="taches"><p class="vide">Lecture des dates…</p></div>
+        </div>
+        <div class="bloc" aria-labelledby="t-outils">
+          <h2 class="section-titre" id="t-outils">Les outils</h2>
+          <div class="outil"><svg class="ico"><use href="#i-horaire"/></svg>
+            <span><span class="nom">Horaire</span><span class="role">Horaires des sections, profs absents, locaux.</span><span class="etat" id="etat-horaire">…</span></span>
+            <span class="actions"><a class="btn" href="#horaire">Consulter</a><a class="btn" href="02.%20Horaire/Prive/index.html" target="_blank" rel="noopener">Encoder <svg class="ico ico--petit"><use href="#i-externe"/></svg></a></span></div>
+          <div class="outil"><svg class="ico"><use href="#i-organisation"/></svg>
+            <span><span class="nom">Organisation de l’année</span><span class="role">Éphémérides et suivi de l’encodage.</span><span class="etat">Date affichée dans l’outil</span></span>
+            <span class="actions"><a class="btn" href="03.%20Organisation%20de%20l'ann%C3%A9e/Suivi%20IFC.html" target="_blank" rel="noopener">Ouvrir <svg class="ico ico--petit"><use href="#i-externe"/></svg></a></span></div>
+          <div class="outil"><svg class="ico"><use href="#i-suivi"/></svg>
+            <span><span class="nom">Suivi des élèves</span><span class="role">Parcours des étudiants sur cinq années GIPS.</span><span class="etat" id="etat-suivi">…</span></span>
+            <span class="actions"><a class="btn" href="#suivi">Consulter</a></span></div>
+          <div class="outil"><svg class="ico"><use href="#i-evaluation"/></svg>
+            <span><span class="nom">Évaluation</span><span class="role">Grilles des UE, conseil des études, organisation GIPS.</span><span class="etat" id="etat-evaluation">…</span></span>
+            <span class="actions"><a class="btn" href="05.%20Evaluation%20IFC/IFC%20Evaluations.html" target="_blank" rel="noopener">Ouvrir <svg class="ico ico--petit"><use href="#i-externe"/></svg></a></span></div>
+          <div class="outil"><svg class="ico"><use href="#i-presence"/></svg>
+            <span><span class="nom">Présences</span><span class="role">Listes de présence encodées par les profs : suivi, corrections, CM, impression.</span><span class="etat" id="etat-presences">…</span></span>
+            <span class="actions"><a class="btn" href="#presences">Ouvrir</a></span></div>
+        </div>
+      </div>
+      <p class="pied">L’encodage de l’horaire, l’Organisation et l’Évaluation s’ouvrent dans un onglet à part : ils enregistrent sur T:, et le navigateur ne le permet pas à l’intérieur d’une autre page. Un outil ne s’ouvre pas ? Vérifiez que le lecteur T: est connecté, puis rechargez la page (F5).</p>
+    </div>
+  </section>
+
+  <section class="vue vue--cadre" id="vue-horaire" hidden aria-label="Horaire"><iframe title="Horaire" data-src="02.%20Horaire/Public/index.html"></iframe></section>
+  <section class="vue vue--cadre" id="vue-suivi" hidden aria-label="Suivi des élèves"><iframe title="Suivi des élèves" data-src="04.%20Suivi%20des%20%C3%A9l%C3%A8ves/Suivi%20des%20%C3%A9l%C3%A8ves.html"></iframe></section>
+  <section class="vue vue--cadre" id="vue-presences" hidden aria-label="Présences"><iframe title="Présences" data-src="06.%20Pr%C3%A9sences/Pr%C3%A9sences.html"></iframe></section>
+</div>
+<div class="toast copie" role="status" hidden id="copie">Chemin copié. Windows + R, coller, Entrée.</div>
+
+<script>
+(function () {
+  'use strict';
+  var appli = document.getElementById('appli');
+  var vues = ['accueil', 'horaire', 'suivi', 'presences'];
+  function montrer(v) {
+    if (vues.indexOf(v) < 0) v = 'accueil';
+    appli.dataset.vue = v;
+    vues.forEach(function (n) {
+      var s = document.getElementById('vue-' + n); s.hidden = n !== v;
+      var f = s.querySelector('iframe'); if (n === v && f && !f.getAttribute('src')) f.src = f.dataset.src;
+    });
+    document.querySelectorAll('.cote-nav a[data-vue]').forEach(function (a) {
+      if (a.dataset.vue === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+  }
+  addEventListener('hashchange', function () { montrer(location.hash.slice(1)); });
+  montrer(location.hash.slice(1));
+
+  var JOURS = ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'];
+  var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+  var auj = new Date();
+  document.getElementById('date-jour').textContent = JOURS[auj.getDay()] + ' ' + auj.getDate() + ' ' + MOIS[auj.getMonth()] + ' ' + auj.getFullYear();
+
+  function lireDate(iso) { var m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?/); return m ? {d: new Date(+m[1], m[2] - 1, +m[3], +(m[4] || 0), +(m[5] || 0)), texte: m[3] + '/' + m[2] + '/' + m[1] + (m[4] ? ' à ' + m[4] + ':' + m[5] : '')} : null; }
+  function jours(d) { return Math.floor((new Date(auj.getFullYear(), auj.getMonth(), auj.getDate()) - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 864e5); }
+  function ilya(n) { return n <= 0 ? 'aujourd’hui' : n === 1 ? 'hier' : 'il y a ' + n + ' jours'; }
+  function charger(src) { return new Promise(function (ok) { var s = document.createElement('script'); s.src = src; s.onload = function () { ok(true); }; s.onerror = function () { ok(false); }; document.head.appendChild(s); }); }
+  var GIPS_BAT = '"T:\\Ecole_IFC\\00. IFC Campus\\Donnees\\gips\\Actualiser GIPS.bat"';
+  var taches = [];
+
+  function etat(id, t) { document.getElementById(id).textContent = t; }
+
+  Promise.all([
+    charger('02.%20Horaire/Prive/donnees.js').then(function (ok) {
+      var D = ok && window.DONNEES; if (!D) { etat('etat-horaire', 'Fichier de données introuvable'); return; }
+      var maj = lireDate(D.maj), pub = lireDate(D.parametres && D.parametres.publication && D.parametres.publication.le);
+      etat('etat-horaire', (maj ? 'Modifié le ' + maj.texte : '') + (pub ? ' · publié sur le site le ' + pub.texte : ' · jamais publié sur le site'));
+      if (maj && (!pub || maj.d > pub.d)) taches.push({ordre: 1, titre: 'Horaire : à publier pour les profs', badge: 'warn', etat: 'Modifié depuis la dernière publication',
+        detail: 'modifié le ' + maj.texte, bouton: '<a class="btn btn--primaire" href="02.%20Horaire/Prive/index.html" target="_blank" rel="noopener">Publier depuis l’encodage</a>'});
+      else if (maj) taches.push({ordre: 9, titre: 'Horaire', badge: 'ok', etat: 'À jour sur le site', detail: 'publié le ' + pub.texte});
+    }),
+    charger('04.%20Suivi%20des%20%C3%A9l%C3%A8ves/Donnees/data/eleves.js').then(function (ok) {
+      var g = ok && window.GIPS && lireDate(window.GIPS.genere); if (!g) { etat('etat-suivi', 'Date non disponible'); return; }
+      etat('etat-suivi', 'GIPS lu le ' + g.texte);
+      var n = jours(g.d); if (n > 7) taches.push({ordre: 2, gips: true, titre: 'Suivi des élèves : relire GIPS', badge: 'warn', etat: 'GIPS lu ' + ilya(n), detail: 'le ' + g.texte});
+    }),
+    charger('05.%20Evaluation%20IFC/Donnees/GIPS/actif.js').then(function (ok) {
+      var o = ok && window.IFCGipsActif && window.IFCGipsActif.organisation, g = o && lireDate(o.date); if (!g) { etat('etat-evaluation', 'Date non disponible'); return; }
+      etat('etat-evaluation', 'GIPS lu le ' + g.texte);
+      var n = jours(g.d); if (n > 7) taches.push({ordre: 2, gips: true, titre: 'Évaluation : relire GIPS', badge: 'warn', etat: 'GIPS lu ' + ilya(n), detail: 'le ' + g.texte});
+    })
+  ]).then(function () {
+    // Présences : chiffres laissés par la page Présences à sa dernière ouverture (aucun nom). Le portail n'appelle pas le site.
+    var r = null;
+    try { r = JSON.parse(localStorage.getItem('ifc-presences-resume') || 'null'); } catch (e) {}
+    var lu = r && !r.demo && lireDate(r.le);
+    if (!lu) etat('etat-presences', 'Pas encore ouvert sur ce poste');
+    else {
+      var vieux = jours(lu.d) > 0 ? ' (chiffres du ' + lu.texte.slice(0, 10) + ', ouvrir pour actualiser)' : '';
+      etat('etat-presences', r.manquantes + ' liste' + (r.manquantes > 1 ? 's' : '') + ' non encodée' + (r.manquantes > 1 ? 's' : '') + ', dont ' + r.retard + ' en retard' + vieux);
+      var lien = '<a class="btn" href="#presences">Ouvrir</a>';
+      if (r.retard) taches.push({ordre: 3, titre: 'Présences : listes en retard', badge: 'warn', etat: r.retard + ' en retard de plus de 7 jours',
+        detail: r.manquantes + ' non encodée' + (r.manquantes > 1 ? 's' : '') + ' en tout' + vieux, bouton: lien});
+      if (r.verifier || r.codes) taches.push({ordre: 4, titre: 'Présences : à vérifier', badge: 'warn',
+        etat: (r.verifier ? r.verifier + ' séance' + (r.verifier > 1 ? 's' : '') + ' déplacée' + (r.verifier > 1 ? 's' : '') : '') + (r.verifier && r.codes ? ' · ' : '') + (r.codes ? r.codes + ' code' + (r.codes > 1 ? 's' : '') + ' sans UE' : ''),
+        detail: 'dans Présences', bouton: lien});
+      if (!r.retard && !r.verifier && !r.codes) taches.push({ordre: 9, titre: 'Présences', badge: 'ok', etat: r.manquantes ? r.manquantes + ' dans le délai des profs' : 'Tout est encodé', detail: 'lu le ' + lu.texte});
+    }
+    taches.sort(function (a, b) { return a.ordre - b.ordre; });
+    var aFaire = taches.filter(function (t) { return t.badge === 'warn'; }).length;
+    document.getElementById('nb-taches').textContent = aFaire;
+    var gipsFait = false;
+    document.getElementById('taches').innerHTML = taches.map(function (t) {
+      var bouton = t.bouton || '';
+      var aide = '';
+      if (t.gips && !gipsFait) { gipsFait = true; bouton = '<button type="button" class="btn" data-copier>Copier le lanceur</button>';
+        aide = '<div class="aide">Un seul lanceur pour l’Évaluation et le Suivi : <code>Donnees\\gips\\Actualiser GIPS.bat</code>. Copie-le, puis Windows + R, coller, Entrée.</div>'; }
+      return '<div class="tache"><div><div class="titre">' + t.titre + '</div><div class="detail"><span class="badge badge--' + t.badge + '">' + t.etat + '</span><span>' + t.detail + '</span></div></div>' + bouton + aide + '</div>';
+    }).join('') + (aFaire ? '' : '<p class="vide">Tout est à jour.</p>');
+    var b = document.querySelector('[data-copier]');
+    if (b) b.addEventListener('click', function () {
+      navigator.clipboard.writeText(GIPS_BAT).then(function () { var c = document.getElementById('copie'); c.hidden = false; setTimeout(function () { c.hidden = true; }, 5000); });
+    });
+  });
+})();
+</script>
+</body>
+</html>

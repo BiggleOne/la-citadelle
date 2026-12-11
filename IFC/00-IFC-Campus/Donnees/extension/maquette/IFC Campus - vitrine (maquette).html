@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>IFC Campus</title>
+<!-- Maquette sans site, données fictives. ?e=prof (connectée, défaut) ou ?e=invite (pas encore connecté). -->
+<style>
+@font-face{font-family:'Bricolage Grotesque';font-weight:200 800;font-stretch:75% 100%;font-display:swap;src:url('../../../05.%20Evaluation%20IFC/Donnees/assets/fonts/bricolage-grotesque-latin.woff2') format('woff2')}
+@font-face{font-family:'Bricolage Grotesque';font-weight:200 800;font-stretch:75% 100%;font-display:swap;src:url('../../../05.%20Evaluation%20IFC/Donnees/assets/fonts/bricolage-grotesque-latin-ext.woff2') format('woff2');unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:'JetBrains Mono';font-weight:100 800;font-display:swap;src:url('../../../05.%20Evaluation%20IFC/Donnees/assets/fonts/jetbrains-mono-latin.woff2') format('woff2')}
+
+:root{
+  --rouge:#E5372B; --rouge-fonce:#B8261C;
+  --jaune:#FFC53D; --bleu:#1F3FD1; --bleu-nuit:#14257F;
+  --rose:#F6C7BE; --vert:#1E6B3A; --menthe:#BFE3C9;
+  --creme:#F4EFE4; --papier:#FBF8F1; --encre:#0E0E0E; --encre-2:#3A3832; --encre-3:#5E5A52;
+  --f:'Bricolage Grotesque',system-ui,sans-serif; --m:'JetBrains Mono',ui-monospace,monospace;
+  --bord:2px solid var(--encre);
+  --r:22px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--creme);color:var(--encre);font-family:var(--f);font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+/* grain du papier */
+body::before{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;opacity:.22;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+.mono{font-family:var(--m)}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--encre);outline-offset:3px}
+.cache{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- barre du haut ---------- */
+.barre{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:14px;padding:14px clamp(16px,4vw,48px);background:color-mix(in srgb,var(--creme) 88%,transparent);backdrop-filter:blur(10px);border-bottom:var(--bord)}
+.pastille{display:inline-flex;align-items:center;height:28px;padding:0 8px;background:var(--rouge);color:#fff;border-radius:4px;font-family:var(--m);font-size:12px;font-weight:700;letter-spacing:.05em}
+.barre .nom-app{font-weight:700;font-size:17px;letter-spacing:-.01em}
+.barre .date{margin-left:auto;font-family:var(--m);font-size:13px;color:var(--encre-2)}
+.barre .heure{font-family:var(--m);font-size:13px;padding:5px 9px;border:var(--bord);border-radius:999px;background:var(--papier);font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border:var(--bord);border-radius:999px;background:var(--encre);color:var(--papier);font:inherit;font-weight:700;font-size:16px;text-decoration:none;cursor:pointer;box-shadow:4px 4px 0 var(--encre);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--encre)}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--encre)}
+.btn--clair{background:var(--papier);color:var(--encre)}
+.btn--jaune{background:var(--jaune);color:var(--encre)}
+.btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.barre .btn{min-height:40px;padding:0 16px;font-size:14px;box-shadow:3px 3px 0 var(--encre)}
+
+/* ---------- héros ---------- */
+.heros{position:relative;overflow:hidden;background:var(--rouge);color:var(--papier);border-bottom:var(--bord);min-height:calc(100svh - 70px);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(320px,.75fr);align-items:end;gap:32px;padding:clamp(28px,5vw,64px) clamp(16px,4vw,48px) clamp(32px,5vw,64px)}
+.heros .points{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.22) 1.4px,transparent 1.6px);background-size:22px 22px;mask-image:linear-gradient(115deg,#000 20%,transparent 70%)}
+.formes{position:absolute;inset:0;pointer-events:none}
+.forme{position:absolute;border:var(--bord)}
+.f-soleil{width:clamp(220px,30vw,440px);aspect-ratio:1;border-radius:50%;background:var(--jaune);right:-6%;top:-12%;animation:entre-haut .9s .15s cubic-bezier(.2,.9,.2,1.1) both,flotte 9s 1.2s ease-in-out infinite}
+.f-carre{width:clamp(120px,14vw,210px);aspect-ratio:1;background:var(--bleu);right:24%;top:14%;border-radius:18px;animation:entre-gauche .9s .3s cubic-bezier(.2,.9,.2,1.1) both,tourne 26s 1.2s linear infinite}
+.f-demi{width:clamp(160px,18vw,280px);aspect-ratio:2/1;background:var(--rose);border-radius:999px 999px 0 0;border-bottom:0;right:6%;bottom:-2px;animation:entre-bas .9s .45s cubic-bezier(.2,.9,.2,1.1) both}
+.f-anneau{width:70px;aspect-ratio:1;border-radius:50%;border:12px solid var(--encre);right:44%;top:6%;animation:entre-haut .9s .55s both,flotte 7s 1.4s ease-in-out infinite reverse}
+.f-etoile{width:56px;height:56px;right:12%;top:44%;border:0;animation:entre-haut .9s .65s both,tourne 14s linear infinite}
+.f-etoile svg{width:100%;height:100%}
+
+.heros-texte{position:relative;z-index:2}
+.surtitre{display:inline-flex;align-items:center;gap:10px;margin-bottom:22px;padding:7px 14px;border:2px solid var(--papier);border-radius:999px;font-family:var(--m);font-size:13px;animation:monte .7s .1s both}
+.surtitre i{width:8px;height:8px;border-radius:50%;background:var(--jaune);box-shadow:0 0 0 0 var(--jaune);animation:pouls 2s infinite}
+.geant{margin:0;font-weight:800;font-size:clamp(84px,17vw,270px);line-height:.8;letter-spacing:-.06em;font-stretch:80%}
+.geant span{display:block;animation:monte .9s cubic-bezier(.2,.9,.2,1) both}
+.geant span:nth-child(2){animation-delay:.12s;color:var(--encre);-webkit-text-stroke:0}
+.geant .contour{color:var(--papier)}
+.heros-texte p{max-width:30ch;margin:28px 0 0;font-size:clamp(19px,1.9vw,26px);line-height:1.25;font-weight:500;animation:monte .9s .3s both}
+
+/* carte personnelle */
+.carte-moi{position:relative;z-index:3;align-self:end;background:var(--papier);color:var(--encre);border:var(--bord);border-radius:var(--r);box-shadow:10px 10px 0 var(--encre);padding:24px;animation:monte .9s .45s cubic-bezier(.2,.9,.2,1) both;transform:rotate(-1.5deg)}
+.carte-moi .haut{display:flex;align-items:center;gap:14px;padding-bottom:18px;border-bottom:2px dashed var(--encre-3)}
+.avatar{flex:none;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--jaune);border:var(--bord);font-family:var(--m);font-weight:700;font-size:19px}
+.carte-moi .qui small{display:block;font-family:var(--m);font-size:12px;color:var(--encre-3)}
+.carte-moi .qui b{display:block;font-size:26px;line-height:1.05;letter-spacing:-.02em}
+.carte-moi .qui span{display:block;margin-top:3px;font-size:14px;color:var(--encre-2);word-break:break-all}
+.carte-moi dl{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;margin:18px 0 22px;font-size:15px}
+.carte-moi dt{font-family:var(--m);font-size:12px;color:var(--encre-3);padding-top:3px}
+.carte-moi dd{margin:0;font-weight:600}
+.carte-moi dd .mono{font-weight:500}
+.carte-moi .btn{width:100%}
+.carte-moi .note{margin:12px 0 0;font-size:13px;color:var(--encre-3);text-align:center}
+.tampon{position:absolute;top:-18px;right:-14px;padding:6px 12px;background:var(--bleu);color:#fff;border:var(--bord);border-radius:999px;font-family:var(--m);font-size:12px;font-weight:700;transform:rotate(6deg)}
+
+/* ---------- bandeau défilant ---------- */
+.defile{overflow:hidden;background:var(--encre);color:var(--jaune);border-bottom:var(--bord);white-space:nowrap}
+.defile div{display:inline-flex;gap:38px;padding:16px 0;font-weight:700;font-size:clamp(20px,2.4vw,30px);letter-spacing:-.01em;animation:defile 34s linear infinite}
+.defile span{display:inline-flex;align-items:center;gap:38px}
+.defile span::after{content:"";width:14px;height:14px;border-radius:50%;background:var(--rouge)}
+.defile span:nth-child(3n+2)::after{background:var(--papier);border-radius:2px;transform:rotate(45deg)}
+.defile span:nth-child(3n)::after{background:var(--bleu)}
+
+/* ---------- sections ---------- */
+.section{padding:clamp(56px,9vw,120px) clamp(16px,4vw,48px)}
+.etiquette{display:inline-block;margin-bottom:18px;font-family:var(--m);font-size:13px;letter-spacing:.02em;color:var(--encre-2)}
+.etiquette b{color:var(--rouge)}
+.grand-texte{max-width:22ch;margin:0;font-size:clamp(38px,5.6vw,84px);font-weight:700;line-height:.98;letter-spacing:-.04em}
+.grand-texte em{font-style:normal;background:linear-gradient(transparent 58%,var(--jaune) 58%,var(--jaune) 92%,transparent 92%);padding:0 .06em}
+.grand-texte .rond{display:inline-block;padding:0 .18em;border:3px solid var(--encre);border-radius:999px;line-height:.9}
+.etapes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:clamp(40px,6vw,72px);counter-reset:e}
+.etape{position:relative;padding:26px 24px 28px;background:var(--papier);border:var(--bord);border-radius:var(--r)}
+.etape .chiffre{display:grid;place-items:center;width:54px;height:54px;margin-bottom:22px;border:var(--bord);border-radius:50%;font-family:var(--m);font-weight:700;font-size:18px}
+.etape:nth-child(1) .chiffre{background:var(--jaune)}
+.etape:nth-child(2) .chiffre{background:var(--rose)}
+.etape:nth-child(3) .chiffre{background:var(--menthe)}
+.etape h3{margin:0 0 8px;font-size:24px;line-height:1.1;letter-spacing:-.02em}
+.etape p{margin:0;color:var(--encre-2)}
+
+/* ---------- espaces (bento) ---------- */
+.espaces{padding-top:0}
+.espaces-tete{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:28px}
+.espaces-tete h2{margin:0;font-size:clamp(34px,4.4vw,60px);line-height:1;letter-spacing:-.035em}
+.espaces-tete p{max-width:38ch;margin:0;color:var(--encre-2)}
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:minmax(150px,auto);gap:18px}
+.tuile{position:relative;overflow:hidden;display:flex;flex-direction:column;padding:26px;border:var(--bord);border-radius:var(--r);text-decoration:none;color:var(--encre);transition:transform .25s cubic-bezier(.2,.9,.2,1),box-shadow .25s;transform-style:preserve-3d}
+a.tuile:hover{transform:translate(-4px,-4px) rotate(-.4deg);box-shadow:8px 8px 0 var(--encre)}
+.tuile .num{font-family:var(--m);font-size:13px;font-weight:600}
+.tuile h3{margin:auto 0 10px;font-size:clamp(34px,3.6vw,54px);line-height:.95;letter-spacing:-.04em}
+.tuile p{max-width:34ch;margin:0;font-size:15.5px}
+.tuile .pied-tuile{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px}
+.tuile .go{display:grid;place-items:center;width:46px;height:46px;border:var(--bord);border-radius:50%;background:var(--papier);transition:transform .25s}
+a.tuile:hover .go{transform:rotate(-45deg)}
+.tuile .go svg{width:20px;height:20px;fill:none;stroke:var(--encre);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.statut{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border:var(--bord);border-radius:999px;background:var(--papier);font-family:var(--m);font-size:12px;font-weight:700}
+.statut::before{content:"";width:8px;height:8px;border-radius:50%;background:#2E8B4E}
+.statut--dev{background:var(--encre);color:var(--jaune);border-color:var(--encre)}
+.statut--dev::before{background:var(--jaune);animation:pouls 2s infinite}
+.illus{position:absolute;right:22px;top:22px;width:44%;max-width:240px;pointer-events:none}
+
+.t-horaires{grid-column:span 3;grid-row:span 2;background:var(--jaune);min-height:380px}
+.t-evaluations{grid-column:span 3;grid-row:span 2;background:var(--bleu);color:var(--papier)}
+.t-evaluations .statut{color:var(--encre)}
+.t-presences{grid-column:span 4;grid-row:span 2;background:var(--rose);min-height:340px}
+.t-jour{grid-column:span 2;grid-row:span 2;background:var(--papier)}
+.t-jour .heure-xl{margin:auto 0 0;font-family:var(--m);font-size:clamp(46px,5vw,70px);font-weight:600;line-height:1;letter-spacing:-.05em}
+.t-jour .cours{margin:10px 0 0;font-size:20px;font-weight:700;line-height:1.1;letter-spacing:-.01em}
+.t-jour .lieu{display:inline-flex;margin-top:14px;padding:6px 12px;border:var(--bord);border-radius:10px;font-family:var(--m);font-weight:600;font-size:18px;background:var(--jaune);align-self:flex-start}
+.t-jour .dans{margin-top:10px;font-size:14px;color:var(--encre-3)}
+.t-conge{grid-column:span 3;background:var(--encre);color:var(--papier);flex-direction:row;align-items:center;gap:24px}
+.t-conge .gros{font-size:clamp(70px,8vw,120px);font-weight:800;line-height:.8;letter-spacing:-.06em;color:var(--jaune)}
+.t-conge b{display:block;font-size:22px;letter-spacing:-.01em}
+.t-conge span{font-size:15px;color:#cfcac0}
+.t-faire{grid-column:span 3;background:var(--menthe);flex-direction:row;align-items:center;gap:22px}
+.t-faire .gros{display:grid;place-items:center;flex:none;width:96px;height:96px;border:var(--bord);border-radius:50%;background:var(--papier);font-size:46px;font-weight:800;letter-spacing:-.04em}
+.t-faire b{display:block;font-size:22px;line-height:1.1;letter-spacing:-.01em}
+.t-faire span{font-size:15px;color:var(--encre-2)}
+
+/* ---------- appel final ---------- */
+.final{position:relative;overflow:hidden;margin:0 clamp(16px,4vw,48px) clamp(40px,6vw,72px);padding:clamp(48px,8vw,110px) clamp(24px,5vw,72px);background:var(--bleu);color:var(--papier);border:var(--bord);border-radius:calc(var(--r) * 1.6);text-align:center}
+.final::before,.final::after{content:"";position:absolute;border:var(--bord);border-radius:50%}
+.final::before{width:300px;height:300px;background:var(--rouge);left:-90px;bottom:-140px}
+.final::after{width:180px;height:180px;background:var(--jaune);right:-40px;top:-60px}
+.final h2{position:relative;z-index:1;margin:0 auto 14px;max-width:16ch;font-size:clamp(44px,7vw,110px);line-height:.92;letter-spacing:-.05em;font-weight:800}
+.final p{position:relative;z-index:1;margin:0 auto 34px;max-width:42ch;font-size:clamp(17px,1.6vw,20px);color:#dfe3ff}
+.final .btn{position:relative;z-index:1;min-height:64px;padding:0 34px;font-size:20px}
+
+.pied{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;padding:24px clamp(16px,4vw,48px) 40px;border-top:var(--bord);font-size:14px;color:var(--encre-2)}
+.pied .mono{font-size:12px}
+
+/* barre de la maquette */
+.maq{position:fixed;z-index:90;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:4px;padding:4px;background:var(--encre);border-radius:999px;font-size:12px;font-family:var(--m)}
+.maq a{white-space:nowrap;padding:7px 12px;color:#cfcac0;text-decoration:none;border-radius:999px}
+.maq a[aria-current]{background:var(--papier);color:var(--encre);font-weight:700}
+
+/* ---------- apparitions ---------- */
+.apparait{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.9,.2,1),transform .8s cubic-bezier(.2,.9,.2,1)}
+.apparait.vu{opacity:1;transform:none}
+.bento .apparait:nth-child(2){transition-delay:.08s}.bento .apparait:nth-child(3){transition-delay:.16s}
+.bento .apparait:nth-child(4){transition-delay:.24s}.bento .apparait:nth-child(5){transition-delay:.32s}.bento .apparait:nth-child(6){transition-delay:.4s}
+@keyframes monte{from{opacity:0;transform:translateY(60px)}}
+.carte-moi{--rot:-1.5deg}
+@keyframes entre-haut{from{opacity:0;transform:translateY(-120px) scale(.6)}}
+@keyframes entre-bas{from{opacity:0;transform:translateY(120px)}}
+@keyframes entre-gauche{from{opacity:0;transform:translateX(-160px) rotate(-60deg)}}
+@keyframes flotte{50%{transform:translateY(18px)}}
+@keyframes tourne{to{transform:rotate(360deg)}}
+@keyframes pouls{70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
+@keyframes defile{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .apparait{opacity:1;transform:none}
+}
+
+/* ---------- téléphone ---------- */
+@media (max-width:900px){
+  .heros{grid-template-columns:1fr;min-height:0;padding-top:40px}
+  .f-soleil{width:240px;right:-70px;top:-70px}
+  .f-carre{width:110px;right:30%;top:-30px}
+  .f-anneau{display:none}
+  .f-demi{width:150px;right:-20px;bottom:auto;top:240px;border-bottom:var(--bord);border-radius:999px 999px 0 0}
+  .f-etoile{right:8%;top:200px;width:40px;height:40px}
+  .carte-moi{transform:none;margin-top:12px}
+  .etapes{grid-template-columns:1fr}
+  .bento{grid-template-columns:1fr}
+  .bento>*{grid-column:auto!important;grid-row:auto!important}
+  .t-horaires,.t-evaluations,.t-presences{min-height:340px}
+  .t-jour{min-height:260px}
+  .illus{width:46%}
+}
+@media (max-width:560px){
+  .barre .date,.barre .heure{display:none}
+  .barre .nom-app{margin-right:auto}
+  .geant{font-size:clamp(76px,25vw,130px)}
+  .t-conge,.t-faire{flex-direction:column;align-items:flex-start}
+  .final .btn{width:100%;font-size:18px}
+  .final::before{width:160px;height:160px;left:-70px;bottom:-90px}
+  .final::after{width:110px;height:110px;right:-40px;top:-50px}
+  .f-demi,.f-etoile{display:none}
+  .f-soleil{width:200px;right:-80px;top:-80px}
+  .f-carre{width:84px;right:22%;top:-24px}
+  .surtitre{font-size:12px;padding:6px 12px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="fleche" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<nav class="maq" aria-label="États de la maquette"><a href="?e=prof" data-e="prof">Connectée</a><a href="?e=invite" data-e="invite">Pas connecté</a></nav>
+
+<header class="barre">
+  <span class="pastille">IFC</span><span class="nom-app">IFC Campus</span>
+  <span class="date" data-date>lundi 7 décembre 2026</span>
+  <span class="heure" data-horloge aria-label="Heure">14:40</span>
+  <a class="btn" href="IFC%20Campus%20-%20accueil%20(maquette).html?e=accueil" data-prof>Entrer</a>
+  <a class="btn" href="IFC%20Campus%20-%20accueil%20(maquette).html?e=accueil" data-invite>Se connecter</a>
+</header>
+
+<main>
+  <!-- HÉROS -->
+  <section class="heros" aria-labelledby="titre">
+    <div class="points" aria-hidden="true"></div>
+    <div class="formes" aria-hidden="true">
+      <div class="forme f-soleil"></div>
+      <div class="forme f-carre"></div>
+      <div class="forme f-demi"></div>
+      <div class="forme f-anneau"></div>
+      <div class="forme f-etoile"><svg viewBox="0 0 100 100"><path d="M50 0 61 39 100 50 61 61 50 100 39 61 0 50 39 39Z" fill="#0E0E0E"/></svg></div>
+    </div>
+
+    <div class="heros-texte">
+      <span class="surtitre"><i></i>Institut de Formation Continue d’Ixelles · 2026-2027</span>
+      <h1 class="geant" id="titre"><span class="contour">IFC</span><span>Campus</span></h1>
+      <p>L’espace des enseignants de l’IFC. Tout ce qu’il te faut pour tes cours, réuni au même endroit.</p>
+    </div>
+
+    <!-- carte : connectée -->
+    <aside class="carte-moi" data-prof aria-label="Ton compte">
+      <span class="tampon">Bienvenue</span>
+      <div class="haut">
+        <span class="avatar">CF</span>
+        <div class="qui"><small>Bonjour,</small><b>Claire Fictive</b><span>claire.fictive@ifc-ixelles.be</span></div>
+      </div>
+      <dl>
+        <dt>Aujourd’hui</dt><dd data-date-longue>Lundi 7 décembre 2026</dd>
+        <dt>Ce soir</dt><dd>Bases de communication · <span class="mono">18:00</span> · <span class="mono">B2.04</span></dd>
+        <dt>À faire</dt><dd>1 liste de présence, 6 fiches d’évaluation</dd>
+      </dl>
+      <a class="btn" href="IFC%20Campus%20-%20accueil%20(maquette).html?e=accueil">Entrer dans IFC Campus<svg aria-hidden="true"><use href="#fleche"/></svg></a>
+      <p class="note">Ce n’est pas toi ? <a href="?e=invite">Changer de compte</a></p>
+    </aside>
+
+    <!-- carte : pas encore connecté -->
+    <aside class="carte-moi" data-invite aria-label="Connexion">
+      <span class="tampon">Personnel IFC</span>
+      <div class="haut">
+        <span class="avatar">?</span>
+        <div class="qui"><small>Bonjour,</small><b>Connecte-toi</b><span>avec ton compte Microsoft de l’école</span></div>
+      </div>
+      <dl>
+        <dt>Aujourd’hui</dt><dd data-date-longue>Lundi 7 décembre 2026</dd>
+        <dt>Compte</dt><dd>Le même que pour Teams et ta messagerie</dd>
+      </dl>
+      <a class="btn" href="?e=prof">Se connecter avec Microsoft<svg aria-hidden="true"><use href="#fleche"/></svg></a>
+      <p class="note">Une seule connexion pour tous les espaces.</p>
+    </aside>
+  </section>
+
+  <!-- BANDEAU DÉFILANT -->
+  <div class="defile" aria-hidden="true"><div>
+    <span>Mes horaires</span><span>Mes évaluations</span><span>Mes présences</span><span>Une seule connexion</span><span>Sur ordinateur et téléphone</span><span>Enregistré tout seul</span>
+    <span>Mes horaires</span><span>Mes évaluations</span><span>Mes présences</span><span>Une seule connexion</span><span>Sur ordinateur et téléphone</span><span>Enregistré tout seul</span>
+  </div></div>
+
+  <!-- EXPLICATION -->
+  <section class="section" aria-labelledby="t-quoi">
+    <span class="etiquette apparait"><b>01</b> · C’est quoi, IFC Campus ?</span>
+    <h2 class="grand-texte apparait" id="t-quoi">Ton horaire, tes évaluations et tes présences. <em>Un seul endroit</em>, une <span class="rond">seule</span> connexion.</h2>
+    <div class="etapes">
+      <article class="etape apparait"><span class="chiffre">1</span><h3>Tu te connectes</h3><p>Avec ton compte Microsoft de l’école. Pas de nouveau mot de passe à retenir.</p></article>
+      <article class="etape apparait"><span class="chiffre">2</span><h3>Tu vois ta journée</h3><p>Ton prochain cours, ton local, ce qu’il reste à faire. Rien que tes cours à toi.</p></article>
+      <article class="etape apparait"><span class="chiffre">3</span><h3>Tu encodes</h3><p>Présences et évaluations, sur ordinateur ou au téléphone. C’est enregistré tout seul.</p></article>
+    </div>
+  </section>
+
+  <!-- ESPACES -->
+  <section class="section espaces" aria-labelledby="t-espaces">
+    <div class="espaces-tete">
+      <div><span class="etiquette apparait"><b>02</b> · Ce que tu trouves à l’intérieur</span><h2 class="apparait" id="t-espaces">Tes espaces</h2></div>
+      <p class="apparait">Un espace marqué « en développement » fonctionne déjà. Il peut encore changer : ton avis nous aide à l’améliorer.</p>
+    </div>
+
+    <div class="bento">
+      <a class="tuile t-horaires apparait" href="IFC%20Campus%20-%20accueil%20(maquette).html?e=accueil#horaires">
+        <svg class="illus" viewBox="0 0 240 170" aria-hidden="true">
+          <g stroke="#0E0E0E" stroke-width="2.5">
+            <rect x="2" y="2" width="236" height="166" rx="16" fill="#FBF8F1"/>
+            <path d="M2 40h236" /><circle cx="22" cy="21" r="6" fill="#E5372B"/><circle cx="42" cy="21" r="6" fill="#1F3FD1"/>
+            <rect x="16" y="56" width="58" height="30" rx="7" fill="#0E0E0E"/><rect x="91" y="56" width="58" height="30" rx="7" fill="#FBF8F1"/><rect x="166" y="56" width="58" height="30" rx="7" fill="#E5372B"/>
+            <rect x="16" y="98" width="58" height="30" rx="7" fill="#FBF8F1"/><rect x="91" y="98" width="58" height="30" rx="7" fill="#1F3FD1"/><rect x="166" y="98" width="58" height="30" rx="7" fill="#FBF8F1"/>
+            <path d="M16 146h120" stroke-dasharray="6 7"/>
+          </g>
+        </svg>
+        <span class="num">01</span>
+        <h3>Horaires</h3>
+        <p>Tes cours semaine par semaine, tes locaux, les congés de l’année. Toujours à jour.</p>
+        <div class="pied-tuile"><span class="statut">En service</span><span class="go"><svg><use href="#fleche"/></svg></span></div>
+      </a>
+
+      <a class="tuile t-evaluations apparait" href="IFC%20Campus%20-%20accueil%20(maquette).html?e=accueil#evaluations">
+        <svg class="illus" viewBox="0 0 240 170" aria-hidden="true">
+          <g stroke="#0E0E0E" stroke-width="2.5">
+            <rect x="2" y="2" width="236" height="166" rx="16" fill="#FBF8F1"/>
+            <rect x="18" y="22" width="110" height="12" rx="6" fill="#0E0E0E"/>
+            <rect x="18" y="56" width="70" height="10" rx="5" fill="#D9D5CB" stroke="none"/><rect x="150" y="48" width="34" height="26" rx="6" fill="#BFE3C9"/><rect x="188" y="48" width="34" height="26" rx="6" fill="#FBF8F1"/>
+            <rect x="18" y="94" width="90" height="10" rx="5" fill="#D9D5CB" stroke="none"/><rect x="150" y="86" width="34" height="26" rx="6" fill="#FBF8F1"/><rect x="188" y="86" width="34" height="26" rx="6" fill="#F6C7BE"/>
+            <rect x="18" y="132" width="60" height="10" rx="5" fill="#D9D5CB" stroke="none"/><rect x="150" y="124" width="34" height="26" rx="6" fill="#BFE3C9"/><rect x="188" y="124" width="34" height="26" rx="6" fill="#FBF8F1"/>
+          </g>
+        </svg>
+        <span class="num">02</span>
+        <h3>Évaluations</h3>
+        <p>Les fiches de tes groupes, acquis et non acquis, tes commentaires. Prêtes pour le conseil des études.</p>
+        <div class="pied-tuile"><span class="statut">En service</span><span class="go"><svg><use href="#fleche"/></svg></span></div>
+      </a>
+
+      <a class="tuile t-presences apparait" href="IFC%20Campus%20-%20accueil%20(maquette).html?e=accueil#presences">
+        <svg class="illus" viewBox="0 0 170 220" aria-hidden="true" style="width:30%;max-width:170px">
+          <g stroke="#0E0E0E" stroke-width="2.5">
+            <rect x="2" y="2" width="166" height="216" rx="26" fill="#FBF8F1"/>
+            <rect x="58" y="12" width="54" height="8" rx="4" fill="#0E0E0E"/>
+            <circle cx="34" cy="54" r="11" fill="#BFE3C9"/><rect x="54" y="49" width="80" height="10" rx="5" fill="#D9D5CB" stroke="none"/>
+            <circle cx="34" cy="90" r="11" fill="#BFE3C9"/><rect x="54" y="85" width="64" height="10" rx="5" fill="#D9D5CB" stroke="none"/>
+            <circle cx="34" cy="126" r="11" fill="#F6C7BE"/><rect x="54" y="121" width="88" height="10" rx="5" fill="#D9D5CB" stroke="none"/>
+            <circle cx="34" cy="162" r="11" fill="#FBF8F1"/><rect x="54" y="157" width="56" height="10" rx="5" fill="#D9D5CB" stroke="none"/>
+            <rect x="20" y="184" width="130" height="22" rx="11" fill="#0E0E0E"/>
+          </g>
+        </svg>
+        <span class="num">03</span>
+        <h3>Présences</h3>
+        <p>L’appel en classe, d’une main, depuis ton téléphone. Jusqu’à 7 jours après la séance pour encoder.</p>
+        <div class="pied-tuile"><span class="statut statut--dev">En développement</span><span class="go"><svg><use href="#fleche"/></svg></span></div>
+      </a>
+
+      <div class="tuile t-jour apparait" data-prof>
+        <span class="num">Ton prochain cours</span>
+        <p class="heure-xl">18:00</p>
+        <p class="cours">Bases de communication</p>
+        <span class="lieu">B2.04</span>
+        <span class="dans">aujourd’hui, dans 3 h 20</span>
+      </div>
+      <div class="tuile t-jour apparait" data-invite>
+        <span class="num">Ta journée</span>
+        <p class="heure-xl">?</p>
+        <p class="cours">Connecte-toi pour voir ton prochain cours et ton local.</p>
+      </div>
+
+      <div class="tuile t-faire apparait" data-prof>
+        <span class="gros">2</span>
+        <div><b>choses à faire</b><span>Une liste de présence à encoder et un groupe d’évaluations à compléter.</span></div>
+      </div>
+      <div class="tuile t-faire apparait" data-invite>
+        <span class="gros">3</span>
+        <div><b>espaces, une seule porte</b><span>Horaires, évaluations et présences, avec le même compte.</span></div>
+      </div>
+
+      <div class="tuile t-conge apparait">
+        <span class="gros">14</span>
+        <div><b>jours avant les vacances d’hiver</b><span>du 21/12 au 01/01 · bon courage pour la fin du trimestre</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPEL FINAL -->
+  <section class="final apparait" aria-labelledby="t-final">
+    <h2 id="t-final" data-prof>Prête, Claire ?</h2>
+    <h2 data-invite>On y va ?</h2>
+    <p data-prof>Ton accueil t’attend avec ton prochain cours et ce qu’il reste à faire.</p>
+    <p data-invite>Connecte-toi avec ton compte Microsoft de l’école, et entre.</p>
+    <a class="btn btn--jaune" href="IFC%20Campus%20-%20accueil%20(maquette).html?e=accueil" data-prof>Entrer dans IFC Campus<svg aria-hidden="true"><use href="#fleche"/></svg></a>
+    <a class="btn btn--jaune" href="?e=prof" data-invite>Se connecter avec Microsoft<svg aria-hidden="true"><use href="#fleche"/></svg></a>
+  </section>
+</main>
+
+<footer class="pied">
+  <span>IFC Campus · Institut de Formation Continue d’Ixelles · réservé au personnel</span>
+  <span>Une question, un souci : le secrétariat de l’IFC.</span>
+  <span class="mono">2026-2027</span>
+</footer>
+
+<script>
+(function () {
+  var e = new URLSearchParams(location.search).get('e') === 'invite' ? 'invite' : 'prof';
+  document.querySelectorAll('[data-prof]').forEach(function (n) { n.hidden = e !== 'prof'; });
+  document.querySelectorAll('[data-invite]').forEach(function (n) { n.hidden = e !== 'invite'; });
+  document.querySelectorAll('.maq a').forEach(function (a) { if (a.dataset.e === e) a.setAttribute('aria-current', 'page'); });
+
+  // horloge (la date de la maquette reste fixée au lundi 7 décembre 2026)
+  var horloge = document.querySelector('[data-horloge]');
+  function tic() { var d = new Date(); horloge.textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
+  tic(); setInterval(tic, 15000);
+
+  // apparitions au défilement
+  var vus = document.querySelectorAll('.apparait');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entrees) {
+      entrees.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('vu'); io.unobserve(x.target); } });
+    }, { threshold: .12 });
+    vus.forEach(function (n) { io.observe(n); });
+  } else { vus.forEach(function (n) { n.classList.add('vu'); }); }
+
+  // la carte suit un peu la souris (ordinateur seulement)
+  var carte = document.querySelector('.carte-moi:not([hidden])');
+  if (carte && matchMedia('(pointer:fine)').matches && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    document.querySelector('.heros').addEventListener('pointermove', function (ev) {
+      var r = this.getBoundingClientRect();
+      var x = (ev.clientX - r.left) / r.width - .5, y = (ev.clientY - r.top) / r.height - .5;
+      carte.style.transform = 'rotate(' + (-1.5 + x * 2) + 'deg) translate(' + (x * 8) + 'px,' + (y * 8) + 'px)';
+    });
+  }
+})();
+</script>
+</body>
+</html>

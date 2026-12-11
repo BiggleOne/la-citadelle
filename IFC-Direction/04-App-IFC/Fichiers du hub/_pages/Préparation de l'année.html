@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Préparation de l'année</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Expletus+Sans:wght@400;700&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,300&display=swap" rel="stylesheet">
+<script src="../assets/xlsx.full.min.js"></script>
+<style>
+:root{
+  --teal:#00928E; --deep:#006B68; --night:#004A47; --pale:#E0F4F3; --paper:#F7F5F2; --ink:#2C2C2C; --gray:#6B6B6B; --sand:#E8DCC8;
+  --card:#fff; --line:#E3DED5; --line2:#EFEBE4; --mute:#8D8A85; --bad:#A8322A; --bad-bg:#FBE9E6; --warn:#8A5A00; --warn-bg:#F6EEDC;
+  --r:14px; --sh:0 1px 2px rgba(44,44,44,.05),0 4px 16px rgba(44,44,44,.05);
+  --f-t:"Expletus Sans",system-ui,sans-serif; --f-b:Montserrat,"Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:13px/1.45 var(--f-b);font-variant-numeric:tabular-nums}
+button,input,select,textarea{font:inherit;color:inherit}
+header{background:var(--night);color:#fff}
+header .wrap{display:flex;align-items:center;gap:16px;min-height:60px;flex-wrap:wrap;padding:8px 24px}
+.brand{font:700 19px/1 var(--f-t);display:flex;align-items:center;gap:10px}
+.brand i{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--teal);font:700 13px var(--f-b);font-style:normal}
+.brand small{font:400 14px var(--f-t);color:#A9D6D3}
+.hsel{display:flex;align-items:center;gap:8px;color:#BFDCDA;font-size:13px}
+.hsel select,.hsel input{background:#0E5B58;border:1px solid #2B7471;color:#fff;border-radius:9px;padding:6px 10px}
+.hsel input{width:120px}
+.hsp{flex:1}
+.save{font-size:12px;padding:5px 10px;border-radius:99px;background:#0E5B58;color:#BFDCDA;white-space:nowrap}
+.save.ok{background:#E0F4F3;color:var(--night)}.save.busy{background:var(--sand);color:#5C4A2A}.save.err{background:var(--bad-bg);color:var(--bad)}
+nav.tabs{display:flex;gap:4px;padding:0 24px;background:var(--night)}
+nav.tabs button{background:transparent;border:0;color:#BFDCDA;padding:10px 16px;border-radius:10px 10px 0 0;cursor:pointer;font-weight:600}
+nav.tabs button[aria-selected=true]{background:var(--paper);color:var(--deep)}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:7px 12px;cursor:pointer;font-weight:600;font-size:12.5px}
+.btn:hover{border-color:#CFC8BC;background:#FCFBF9}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}.btn.pri:hover{background:var(--deep)}
+.btn.dan{color:var(--bad)}
+.btn:disabled{opacity:.4;cursor:default}
+main{padding:16px 24px 40px}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:16px 18px;margin-bottom:14px}
+.card h2{font:700 18px/1.2 var(--f-t);color:var(--deep);margin:0 0 10px}
+.card h3{margin:0 0 10px;font:600 11.5px/1 var(--f-b);text-transform:uppercase;letter-spacing:.06em;color:var(--gray)}
+.card p{color:var(--gray);margin:0 0 10px}
+#gate{max-width:680px;margin:50px auto}
+.err{color:var(--bad);font-weight:600;margin-top:10px}
+.f{display:flex;flex-direction:column;gap:4px;font-size:11px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.f input,.f select{border:1px solid var(--line);border-radius:9px;padding:7px 9px;background:#fff;font-size:13px;text-transform:none;letter-spacing:0;color:var(--ink);font-weight:500}
+.frow{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-bottom:10px}
+.radio{display:flex;flex-direction:column;gap:6px;margin:6px 0 12px}
+.radio label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+.radio small{color:var(--mute);display:block}
+table.t{border-collapse:separate;border-spacing:0;width:100%}
+table.t th{background:#FAF8F5;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--gray);text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:1}
+table.t td{padding:5px 8px;border-bottom:1px solid var(--line2);vertical-align:middle}
+table.t td input,table.t td select{border:1px solid transparent;background:#F5F9F9;border-radius:7px;padding:4px 6px;width:100%}
+table.t td input:focus,table.t td select:focus{outline:none;border-color:var(--teal);background:#fff}
+table.t td.n input{text-align:right}
+table.t td.ro{color:var(--gray)}
+.tw{max-height:calc(100vh - 260px);overflow:auto;border-radius:10px;border:1px solid var(--line2)}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--line2);color:var(--gray)}
+.pill.ok{background:var(--pale);color:var(--deep)}.pill.w{background:var(--warn-bg);color:var(--warn)}.pill.x{background:var(--bad-bg);color:var(--bad)}
+.ib{border:0;background:transparent;border-radius:7px;width:26px;height:26px;cursor:pointer;color:var(--gray)}
+.ib:hover{background:var(--line2);color:var(--bad)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+/* Grille */
+.lay{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:14px;align-items:start}
+.gridw{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);overflow:auto;max-height:calc(100vh - 150px);user-select:none}
+table.g{border-collapse:separate;border-spacing:0;width:100%}
+table.g th{position:sticky;top:0;background:#FAF8F5;z-index:2;font-size:11px;text-transform:uppercase;color:var(--gray);padding:8px 6px;border-bottom:1px solid var(--line);text-align:center}
+table.g td{border-bottom:1px solid var(--line2);border-left:1px solid var(--line2);height:29px;padding:0 4px;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}
+table.g td.j{position:sticky;left:0;background:#FDFCFA;z-index:1;color:var(--gray);font-weight:600;width:92px;border-left:0}
+table.g tr.wk td{border-top:2px solid #D6CFC3}table.g tr.wk td.j{color:var(--ink)}
+table.g td.c{cursor:crosshair;min-width:115px}
+table.g td.c:hover{outline:2px solid var(--teal);outline-offset:-2px}
+table.g td.c.s2{background-image:repeating-linear-gradient(135deg,transparent 0 6px,rgba(0,0,0,.08) 6px 7px)}
+table.g td.c.cf{box-shadow:inset 4px 0 0 var(--bad)}
+table.g tr.off td.c,table.g tr.off td.lab{background:repeating-linear-gradient(135deg,#F3F0EA 0 6px,#ECE8E0 6px 7px);cursor:not-allowed;color:var(--mute)}
+table.g td.lab{font-size:11px;color:var(--mute);min-width:110px}
+table.g tr.ny td{border-top:3px solid var(--teal)}
+table.g tr.y2 td.j{color:var(--deep)}
+.side{position:sticky;top:12px;display:flex;flex-direction:column;gap:12px;max-height:calc(100vh - 150px);overflow:auto}
+.br{display:grid;grid-template-columns:14px 1fr auto;gap:4px 8px;align-items:center;padding:7px 8px;border-radius:10px;cursor:pointer;border:1px solid transparent}
+.br:hover{background:#FAF8F5}.br.on{border-color:var(--teal);background:var(--pale)}
+.br .sw{width:14px;height:14px;border-radius:4px}
+.br .t{font-weight:600;font-size:12.5px;line-height:1.25}.br .t small{display:block;font-weight:500;color:var(--mute);font-size:11px}
+.br .n{font-weight:700;font-size:12.5px;text-align:right;white-space:nowrap}.br .n small{display:block;font-weight:500;font-size:11px;color:var(--mute)}
+.br .bar{grid-column:2/4;height:5px;border-radius:99px;background:var(--line2);overflow:hidden}
+.br .bar span{display:block;height:100%;background:var(--teal)}.br .bar span.over{background:var(--warn)}
+.tot{display:flex;justify-content:space-between;font-size:12.5px;color:var(--gray);padding:2px 0}.tot b{color:var(--ink)}
+.tg{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;cursor:pointer;margin-top:8px}
+.help li{margin:4px 0;color:var(--gray);font-size:12.5px}.help ul{padding-left:18px;margin:0}
+.chk li{margin:5px 0}
+.ov{position:fixed;inset:0;background:rgba(44,44,44,.35);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.ov.on{display:flex}
+.dlg{background:#fff;border-radius:18px;max-width:560px;width:100%;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+.dlg h2{font:700 20px/1.2 var(--f-t);margin:0 0 8px;color:var(--deep)}
+.dlg p{color:var(--gray);margin:0 0 14px}
+.dlg .b{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--night);color:#fff;padding:10px 18px;border-radius:12px;font-weight:600;font-size:13px;opacity:0;transition:.25s;z-index:60;pointer-events:none;max-width:90vw}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.tip{position:fixed;z-index:70;background:var(--night);color:#fff;font-size:12px;padding:8px 10px;border-radius:9px;pointer-events:none;max-width:320px;display:none}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:6px 0 14px}
+.kp div{background:#FAF8F5;border-radius:10px;padding:10px 12px}.kp b{display:block;font:700 22px/1.1 var(--f-t);color:var(--deep)}.kp span{font-size:12px;color:var(--gray)}
+td.det{font-size:11px;color:var(--mute);white-space:normal;max-width:220px}
+.cat{max-height:260px;overflow:auto;border:1px solid var(--line2);border-radius:10px;margin-top:8px}
+.cat div{padding:6px 10px;cursor:pointer;border-bottom:1px solid var(--line2)}.cat div:hover,.cat div.on{background:var(--pale)}
+@media (max-width:1100px){.lay,.two{grid-template-columns:1fr}.side{position:static;max-height:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><i>IFC</i>App IFC <small>Préparation de l'année</small></div>
+  <label class="hsel">Année <select id="selAnnee"></select></label>
+  <label class="hsel">Votre nom <input id="who" placeholder="Prénom"></label>
+  <div class="hsp"></div>
+  <span class="save" id="saveState">Non connecté</span>
+</div>
+<nav class="tabs" id="tabs" hidden>
+  <button data-t="annee" aria-selected="true">Année et congés</button>
+  <button data-t="offre">Offre de formation</button>
+  <button data-t="grille">Grille horaire</button>
+  <button data-t="bascule">Contrôles et bascule</button>
+  <button data-t="encodage">Encodage Gips</button>
+</nav></header>
+
+<main>
+  <section id="gate" class="card">
+    <h2>Préparation de l'année</h2>
+    <p>Construire l'année suivante sans toucher à l'outil horaires en service : l'offre de formation (UE, sections, numéros d'organisation, financement), la grille horaire, puis le fichier prêt à verser dans l'outil horaires.</p>
+    <p>Choisissez le dossier <b>T:\Ecole_IFC_Direction\04 - App IFC</b>.</p>
+    <button class="btn pri" id="btnOpen">Ouvrir le dossier</button>
+    <div class="err" id="gateErr"></div>
+  </section>
+
+  <!-- Choix ou création d'une année -->
+  <section id="vNew" class="card" hidden>
+    <h2>Nouvelle préparation</h2>
+    <div class="frow">
+      <label class="f">Année scolaire<input id="nAnnee" placeholder="2027-2028" size="10"></label>
+      <label class="f">Rentrée<input type="date" id="nDeb"></label>
+      <label class="f">Fin de l'année<input type="date" id="nFin"></label>
+    </div>
+    <div class="radio" id="nMode">
+      <label><input type="radio" name="mode" value="sections" checked><span>Mes sections, sans organisation : je crée les organisations<small>Sections, créneaux et congés (décalés) repris de l'horaire en service. Aucune UE : vous ajoutez chaque UE du catalogue dans sa section. Même UE dans une deuxième section = organisation suivante.</small></span></label>
+      <label><input type="radio" name="mode" value="copie"><span>Copie de l'horaire en service, décalée de 52 semaines<small>Même jour de la semaine. Sections, cours, professeurs, séances et congés repris, à ajuster ensuite.</small></span></label>
+      <label><input type="radio" name="mode" value="cours"><span>Mêmes sections et cours, grille vide<small>On garde l'offre de formation, on reconstruit l'horaire.</small></span></label>
+      <label><input type="radio" name="mode" value="vide"><span>Tout vide<small>On part du catalogue Gips.</small></span></label>
+    </div>
+    <button class="btn pri" id="btnCreer">Créer la préparation</button> <button class="btn" id="btnAnnulerNew">Annuler</button>
+    <div class="err" id="newErr"></div>
+  </section>
+
+  <section id="vAnnee" class="tab" hidden>
+    <div class="two">
+      <div class="card"><h2>Année</h2>
+        <div class="frow">
+          <label class="f">Rentrée<input type="date" id="aDeb"></label>
+          <label class="f">Fin<input type="date" id="aFin"></label>
+        </div>
+        <div id="aInfo"></div>
+        <p style="margin-top:12px"><button class="btn" id="btnNew">Nouvelle préparation</button></p>
+      </div>
+      <div class="card"><h2>Congés</h2>
+        <p>Les jours de congé sont hachurés dans la grille et sautés par « prolonger ». Après une copie, ils sont décalés de 52 semaines : à vérifier avec le calendrier officiel.</p>
+        <div class="tw" style="max-height:420px"><table class="t" id="tConges"></table></div>
+        <p style="margin-top:8px"><button class="btn" id="btnAddConge">Ajouter un congé</button></p>
+      </div>
+    </div>
+    <div class="card"><h2>Sections</h2>
+      <p>Créneaux : heures de début et de fin séparées par des points-virgules, par ex. <code>08:45-10:35; 10:40-12:30</code>.</p>
+      <div class="tw" style="max-height:420px"><table class="t" id="tSections"></table></div>
+      <p style="margin-top:8px"><button class="btn" id="btnAddSec">Ajouter une section</button></p>
+    </div>
+  </section>
+
+  <section id="vOffre" class="tab" hidden>
+    <div class="card"><h2>Organisations</h2>
+      <p>Une organisation = une UE du catalogue avec son numéro d'organisation (code école <code>4EAC1-2-A</code> = groupe Gips <code>024EAC1A</code>). Les périodes officielles viennent du catalogue Gips × nombre d'encadrants.</p>
+      <div class="frow">
+        <label class="f">Recherche<input type="search" id="oQ" placeholder="Code, UE, section"></label>
+        <button class="btn pri" id="btnAddUE">Ajouter une UE du catalogue</button>
+      </div>
+      <div class="tw"><table class="t" id="tOrgs"></table></div>
+    </div>
+    <div class="card"><h2>Cours dans les sections</h2>
+      <p>Les lignes de légende de chaque section : ce sont les pinceaux de la grille. Une UE peut être découpée en plusieurs cours (Educ). Professeurs séparés par « / ».</p>
+      <div class="frow"><label class="f">Section<select id="lSec"></select></label><button class="btn" id="btnAddLine">Ajouter un cours dans la section</button></div>
+      <div class="tw"><table class="t" id="tLines"></table></div>
+    </div>
+  </section>
+
+  <section id="vGrille" class="tab" hidden>
+    <div class="lay">
+      <div class="gridw" id="gw"><table class="g" id="grid"></table></div>
+      <aside class="side">
+        <div class="card" style="margin:0">
+          <label class="f">Section<select id="gSec"></select></label>
+          <div class="frow" style="margin-top:8px"><button class="btn" id="btnUndo" title="Ctrl+Z">Annuler</button><button class="btn" id="btnExpGrille">Exporter (Excel)</button></div>
+          <label class="tg"><input type="checkbox" id="chk2s"> Peindre en 2e session (non comptée)</label>
+          <label class="tg"><input type="checkbox" id="chkStage"> Peindre en stage</label>
+        </div>
+        <div class="card" style="margin:0"><h3>Pinceaux</h3><div id="brushes"></div></div>
+        <div class="card" style="margin:0" id="gTot"></div>
+        <div class="card help" style="margin:0"><h3>Mode d'emploi</h3><ul>
+          <li>Prendre un cours à droite, puis cliquer ou glisser sur les cases. Gomme pour effacer.</li>
+          <li><b>Maj + clic</b> : prolonger le cours chaque semaine, même jour et même créneau, jusqu'à son volume officiel. Congés et cases prises sont sautés.</li>
+          <li>Compteur : planifié (durée ÷ 50 min) sur officiel, part de chaque année civile. 2e session hachurée, non comptée.</li>
+          <li>Barre rouge : le professeur est déjà en cours dans une autre section de cette préparation.</li>
+          <li>Tout est enregistré aussitôt dans le classeur de préparation.</li></ul></div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="vBascule" class="tab" hidden>
+    <div class="card"><h2>Contrôles</h2><ul class="chk" id="checks"></ul></div>
+    <div class="card"><h2>Volumes par cours</h2>
+      <div class="frow"><label class="f">Afficher<select id="vFiltre"><option value="ecart">Écarts seulement</option><option value="">Tous les cours</option></select></label></div>
+      <div class="tw"><table class="t" id="tVol"></table></div></div>
+    <div class="card"><h2>Bascule vers l'outil horaires</h2>
+      <p>Crée <code>_exports\bascule_ANNÉE\donnees.js</code> au format de l'outil horaires, avec un mode d'emploi. <b>L'outil horaires en service n'est pas modifié</b> : le remplacement de <code>Prive\donnees.js</code> se fait plus tard, à la main, avec sauvegarde, après validation.</p>
+      <button class="btn pri" id="btnBascule">Créer le fichier de bascule</button>
+      <div id="basculeRes" style="margin-top:10px"></div></div>
+    <div class="card"><h2>Encodage Gips</h2>
+      <p>Le tableau à encoder dans la nouvelle base Gips est dans l'onglet <b>Encodage Gips</b>. Le <b>contrôle de l'année</b> sait aussi lire cette préparation (choisir la source en haut).</p></div>
+  </section>
+
+  <section id="vEncodage" class="tab" hidden>
+    <div class="card"><h2>Tableau général pour l'encodage dans Gips</h2>
+      <p>Une ligne par organisation : n° admin, UE, n° d'organisation, groupe Gips, dates et périodes. Tout est calculé depuis la grille : dates = première et dernière séance (2e session exclue), périodes officielles réparties entre les deux années civiles selon les séances. Vous pouvez corriger le retenu de la première année et les dates : elles sont enregistrées.</p>
+      <div class="kp" id="eKpis"></div>
+      <div class="frow"><label class="f">Recherche<input type="search" id="eQ" placeholder="N° admin, code, UE, section"></label>
+        <label class="f">État<select id="eEtat"><option value="">Tous</option><option>Prête</option><option>À compléter</option></select></label>
+        <button class="btn pri" id="btnExpEnc">Exporter pour Gips (Excel)</button></div>
+      <div class="tw"><table class="t" id="tEnc"></table></div>
+    </div>
+  </section>
+</main>
+
+<div class="ov" id="ov"><div class="dlg"><h2 id="ovT"></h2><div id="ovB"></div><div class="b"><button class="btn" id="ovNo">Annuler</button><button class="btn pri" id="ovYes">Confirmer</button></div></div></div>
+<div class="toast" id="toast"></div>
+<div class="tip" id="tip"></div>
+
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=(v,d=1)=>Number(v||0).toLocaleString('fr-BE',{maximumFractionDigits:d});
+const fdate=s=>s?s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(0,4):'';
+const mins=h=>{const[a,b]=String(h).split(':');return(+a)*60+(+b)};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const addDays=(s,n)=>{const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return iso(d)};
+const xdate=v=>v instanceof Date?new Date(v.getTime()-v.getTimezoneOffset()*6e4).toISOString().slice(0,10):(v?String(v).slice(0,10):null);
+const JOURS=['dim','lun','mar','mer','jeu','ven','sam'];
+const ETUD=new Set(['ETUD','STET','PEET']);
+const ERASE='__gomme__';
+const DEF_SLOTS='08:45-10:35; 10:40-12:30; 13:15-15:05; 15:10-17:00';
+const S={adm:{},niv:{},dir:null,H:null,G:null,cat:{},catCours:{},P:null,file:null,fileMod:0,saving:false,dirty:false,archived:false,tab:'annee',sec:null,brush:null,undo:[],busy:null};
+let tt=null;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),3500)}
+function ask(t,html,yes,lab){$('ovT').textContent=t;$('ovB').innerHTML=html;$('ovYes').textContent=lab||'Confirmer';$('ov').classList.add('on');$('ovYes').onclick=()=>{if(yes()!==false)$('ov').classList.remove('on')}}
+$('ovNo').onclick=()=>$('ov').classList.remove('on');
+function who(){return $('who').value.trim()||'?'}
+function journal(quoi){S.P.journal.push({quand:new Date().toLocaleString('fr-BE'),qui:who(),quoi})}
+
+/* ---------- Clé et catalogue ---------- */
+function cle(code){
+  const t=String(code||'').trim().toUpperCase().replace(/\s*-\s*/g,'-');
+  const m=/^([0-9][A-Z0-9]+)-(\d+)-([A-Z])$/.exec(t.replace(/\s+/g,'-'));if(!m)return null;
+  return{classe:m[1],org:+m[2],grp:m[3],code:m[1]+'-'+(+m[2])+'-'+m[3],gid:String(+m[2]).padStart(2,'0')+m[1]+m[3]};
+}
+function baseCat(classe){ // périodes école (cours + autonomie, sans périodes étudiant)
+  const c=S.cat[classe];if(!c)return null;
+  const l=(S.catCours[classe]||[]).filter(x=>!ETUD.has(String(x.cours).trim().toUpperCase()));
+  return l.reduce((a,x)=>a+(x.periodes||0),0)+(c.autonomie||0);
+}
+
+/* ---------- Fichiers ---------- */
+const idb=()=>new Promise((ok,ko)=>{const q=indexedDB.open('app-ifc',1);q.onupgradeneeded=()=>q.result.createObjectStore('h');q.onsuccess=()=>ok(q.result);q.onerror=()=>ko(q.error)});
+async function idbGet(k){try{const d=await idb();return await new Promise(ok=>{const q=d.transaction('h').objectStore('h').get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(null)})}catch(e){return null}}
+async function idbSet(k,v){try{const d=await idb();d.transaction('h','readwrite').objectStore('h').put(v,k)}catch(e){}}
+async function openDir(){
+  $('gateErr').textContent='';
+  try{
+    let h=await idbGet('dir');
+    if(h&&(await h.requestPermission({mode:'readwrite'}))!=='granted')h=null;
+    if(!h)h=await window.showDirectoryPicker({id:'app-ifc',mode:'readwrite'});
+    let data;try{data=await h.getDirectoryHandle('data')}catch(e){throw new Error("Ce dossier ne contient pas de sous-dossier « data ». Choisissez T:\\Ecole_IFC_Direction\\04 - App IFC.")}
+    let t;try{t=await (await (await data.getFileHandle('horaire_donnees.js')).getFile()).text()}catch(e){throw new Error("Horaire introuvable (data\\horaire_donnees.js). Lancez « Mettre à jour les données.bat ».")}
+    S.H=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));
+    const gs=[];for await(const [n,f] of data.entries()){const m=/^gips_(\d{4}-\d{4})\.json$/.exec(n);if(m&&f.kind==='file')gs.push([m[1],f])}
+    gs.sort();if(gs.length){S.G=JSON.parse((await (await gs[gs.length-1][1].getFile()).text()).replace(/^\uFEFF/,''));
+      S.G.classes.forEach(c=>S.cat[c.id.toUpperCase()]=c);
+      {const u={},n={},NC={'2':'SS','3':'SI','1':'SU'};(S.G.ues||[]).forEach(x=>u[x.id]=x);(S.G.niveaux||[]).forEach(x=>n[String(x.id)]=x);
+       S.adm={};S.niv={};S.G.classes.forEach(c=>{const b=u[c.form],nv=b&&n[String(b.niveau)];S.adm[c.id.toUpperCase()]=b?b.adm:null;S.niv[c.id.toUpperCase()]=nv?(NC[String(nv.cat)]||nv.libelle):''})}S.G.classesCours.forEach(x=>{const k=x.classe.toUpperCase();(S.catCours[k]=S.catCours[k]||[]).push(x)})}
+    S.dir=h;await idbSet('dir',h);
+    $('gate').hidden=true;await listAnnees();
+  }catch(e){if(e.name!=='AbortError')$('gateErr').textContent=e.message||String(e)}
+}
+async function listAnnees(pref){
+  const ys=[];for await(const [n,f] of S.dir.entries()){const m=/^Preparation_(\d{4}-\d{4})\.xlsx$/.exec(n);if(m&&f.kind==='file')ys.push(m[1])}
+  ys.sort();const p=pref||localStorage.getItem('prep-annee');
+  $('selAnnee').innerHTML=ys.map(y=>`<option${y===p?' selected':''}>${y}</option>`).join('')+'<option value="+">Nouvelle préparation…</option>';
+  if(!ys.length){showNew();return}
+  await loadAnnee(ys.includes(p)?p:ys[ys.length-1]);
+}
+function showNew(){
+  document.querySelectorAll('.tab').forEach(x=>x.hidden=true);$('tabs').hidden=true;$('vNew').hidden=false;
+  const N=parseInt(S.H.annee,10)+1;$('nAnnee').value=N+'-'+(N+1);
+  const all=S.H.seances.map(s=>s.date).sort();$('nDeb').value=addDays(all[0],364);$('nFin').value=addDays(all[all.length-1],364);
+}
+async function loadAnnee(a){
+  const name=`Preparation_${a}.xlsx`;const fh=await S.dir.getFileHandle(name);const f=await fh.getFile();
+  S.P=lireClasseur(XLSX.read(await f.arrayBuffer(),{type:'array',cellDates:true}),a);S.file=name;S.fileMod=f.lastModified;S.archived=false;
+  localStorage.setItem('prep-annee',a);$('selAnnee').value=a;$('vNew').hidden=true;$('tabs').hidden=false;
+  S.sec=null;S.brush=null;S.undo=[];setSave('ok','Enregistré');showTab(S.tab);
+}
+
+/* ---------- Classeur de préparation ---------- */
+function lireClasseur(wb,a){
+  const rows=n=>wb.Sheets[n]?XLSX.utils.sheet_to_json(wb.Sheets[n],{defval:null}):[];
+  const kv={};rows('Année').forEach(r=>kv[r['Clé']]=r['Valeur']);
+  const P={annee:a,N:parseInt(a,10),debut:xdate(kv['Rentrée']),fin:xdate(kv['Fin']),origine:kv['Origine']||'',conges:[],sections:[],lines:[],orgs:[],seances:[],journal:[]};
+  rows('Congés').forEach(r=>{if(r['Du'])P.conges.push({du:xdate(r['Du']),au:xdate(r['Au'])||xdate(r['Du']),label:r['Libellé']||''})});
+  rows('Sections').forEach(r=>{if(r['Id'])P.sections.push({id:String(r['Id']),court:r['Nom court']||String(r['Id']),nom:r['Nom']||String(r['Id']),local:r['Local']||'',slots:String(r['Créneaux']||DEF_SLOTS),coul:r['Couleur']||'',bord:r['Bord']||''})});
+  rows('Cours').forEach(r=>{if(r['Id'])P.lines.push({id:String(r['Id']),section:String(r['Section']),code:r['Code école']||'',nom:r['Libellé']||'',periodes:r['Périodes']==null?null:+r['Périodes'],profs:splitP(r['Professeurs'])})});
+  rows('Organisations').forEach(r=>{if(r['Code école'])P.orgs.push({code:String(r['Code école']),finInt:r['Financement interne']||'',codeGips:r['Code Gips']||'',pc:r['%']==null?0:+r['%'],enc:+(r['Encadrants']||1),note:r['Note']||'',r1:r['Retenu N']==null?null:+r['Retenu N'],deb:xdate(r['Début retenu']),fin:xdate(r['Fin retenue'])})});
+  rows('Séances').forEach(r=>{if(r['Date']&&r['Cours'])P.seances.push({id:+r['Id'],date:xdate(r['Date']),debut:String(r['Début']),fin:String(r['Fin']),ue:String(r['Cours']),type:r['Type']||'cours',profs:r['Professeurs']==null?null:splitP(r['Professeurs']),local:r['Local']||'',note:r['Note']||''})});
+  rows('Journal').forEach(r=>P.journal.push({quand:r['Quand'],qui:r['Qui'],quoi:r['Quoi']}));
+  return P;
+}
+function splitP(v){return String(v??'').split('/').map(s=>s.trim()).filter(Boolean)}
+function ecrireClasseur(){
+  const P=S.P,wb=XLSX.utils.book_new(),dt=s=>s?new Date(s+'T00:00:00'):null;
+  const add=(name,aoa,cols,dates)=>{const ws=XLSX.utils.aoa_to_sheet(aoa,{cellDates:true});
+    if(dates)for(let i=2;i<=aoa.length;i++)for(const c of dates)if(ws[c+i])ws[c+i].z='dd/mm/yyyy';
+    ws['!cols']=cols.map(w=>({wch:w}));if(aoa.length>1)ws['!autofilter']={ref:'A1:'+XLSX.utils.encode_col(aoa[0].length-1)+aoa.length};XLSX.utils.book_append_sheet(wb,ws,name)};
+  add('Année',[['Clé','Valeur'],['Année scolaire',P.annee],['Rentrée',dt(P.debut)],['Fin',dt(P.fin)],['Origine',P.origine]],[16,40],['B']);
+  add('Congés',[['Du','Au','Libellé'],...P.conges.map(c=>[dt(c.du),dt(c.au),c.label])],[12,12,30],['A','B']);
+  add('Sections',[['Id','Nom court','Nom','Local','Créneaux','Couleur','Bord'],...P.sections.map(s=>[s.id,s.court,s.nom,s.local,s.slots,s.coul,s.bord])],[18,14,24,14,50,10,10]);
+  add('Organisations',[['Code école','Groupe Gips','N° admin','UE','Financement interne','Code Gips','%','Encadrants','Officiel','Retenu N','Début retenu','Fin retenue','Note'],...P.orgs.map(o=>{const k=cle(o.code),off=officielOrg(o);return[o.code,k?k.gid:'',k?S.adm[k.classe]??'':'',libOrg(o),o.finInt,o.codeGips,o.pc,o.enc,off,o.r1??null,dt(o.deb),dt(o.fin),o.note]})],[12,12,9,44,10,9,6,10,9,9,12,12,40],['K','L']);
+  add('Cours',[['Id','Section','Code école','Libellé','Périodes','Professeurs'],...P.lines.map(l=>[l.id,l.section,l.code,l.nom,l.periodes,l.profs.join(' / ')])],[18,16,12,44,9,30]);
+  add('Séances',[['Id','Date','Début','Fin','Section','Cours','Code école','Type','Professeurs','Local','Note'],...[...P.seances].sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:a.debut<b.debut?-1:1).map(s=>{const l=lineOf(s.ue);return[s.id,dt(s.date),s.debut,s.fin,l?l.section:'',s.ue,l?l.code:'',s.type,s.profs==null?null:s.profs.join(' / '),s.local,s.note]})],[7,11,7,7,16,18,12,12,26,10,20],['B']);
+  add('Journal',[['Quand','Qui','Quoi'],...P.journal.map(j=>[j.quand,j.qui,j.quoi])],[20,14,80]);
+  add('Lisez-moi',[['Classeur écrit par « Préparation de l\'année.html ». Saisir de préférence dans la page.'],['Une séance = une case de la grille : date, créneau, cours. Professeurs vides = ceux du cours.'],['Types : cours, 2e session (non comptée), stage, épreuve intégrée.']],[100]);
+  return XLSX.write(wb,{type:'array',bookType:'xlsx'});
+}
+let saveTimer=null;
+function queueSave(){S.dirty=true;setSave('busy','Modifications…');clearTimeout(saveTimer);saveTimer=setTimeout(save,800)}
+async function save(){
+  if(S.saving){queueSave();return}
+  S.saving=true;S.dirty=false;setSave('busy','Enregistrement…');
+  try{
+    let fh=null;try{fh=await S.dir.getFileHandle(S.file)}catch(e){}
+    if(fh){const f=await fh.getFile();
+      if(S.fileMod&&f.lastModified!==S.fileMod){S.dirty=true;setSave('err','Non enregistré');
+        toast('Le classeur a été modifié ailleurs. Rechargez la page pour reprendre sa version : rien n\'a été écrasé.');return}
+      if(!S.archived){const a=await S.dir.getDirectoryHandle('_archives',{create:true}),st=new Date().toISOString().slice(0,16).replace(/[-:]/g,'').replace('T','_');
+        const w=await (await a.getFileHandle(S.file.replace('.xlsx',`_${st}.xlsx`),{create:true})).createWritable();await w.write(await f.arrayBuffer());await w.close();S.archived=true}
+    }else fh=await S.dir.getFileHandle(S.file,{create:true});
+    const w=await fh.createWritable();await w.write(ecrireClasseur());await w.close();
+    S.fileMod=(await fh.getFile()).lastModified;setSave('ok','Enregistré '+new Date().toLocaleTimeString('fr-BE',{hour:'2-digit',minute:'2-digit'}));
+  }catch(e){S.dirty=true;setSave('err','Non enregistré');toast(/lock|busy|NoModification|InvalidState|denied/i.test(e.name+e.message)?`Impossible d'écrire : fermez ${S.file} dans Excel, puis modifiez une case.`:'Erreur d\'enregistrement : '+e.message)}
+  finally{S.saving=false}
+}
+function setSave(c,t){const e=$('saveState');e.className='save '+c;e.textContent=t}
+window.addEventListener('beforeunload',e=>{if(S.dirty){e.preventDefault();e.returnValue=''}});
+
+/* ---------- Création d'une préparation ---------- */
+async function creer(){
+  $('newErr').textContent='';
+  const a=$('nAnnee').value.trim(),m=/^(\d{4})-(\d{4})$/.exec(a);
+  if(!m||+m[2]!==+m[1]+1){$('newErr').textContent='Année attendue au format 2027-2028.';return}
+  try{await S.dir.getFileHandle(`Preparation_${a}.xlsx`);$('newErr').textContent='Cette préparation existe déjà : choisissez-la dans la liste en haut.';return}catch(e){}
+  const deb=$('nDeb').value,fin=$('nFin').value;if(!deb||!fin||fin<=deb){$('newErr').textContent='Dates de rentrée et de fin à vérifier.';return}
+  const mode=document.querySelector('input[name=mode]:checked').value,H=S.H,shift=(+m[1]-parseInt(H.annee,10))*364;
+  const P={annee:a,N:+m[1],debut:deb,fin,origine:'',conges:[],sections:[],lines:[],orgs:[],seances:[],journal:[]};
+  if(mode!=='vide'){
+    P.sections=H.sections.map(s=>{const sl={};H.seances.filter(x=>x.sections.includes(s.id)).forEach(x=>sl[x.debut+'-'+x.fin]=1);
+      return{id:s.id,court:s.court||s.id,nom:s.nom||s.id,local:s.local||'',slots:Object.keys(sl).sort().join('; ')||DEF_SLOTS,coul:s.coul||'',bord:s.bord||''}});
+    P.conges=(H.conges||[]).map(c=>({du:addDays(c.du,shift),au:addDays(c.au,shift),label:c.label+' (à vérifier)'}));
+    if(mode==='sections'){P.origine=`Sections et créneaux de ${H.annee}, organisations créées à la main`}
+    else{
+    P.lines=H.ues.map(u=>({id:u.id,section:u.section,code:cle(u.code)?.code||u.code||'',nom:u.nom,periodes:u.periodes==null?null:+u.periodes,profs:(u.profs||[]).slice()}));
+    const codes=[...new Set(P.lines.map(l=>l.code).filter(c=>cle(c)))];
+    const gOrg={},gTot={};if(S.G){const orgs={};S.G.organisations.forEach(o=>orgs[o.formOrg]=o);S.G.groupes.forEach(g=>gOrg[g.id.toUpperCase()]=orgs[g.formOrg]);
+      S.G.coursOrganises.forEach(x=>{const k=x.groupe.toUpperCase();gTot[k]=(gTot[k]||0)+(x.VPSD||0)+(x.VPJJ||0)+(x.VPASD||0)+(x.VPAJJ||0)})}
+    P.orgs=codes.map(c=>{const k=cle(c),o=gOrg[k.gid]||{},b=baseCat(k.classe),t=gTot[k.gid]||0;
+      const enc=b&&t&&t%b===0&&t/b>=2?t/b:1; // encadrants repris de Gips (ex. épreuve intégrée à 2 professeurs)
+      return{code:c,finInt:['D','C','F'].includes(o.financement)?o.financement:'',codeGips:o.financement||'',pc:o.pourcent||0,enc,note:''}});
+    if(mode==='copie'){
+      P.origine=`Copie de l'horaire ${H.annee} décalée de 52 semaines`;
+      const lp={};H.ues.forEach(u=>lp[u.id]=JSON.stringify(u.profs||[]));
+      P.seances=H.seances.filter(s=>s.ue&&lp[s.ue]!==undefined).map((s,i)=>({id:i+1,date:addDays(s.date,shift),debut:s.debut,fin:s.fin,ue:s.ue,type:s.type,
+        profs:JSON.stringify(s.profs||[])===lp[s.ue]?null:(s.profs||[]).slice(),local:s.local||'',note:''}));
+    }else P.origine=`Sections et cours de ${H.annee}, grille vide`;
+    }
+  }else P.origine='Préparation vide';
+  S.P=P;S.file=`Preparation_${a}.xlsx`;S.fileMod=0;S.archived=true;journal('Préparation créée : '+P.origine);
+  await save();await listAnnees(a);toast('Préparation '+a+' créée');
+}
+
+/* ---------- Accès aux données ---------- */
+function lineOf(id){return S.P.lines.find(l=>l.id===id)}
+function secOf(id){return S.P.sections.find(s=>s.id===id)}
+function slotsOf(sec){return String(sec?.slots||DEF_SLOTS).split(';').map(x=>x.trim()).filter(Boolean).map(x=>{const[a,b]=x.split('-').map(y=>y.trim());return{a,b,dur:(mins(b)-mins(a))/50}}).filter(x=>x.dur>0).sort((x,y)=>x.a<y.a?-1:1)}
+function conge(d){return S.P.conges.find(c=>d>=c.du&&d<=c.au)}
+function profsOf(s){return s.profs??(lineOf(s.ue)?.profs||[])}
+function orgOf(code){return S.P.orgs.find(o=>o.code===code)}
+function libOrg(o){const k=cle(o.code),c=k&&S.cat[k.classe];return c?c.libelle.replace(/\s+/g,' ').trim():(S.P.lines.find(l=>l.code===o.code)?.nom||'')}
+function officielOrg(o){const k=cle(o.code),b=k&&baseCat(k.classe);return b==null?null:b*(o.enc||1)}
+function dur(s){return(mins(s.fin)-mins(s.debut))/50}
+function nextId(){return S.P.seances.reduce((a,s)=>Math.max(a,s.id||0),0)+1}
+function buildBusy(){const b={};for(const s of S.P.seances){if(s.type==='stage'||s.type==='2e session')continue;const l=lineOf(s.ue);if(!l)continue;
+  for(const p of profsOf(s)){if(!p||/désigner/i.test(p))continue;(b[s.date]=b[s.date]||[]).push({p,a:mins(s.debut),b:mins(s.fin),sec:l.section,id:s.id})}}S.busy=b}
+function conflit(s){if(s.type==='stage'||s.type==='2e session')return null;const l=lineOf(s.ue);if(!l)return null;const a=mins(s.debut),b=mins(s.fin);
+  for(const p of profsOf(s)){const h=(S.busy[s.date]||[]).find(x=>x.p===p&&x.id!==s.id&&x.sec!==l.section&&x.a<b&&a<x.b);if(h)return`${p} est aussi en ${h.sec}`}return null}
+function compteLines(){const c={},cut=(S.P.N+1)+'-01-01';S.P.lines.forEach(l=>c[l.id]={tot:0,y1:0,y2:0,s2:0,n:0,first:null,last:null,max:0});
+  for(const s of S.P.seances){const o=c[s.ue];if(!o)continue;if(s.type==='2e session'){o.s2++;continue}const v=dur(s);o.tot+=v;o.n++;if(v>o.max)o.max=v;if(s.type==='stage')o.stage=true;if(s.date<cut)o.y1+=v;else o.y2+=v;
+    if(!o.first||s.date<o.first)o.first=s.date;if(!o.last||s.date>o.last)o.last=s.date}return c}
+
+/* ---------- Onglets ---------- */
+function showTab(t){S.tab=t;document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));
+  document.querySelectorAll('.tab').forEach(x=>x.hidden=true);$('v'+t[0].toUpperCase()+t.slice(1)).hidden=false;
+  ({annee:renderAnnee,offre:renderOffre,grille:renderGrilleTab,bascule:renderBascule,encodage:renderEncodage})[t]()}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showTab(b.dataset.t)});
+
+/* ---------- Année, congés, sections ---------- */
+function renderAnnee(){
+  const P=S.P;$('aDeb').value=P.debut||'';$('aFin').value=P.fin||'';
+  $('aInfo').innerHTML=`<p><b>${esc(P.annee)}</b> · ${esc(P.origine)}<br>${P.sections.length} sections, ${P.orgs.length} organisations, ${P.lines.length} cours, ${P.seances.length} séances.<br>Classeur : <code>${esc(S.file)}</code></p>`;
+  $('tConges').innerHTML='<tr><th>Du</th><th>Au</th><th>Libellé</th><th></th></tr>'+[...P.conges].map((c,i)=>[c,i]).sort((a,b)=>a[0].du<b[0].du?-1:1).map(([c,i])=>`<tr data-i="${i}"><td><input type="date" data-k="du" value="${c.du}"></td><td><input type="date" data-k="au" value="${c.au}"></td><td><input data-k="label" value="${esc(c.label)}"></td><td><button class="ib" data-del="${i}" title="Supprimer">✕</button></td></tr>`).join('');
+  const nb={};P.seances.forEach(s=>{const l=lineOf(s.ue);if(l)nb[l.section]=(nb[l.section]||0)+1});
+  $('tSections').innerHTML='<tr><th>Id</th><th>Nom</th><th>Local</th><th>Créneaux</th><th>Séances</th><th></th></tr>'+P.sections.map((s,i)=>`<tr data-i="${i}"><td class="ro">${esc(s.id)}</td><td><input data-k="nom" value="${esc(s.nom)}"></td><td><input data-k="local" value="${esc(s.local)}"></td><td style="min-width:320px"><input data-k="slots" value="${esc(s.slots)}"></td><td class="ro">${nb[s.id]||0}</td><td><button class="ib" data-del="${i}" title="Supprimer">✕</button></td></tr>`).join('');
+}
+$('aDeb').onchange=e=>{S.P.debut=e.target.value;queueSave()};$('aFin').onchange=e=>{S.P.fin=e.target.value;queueSave()};
+$('tConges').addEventListener('change',e=>{const tr=e.target.closest('tr');const c=S.P.conges[+tr.dataset.i];c[e.target.dataset.k]=e.target.value;if(c.au<c.du)c.au=c.du;queueSave()});
+$('tConges').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;S.P.conges.splice(+b.dataset.del,1);journal('Congé supprimé');renderAnnee();queueSave()});
+$('btnAddConge').onclick=()=>{const d=S.P.debut||iso(new Date());S.P.conges.push({du:d,au:d,label:'Congé'});renderAnnee();queueSave()};
+$('tSections').addEventListener('change',e=>{const tr=e.target.closest('tr');const s=S.P.sections[+tr.dataset.i];const k=e.target.dataset.k;
+  if(k==='slots'&&!slotsOf({slots:e.target.value}).length){toast('Créneaux non reconnus : 08:45-10:35; 10:40-12:30');e.target.value=s.slots;return}
+  s[k]=e.target.value.trim();if(k==='nom')s.court=s.court||s.nom;queueSave()});
+$('tSections').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const s=S.P.sections[+b.dataset.del];
+  const ls=S.P.lines.filter(l=>l.section===s.id).map(l=>l.id),n=S.P.seances.filter(x=>ls.includes(x.ue)).length;
+  ask('Supprimer la section '+s.id,`<p>${ls.length} cours et ${n} séances de cette section seront supprimés de la préparation. L'horaire en service n'est pas touché.</p>`,()=>{
+    S.P.sections=S.P.sections.filter(x=>x!==s);S.P.lines=S.P.lines.filter(l=>l.section!==s.id);S.P.seances=S.P.seances.filter(x=>!ls.includes(x.ue));journal('Section supprimée : '+s.id);renderAnnee();queueSave()},'Supprimer')});
+$('btnAddSec').onclick=()=>ask('Ajouter une section',`<div class="frow"><label class="f">Nom de la section<input id="dSecNom" placeholder="TBJ1B"></label></div><div class="frow"><label class="f" style="flex:1">Créneaux<input id="dSecSl" value="${DEF_SLOTS}"></label></div><div class="err" id="dSecErr"></div>`,()=>{
+  const n=$('dSecNom').value.trim();if(!n){$('dSecErr').textContent='Nom obligatoire';return false}if(secOf(n)){$('dSecErr').textContent='Cette section existe déjà';return false}
+  if(!slotsOf({slots:$('dSecSl').value}).length){$('dSecErr').textContent='Créneaux non reconnus';return false}
+  S.P.sections.push({id:n,court:n,nom:n,local:'',slots:$('dSecSl').value,coul:'',bord:''});journal('Section ajoutée : '+n);renderAnnee();queueSave()},'Ajouter');
+
+/* ---------- Offre de formation ---------- */
+function renderOffre(){
+  const q=($('oQ').value||'').toLowerCase(),P=S.P,c=compteLines();
+  const rows=P.orgs.map(o=>{const ls=P.lines.filter(l=>l.code===o.code);const pl=ls.reduce((a,l)=>a+c[l.id].tot,0);return{o,ls,pl}})
+    .filter(({o,ls})=>!q||(o.code+' '+libOrg(o)+' '+ls.map(l=>l.section+' '+l.nom).join(' ')).toLowerCase().includes(q))
+    .sort((a,b)=>a.o.code<b.o.code?-1:1);
+  const sel=(v,opts,k)=>`<select data-k="${k}">${opts.map(x=>`<option${x===v?' selected':''}>${x}</option>`).join('')}</select>`;
+  $('tOrgs').innerHTML='<tr><th>Code école</th><th>Groupe Gips</th><th>N° admin</th><th>UE</th><th>Section(s)</th><th>Fin. interne</th><th>Code Gips</th><th>%</th><th>Encadr.</th><th>Officiel</th><th>Planifié</th><th>Note</th><th></th></tr>'+rows.map(({o,ls,pl})=>{
+    const k=cle(o.code),off=officielOrg(o),diff=off!=null&&pl&&Math.abs(pl-off)>3;
+    return`<tr data-code="${esc(o.code)}"><td style="min-width:110px"><input data-k="code" value="${esc(o.code)}"></td><td class="ro">${k?k.gid:'?'}</td><td class="ro">${k?esc(S.adm[k.classe]??''):''}</td><td>${esc(libOrg(o))}${k&&!S.cat[k.classe]?' <span class="pill w">hors catalogue</span>':''}</td><td class="ro">${esc([...new Set(ls.map(l=>l.section))].join(', '))||'<span class="pill w">aucun cours</span>'}</td>
+      <td style="width:70px">${sel(o.finInt,['','D','C','F','K'],'finInt')}</td><td style="width:70px">${sel(o.codeGips,['','D','C','F','E'],'codeGips')}</td><td class="n" style="width:60px"><input data-k="pc" value="${o.pc||0}"></td><td class="n" style="width:60px"><input data-k="enc" value="${o.enc||1}"></td>
+      <td class="ro" style="text-align:right">${off??'?'}</td><td style="text-align:right">${pl?`<span class="pill ${diff?'w':'ok'}">${fmt(pl)}</span>`:'<span class="pill">0</span>'}</td><td><input data-k="note" value="${esc(o.note)}"></td><td><button class="ib" data-del="${esc(o.code)}" title="Supprimer l'organisation">✕</button></td></tr>`}).join('');
+  const secs=P.sections.map(s=>s.id);if(!S.lsec||!secs.includes(S.lsec))S.lsec=secs[0];
+  $('lSec').innerHTML=secs.map(s=>`<option${s===S.lsec?' selected':''}>${esc(s)}</option>`).join('');
+  const ls=P.lines.filter(l=>l.section===S.lsec);
+  $('tLines').innerHTML='<tr><th>Code école</th><th>Libellé</th><th>Périodes</th><th>Professeurs</th><th>Planifié</th><th>Séances</th><th></th></tr>'+ls.map(l=>{const o=c[l.id];
+    return`<tr data-id="${esc(l.id)}"><td style="width:130px"><select data-k="code"><option value="">(sans code)</option>${P.orgs.map(x=>`<option${x.code===l.code?' selected':''}>${esc(x.code)}</option>`).join('')}</select></td><td><input data-k="nom" value="${esc(l.nom)}"></td><td class="n" style="width:80px"><input data-k="periodes" value="${l.periodes??''}"></td><td><input data-k="profs" value="${esc(l.profs.join(' / '))}"></td><td style="text-align:right">${fmt(o.tot)}</td><td class="ro" style="text-align:right">${o.n}${o.s2?' + '+o.s2+' 2e s.':''}</td><td><button class="ib" data-del="${esc(l.id)}" title="Supprimer le cours et ses séances">✕</button></td></tr>`}).join('');
+}
+$('oQ').addEventListener('input',renderOffre);
+$('lSec').onchange=e=>{S.lsec=e.target.value;renderOffre()};
+$('tOrgs').addEventListener('change',e=>{const tr=e.target.closest('tr'),o=orgOf(tr.dataset.code),k=e.target.dataset.k,v=e.target.value.trim();
+  if(k==='code'){const c=cle(v);if(!c){toast('Code école attendu, par ex. 4EAC1-2-A');e.target.value=o.code;return}if(c.code!==o.code&&orgOf(c.code)){toast('Ce code existe déjà');e.target.value=o.code;return}
+    S.P.lines.forEach(l=>{if(l.code===o.code)l.code=c.code});journal(`Code ${o.code} renommé en ${c.code}`);o.code=c.code}
+  else if(k==='enc'||k==='pc'){const n=+v.replace(',','.');if(!(n>=0)||(k==='enc'&&n<1)){toast(k==='enc'?'Au moins 1 encadrant':'Pourcentage attendu');renderOffre();return}o[k]=n;
+    if(k==='enc'){const off=officielOrg(o),ls=S.P.lines.filter(l=>l.code===o.code);if(off!=null&&ls.length===1)ls[0].periodes=off}}
+  else o[k]=v;renderOffre();queueSave()});
+$('tOrgs').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const o=orgOf(b.dataset.del),ls=S.P.lines.filter(l=>l.code===o.code).map(l=>l.id),n=S.P.seances.filter(s=>ls.includes(s.ue)).length;
+  ask('Supprimer '+o.code,`<p>L'organisation, ses ${ls.length} cours et ses ${n} séances seront retirés de la préparation.</p>`,()=>{S.P.orgs=S.P.orgs.filter(x=>x!==o);S.P.lines=S.P.lines.filter(l=>!ls.includes(l.id));S.P.seances=S.P.seances.filter(s=>!ls.includes(s.ue));journal('Organisation supprimée : '+o.code);renderOffre();queueSave()},'Supprimer')});
+$('tLines').addEventListener('change',e=>{const tr=e.target.closest('tr'),l=lineOf(tr.dataset.id),k=e.target.dataset.k,v=e.target.value;
+  if(k==='periodes'){const n=v.trim()===''?null:+v.replace(',','.');if(n!=null&&!(n>=0)){toast('Nombre attendu');renderOffre();return}l.periodes=n}
+  else if(k==='profs')l.profs=splitP(v);else l[k]=v.trim();renderOffre();queueSave()});
+$('tLines').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const l=lineOf(b.dataset.del),n=S.P.seances.filter(s=>s.ue===l.id).length;
+  ask('Supprimer le cours',`<p>« ${esc(l.nom)} » et ses ${n} séances seront retirés de la section ${esc(l.section)}.</p>`,()=>{S.P.lines=S.P.lines.filter(x=>x!==l);S.P.seances=S.P.seances.filter(s=>s.ue!==l.id);journal('Cours supprimé : '+l.nom);renderOffre();queueSave()},'Supprimer')});
+function newLineId(sec){let i=1;while(lineOf(`${sec}#n${i}`))i++;return`${sec}#n${i}`}
+$('btnAddLine').onclick=()=>{if(!S.lsec){toast('Créez d\'abord une section');return}const l={id:newLineId(S.lsec),section:S.lsec,code:'',nom:'Nouveau cours',periodes:null,profs:[]};S.P.lines.push(l);journal('Cours ajouté dans '+S.lsec);renderOffre();queueSave()};
+$('btnAddUE').onclick=()=>{
+  if(!S.G){toast('Pas d\'extraction Gips : lancez « Mettre à jour les données.bat »');return}
+  const secs=S.P.sections.map(s=>s.id);
+  ask('Ajouter une UE du catalogue',`<label class="f">Rechercher dans le catalogue<input id="dQ" placeholder="Code ou intitulé, par ex. 4MA1 ou mathématiques"></label><div class="cat" id="dCat"></div>
+    <div class="frow" style="margin-top:10px"><label class="f">Section<select id="dSec">${secs.map(s=>`<option${s===S.lsec?' selected':''}>${esc(s)}</option>`).join('')}</select></label>
+    <label class="f">N° d'organisation<input id="dOrg" size="4"></label><label class="f">Encadrants<input id="dEnc" value="1" size="3"></label>
+    <label class="f">Fin. interne<select id="dFin"><option>D</option><option>C</option><option>F</option><option>K</option></select></label></div><div id="dInfo" class="hint"></div><div class="err" id="dErr"></div>`,()=>{
+    const c=S.dCls;if(!c){$('dErr').textContent='Choisissez une UE dans la liste';return false}
+    const sec=$('dSec').value;if(!sec){$('dErr').textContent='Créez d\'abord une section (onglet Année et congés)';return false}
+    const n=parseInt($('dOrg').value,10),enc=parseInt($('dEnc').value,10)||1;if(!(n>=1)){$('dErr').textContent='N° d\'organisation attendu';return false}
+    const k=cle(`${c.id}-${n}-A`);if(!k){$('dErr').textContent='Code non valide';return false}if(orgOf(k.code)){$('dErr').textContent=k.code+' existe déjà';return false}
+    const fin=$('dFin').value,o={code:k.code,finInt:fin,codeGips:fin==='K'?'':fin,pc:fin==='F'?50:fin==='C'?100:0,enc,note:'',r1:null,deb:null,fin:null};S.P.orgs.push(o);
+    S.P.lines.push({id:newLineId(sec),section:sec,code:k.code,nom:c.libelle.replace(/\s+/g,' ').trim(),periodes:officielOrg(o),profs:[]});
+    S.lsec=sec;journal(`UE ajoutée : ${k.code} dans ${sec}`);renderOffre();queueSave();toast(k.code+' ajoutée dans '+sec)},'Ajouter');
+  S.dCls=null;
+  const nextOrg=cls=>{let n=1;while(S.P.orgs.some(o=>cle(o.code)?.classe===cls&&cle(o.code).org===n))n++;return n};
+  const list=()=>{const q=$('dQ').value.toLowerCase();const l=Object.values(S.cat).filter(c=>!q||(c.id+' '+c.libelle).toLowerCase().includes(q)).sort((a,b)=>a.id<b.id?-1:1).slice(0,80);
+    $('dCat').innerHTML=l.map(c=>`<div data-c="${esc(c.id)}" class="${S.dCls&&S.dCls.id===c.id?'on':''}"><b>${esc(c.id)}</b> ${esc(c.libelle.replace(/\s+/g,' '))} <span class="pill">adm ${esc(S.adm[c.id.toUpperCase()]??'?')}</span> <span class="pill">${baseCat(c.id.toUpperCase())??'?'} p</span></div>`).join('')||'<div>Aucune UE</div>'};
+  $('dQ').oninput=list;list();
+  $('dCat').onclick=e=>{const d=e.target.closest('[data-c]');if(!d)return;S.dCls=S.cat[d.dataset.c.toUpperCase()];$('dOrg').value=nextOrg(S.dCls.id.toUpperCase());
+    const cls=S.dCls.id.toUpperCase(),deja=S.P.orgs.filter(o=>cle(o.code)?.classe===cls).map(o=>`${o.code} (${[...new Set(S.P.lines.filter(l=>l.code===o.code).map(l=>l.section))].join(', ')||'sans section'})`);
+    $('dInfo').innerHTML=`<p style="margin:8px 0 0"><b>${esc(S.dCls.id)}</b> · n° admin ${esc(S.adm[cls]??'?')} · ${S.niv[cls]||'niveau ?'} · ${baseCat(cls)} périodes école (cours + autonomie).<br>${deja.length?'Déjà organisée : '+esc(deja.join(' ; '))+'. ':''}N° d'organisation proposé : le premier libre.</p>`;list()};
+};
+
+/* ---------- Grille ---------- */
+function renderGrilleTab(){
+  const secs=S.P.sections.map(s=>s.id);if(!S.sec||!secs.includes(S.sec))S.sec=localStorage.getItem('prep-sec');if(!secs.includes(S.sec))S.sec=secs[0];
+  $('gSec').innerHTML=secs.map(s=>`<option${s===S.sec?' selected':''}>${esc(s)}</option>`).join('');
+  buildBusy();renderGrid(true);renderSideG();
+}
+function days(){const r=[];let d=S.P.debut;const w0=new Date(d+'T12:00').getDay();d=addDays(d,w0===0?1:1-w0);
+  const sat=S.P.seances.some(s=>lineOf(s.ue)?.section===S.sec&&new Date(s.date+'T12:00').getDay()===6);
+  for(;d<=S.P.fin;d=addDays(d,1)){const w=new Date(d+'T12:00').getDay();if(w===0||(w===6&&!sat))continue;r.push(d)}return r}
+function colors(){const m={};S.P.lines.filter(l=>l.section===S.sec).forEach((l,i)=>m[l.id]={bg:`hsl(${(i*137.5)%360} 62% 84%)`,fg:`hsl(${(i*137.5)%360} 45% 30%)`});return m}
+function label(l){const c=(l.code||'').replace(/-\d+-[A-Z]$/i,'');const same=S.P.lines.filter(x=>x.section===l.section&&(x.code||'').replace(/-\d+-[A-Z]$/i,'')===c).length;
+  return !c?l.nom.split(/\s+/).slice(0,2).join(' '):same>1?c+' '+(l.nom.split(/[\s:,]+/).filter(w=>w.length>3)[0]||''):c}
+function index(){const m=new Map(),sl=slotsOf(secOf(S.sec));for(const s of S.P.seances){const l=lineOf(s.ue);if(!l||l.section!==S.sec)continue;
+  const si=sl.findIndex(x=>x.a===s.debut&&x.b===s.fin);if(si<0)continue;const k=s.date+'|'+si;(m.get(k)||m.set(k,[]).get(k)).push(s)}return m}
+function cellHtml(d,si,ix,col){const l=ix.get(d+'|'+si)||[];if(!l.length)return`<td class="c" data-k="${d}|${si}"></td>`;
+  const s=l[0],ln=lineOf(s.ue),cf=l.map(conflit).filter(Boolean)[0],c=col[s.ue]||{bg:'#eee',fg:'#555'};
+  const tip=l.map(x=>{const z=lineOf(x.ue);return(z?(z.code+' '+z.nom):x.ue)+' · '+profsOf(x).join(', ')+(x.type!=='cours'?' ('+x.type+')':'')}).join(' / ')+(cf?' ⚠ '+cf:'');
+  return`<td class="c${s.type==='2e session'?' s2':''}${cf?' cf':''}" data-k="${d}|${si}" style="background-color:${c.bg};color:${c.fg}" data-tip="${esc(tip)}">${esc((ln?label(ln):'?')+(s.type==='stage'?' (stage)':'')+(l.length>1?' +'+(l.length-1):''))}</td>`}
+function renderGrid(scroll){
+  const sl=slotsOf(secOf(S.sec)),ix=index(),col=colors(),cut=(S.P.N+1)+'-01-01';let pass=false,h=`<thead><tr><th>Jour</th>${sl.map(s=>`<th>${s.a} - ${s.b}</th>`).join('')}<th>Remarque</th></tr></thead><tbody>`;
+  for(const d of days()){const w=new Date(d+'T12:00').getDay(),cg=conge(d),ny=!pass&&d>=cut;if(ny)pass=true;
+    h+=`<tr class="${w===1?'wk ':''}${cg?'off ':''}${ny?'ny ':''}${d>=cut?'y2':''}" data-d="${d}"><td class="j">${JOURS[w]} ${d.slice(8,10)}/${d.slice(5,7)}</td>${sl.map((s,si)=>cg?'<td class="c"></td>':cellHtml(d,si,ix,col)).join('')}<td class="lab">${cg?esc(cg.label):''}</td></tr>`}
+  $('grid').innerHTML=h+'</tbody>';
+  if(scroll){const first=[...ix.keys()].map(k=>k.split('|')[0]).sort()[0];const tr=first&&document.querySelector(`#grid tr[data-d="${first}"]`);$('gw').scrollTop=tr?Math.max(0,tr.offsetTop-80):0}
+}
+function renderSideG(){
+  const c=compteLines(),col=colors(),ls=S.P.lines.filter(l=>l.section===S.sec);
+  $('brushes').innerHTML=ls.map(l=>{const o=c[l.id],t=l.periodes||0,pct=t?Math.min(100,o.tot/t*100):0,over=t&&o.tot>t+2.2;
+    return`<div class="br${S.brush===l.id?' on':''}" data-b="${esc(l.id)}" title="${esc(l.code+' '+l.nom+' · '+l.profs.join(', '))}"><span class="sw" style="background:${col[l.id].bg};border:1px solid ${col[l.id].fg}"></span>
+      <span class="t">${esc(label(l))}<small>${esc(l.nom.length>40?l.nom.slice(0,38)+'…':l.nom)}</small></span><span class="n">${fmt(o.tot)} / ${t||'?'}<small>${S.P.N} : ${fmt(o.y1)} · ${S.P.N+1} : ${fmt(o.y2)}${o.s2?' · 2e s. '+o.s2:''}</small></span>
+      <span class="bar"><span class="${over?'over':''}" style="width:${pct}%"></span></span></div>`}).join('')+
+    `<div class="br${S.brush===ERASE?' on':''}" data-b="${ERASE}"><span class="sw" style="background:#fff;border:1px dashed #999"></span><span class="t">Gomme<small>effacer des cases</small></span><span class="n"></span></div>`+
+    (ls.length?'':'<p>Aucun cours dans cette section : ajoutez-en dans l\'onglet Offre de formation.</p>');
+  let t=0,y1=0,y2=0,cb=0,nc=0;for(const l of ls){const o=c[l.id];t+=o.tot;y1+=o.y1;y2+=o.y2;cb+=l.periodes||0}
+  for(const s of S.P.seances)if(lineOf(s.ue)?.section===S.sec&&conflit(s))nc++;
+  $('gTot').innerHTML=`<h3>Section ${esc(S.sec)}</h3><div class="tot">Planifié (hors 2e session) <b>${fmt(t)} / ${fmt(cb,0)}</b></div><div class="tot">${S.P.N} <b>${fmt(y1)}</b></div><div class="tot">${S.P.N+1} <b>${fmt(y2)}</b></div><div class="tot">Cases en conflit de professeur <b style="color:${nc?'var(--bad)':'inherit'}">${nc}</b></div>`;
+}
+function snap(){S.undo.push(JSON.stringify(S.P.seances));if(S.undo.length>40)S.undo.shift()}
+function typePinceau(){return $('chk2s').checked?'2e session':$('chkStage').checked?'stage':'cours'}
+function paint(k){
+  const[d,si]=k.split('|'),sl=slotsOf(secOf(S.sec))[+si];if(conge(d))return false;
+  const ls=new Set(S.P.lines.filter(l=>l.section===S.sec).map(l=>l.id));
+  const cur=S.P.seances.filter(s=>s.date===d&&s.debut===sl.a&&s.fin===sl.b&&ls.has(s.ue));
+  if(S.brush===ERASE){if(!cur.length)return false;S.P.seances=S.P.seances.filter(s=>!cur.includes(s));return true}
+  const ty=typePinceau();if(cur.length===1&&cur[0].ue===S.brush&&cur[0].type===ty)return false;
+  S.P.seances=S.P.seances.filter(s=>!cur.includes(s));
+  S.P.seances.push({id:nextId(),date:d,debut:sl.a,fin:sl.b,ue:S.brush,type:ty,profs:null,local:'',note:''});return true;
+}
+function prolonger(k){
+  const l=lineOf(S.brush);if(!l){toast('Choisissez d\'abord un cours à droite');return}if(!l.periodes){toast('Volume officiel inconnu pour ce cours (onglet Offre de formation)');return}
+  const[d0,si]=k.split('|'),sl=slotsOf(secOf(S.sec))[+si],ls=new Set(S.P.lines.filter(x=>x.section===S.sec).map(x=>x.id));snap();
+  const libre=d=>!conge(d)&&!S.P.seances.some(s=>s.date===d&&s.debut===sl.a&&ls.has(s.ue));
+  let tot=compteLines()[l.id].tot,n=0,d=d0;
+  const pose=d=>{S.P.seances.push({id:nextId(),date:d,debut:sl.a,fin:sl.b,ue:l.id,type:'cours',profs:null,local:'',note:''});tot+=sl.dur;n++};
+  if(libre(d)&&tot<l.periodes)pose(d);
+  while(tot<l.periodes){d=addDays(d,7);if(d>S.P.fin)break;if(libre(d))pose(d)}
+  journal(`Prolonger ${label(l)} depuis le ${fdate(d0)} : ${n} séance(s)`);buildBusy();renderGrid();renderSideG();queueSave();
+  toast(tot>=l.periodes?`${n} séance(s) ajoutée(s) : ${label(l)} atteint ${fmt(tot)} / ${l.periodes}, dernière le ${fdate(d)}`:`${n} séance(s) ajoutée(s), fin d'année atteinte : ${fmt(tot)} / ${l.periodes}`);
+}
+let down=false,changed=false;
+$('grid').addEventListener('mousedown',e=>{const td=e.target.closest('td.c[data-k]');if(!td)return;e.preventDefault();
+  if(e.shiftKey){prolonger(td.dataset.k);return}
+  if(!S.brush){toast('Choisissez un cours (pinceau) à droite');return}
+  snap();down=true;changed=false;if(paint(td.dataset.k)){changed=true;refreshCell(td.dataset.k)}});
+function refreshCell(k){const td=document.querySelector(`#grid td.c[data-k="${k}"]`);if(!td)return;const[d,si]=k.split('|');buildBusy();const t=document.createElement('tr');t.innerHTML=cellHtml(d,+si,index(),colors());td.replaceWith(t.firstElementChild)}
+$('grid').addEventListener('mouseover',e=>{const td=e.target.closest('td.c[data-k]'),tip=$('tip');if(td&&td.dataset.tip){tip.textContent=td.dataset.tip;tip.style.display='block'}else tip.style.display='none';
+  if(down&&td&&paint(td.dataset.k)){changed=true;refreshCell(td.dataset.k)}});
+$('grid').addEventListener('mousemove',e=>{const t=$('tip');t.style.left=(e.clientX+14)+'px';t.style.top=(e.clientY+14)+'px'});
+$('grid').addEventListener('mouseleave',()=>$('tip').style.display='none');
+document.addEventListener('mouseup',()=>{if(!down)return;down=false;if(changed){buildBusy();renderSideG();queueSave()}else S.undo.pop()});
+$('brushes').addEventListener('click',e=>{const b=e.target.closest('.br');if(!b)return;S.brush=S.brush===b.dataset.b?null:b.dataset.b;renderSideG()});
+$('chk2s').onchange=()=>{if($('chk2s').checked)$('chkStage').checked=false};$('chkStage').onchange=()=>{if($('chkStage').checked)$('chk2s').checked=false};
+function annuler(){const m=S.undo.pop();if(!m){toast('Rien à annuler');return}S.P.seances=JSON.parse(m);buildBusy();renderGrid();renderSideG();queueSave()}
+$('btnUndo').onclick=annuler;
+document.addEventListener('keydown',e=>{if(S.tab!=='grille'||$('ov').classList.contains('on'))return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&e.target.tagName!=='INPUT'){e.preventDefault();annuler()}if(e.key==='Escape'){S.brush=null;renderSideG()}});
+$('gSec').onchange=e=>{S.sec=e.target.value;localStorage.setItem('prep-sec',S.sec);S.brush=null;S.undo=[];renderGrid(true);renderSideG()};
+$('btnExpGrille').onclick=()=>{const sl=slotsOf(secOf(S.sec)),ix=index(),A=[['Jour','Date',...sl.map(s=>s.a+' - '+s.b),'Remarque']];
+  for(const d of days()){const cg=conge(d);A.push([JOURS[new Date(d+'T12:00').getDay()],new Date(d+'T00:00:00'),...sl.map((s,si)=>cg?'':(ix.get(d+'|'+si)||[]).map(x=>{const z=lineOf(x.ue);return(z?label(z):x.ue)+(x.type!=='cours'?' ('+x.type+')':'')}).join(' / ')),cg?cg.label:''])}
+  const ws=XLSX.utils.aoa_to_sheet(A,{cellDates:true});for(let i=2;i<=A.length;i++)if(ws['B'+i])ws['B'+i].z='dd/mm/yyyy';ws['!cols']=[{wch:6},{wch:11},...sl.map(()=>({wch:22})),{wch:22}];
+  const c=compteLines(),L=[['Code école','Cours','Libellé','Professeur(s)','Volume officiel','Planifié','Planifié '+S.P.N,'Planifié '+(S.P.N+1),'Reste','Séances 2e session']];
+  S.P.lines.filter(l=>l.section===S.sec).forEach((l,i)=>{const o=c[l.id];L.push([l.code,label(l),l.nom,l.profs.join(', '),l.periodes,Math.round(o.tot*10)/10,Math.round(o.y1*10)/10,Math.round(o.y2*10)/10,null,o.s2])});
+  const wl=XLSX.utils.aoa_to_sheet(L);for(let n=2;n<=L.length;n++)wl['I'+n]={t:'n',f:`IF(E${n}="","",E${n}-F${n})`};wl['!cols']=[12,16,44,24,10,9,10,10,8,10].map(w=>({wch:w}));
+  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Grille');XLSX.utils.book_append_sheet(wb,wl,'Légende');XLSX.writeFile(wb,`Grille_${S.sec.replace(/[^\w-]+/g,'_')}_${S.P.annee}.xlsx`)};
+
+/* ---------- Contrôles et bascule ---------- */
+function controles(){
+  const P=S.P,c=compteLines(),out=[];buildBusy();
+  const noSeance=P.lines.filter(l=>l.code&&!c[l.id].n);
+  const ecart=P.lines.filter(l=>horsVolume(l,c[l.id]));
+  const cf=P.seances.filter(conflit).length;
+  const surConge=P.seances.filter(s=>conge(s.date)).length;
+  const hors=P.seances.filter(s=>s.date<P.debut||s.date>P.fin).length;
+  const sansFin=P.orgs.filter(o=>!o.finInt).length,sansCat=P.orgs.filter(o=>{const k=cle(o.code);return!k||!S.cat[k.classe]}).length;
+  const orphe=P.orgs.filter(o=>!P.lines.some(l=>l.code===o.code)).length;
+  const sansProf=P.lines.filter(l=>c[l.id].n&&!l.profs.length).length;
+  const it=(ok,t)=>out.push(`<li><span class="pill ${ok?'ok':'w'}">${ok?'OK':'À voir'}</span> ${t}</li>`);
+  it(true,`${P.sections.length} sections, ${P.orgs.length} organisations, ${P.lines.length} cours, ${P.seances.length} séances.`);
+  it(!noSeance.length,`${noSeance.length} cours avec code école sans aucune séance${noSeance.length?' : '+esc(noSeance.slice(0,8).map(l=>l.section+' '+label(l)).join(', '))+(noSeance.length>8?'…':''):''}.`);
+  it(!ecart.length,`${ecart.length} cours hors volume : il manque plus d'une période, ou le dépassement atteint une séance entière (détail ci-dessous). Les stages ne sont pas comparés : leurs séances sont les jours de l'étudiant, le volume officiel est l'encadrement.`);
+  it(!cf,`${cf} séance(s) en conflit de professeur entre sections.`);
+  it(!surConge,`${surConge} séance(s) placée(s) un jour de congé.`);
+  it(!hors,`${hors} séance(s) en dehors de la rentrée et de la fin d'année.`);
+  it(!sansFin,`${sansFin} organisation(s) sans financement interne.`);
+  it(!sansCat,`${sansCat} organisation(s) hors catalogue Gips.`);
+  it(!orphe,`${orphe} organisation(s) sans cours dans une section.`);
+  it(!sansProf,`${sansProf} cours planifié(s) sans professeur.`);
+  return out.join('');
+}
+// Hors volume : il manque plus d'une période, ou on dépasse d'une séance entière (le dernier cours placé fait toujours un peu déborder)
+function horsVolume(l,o){return!!(l.periodes&&o.n&&!o.stage&&(o.tot<l.periodes-1||o.tot>=l.periodes+o.max))}
+function renderBascule(){
+  $('checks').innerHTML=controles();
+  const c=compteLines(),f=$('vFiltre').value;
+  const ls=S.P.lines.filter(l=>c[l.id].n||l.periodes).filter(l=>f!=='ecart'||horsVolume(l,c[l.id])||(l.code&&!c[l.id].n));
+  $('tVol').innerHTML='<tr><th>Section</th><th>Code école</th><th>Cours</th><th>Officiel</th><th>Planifié</th><th>Écart</th><th>'+S.P.N+'</th><th>'+(S.P.N+1)+'</th><th>Première</th><th>Dernière</th></tr>'+ls.map(l=>{const o=c[l.id],e=l.periodes&&!o.stage?o.tot-l.periodes:null;
+    return`<tr><td>${esc(l.section)}</td><td>${esc(l.code)}</td><td>${esc(l.nom)}${o.stage?' <span class="pill">stage</span>':''}${!o.n?' <span class="pill w">aucune séance</span>':''}</td><td style="text-align:right">${l.periodes??''}</td><td style="text-align:right">${fmt(o.tot)}</td><td style="text-align:right">${e==null?'':`<span class="pill ${horsVolume(l,o)||!o.n?'w':'ok'}">${e>0?'+':''}${fmt(e)}</span>`}</td><td style="text-align:right">${fmt(o.y1)}</td><td style="text-align:right">${fmt(o.y2)}</td><td>${fdate(o.first)}</td><td>${fdate(o.last)}</td></tr>`}).join('')||'<tr><td colspan="10">Aucun écart.</td></tr>';
+}
+$('vFiltre').onchange=renderBascule;
+function versOutil(){ // format de T:\Ecole_IFC\02. Horaire\Prive\donnees.js
+  const P=S.P,H=S.H,num={};let n=0;
+  const profs=new Map((H.profs||[]).map(p=>[p.nom,p]));for(const l of P.lines)for(const p of l.profs)if(!profs.has(p))profs.set(p,{nom:p,dispo:''});
+  for(const s of P.seances)for(const p of s.profs||[])if(!profs.has(p))profs.set(p,{nom:p,dispo:''});
+  const ues=P.lines.map(l=>({id:l.id,section:l.section,code:l.code,nom:l.nom,libelle:l.nom,periodes:l.periodes,profs:l.profs.slice()}));
+  const seances=[...P.seances].filter(s=>lineOf(s.ue)).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:a.debut<b.debut?-1:1).map(s=>{const l=lineOf(s.ue),pr=profsOf(s).filter(p=>!/désigner/i.test(p)),sec=secOf(l.section);
+    return{id:++n,date:s.date,debut:s.debut,fin:s.fin,ue:l.id,sections:[l.section],profs:pr,adesigner:!pr.length,local:s.local||sec?.local||'',type:s.type,objet:s.note||'',code:l.code,statut:'prevue',groupe:''}});
+  return{version:1,annee:P.annee,maj:new Date().toISOString().slice(0,16),origine:{reference:'App IFC, '+S.file,preparation:P.origine},
+    sections:P.sections.map(s=>({id:s.id,court:s.court||s.id,nom:s.nom||s.id,local:s.local||'',effectif:null,coul:s.coul||'#F3F1EC',bord:s.bord||'#6B6B6B'})),
+    ues,profs:[...profs.values()],locaux:H.locaux||[],conges:P.conges.map(c=>({du:c.du,au:c.au,label:c.label.replace(/\s*\(à vérifier\)$/,'')})),seances,suspens:[],
+    journal:[{quand:new Date().toISOString().slice(0,16),quoi:`Année ${P.annee} préparée dans App IFC (${P.origine})`,prive:true}],parametres:H.parametres||{},absences:[]};
+}
+$('btnBascule').onclick=()=>{
+  const nAv=$('checks').querySelectorAll('.pill.w').length;
+  ask('Créer le fichier de bascule',`<p>Le fichier <code>_exports\\bascule_${esc(S.P.annee)}\\donnees.js</code> sera créé (ou remplacé) avec ${S.P.seances.length} séances.${nAv?` <b>${nAv} contrôle(s) restent à voir.</b>`:''}</p><p>L'outil horaires en service n'est pas modifié.</p>`,()=>{basculer();},'Créer');
+};
+async function basculer(){
+  try{
+    const D=versOutil(),ex=await S.dir.getDirectoryHandle('_exports',{create:true}),d=await ex.getDirectoryHandle('bascule_'+S.P.annee,{create:true});
+    const w=await (await d.getFileHandle('donnees.js',{create:true})).createWritable();await w.write('window.DONNEES = '+JSON.stringify(D)+';\n');await w.close();
+    const txt=[`Bascule de l'année ${S.P.annee} vers l'outil horaires`,`Préparé le ${new Date().toLocaleString('fr-BE')} par ${who()} depuis ${S.file}.`,'',
+      `Contenu : ${D.sections.length} sections, ${D.ues.length} cours, ${D.seances.length} séances, ${D.conges.length} congés.`,'',
+      'Ce fichier n\'a PAS été installé. Pour l\'installer, après validation du Directeur :',
+      '1. Fermer l\'outil horaires partout (personne en mode encodage).',
+      '2. Copier T:\\Ecole_IFC\\02. Horaire\\Prive\\donnees.js dans un dossier de sauvegarde daté (garder l\'année qui se termine).',
+      '3. Copier ce donnees.js dans T:\\Ecole_IFC\\02. Horaire\\Prive\\ (remplace le fichier).',
+      '4. Ouvrir l\'outil horaires en mode encodage : il recopie les données dans Public. Vérifier une section et un professeur.',
+      '5. Relancer « Mettre à jour les données.bat » dans App IFC : la page de contrôle lit alors la nouvelle année.','',
+      'Les professeurs, locaux et paramètres de publication sont repris de l\'horaire en service. Journal, absences et points en suspens repartent à zéro.'].join('\r\n');
+    const w2=await (await d.getFileHandle('LISEZ-MOI.txt',{create:true})).createWritable();await w2.write(txt);await w2.close();
+    journal(`Fichier de bascule créé : ${D.seances.length} séances`);queueSave();
+    $('basculeRes').innerHTML=`<p><span class="pill ok">Créé</span> <code>_exports\\bascule_${esc(S.P.annee)}\\donnees.js</code> (${D.seances.length} séances) et <code>LISEZ-MOI.txt</code>.</p>`;
+  }catch(e){$('basculeRes').innerHTML=`<p class="err">Erreur : ${esc(e.message)}</p>`}
+}
+
+/* ---------- Encodage Gips ---------- */
+function repartir(total,poids){ // plus forts restes : la somme des parts arrondies vaut le total
+  const s=poids.reduce((a,b)=>a+b,0);if(!s||total==null)return poids.map(()=>0);
+  const brut=poids.map(p=>total*p/s),base=brut.map(Math.floor);let reste=total-base.reduce((a,b)=>a+b,0);
+  brut.map((b,i)=>[b-base[i],i]).sort((a,b)=>b[0]-a[0]).forEach(([,i])=>{if(reste>0){base[i]++;reste--}});
+  return base;
+}
+function calcOrg(o){
+  const P=S.P,ls=new Set(P.lines.filter(l=>l.code===o.code).map(l=>l.id)),cut=(P.N+1)+'-01-01';
+  const ss=P.seances.filter(s=>ls.has(s.ue)&&s.type!=='2e session'),stage=ss.some(s=>s.type==='stage');
+  let p1=0,p2=0,first=null,last=null;
+  for(const s of ss){const v=stage?1:dur(s);if(s.date<cut)p1+=v;else p2+=v;if(!first||s.date<first)first=s.date;if(!last||s.date>last)last=s.date}
+  const k=cle(o.code),cls=k&&S.cat[k.classe];
+  const off=officielOrg(o)??P.lines.filter(l=>ls.has(l.id)).reduce((a,l)=>a+(l.periodes||0),0);
+  const prop1=p1+p2>0?Math.round(off*p1/(p1+p2)):null,R1=o.r1??prop1,R2=R1==null?null:off-R1;
+  const deb=o.deb||first,fin=o.fin||last;
+  const cc=k?(S.catCours[k.classe]||[]).filter(x=>!ETUD.has(String(x.cours).trim().toUpperCase())):[];
+  const csum=cc.reduce((a,x)=>a+(x.periodes||0),0),auto=cls?.autonomie||0,poids=cc.flatMap(x=>[x.periodes||0,csum?auto*(x.periodes||0)/csum:0]);
+  const a1=repartir(R1,poids),a2=repartir(R2,poids),libC={};(S.G?.cours||[]).forEach(c=>libC[c.id]=c);
+  const cours=cc.map((x,i)=>({id:x.cours,lib:(libC[x.cours]?.libelle||'').trim(),SD:a1[2*i],ASD:a1[2*i+1],JJ:a2[2*i],AJJ:a2[2*i+1]}));
+  const manque=[];if(!k)manque.push('code école');else if(!cls)manque.push('UE hors catalogue');if(!ss.length)manque.push('horaire');else if(!stage&&p1+p2<off-1)manque.push(`horaire incomplet (${fmt(p1+p2)} / ${off} périodes planifiées)`);if(!o.codeGips)manque.push('financement Gips');
+  return{k,adm:k?S.adm[k.classe]??'':'',niv:k?S.niv[k.classe]||'':'',lib:libOrg(o),secs:[...new Set(P.lines.filter(l=>ls.has(l.id)).map(l=>l.section))],
+    off,p1,p2,prop1,R1,R2,deb,fin,first,last,stage,cours,manque,etat:manque.length?'À compléter':'Prête'};
+}
+function lignesEnc(){
+  const q=($('eQ').value||'').toLowerCase(),e=$('eEtat').value;
+  return S.P.orgs.map(o=>({o,c:calcOrg(o)})).filter(({o,c})=>(!e||c.etat===e)&&(!q||(c.adm+' '+o.code+' '+c.lib+' '+c.secs.join(' ')).toLowerCase().includes(q)))
+    .sort((a,b)=>String(a.c.adm).localeCompare(String(b.c.adm),'fr',{numeric:true})||(a.o.code<b.o.code?-1:1));
+}
+function renderEncodage(){
+  const N=S.P.N,all=S.P.orgs.map(o=>calcOrg(o)),l=lignesEnc(),pr=all.filter(c=>c.etat==='Prête').length,sum=(f,a=all)=>a.reduce((x,c)=>x+(f(c)||0),0);
+  $('eKpis').innerHTML=`<div><b>${all.length}</b><span>organisations</span></div><div><b>${pr}</b><span>prêtes pour Gips</span></div><div><b>${all.length-pr}</b><span>à compléter</span></div><div><b>${fmt(sum(c=>c.R1),0)}</b><span>périodes ${N}</span></div><div><b>${fmt(sum(c=>c.R2),0)}</b><span>périodes ${N+1}</span></div>`;
+  $('tEnc').innerHTML=`<tr><th>État</th><th>N° admin</th><th>Code UE</th><th>Intitulé</th><th>N° org</th><th>Groupe Gips</th><th>Section(s)</th><th>Niv.</th><th>Fin. Gips</th><th>Début</th><th>Fin</th><th>Officiel</th><th>Proposé ${N}</th><th>Retenu ${N}</th><th>${N+1}</th><th>Par cours Gips (cours + auto)</th></tr>`+
+    l.map(({o,c})=>`<tr data-code="${esc(o.code)}"><td>${c.etat==='Prête'?'<span class="pill ok">Prête</span>':`<span class="pill w" title="Manque : ${esc(c.manque.join(', '))}">À compléter</span><div class="det">${esc(c.manque.join(', '))}</div>`}</td>
+      <td class="ro"><b>${esc(c.adm)}</b></td><td>${esc(c.k?c.k.classe:o.code)}</td><td>${esc(c.lib)}</td><td style="text-align:right">${c.k?c.k.org:''}</td><td class="ro">${c.k?c.k.gid:''}</td><td class="ro">${esc(c.secs.join(', '))}</td><td>${esc(c.niv)}</td>
+      <td>${o.codeGips?esc(o.codeGips)+(o.pc?' '+o.pc+' %':''):'<span class="pill w">?</span>'}</td>
+      <td style="width:132px"><input type="date" data-k="deb" value="${c.deb||''}" title="${o.deb?'Saisie':'Première séance'}"></td><td style="width:132px"><input type="date" data-k="fin" value="${c.fin||''}" title="${o.fin?'Saisie':'Dernière séance'}"></td>
+      <td style="text-align:right">${c.off??''}</td><td style="text-align:right" class="ro">${c.prop1??'–'}</td><td class="n" style="width:70px"><input data-k="r1" value="${c.R1??''}" title="${o.r1!=null?'Saisi':'Proposition de l\'horaire'}"></td><td style="text-align:right">${c.R2??''}</td>
+      <td class="det">${esc(c.cours.map(x=>`${x.id} ${x.SD}+${x.ASD} / ${x.JJ}+${x.AJJ}`).join(' · '))}</td></tr>`).join('')||'<tr><td colspan="16">Aucune organisation : ajoutez des UE dans l\'onglet Offre de formation.</td></tr>';
+}
+$('eQ').addEventListener('input',renderEncodage);$('eEtat').onchange=renderEncodage;
+$('tEnc').addEventListener('change',e=>{const tr=e.target.closest('tr'),o=orgOf(tr.dataset.code),k=e.target.dataset.k,v=e.target.value.trim();if(!o||!k)return;const c=calcOrg(o);
+  if(k==='r1'){const n=v===''?null:+v.replace(',','.');if(n!=null&&(!Number.isInteger(n)||n<0||n>c.off)){toast(`Nombre entier entre 0 et ${c.off}`);renderEncodage();return}o.r1=n===c.prop1?null:n}
+  else o[k]=v&&v!==(k==='deb'?c.first:c.last)?v:null;
+  journal(`Encodage Gips : ${o.code} ${k} = ${v||'(calculé)'}`);renderEncodage();queueSave()});
+$('btnExpEnc').onclick=()=>{
+  const N=S.P.N,l=lignesEnc(),dt=x=>x?new Date(x+'T00:00:00'):null;
+  const A=[['État','N° admin','Code UE','Intitulé','Niveau','N° org','Groupe','Groupe Gips','Code école','Section(s)','Financement Gips','%','Financement interne','Encadrants','Début','Fin','Périodes officielles',`Périodes ${N}`,`Périodes ${N+1}`,'Manque']];
+  for(const{o,c}of l)A.push([c.etat,c.adm,c.k?c.k.classe:'',c.lib,c.niv,c.k?c.k.org:'',c.k?c.k.grp:'',c.k?c.k.gid:'',o.code,c.secs.join(' / '),o.codeGips,o.pc||0,o.finInt,o.enc||1,dt(c.deb),dt(c.fin),c.off,c.R1,null,c.manque.join(', ')]);
+  const w1=XLSX.utils.aoa_to_sheet(A,{cellDates:true}),n=A.length+1;
+  for(let i=2;i<=A.length;i++){for(const k of 'OP')if(w1[k+i])w1[k+i].z='dd/mm/yyyy';w1['S'+i]={t:'n',f:`IF(R${i}="","",Q${i}-R${i})`}}
+  w1['D'+n]={t:'s',v:'Total (lignes visibles)'};for(const k of 'QRS')w1[k+n]={t:'n',f:`SUBTOTAL(9,${k}2:${k}${n-1})`};
+  w1['!ref']='A1:T'+n;w1['!cols']=[11,9,9,44,7,6,7,11,12,22,10,6,10,9,11,11,10,10,10,24].map(w=>({wch:w}));w1['!autofilter']={ref:'A1:T'+(n-1)};
+  const B=[['N° admin','Code UE','N° org','Groupe Gips','Cours Gips','Libellé du cours','Début','Fin',`VPSD (cours ${N})`,`VPASD (autonomie ${N})`,`VPJJ (cours ${N+1})`,`VPAJJ (autonomie ${N+1})`,'Total']];
+  for(const{o,c}of l)for(const x of c.cours)B.push([c.adm,c.k?c.k.classe:'',c.k?c.k.org:'',c.k?c.k.gid:'',x.id,x.lib,dt(c.deb),dt(c.fin),x.SD,x.ASD,x.JJ,x.AJJ,null]);
+  const w2=XLSX.utils.aoa_to_sheet(B,{cellDates:true});for(let i=2;i<=B.length;i++){for(const k of 'GH')if(w2[k+i])w2[k+i].z='dd/mm/yyyy';w2['M'+i]={t:'n',f:`SUM(I${i}:L${i})`}}
+  w2['!cols']=[9,9,6,11,9,40,11,11,10,12,10,12,8].map(w=>({wch:w}));if(B.length>1)w2['!autofilter']={ref:'A1:M'+B.length};
+  const w3=XLSX.utils.aoa_to_sheet([['Encodage Gips '+S.P.annee+', produit le '+new Date().toLocaleString('fr-BE')+' depuis '+S.file+'.'],['Onglet Organisations : une ligne par organisation à créer dans Gips (n° admin, n° d\'organisation, groupe, dates, financement, périodes).'],['Onglet Cours Gips : périodes à encoder par cours, cours et autonomie séparés, pour chaque année civile.'],['Dates = première et dernière séance de la grille (2e session exclue), sauf saisie. Périodes = officielles (catalogue × encadrants), réparties selon les séances, sauf saisie.'],['Ligne « À compléter » : voir la colonne Manque.']]);w3['!cols']=[{wch:120}];
+  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,w1,'Organisations');XLSX.utils.book_append_sheet(wb,w2,'Cours Gips');XLSX.utils.book_append_sheet(wb,w3,'Lisez-moi');
+  XLSX.writeFile(wb,`Encodage_Gips_${S.P.annee}.xlsx`);journal('Export encodage Gips');queueSave();
+};
+
+/* ---------- Démarrage ---------- */
+$('btnOpen').onclick=openDir;
+$('btnNew').onclick=showNew;
+$('btnAnnulerNew').onclick=()=>{if(S.P){$('vNew').hidden=true;$('tabs').hidden=false;$('selAnnee').value=S.P.annee;showTab(S.tab)}};
+$('btnCreer').onclick=creer;
+$('selAnnee').onchange=async e=>{if(e.target.value==='+'){showNew();return}if(S.dirty){await save()}await loadAnnee(e.target.value)};
+$('who').value=localStorage.getItem('appifc-who')||'';$('who').onchange=e=>localStorage.setItem('appifc-who',e.target.value.trim());
+if(!window.showDirectoryPicker){$('gateErr').textContent="Ouvrez cette page avec Microsoft Edge ou Google Chrome.";$('btnOpen').disabled=true}
+</script>
+</body>
+</html>

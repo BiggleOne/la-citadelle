@@ -1,0 +1,85 @@
+/* IFC Campus · Présences (espace du prof). DA IFC : tokens.css et composants.css de l’appli.
+   Ordinateur : séances à gauche, appel à droite. Téléphone (≤ 720 px) : deux écrans, séances puis appel plein écran. */
+.presences{max-width:1180px;margin:0 auto;padding-bottom:var(--e-48)}
+.presences .page-tete{border-bottom:0;padding-top:var(--e-24)}
+.presences .page-actions{font-size:var(--t-13);color:var(--encre-3)}
+.presences button{touch-action:manipulation}   /* pas de zoom au double toucher */
+.p-bloc{margin:0 var(--e-16) var(--e-32)}
+.p-onglets{display:flex;gap:2px;border-bottom:1px solid var(--encre)}
+.p-onglets button{height:var(--h-ctrl);padding:0 var(--e-12);border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:transparent;color:var(--encre-2);font-weight:var(--g-moyen);cursor:pointer}
+.p-onglets button[aria-selected="true"]{color:var(--encre);font-weight:var(--g-fort);border-bottom-color:var(--encre)}
+.p-jour .titre{font-size:var(--t-16)}
+.bandeau--ok{background:var(--ok-bg);color:var(--ok);font-weight:var(--g-moyen)}
+
+/* une UE : séances à gauche, appel à droite */
+.p-ue{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);gap:var(--e-32);padding:0 var(--e-16)}
+.p-seances ol{list-style:none;margin:0;padding:0;max-height:calc(100dvh - 220px);overflow:auto}
+.p-seances button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px var(--e-8);width:100%;padding:var(--e-8) var(--e-8);border:0;border-bottom:1px solid var(--filet);background:transparent;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.p-seances button:hover{background:var(--sel)}
+.p-seances button[aria-current="true"]{background:var(--sel);box-shadow:inset 2px 0 0 var(--encre)}
+.p-quand{font-weight:var(--g-moyen)}
+.p-cours{grid-column:1;font-size:var(--t-12);color:var(--encre-3)}
+.p-seances .badge{grid-row:1 / 3;grid-column:2;align-self:center}
+.p-encodage{min-width:0;outline:none}
+.p-retour,.p-aide{display:none}
+.p-meta{margin:var(--e-8) 0 var(--e-12);color:var(--encre-2);font-size:var(--t-13)}
+.p-encodage .bandeau{margin:0 0 var(--e-12)}
+.p-outils{display:flex;flex-wrap:wrap;align-items:center;gap:var(--e-12);margin-bottom:var(--e-8)}
+.p-comptes{font-size:var(--t-13);color:var(--encre-2)}
+.p-eleves{list-style:none;margin:0;padding:0}
+.p-eleves li{display:flex;align-items:center;justify-content:space-between;gap:var(--e-12);min-height:var(--row-h-confort);padding:var(--e-4) 0;border-bottom:1px solid var(--filet)}
+.p-nom{min-width:0}
+.p-nom b{font-weight:var(--g-fort);text-transform:uppercase}
+.p-note{font-size:var(--t-12);color:var(--encre-3);display:inline-flex;align-items:center;gap:var(--e-8)}
+.p-hors{color:var(--encre-3);background:var(--surface-2)}
+.p-eleves .seg button{min-width:88px;font-family:var(--f-texte)}
+.p-eleves li.p-oubli{animation:p-oubli 1.2s ease-out}
+@keyframes p-oubli{0%,40%{background:var(--warn-bg)}100%{background:transparent}}
+@media (prefers-reduced-motion: reduce){.p-eleves li.p-oubli{animation:none;background:var(--warn-bg)}}
+.p-pied{position:sticky;bottom:0;display:flex;flex-wrap:wrap;align-items:center;gap:var(--e-8) var(--e-16);margin-top:var(--e-12);padding:var(--e-12) 0;background:var(--papier);border-top:1px solid var(--encre)}
+.p-limite{font-size:var(--t-13);color:var(--encre-3)}
+.p-pied .p-action{margin-left:auto}
+
+/* ---------- téléphone ---------- */
+@media (max-width: 720px){
+  .presences{padding-bottom:calc(64px + var(--e-24))}
+  .presences.p-en-appel{padding-bottom:0}
+  .presences .page-tete{padding-top:var(--e-16)}
+  .presences .page-actions{display:none}
+  .p-bloc{margin:0 var(--e-12) var(--e-24)}
+  /* cartes : texte puis bouton pleine largeur, à portée du pouce */
+  .p-bloc .a-traiter{grid-template-columns:minmax(0,1fr)}
+  .p-bloc .a-traiter .btn{width:100%;min-height:var(--h-touch-l);justify-content:center;font-size:var(--t-16)}
+  .p-jour{margin-bottom:var(--e-8);padding:var(--e-12);background:var(--surface);border:1px solid var(--encre);border-radius:var(--r)}
+  .p-onglets button{flex:1;height:var(--h-touch)}
+
+  /* deux écrans : choisir la séance, puis l’appel */
+  .p-ue{grid-template-columns:minmax(0,1fr);gap:0;padding:0 var(--e-12)}
+  .p-ue > *{min-width:0}
+  .p-ue[data-etape="seances"] .p-encodage{display:none}
+  .p-ue[data-etape="appel"] .p-seances{display:none}
+  .p-en-appel .p-tete-ue{display:none}
+  .p-seances ol{max-height:none}
+  .p-seances button{min-height:60px;padding:var(--e-8) var(--e-4)}
+  .p-quand{font-size:var(--t-16)}
+  .p-cours{font-size:var(--t-13)}
+
+  /* l’appel : tête collée en haut, une ligne par étudiant, action collée en bas */
+  .p-appel-tete{position:sticky;top:0;z-index:3;margin:0 calc(-1 * var(--e-12)) var(--e-8);padding:var(--e-8) var(--e-12);padding-top:max(var(--e-8), env(safe-area-inset-top));background:var(--papier);border-bottom:1px solid var(--encre)}
+  .p-retour{display:inline-flex;min-height:var(--h-touch);padding:0;font-size:var(--t-15)}
+  .p-appel-tete .section-titre{margin:0;padding:0;border:0;font-size:var(--t-18)}
+  .p-appel-tete .p-meta{margin:2px 0 0}
+  .p-outils{gap:var(--e-8)}
+  .p-tous{width:100%;min-height:var(--h-touch-l);justify-content:center;font-size:var(--t-16)}
+  .p-aide{display:block;width:100%;text-align:center;font-size:var(--t-13);color:var(--encre-3);margin-top:-2px}
+  .p-comptes{width:100%;font-size:var(--t-14)}
+  .p-eleves li{flex-wrap:nowrap;min-height:60px;gap:var(--e-8);padding:6px 0}
+  .p-nom{flex:1;font-size:var(--t-16);line-height:1.25;overflow-wrap:anywhere}
+  .p-eleves .seg{flex:none}
+  .p-eleves .seg button{min-width:82px;height:var(--h-touch-l);padding:0 var(--e-8);font-size:var(--t-15)}
+  .p-secr .p-note,.p-hors .p-note{flex:none;text-align:right}
+  .p-pied{bottom:calc(60px + env(safe-area-inset-bottom));margin:var(--e-8) calc(-1 * var(--e-12)) 0;padding:var(--e-8) var(--e-12);gap:4px var(--e-12)}
+  .p-en-appel .p-pied{bottom:0;padding-bottom:calc(var(--e-8) + env(safe-area-inset-bottom))}
+  .p-pied .p-action{order:-1;width:100%;margin:0;min-height:52px;justify-content:center;font-size:var(--t-16)}
+  .p-pied .enregistrement,.p-pied .p-limite{font-size:var(--t-12)}
+}
