@@ -28,7 +28,7 @@
   --encre-3:#5E5A52;     /* métadonnées, aides (contraste au moins 4,5:1 sur papier) */
   --filet:#E6E2D8;       /* séparateurs de lignes */
   --filet-2:#D9D5CB;     /* séparateurs de zones */
-  --bord:#BEB9AD;        /* bordures de champs et de boutons */
+  --bord:#8F8A7E;        /* bordures de champs et de boutons (contraste AA >= 3:1) */
   --sur-encre:#FBFAF7;   /* texte sur le bouton primaire */
   /* statuts : la couleur porte un sens, toujours accompagnée d’un libellé */
   --ok:#1E6B3A;  --ok-bg:#E4F1E8;  --ok-dot:#2E8B4E;

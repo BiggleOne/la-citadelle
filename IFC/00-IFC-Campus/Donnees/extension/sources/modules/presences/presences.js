@@ -37,6 +37,8 @@
   let repris = false;         // appel repris d’un brouillon de l’onglet
   let demande = null;         // {groupe, seance} venu d’un bouton « Encoder » de l’accueil
   let etape = 'seances';      // téléphone : « seances » (choisir) ou « appel »
+  let reqResume = 0;          // évite qu’une réponse lente écrase un choix plus récent
+  let reqUE = 0;
 
   /* ---------- échanges avec le site ---------- */
   function adresse(chemin, params = {}) {
@@ -56,24 +58,47 @@
       });
     } catch {
       throw new Error(navigator.onLine === false
-        ? 'Pas de réseau. Ta liste reste à l’écran : réessaie dès que le réseau revient.'
-        : 'Le site ne répond pas. Vérifie ta connexion puis réessaie.');
+        ? 'Pas de réseau. Votre liste reste à l’écran : réessayez dès que le réseau revient.'
+        : 'Le site ne répond pas. Vérifiez votre connexion puis réessayez.');
     }
     const d = await r.json().catch(() => null);
-    if (r.status === 401 || d?.code === 'rest_cookie_invalid_nonce') throw new Error('Ta session a expiré. Recharge la page pour te reconnecter.');
+    if (r.status === 401 || d?.code === 'rest_cookie_invalid_nonce') throw new Error('Votre session a expiré. Rechargez la page pour vous reconnecter.');
     if (!r.ok) throw new Error(d?.message || 'Le site a refusé la demande (erreur ' + r.status + ').');
     return d;
   }
 
-  /* ---------- brouillon de l’onglet (aucun nom) ---------- */
+  /* ---------- brouillon de l’onglet (aucun nom, conservé par séance) ---------- */
   const BROUILLON = 'ifcp-brouillon';
-  function lireBrouillon() { try { return JSON.parse(sessionStorage.getItem(BROUILLON) || 'null'); } catch { return null; } }
+  const cleBrouillon = (g, c) => g + '\n' + c;
+  function lireBrouillons() {
+    try {
+      const brut = JSON.parse(sessionStorage.getItem(BROUILLON) || 'null');
+      if (!brut || typeof brut !== 'object') return {};
+      if (brut.groupe && brut.cle && brut.saisie) return {[cleBrouillon(brut.groupe, brut.cle)]: brut.saisie};
+      return brut;
+    } catch { return {}; }
+  }
+  function lireBrouillon(groupe, cle) {
+    return lireBrouillons()[cleBrouillon(groupe, cle)] || null;
+  }
   function ecrireBrouillon() {
     const s = seanceChoisie();
-    if (!s || !modifie) return;
-    try { sessionStorage.setItem(BROUILLON, JSON.stringify({groupe: tableau.groupe.id, cle: s.cle, saisie})); } catch { /* stockage plein ou refusé : tant pis */ }
+    if (!s || !modifie || !tableau) return;
+    try {
+      const tous = lireBrouillons();
+      tous[cleBrouillon(tableau.groupe.id, s.cle)] = saisie;
+      sessionStorage.setItem(BROUILLON, JSON.stringify(tous));
+    } catch { /* stockage plein ou refusé : tant pis */ }
   }
-  function effacerBrouillon() { try { sessionStorage.removeItem(BROUILLON); } catch { /* rien */ } }
+  function effacerBrouillon(groupe, cle) {
+    try {
+      if (!groupe || !cle) { sessionStorage.removeItem(BROUILLON); return; }
+      const tous = lireBrouillons();
+      delete tous[cleBrouillon(groupe, cle)];
+      if (Object.keys(tous).length) sessionStorage.setItem(BROUILLON, JSON.stringify(tous));
+      else sessionStorage.removeItem(BROUILLON);
+    } catch { /* rien */ }
+  }
 
   /* ---------- écran allumé et mode appel (téléphone) ---------- */
   let verrou = null;
@@ -107,10 +132,15 @@
 
   /* ---------- liste de mes UE ---------- */
   async function chargerResume() {
+    const ticket = ++reqResume;
+    reqUE++;   // annule tout chargement d’UE antérieur
     app.innerHTML = '<div class="squelette"></div><div class="squelette"></div><div class="squelette"></div>';
     try {
-      resume = await api('presences');
+      const d = await api('presences');
+      if (ticket !== reqResume) return;
+      resume = d;
     } catch (e) {
+      if (ticket !== reqResume) return;
       app.innerHTML = '<div class="bandeau bandeau--erreur" role="alert">' + h(e.message)
         + ' <button type="button" class="btn" data-action="recharger">Réessayer</button></div>';
       return;
@@ -141,7 +171,7 @@
 
   function ligneAEncoder(a) {
     const delai = a.verrouillee
-      ? '<span class="badge badge--ko">Verrouillée</span><span>Délai passé : préviens le secrétariat.</span>'
+      ? '<span class="badge badge--ko">Verrouillée</span><span>Délai passé : prévenez le secrétariat.</span>'
       : '<span class="badge badge--warn">À encoder</span><span>' + (a.jours <= 0 ? 'Dernier jour.' : 'Encore <span class="num">' + a.jours + '</span> jour' + (a.jours > 1 ? 's' : '') + '.') + '</span>';
     return '<div class="a-traiter"><div><div class="titre">' + h(jourLong(a.date)) + ' · <span class="mono">' + h(a.debut + '-' + a.fin) + '</span> · ' + h(a.cours) + '</div>'
       + '<div class="detail"><span>' + h(a.titre) + '</span>' + (a.sections ? '<span>' + h(a.sections) + '</span>' : '') + '</div>'
@@ -203,14 +233,21 @@
 
   /* ---------- une UE : mes séances et l’appel ---------- */
   async function ouvrirUE(groupe, seance) {
+    if (modifie) ecrireBrouillon();
+    const ticket = ++reqUE;
+    reqResume++;
     app.innerHTML = '<div class="squelette"></div><div class="squelette"></div>';
+    let lu;
     try {
-      tableau = await api('presences/ue', {groupe});
+      lu = await api('presences/ue', {groupe});
     } catch (e) {
+      if (ticket !== reqUE) return;
       app.innerHTML = '<div class="bandeau bandeau--erreur" role="alert">' + h(e.message)
         + ' <button type="button" class="btn" data-action="liste">Retour à mes listes</button></div>';
       return;
     }
+    if (ticket !== reqUE) return;
+    tableau = lu;
     const miennes = tableau.seances.filter(s => s.mienne);
     const auj = tableau.aujourdhui;
     choix = seance && miennes.some(s => s.cle === seance) ? seance
@@ -230,10 +267,10 @@
     if (!s) return;
     const marques = tableau.marques[s.cle] || {};
     for (const e of tableau.etudiants) if (marques[e.id]) saisie[e.id] = marques[e.id].v;
-    const b = lireBrouillon();
-    if (b && b.groupe === tableau.groupe.id && b.cle === s.cle && s.modifiable && !s.etat) {
+    const b = lireBrouillon(tableau.groupe.id, s.cle);
+    if (b && !tableau.essai && s.modifiable && !s.etat) {
       for (const e of tableau.etudiants) {
-        if (marques[e.id]?.role !== 'secretariat' && ['P', 'A'].includes(b.saisie?.[e.id])) saisie[e.id] = b.saisie[e.id];
+        if (marques[e.id]?.role !== 'secretariat' && ['P', 'A'].includes(b[e.id])) saisie[e.id] = b[e.id];
       }
       modifie = true;
       repris = true;
@@ -261,7 +298,7 @@
       html += '<li><button type="button" data-action="seance" data-seance="' + h(s.cle) + '"' + (s.cle === choix ? ' aria-current="true"' : '') + '>'
         + '<span class="p-quand">' + h(jour(s.date)) + ' <span class="mono">' + h(s.debut) + '</span></span><span class="p-cours">' + h(s.nom) + '</span>' + badgeSeance(s) + '</button></li>';
     }
-    html += '</ol></nav><section class="p-encodage" aria-live="polite">' + encodage() + '</section></div>';
+    html += '</ol></nav><section class="p-encodage" tabindex="-1">' + encodage() + '</section></div>';
     app.innerHTML = html;
     app.querySelector('.p-seances [aria-current]')?.scrollIntoView({block: 'nearest'});
     modeAppel();
@@ -280,21 +317,23 @@
 
   function encodage() {
     const s = seanceChoisie();
-    if (!s) return '<p class="vide">Aucune séance à ton nom dans cette UE.</p>';
+    if (!s) return '<p class="vide">Aucune séance à votre nom dans cette UE.</p>';
     const futur = s.date > tableau.aujourdhui;
-    const lecture = futur || !s.modifiable || Boolean(s.etat);
+    const essai = Boolean(tableau.essai);
+    const lecture = essai || futur || !s.modifiable || Boolean(s.etat);
     let html = '<div class="p-appel-tete"><button type="button" class="btn btn--lien p-retour" data-action="retour">‹ Mes séances</button>'
       + '<h2 class="section-titre">' + h(jourLong(s.date)) + ' <span class="mono">' + h(s.debut + '-' + s.fin) + '</span></h2>'
       + '<p class="p-meta">' + h(s.nom) + (s.local ? ' · local <span class="mono">' + h(s.local) + '</span>' : '') + (s.profs.length > 1 ? ' · ' + h(s.profs.join(', ')) : '') + '</p></div>';
-    if (s.etat) html += '<p class="bandeau" role="status">Le secrétariat a noté cette séance « ' + (s.etat === 'prof_absent' ? 'Prof absent' : 'Pas de cours') + ' ». Contacte-le si ce n’est pas juste.</p>';
-    else if (futur) html += '<p class="bandeau" role="status">Cette séance n’a pas encore eu lieu. Tu pourras l’encoder à partir du ' + h(jourLong(s.date)) + '.</p>';
-    else if (!s.modifiable) html += '<p class="bandeau bandeau--attention" role="status">Le délai est passé (modifiable jusqu’au ' + court(s.limite) + '). Pour corriger, préviens le secrétariat.</p>';
-    if (repris && !lecture) html += '<p class="bandeau bandeau--attention p-repris" role="status">Appel repris là où tu l’avais laissé. Pense à l’enregistrer.</p>';
+    if (essai) html += '<p class="bandeau" role="status">Compte d’essai : consultation seulement, rien n’est enregistré.</p>';
+    else if (s.etat) html += '<p class="bandeau" role="status">Le secrétariat a noté cette séance « ' + (s.etat === 'prof_absent' ? 'Prof absent' : 'Pas de cours') + ' ». Contactez-le si ce n’est pas exact.</p>';
+    else if (futur) html += '<p class="bandeau" role="status">Cette séance n’a pas encore eu lieu. Vous pourrez l’encoder à partir du ' + h(jourLong(s.date)) + '.</p>';
+    else if (!s.modifiable) html += '<p class="bandeau bandeau--attention" role="status">Le délai est passé (modifiable jusqu’au ' + court(s.limite) + '). Pour corriger, prévenez le secrétariat.</p>';
+    if (repris && !lecture) html += '<p class="bandeau bandeau--attention p-repris" role="status">Appel repris là où vous l’aviez laissé. Pensez à l’enregistrer.</p>';
     const {actifs, marques, libres, p, a} = comptes(s);
     if (!actifs.length) return html + '<p class="vide">Aucun étudiant inscrit à cette date.</p>';
     const reste = actifs.length - p - a;
     if (!lecture) {
-      html += '<div class="p-outils">' + (libres.some(e => !saisie[e.id]) ? '<button type="button" class="btn p-tous" data-action="tous">Tous présents</button><span class="p-aide">puis touche les absents</span>' : '')
+      html += '<div class="p-outils">' + (libres.some(e => !saisie[e.id]) ? '<button type="button" class="btn p-tous" data-action="tous">Tous présents</button><span class="p-aide">puis touchez les absents</span>' : '')
         + '<span class="p-comptes num">' + pluriel(p, 'présent') + ' · ' + pluriel(a, 'absent')
         + (reste ? ' · <b>' + reste + ' à indiquer</b>' : '') + '</span></div>';
     }
@@ -322,7 +361,7 @@
       if (reste) action = '<button type="button" class="btn btn--primaire p-action" data-action="suivant">Encore ' + reste + ' à indiquer</button>';
       else if (modifie || !s.encodee) action = '<button type="button" class="btn btn--primaire p-action" data-action="enregistrer">Enregistrer · ' + pluriel(p, 'présent') + ', ' + pluriel(a, 'absent') + '</button>';
       else action = '<button type="button" class="btn p-action" data-action="termine">Terminé</button>';
-      html += '<div class="p-pied"><span class="enregistrement" id="p-etat" data-etat="' + (modifie ? '' : s.encodee ? 'ok' : '') + '">'
+      html += '<div class="p-pied"><span class="enregistrement" id="p-etat" aria-live="polite" data-etat="' + (modifie ? '' : s.encodee ? 'ok' : '') + '">'
         + (modifie ? 'Non enregistré' : s.encodee ? 'Liste enregistrée' : 'Pas encore encodée') + '</span>'
         + '<span class="p-limite">Modifiable jusqu’au <span class="mono">' + court(s.limite) + '</span></span>' + action + '</div>';
     }
@@ -356,8 +395,9 @@
     if (etat) { etat.dataset.etat = ''; etat.textContent = 'Enregistrement…'; }
     try {
       const r = await api('presences/encoder', null, {groupe: tableau.groupe.id, seance: s.cle, marques: saisie});
+      const g = tableau.groupe.id;
       tableau = r.tableau;
-      effacerBrouillon();
+      effacerBrouillon(g, s.cle);
       preparerSaisie();
       afficherUE();
       const zone = app.querySelector('.p-encodage');
@@ -378,7 +418,7 @@
   }
   addEventListener('online', () => {
     if (!modifie || !app.querySelector('.bandeau--erreur')) return;
-    app.querySelector('.bandeau--erreur').textContent = 'Le réseau est revenu : tu peux enregistrer.';
+    app.querySelector('.bandeau--erreur').textContent = 'Le réseau est revenu : vous pouvez enregistrer.';
   });
 
   /* ---------- actions ---------- */
@@ -419,7 +459,7 @@
       // « Encore N à indiquer » : amène au premier étudiant oublié.
       const ligne = [...app.querySelectorAll('[data-eleve]')].find(l => !saisie[l.dataset.eleve]);
       if (!ligne) return;
-      ligne.scrollIntoView({block: 'center', behavior: 'smooth'});
+      ligne.scrollIntoView({block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
       ligne.classList.remove('p-oubli'); void ligne.offsetWidth; ligne.classList.add('p-oubli');
       ligne.querySelector('[data-valeur="P"]')?.focus({preventScroll: true});
     } else if (a === 'enregistrer') enregistrer(b);
@@ -428,11 +468,11 @@
   // Quitter une liste non enregistrée : un second toucher confirme (pas de fenêtre du navigateur).
   let confirmation = 0;
   function abandonner() {
-    if (Date.now() - confirmation < 4000) { modifie = false; repris = false; effacerBrouillon(); return true; }
+    if (Date.now() - confirmation < 4000) { modifie = false; repris = false; effacerBrouillon(tableau?.groupe?.id, seanceChoisie()?.cle); return true; }
     confirmation = Date.now();
     const zone = app.querySelector('.p-encodage');
     zone?.querySelector('.p-quitter')?.remove();
-    zone?.querySelector('.p-appel-tete')?.insertAdjacentHTML('afterend', '<p class="bandeau bandeau--attention p-quitter" role="alert">Liste non enregistrée. Enregistre-la, ou touche encore une fois pour l’abandonner.</p>');
+    zone?.querySelector('.p-appel-tete')?.insertAdjacentHTML('afterend', '<p class="bandeau bandeau--attention p-quitter" role="alert">Liste non enregistrée. Enregistrez-la, ou cliquez encore une fois pour l’abandonner.</p>');
     zone?.querySelector('.p-quitter')?.scrollIntoView({block: 'nearest'});
     return false;
   }

@@ -2190,7 +2190,7 @@ const ixWeek=()=>[0,1,2,3,4].map(k=>plus(etat.semaine,k));
 const ixSessions=(type,id)=>ixWeek().flatMap(j=>(PAR_DATE[j]||[]).filter(filtreDe(type,id)));
 function ixStatut(s){
  if(s.statut==='annulee')return {label:'Annulé',cancel:true};
- const aa=absSeance(s);if(!aa.length)return s.absent?{label:'Prof absent',cancel:true}:null;
+ const aa=absSeance(s);if(!aa.length)return s.absent?{label:'Pas cours',cancel:true}:null;
  const available=s.profs.some(p=>{const a=aa.find(a=>a.prof===p);return !a||(a.remplacant&&a.remplacant!==p&&!absentA(a.remplacant,s.date,s.debut,s.ue))});
  if(!available)return {label:'Prof absent',cancel:true};
  if(aa.some(a=>a.remplacant&&a.remplacant!==a.prof&&!absentA(a.remplacant,s.date,s.debut,s.ue)))return {label:'Remplacé',cancel:false};

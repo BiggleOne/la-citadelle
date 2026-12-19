@@ -222,7 +222,7 @@ const ok = (c, m) => { console.log((c ? 'OK   ' : 'ÉCHEC') + ' · ' + m); if (!
   await tel.goto(prof + '#accueil');
   await tel.locator('.rappels .a-traiter--jour a').tap();
   await tel.waitForSelector('.p-repris');
-  ok(/14 présents, 1 absent/.test(await action.innerText()), 'Après rechargement : « Appel repris là où tu l’avais laissé », rien n’est perdu.');
+  ok(/14 présents, 1 absent/.test(await action.innerText()), 'Après rechargement : « Appel repris là où vous l’aviez laissé », rien n’est perdu.');
   // Coupure du réseau au moment d’enregistrer.
   await tel.context().setOffline(true);
   await tel.evaluate(() => { window.__fetch = window.fetch; window.fetch = () => Promise.reject(new TypeError('Failed to fetch')); });

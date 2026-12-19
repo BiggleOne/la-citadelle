@@ -167,8 +167,9 @@ const visibles = p => p.evaluate(sel => [...document.querySelectorAll(sel)].filt
       etat.vue = 'annee'; rendre(); const an = [...document.querySelectorAll('.yd-cours.cancelled')].length;
       etat.vue = 'semaine'; rendre(); const e2 = document.querySelector(`[data-ix-seance="${A}"]`); if (e2) e2.scrollIntoView({block: 'center'});
       return {a, rm, an}; }, {S: ESSAI.section, L: ESSAI.semaine, A: ESSAI.absent, R: ESSAI.remplace});
-    c(r.a && r.a.cancel && /Prof absent/.test(r.a.texte) && /gradient/.test(r.a.fond), 'cours sans prof : « Prof absent », hachuré', JSON.stringify(r.a));
-    c(r.rm && !r.rm.cancel && !/Prof absent|Remplacé/.test(r.rm.texte), 'cours remplacé : affiché normalement', JSON.stringify(r.rm));
+    const statutAttendu = fichier === 'nouvelle-public.html' ? 'Pas cours' : 'Prof absent';
+    c(r.a && r.a.cancel && r.a.texte.includes(statutAttendu) && /gradient/.test(r.a.fond), 'cours sans prof : « Prof absent », hachuré', JSON.stringify(r.a));
+    c(r.rm && !r.rm.cancel && !/Pas cours|Prof absent|Remplacé/.test(r.rm.texte), 'cours remplacé : affiché normalement', JSON.stringify(r.rm));
     c(r.an > 0, `vue année : ${r.an} case(s) hachurée(s)`);
     if (quoi === 'élèves') c(contientNom(r.a.texte + ' ' + r.rm.texte).length === 0, 'aucun nom de prof sur ces cours', contientNom(r.a.texte).join(', '));
     await o.p.waitForTimeout(200); await o.p.screenshot({path: path.join(SORTIE, `${quoi === 'élèves' ? 'public' : 'profs'}-absent-${w}.png`)});

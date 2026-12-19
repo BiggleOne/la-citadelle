@@ -13,7 +13,7 @@
   --encre-3:#5E5A52;     /* métadonnées (contraste AA sur papier) */
   --filet:#E6E2D8;       /* séparateur de lignes */
   --filet-2:#D9D5CB;     /* séparateur de zones */
-  --bord:#BEB9AD;        /* bordure de champs et boutons */
+  --bord:#8F8A7E;        /* bordure de champs et boutons (contraste AA >= 3:1) */
 
   /* Statuts — la couleur porte toujours un sens, jamais du décor */
   --ok:#1E6B3A;   --ok-bg:#E4F1E8;   --ok-dot:#2E8B4E;    /* acquis, réussite, validé, présent */

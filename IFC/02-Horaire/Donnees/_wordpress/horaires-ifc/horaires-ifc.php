@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Horaires IFC
  * Description: Horaires de l'IFC réservés au personnel. Connexion Microsoft (compte IFC, groupe du personnel). Les données sont envoyées depuis l'application d'encodage avec une clé secrète.
- * Version: 0.7.7
+ * Version: 0.7.8
  * Requires PHP: 7.4
  * Author: IFC
  */

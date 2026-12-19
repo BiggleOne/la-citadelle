@@ -10,6 +10,7 @@ Affichage dans WordPress : [horaires_ifc da="nouvelle"] et [horaires_ifc_public 
 brouillon), les codes courts sans da="nouvelle" restent sur les pages actuelles.
 À relancer après chaque nouvelle version installée : python _wordpress\\construire_app_nouvelle.py
 """
+import re
 import sys
 from pathlib import Path
 
@@ -50,7 +51,8 @@ def assembler(html, porte, chargeur):
     if html.count('</head>') != 1:
         sys.exit('ERREUR : </head> introuvable.')
     html = html.replace('</head>', STYLE_PORTE + '\n</head>')
-    for interdit in ('src="donnees.js"', 'src="etudiants.js"', 'MAQUETTE', 'ixDossierMemoire', 'Simulation uniquement'):
+    html = re.sub(r"/\* mot de passe admin :.*?\*/\nconst EMPREINTE_DEFAUT = '[0-9a-f]{64}';", "const EMPREINTE_DEFAUT = '';", html)
+    for interdit in ('src="donnees.js"', 'src="etudiants.js"', 'MAQUETTE', 'ixDossierMemoire', 'Simulation uniquement', 'IFC2026'):
         if interdit in html:
             sys.exit(f'ERREUR : « {interdit} » encore présent.')
     return html

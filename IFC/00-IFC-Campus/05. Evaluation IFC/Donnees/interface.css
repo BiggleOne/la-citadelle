@@ -438,6 +438,9 @@ tr[aria-current] .ligne-etudiant b {font-weight:600}
 .sheet-signature small {color:var(--encre-3)}
 .sheet-signature[data-signature-etat=refaire] small {color:var(--ko-fort)}
 
+/* Dans IFC Campus : une seule marque IFC (celle du rail latéral). */
+body.dans-campus .brand b {display:none}
+
 /* Petits écrans */
 /* Téléphone : barre d’icônes en bas, comme une app (affichée seulement sous 700 px, voir plus bas). Libellé sous chaque icône. */
 :root {--h-barre-app:60px}
@@ -492,6 +495,15 @@ tr[aria-current] .ligne-etudiant b {font-weight:600}
   body.avec-barre-app {padding-bottom:calc(var(--h-barre-app) + env(safe-area-inset-bottom))}
   body.avec-barre-app .form-actions {bottom:calc(var(--h-barre-app) + env(safe-area-inset-bottom))}
   body.avec-barre-app .barre-app {display:flex}
+  /* Dans IFC Campus : la barre d’onglets du bas appartient à Campus ; les 4 écrans Évaluations restent accessibles en haut. */
+  body.dans-campus.avec-barre-app {padding-bottom:0}
+  body.dans-campus.avec-barre-app .form-actions {bottom:0}
+  body.dans-campus.avec-barre-app .barre-app {position:sticky;top:0;bottom:auto;height:52px;padding-bottom:0;border-top:0;border-bottom:1px solid var(--filet)}
+  body.dans-campus.avec-barre-app .barre-app button {gap:1px;min-height:48px}
+  body.dans-campus.avec-barre-app .barre-app button svg {width:20px;height:20px}
+  body.dans-campus.avec-barre-app .barre-app button[aria-current=page]::before {top:auto;bottom:0;border-radius:3px 3px 0 0}
+  body.dans-campus.avec-barre-app .barre-app-compte {top:4px}
+  body.dans-campus.avec-barre-app main .contexte-ue {top:52px}
   /* Onglets du téléphone : chaque bouton du bas montre un écran à lui. */
   body.avec-barre-app .navigation-groupes.liste-enseignant {display:none}
   body[data-onglet=etudiants] main :is(.mes-groupes,.aide-encodage) {display:none}

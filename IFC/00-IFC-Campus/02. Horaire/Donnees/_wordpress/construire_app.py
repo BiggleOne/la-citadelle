@@ -311,7 +311,8 @@ def assembler(html, porte, chargeur, style):
         if html.count(ancienne) != 1:
             sys.exit('ERREUR : palette introuvable : ' + ancienne[:40])
         html = html.replace(ancienne, ancienne.split('[')[0] + PALETTE)
-    for interdit in ('donnees.js"', 'etudiants.js"', '@test-admin'):
+    html = re.sub(r"/\* mot de passe admin :.*?\*/\r?\nconst EMPREINTE_DEFAUT = '[0-9a-f]{64}';", "const EMPREINTE_DEFAUT = '';", html)
+    for interdit in ('donnees.js"', 'etudiants.js"', '@test-admin', 'IFC2026'):
         if interdit in html.replace('Fichier <b>donnees.js</b>', ''):
             sys.exit(f'ERREUR : « {interdit} » encore présent.')
     return html

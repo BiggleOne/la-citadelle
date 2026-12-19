@@ -66,7 +66,7 @@ Options : `-Base`, `-Annee`, `-DossierBases`, `-Cible<Sortie>` (autre dossier de
   - année complète ;
   - passage des anciennes extensions et retour arrière.
 
-Versions : `ifc-campus-1.0.0.zip` (accueil en liens, remplacé), `ifc-campus-1.1.0.zip` (appli plein écran, remplacé), `ifc-campus-1.2.0.zip` (Présences et corrections de l'Horaire du 03/12, installé le 07/12), `ifc-campus-1.3.0.zip` (vitrine, connexion Microsoft en plein écran, état des espaces avec la version bêta et la liste des testeurs ; Évaluations 1.7.3 ; à installer).
+Versions : `ifc-campus-1.0.0.zip` (accueil en liens, remplacé), `ifc-campus-1.1.0.zip` (appli plein écran, remplacé), `ifc-campus-1.2.0.zip` (Présences et corrections de l'Horaire du 03/12, installé le 07/12), `ifc-campus-1.3.0.zip` (vitrine + bêta, remplacé), `ifc-campus-1.3.1.zip` (correctifs sécurité/fiabilité/mobile + Évaluations 1.7.4 + Horaire 09/12, remplacé), `ifc-campus-1.3.2.zip` (passe DA, polices locales, contrastes AA, finitions portail/iframes et vouvoiement partout ; prête à installer).
 
 Variable `IFC_CAPTURES=<dossier>` : `wordpress-campus.cjs` y garde les pages rendues (`vitrine-*.html`) pour les contrôler à l'écran.
 

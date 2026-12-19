@@ -60,16 +60,29 @@
     if (!v && vitrine && !appli.hidden) versVitrine(); else if (vues.includes(v)) entrer(v);
   });
 
-  // Déconnexion : le compte Microsoft mémorisé est oublié aussi (Mes horaires redemandera la connexion).
+  // Déconnexion : le compte Microsoft mémorisé et tous les brouillons de l’onglet sont oubliés (poste partagé).
   function oublierMicrosoft(client) {
     try {
       for (const k of Object.keys(localStorage)) {
         if (k.startsWith('msal.') || (client && k.includes(client))) localStorage.removeItem(k);
       }
     } catch (e) { /* stockage indisponible : rien à oublier */ }
+    try {
+      for (const k of Object.keys(sessionStorage)) {
+        if (k === 'ifcp-brouillon' || k.startsWith('ifcc.') || k.startsWith('ifc-evaluations-secours:')
+            || k.startsWith('msal.') || (client && k.includes(client))) {
+          sessionStorage.removeItem(k);
+        }
+      }
+    } catch (e) { /* stockage indisponible */ }
   }
   for (const b of document.querySelectorAll('[data-sortir]')) {
-    b.addEventListener('click', e => { e.preventDefault(); oublierMicrosoft(appli.dataset.client); location.assign(appli.dataset.sortie); });
+    b.addEventListener('click', e => {
+      e.preventDefault();
+      oublierMicrosoft(appli.dataset.client);
+      const cible = b.getAttribute('href') || appli.dataset.sortie;
+      if (cible) location.assign(cible);
+    });
   }
 
   /* ---------- vitrine : heure, apparitions, carte qui suit la souris ---------- */
@@ -122,8 +135,8 @@
       headers: {'Content-Type': 'application/json'}, body: JSON.stringify(donnees), cache: 'no-store'
     });
     const resultat = await r.json().catch(() => null);
-    if (!resultat) throw new ErreurSite('Le site a refusé la demande de connexion (erreur ' + r.status + '). Préviens la direction.');
-    if (!r.ok || !resultat.success) throw new ErreurSite(resultat.data?.message || 'La connexion a échoué. Réessaie.');
+    if (!resultat) throw new ErreurSite('Le site a refusé la demande de connexion (erreur ' + r.status + '). Prévenez la direction.');
+    if (!r.ok || !resultat.success) throw new ErreurSite(resultat.data?.message || 'La connexion a échoué. Réessayez.');
     return resultat.data;
   }
   const demande = (nonce, plus) => Object.assign({nonce, scopes: ['openid', 'profile', 'email']}, plus);
@@ -131,9 +144,9 @@
 
   function messageMicrosoft(e) {
     const code = e?.errorCode || '';
-    if (code === 'interaction_in_progress') return 'Une connexion Microsoft était déjà en cours. Recharge la page.';
-    if (code === 'user_cancelled' || code === 'access_denied') return 'La connexion Microsoft a été annulée. Clique sur « Se connecter avec Microsoft » pour recommencer.';
-    return 'La connexion Microsoft n’a pas abouti' + (code ? ' (' + code + ')' : '') + '. Réessaie.';
+    if (code === 'interaction_in_progress') return 'Une connexion Microsoft était déjà en cours. Rechargez la page.';
+    if (code === 'user_cancelled' || code === 'access_denied') return 'La connexion Microsoft a été annulée. Cliquez sur « Se connecter avec Microsoft » pour recommencer.';
+    return 'La connexion Microsoft n’a pas abouti' + (code ? ' (' + code + ')' : '') + '. Réessayez.';
   }
   // La page passe de l’écran « On te reconnaît… » à la vitrine, avec le bouton de connexion.
   function vitrineConnexion(message) {
@@ -146,9 +159,9 @@
     try { for (const k of Object.keys(sessionStorage)) if (k.includes('interaction.status')) sessionStorage.removeItem(k); } catch (e) { /* rien */ }
   }
   async function ouvrir(reponse) {
-    client.setActiveAccount(reponse.account);
-    etat.textContent = 'Ouverture de ton espace…';
+    etat.textContent = 'Ouverture de votre espace…';
     await envoyer(config.ouvrir, {jeton: reponse.idToken});
+    client.setActiveAccount(reponse.account);
     ecrire(REPRISE, null);
     location.replace(config.page);   // la page revient avec la session : vitrine à ton nom
   }
@@ -196,7 +209,7 @@
     // Pas de reconnexion automatique juste après « Sortir », ni en boucle si la page Microsoft vient d’être quittée.
     const recent = Date.now() - Number(lire(ESSAI) || 0) < 120000;
     if (config.auto !== '1' || recent) {
-      vitrineConnexion(recent && config.auto === '1' ? 'La connexion Microsoft n’a pas été terminée. Clique sur « Se connecter avec Microsoft » pour recommencer.' : '');
+      vitrineConnexion(recent && config.auto === '1' ? 'La connexion Microsoft n’a pas été terminée. Cliquez sur « Se connecter avec Microsoft » pour recommencer.' : '');
       return;
     }
 
@@ -216,6 +229,6 @@
     // 3. Page Microsoft en plein écran, qui revient ici.
     await versMicrosoft(false);
   })().catch(e => {
-    vitrineConnexion(e instanceof ErreurSite ? e.message : client ? messageMicrosoft(e) : 'Impossible de préparer la connexion Microsoft. Recharge la page ou préviens la direction.');
+    vitrineConnexion(e instanceof ErreurSite ? e.message : client ? messageMicrosoft(e) : 'Impossible de préparer la connexion Microsoft. Rechargez la page ou prévenez la direction.');
   });
 })();

@@ -77,11 +77,16 @@ function hifc_erreur($code, $message) {
     return new WP_REST_Response(['ok' => false, 'erreur' => $message], $code);
 }
 
+function hifc_secure() {
+    return is_ssl() || in_array(wp_parse_url(home_url(), PHP_URL_HOST), ['127.0.0.1', 'localhost', '::1'], true);
+}
+
 // corps envoyé en text/plain (pas de requête préalable du navigateur).
 // Le pare-feu de l'hébergeur coupe les envois de plus de ~128 Ko (constaté le 13/10/2026) : l'application envoie
 // les données compressées (gzip + base64) en morceaux : {"cle", "envoi", "partie", "total", "gzip"}.
 // L'ancien format {"cle", "donnees": {...}} reste accepté pour les petits envois et les tests.
 function hifc_publier(WP_REST_Request $req) {
+    if (!hifc_secure()) return hifc_erreur(503, 'Publication indisponible : le site doit être en https.');
     $r = hifc_reglages();
     $brut = $req->get_body();
     if (strlen($brut) > HIFC_MAX_OCTETS) return hifc_erreur(413, 'Données trop volumineuses.');
@@ -118,15 +123,16 @@ function hifc_publier(WP_REST_Request $req) {
     $json = wp_json_encode($d, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     if ($json === false) return hifc_erreur(400, 'Données illisibles.');
     $dossier = hifc_preparer_dossier();
-    $tmp = "$dossier/" . HIFC_FICHIER . '.tmp';
+    $tmp = "$dossier/" . HIFC_FICHIER . '.' . uniqid('', true) . '.tmp';
     if (file_put_contents($tmp, "<?php exit; ?>\n" . $json, LOCK_EX) === false || !rename($tmp, "$dossier/" . HIFC_FICHIER)) {
+        @unlink($tmp);
         return hifc_erreur(500, 'Écriture impossible sur le serveur.');
     }
     // version publique, fabriquée ici à partir des mêmes données : aucun nom ne quitte le serveur pour la page publique
     $pub = wp_json_encode(hifc_version_publique($d), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
-    $tmp = "$dossier/" . HIFC_PUBLIC . '.tmp';
-    if ($pub === false || file_put_contents($tmp, "<?php exit; ?>
-" . $pub, LOCK_EX) === false || !rename($tmp, "$dossier/" . HIFC_PUBLIC)) {
+    $tmp = "$dossier/" . HIFC_PUBLIC . '.' . uniqid('', true) . '.tmp';
+    if ($pub === false || file_put_contents($tmp, "<?php exit; ?>\n" . $pub, LOCK_EX) === false || !rename($tmp, "$dossier/" . HIFC_PUBLIC)) {
+        @unlink($tmp);
         return hifc_erreur(500, 'Écriture de la version publique impossible.');
     }
     $r['publie_le'] = current_time('mysql');
@@ -174,12 +180,14 @@ function hifc_morceau(array $c) {
     }
     for ($i = 0; $i < $total; $i++) @unlink("$dossier/$envoi-$i.php");
     $gz = base64_decode($b64, true);
-    $json = $gz === false ? false : @gzdecode($gz);
+    if (!function_exists('gzdecode')) return hifc_erreur(500, 'Décompression indisponible.');
+    $json = $gz === false ? false : @gzdecode($gz, HIFC_MAX_OCTETS);
     $d = $json === false ? null : json_decode($json, true);
     return is_array($d) ? $d : hifc_erreur(400, 'Données compressées illisibles.');
 }
 
 function hifc_lire(WP_REST_Request $req) {
+    if (!hifc_secure()) return hifc_erreur(503, 'Connexion indisponible : le site doit être en https.');
     $jeton = $req->get_header('x_horaires_jeton');   // en-tête propre : certains hébergeurs suppriment « Authorization »
     $verif = hifc_verifier_jeton((string) $jeton);
     if ($verif !== true) return hifc_erreur(403, $verif);
@@ -201,8 +209,7 @@ function hifc_lire_public() {
     $txt = file_get_contents($f);
     header('Content-Type: application/json; charset=utf-8');
     header('Cache-Control: public, max-age=300');
-    echo substr($txt, strpos($txt, "
-") + 1);
+    echo substr($txt, strpos($txt, "\n") + 1);
     exit;
 }
 
@@ -220,10 +227,16 @@ function hifc_b64($s) {
 
 function hifc_cles_microsoft($tenant, $forcer = false) {
     $cache = 'hifc_jwks_' . md5($tenant);
-    $cles = $forcer ? false : get_transient($cache);
-    if (is_array($cles)) return $cles;
+    $cles = get_transient($cache);
+    if ($forcer) {
+        $verrou = 'hifc_jwks_rafraichi_' . md5($tenant);
+        if (get_transient($verrou)) return is_array($cles) ? $cles : [];
+        set_transient($verrou, 1, 5 * MINUTE_IN_SECONDS);
+    } elseif (is_array($cles)) {
+        return $cles;
+    }
     $rep = wp_remote_get("https://login.microsoftonline.com/$tenant/discovery/v2.0/keys", ['timeout' => 10]);
-    if (is_wp_error($rep) || wp_remote_retrieve_response_code($rep) !== 200) return [];
+    if (is_wp_error($rep) || wp_remote_retrieve_response_code($rep) !== 200) return is_array($cles) ? $cles : [];
     $jwks = json_decode(wp_remote_retrieve_body($rep), true);
     $cles = [];
     foreach ($jwks['keys'] ?? [] as $k) {

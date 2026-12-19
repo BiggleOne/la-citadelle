@@ -62,7 +62,11 @@ def construire():
     brut = SOURCE.read_text(encoding='utf-8')
     crlf = '\r\n' in brut
     html = brut.replace('\r\n', '\n')
-    sortie = {'nouvelle.html': assembler(html, PORTE, CHARGEUR), 'nouvelle-public.html': assembler(html, PORTE_PUBLIC, CHARGEUR_PUBLIC)}
+    statut_absence = "if(!aa.length)return s.absent?{label:'Prof absent',cancel:true}:null;"
+    if html.count(statut_absence) != 1:
+        sys.exit("ERREUR : statut d'absence introuvable ou ambigu.")
+    html_public = html.replace(statut_absence, statut_absence.replace('Prof absent', 'Pas cours'))
+    sortie = {'nouvelle.html': assembler(html, PORTE, CHARGEUR), 'nouvelle-public.html': assembler(html_public, PORTE_PUBLIC, CHARGEUR_PUBLIC)}
     if not (DEST / 'msal-browser.min.js').exists() or not (DEST / 'redirection.html').exists():
         sys.exit('ERREUR : msal-browser.min.js ou redirection.html manquant dans ' + str(DEST))
     for nom, texte in sortie.items():

@@ -1129,11 +1129,17 @@
         .map(e=>'<li>'+h(e.nom)+' · '+h(e.matricule)+'</li>').join('')+'</ul></section>' : '');
   }
 
-  // Téléphone : barre d’icônes fixe en bas, comme dans une app (enseignant seulement ; masquée par la feuille de style au-delà de 700 px).
+  // Téléphone : barre d’icônes en bas en page autonome, ou collée en haut dans IFC Campus (pour éviter deux barres en bas).
+  const dansCampus = (() => {
+    try { return window.self !== window.top && Boolean(window.top.document.querySelector('#ecran-appli')); }
+    catch { return window.self !== window.top; }
+  })();
+  if (dansCampus) document.body.classList.add('dans-campus');
   const barreApp = document.createElement('nav');
   barreApp.className = 'barre-app no-print';
   barreApp.setAttribute('aria-label', 'Navigation rapide');
-  document.body.append(barreApp);
+  if (dansCampus && main) main.before(barreApp);
+  else document.body.append(barreApp);
   const icones = {
     groupes:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
     etudiants:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.3 3.3 0 0 1 0 6.4M18.5 14.8c1.7.7 2.7 2.4 3 5.2"/>',

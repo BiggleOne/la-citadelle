@@ -8,6 +8,7 @@ kbd{font-family:var(--f-mono);font-size:var(--t-12);padding:0 4px;border:1px sol
 .cache{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 .appli{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr)}
+body.dans-portail .ifc-marque{display:none}
 #contenu{overflow:auto;min-height:0;outline:none}
 .ifc-nav a .num{font-weight:var(--g-moyen);color:var(--ko)}
 .zone{padding:var(--e-12) var(--e-16) var(--e-48)}
@@ -113,8 +114,8 @@ kbd{font-family:var(--f-mono);font-size:var(--t-12);padding:0 4px;border:1px sol
 #impression .i-seance span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:7pt;font-weight:400;white-space:nowrap;max-height:19mm;overflow:hidden;display:inline-block}
 #impression .i-grille td{height:6mm;width:8mm}
 #impression .i-tot{width:9mm;font-size:8pt;font-weight:600}
-#impression .i-hors{background:#d9d9d9}
-#impression .i-etat{background:#f0f0f0}
+#impression .i-hors{background:#d9d9d9;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+#impression .i-etat{background:#f0f0f0;print-color-adjust:exact;-webkit-print-color-adjust:exact}
 #impression .i-etat span{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:600;font-size:8.5pt;letter-spacing:.05em}
 #impression .barre-v{width:.6mm;height:4mm;background:#000}
 #impression .barre-h{width:4mm;height:.6mm;background:#000}

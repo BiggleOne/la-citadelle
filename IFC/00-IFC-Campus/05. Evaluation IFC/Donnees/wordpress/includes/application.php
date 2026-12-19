@@ -440,6 +440,9 @@ function ifce_workspace(): void {
     header('Cache-Control: private, no-store, max-age=0');
     header('X-Robots-Tag: noindex, nofollow, noarchive');
     header('Referrer-Policy: same-origin');
+    header('X-Frame-Options: SAMEORIGIN');
+    header("Content-Security-Policy: frame-ancestors 'self'");
+    header('X-Content-Type-Options: nosniff');
     header('Content-Type: text/html; charset=UTF-8');
     ob_start();
     require IFCE_DIR . 'app/page.php';

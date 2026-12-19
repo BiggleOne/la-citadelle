@@ -5,6 +5,7 @@
 @font-face{font-family:'Bricolage Grotesque';font-weight:200 800;font-stretch:75% 100%;font-display:swap;src:url('fonts/bricolage-grotesque-latin.woff2') format('woff2')}
 @font-face{font-family:'Bricolage Grotesque';font-weight:200 800;font-stretch:75% 100%;font-display:swap;src:url('fonts/bricolage-grotesque-latin-ext.woff2') format('woff2');unicode-range:U+0100-024F,U+1E00-1EFF}
 @font-face{font-family:'JetBrains Mono';font-weight:100 800;font-display:swap;src:url('fonts/jetbrains-mono-latin.woff2') format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-weight:100 800;font-display:swap;src:url('fonts/jetbrains-mono-latin-ext.woff2') format('woff2');unicode-range:U+0100-024F,U+1E00-1EFF}
 
 /* quel écran est montré : vitrine, passage (connexion automatique) ou appli */
 body[data-ecran="vitrine"] #ecran-appli,body[data-ecran="passage"] #ecran-appli{display:none!important}
@@ -12,7 +13,7 @@ body:not([data-ecran="vitrine"]) #ecran-vitrine{display:none!important}
 body:not([data-ecran="passage"]) #ecran-passage{display:none!important}
 
 .vitrine,.v-passage{
-  --v-rouge:#E5372B; --v-jaune:#FFC53D; --v-bleu:#1F3FD1; --v-rose:#F6C7BE; --v-menthe:#BFE3C9;
+  --v-rouge:#E5372B; --v-rouge-fond:#C92B20; --v-rouge-texte:#9E2218; --v-jaune:#FFC53D; --v-bleu:#1F3FD1; --v-rose:#F6C7BE; --v-menthe:#BFE3C9;
   --v-creme:#F4EFE4; --v-papier:#FBF8F1; --v-encre:#0E0E0E; --v-encre-2:#3A3832; --v-encre-3:#5E5A52;
   --v-bord:2px solid var(--v-encre); --v-r:22px}
 .vitrine{
@@ -43,7 +44,7 @@ body:not([data-ecran="passage"]) #ecran-passage{display:none!important}
 .v-heure{font-family:'JetBrains Mono',monospace;font-size:13px;padding:5px 9px;border:var(--v-bord);border-radius:999px;background:var(--v-papier);font-variant-numeric:tabular-nums}
 
 /* héros */
-.v-heros{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(320px,.75fr);align-items:end;gap:32px;min-height:calc(100svh - 70px);padding:clamp(28px,5vw,64px) clamp(16px,4vw,48px) clamp(32px,5vw,64px);background:var(--v-rouge);color:var(--v-papier);border-bottom:var(--v-bord)}
+.v-heros{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(320px,.75fr);align-items:end;gap:32px;min-height:calc(100svh - 70px);padding:clamp(28px,5vw,64px) clamp(16px,4vw,48px) clamp(32px,5vw,64px);background:var(--v-rouge-fond);color:var(--v-papier);border-bottom:var(--v-bord)}
 .v-points{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.22) 1.4px,transparent 1.6px);background-size:22px 22px;-webkit-mask-image:linear-gradient(115deg,#000 20%,transparent 70%);mask-image:linear-gradient(115deg,#000 20%,transparent 70%)}
 .v-formes{position:absolute;inset:0;pointer-events:none}
 .v-forme{position:absolute;border:var(--v-bord,2px solid #0E0E0E)}
@@ -94,7 +95,7 @@ body:not([data-ecran="passage"]) #ecran-passage{display:none!important}
 /* sections */
 .v-section{padding:clamp(56px,9vw,120px) clamp(16px,4vw,48px)}
 .v-etiquette{display:inline-block;margin-bottom:18px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--v-encre-2)}
-.v-etiquette b{color:var(--v-rouge)}
+.v-etiquette b{color:var(--v-rouge-texte)}
 .v-grand-texte{max-width:22ch;margin:0;font-size:clamp(38px,5.6vw,84px);font-weight:700;line-height:.98;letter-spacing:-.04em}
 .v-grand-texte em{font-style:normal;background:linear-gradient(transparent 58%,var(--v-jaune) 58%,var(--v-jaune) 92%,transparent 92%);padding:0 .06em}
 .v-rond{display:inline-block;padding:0 .18em;border:3px solid var(--v-encre);border-radius:999px;line-height:.9}
@@ -155,7 +156,7 @@ a.v-tuile:hover .v-go{transform:rotate(-45deg)}
 .v-pied{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;padding:24px clamp(16px,4vw,48px) 40px;border-top:var(--v-bord);font-size:14px;color:var(--v-encre-2)}
 
 /* écran de passage */
-.v-passage{position:fixed;inset:0;z-index:30;display:grid;place-items:center;overflow:hidden;background:#E5372B;color:#FBF8F1;font-family:'Bricolage Grotesque',system-ui,sans-serif;text-align:center}
+.v-passage{position:fixed;inset:0;z-index:30;display:grid;place-items:center;overflow:hidden;background:var(--v-rouge-fond,#C92B20);color:#FBF8F1;font-family:'Bricolage Grotesque',system-ui,sans-serif;text-align:center}
 .v-passage .v-forme{border:2px solid #0E0E0E}
 .v-passage .v-pastille{background:#0E0E0E;height:32px;padding:0 10px;font-size:14px}
 .v-passage-texte{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:14px;padding:24px}
@@ -177,8 +178,14 @@ a.v-tuile:hover .v-go{transform:rotate(-45deg)}
 @keyframes v-defile{to{transform:translateX(-33.333%)}}
 @keyframes v-respire{50%{opacity:.6}}
 @media (prefers-reduced-motion:reduce){
+  .vitrine{scroll-behavior:auto}
   .vitrine *,.vitrine *::before,.vitrine *::after,.v-passage *{animation:none!important;transition:none!important}
   .vitrine.v-anime .v-apparait{opacity:1;transform:none}
+}
+@media print{
+  .vitrine{position:static;overflow:visible}
+  .vitrine::before,.v-barre,.v-formes,.v-defile{display:none!important}
+  .v-heros{min-height:0;print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
 
 /* téléphone */

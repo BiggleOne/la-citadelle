@@ -57,12 +57,17 @@ svg.ico--petit{width:14px;height:14px}
 .pied{margin:0 var(--e-16);padding-top:var(--e-12);border-top:1px solid var(--filet-2);color:var(--encre-3);font-size:var(--t-12)}
 .copie{position:fixed;left:50%;bottom:var(--e-24);transform:translateX(-50%)}
 
+.onglets{display:none}
 @media (max-width: 720px){
   .appli{grid-template-columns:minmax(0,1fr);grid-template-areas:"vue"}
   .cote-nav{display:none}
+  .vue{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
   .colonnes{grid-template-columns:1fr;gap:0}
   .outil{grid-template-columns:auto minmax(0,1fr)}
   .outil .actions{grid-column:2;justify-content:flex-start}
+  .onglets{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:10;height:calc(60px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:var(--surface);border-top:1px solid var(--encre)}
+  .onglets a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:var(--h-touch-l);text-decoration:none;color:var(--encre-3);font-size:var(--t-12);font-weight:var(--g-moyen);border-top:2px solid transparent;margin-top:-1px}
+  .onglets a[aria-current="page"]{color:var(--encre);font-weight:var(--g-fort);border-top-color:var(--encre)}
 }
 </style>
 </head>
@@ -74,21 +79,21 @@ svg.ico--petit{width:14px;height:14px}
   <symbol id="i-organisation" viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 8h6M9 12h6M9 16h3"/></symbol>
   <symbol id="i-suivi" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M16 5a3 3 0 0 1 0 6M18 15c2 .5 3 2.5 3 5"/></symbol>
   <symbol id="i-evaluation" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></symbol>
-  <symbol id="i-presence" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M8 12l3 3 5-6"/></symbol>
+  <symbol id="i-presence" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M8 4v16M4 9h16M12 12v5M15 14.5h3"/></symbol>
   <symbol id="i-externe" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
 </svg>
 
 <div class="appli" id="appli" data-vue="accueil">
   <nav class="cote-nav" aria-label="Outils">
     <span class="ifc-marque">IFC</span>
-    <a href="#accueil" data-vue="accueil"><svg class="ico"><use href="#i-accueil"/></svg>Accueil</a>
-    <a href="#horaire" data-vue="horaire"><svg class="ico"><use href="#i-horaire"/></svg>Horaire</a>
-    <a href="#suivi" data-vue="suivi"><svg class="ico"><use href="#i-suivi"/></svg>Suivi des élèves</a>
-    <a href="#presences" data-vue="presences"><svg class="ico"><use href="#i-presence"/></svg>Présences</a>
+    <a href="#accueil" data-vue="accueil"><svg class="ico" aria-hidden="true"><use href="#i-accueil"/></svg>Accueil</a>
+    <a href="#horaire" data-vue="horaire"><svg class="ico" aria-hidden="true"><use href="#i-horaire"/></svg>Horaire</a>
+    <a href="#suivi" data-vue="suivi"><svg class="ico" aria-hidden="true"><use href="#i-suivi"/></svg>Suivi des élèves</a>
+    <a href="#presences" data-vue="presences"><svg class="ico" aria-hidden="true"><use href="#i-presence"/></svg>Présences</a>
     <div class="separe">Dans un onglet</div>
-    <a class="externe" href="02.%20Horaire/Prive/index.html" target="_blank" rel="noopener"><svg class="ico"><use href="#i-encoder"/></svg><svg class="ico ico--petit"><use href="#i-externe"/></svg>Encoder l’horaire</a>
-    <a class="externe" href="03.%20Organisation%20de%20l'ann%C3%A9e/Suivi%20IFC.html" target="_blank" rel="noopener"><svg class="ico"><use href="#i-organisation"/></svg><svg class="ico ico--petit"><use href="#i-externe"/></svg>Organisation</a>
-    <a class="externe" href="05.%20Evaluation%20IFC/IFC%20Evaluations.html" target="_blank" rel="noopener"><svg class="ico"><use href="#i-evaluation"/></svg><svg class="ico ico--petit"><use href="#i-externe"/></svg>Évaluation</a>
+    <a class="externe" href="02.%20Horaire/Prive/index.html" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-encoder"/></svg><svg class="ico ico--petit" aria-hidden="true"><use href="#i-externe"/></svg>Encoder l’horaire</a>
+    <a class="externe" href="03.%20Organisation%20de%20l'ann%C3%A9e/Suivi%20IFC.html" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-organisation"/></svg><svg class="ico ico--petit" aria-hidden="true"><use href="#i-externe"/></svg>Organisation</a>
+    <a class="externe" href="05.%20Evaluation%20IFC/IFC%20Evaluations.html" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-evaluation"/></svg><svg class="ico ico--petit" aria-hidden="true"><use href="#i-externe"/></svg>Évaluation</a>
     <div class="bas">Secrétariat<br><span class="mono">T:</span></div>
   </nav>
 
@@ -126,6 +131,12 @@ svg.ico--petit{width:14px;height:14px}
   <section class="vue vue--cadre" id="vue-horaire" hidden aria-label="Horaire"><iframe title="Horaire" data-src="02.%20Horaire/Public/index.html"></iframe></section>
   <section class="vue vue--cadre" id="vue-suivi" hidden aria-label="Suivi des élèves"><iframe title="Suivi des élèves" data-src="04.%20Suivi%20des%20%C3%A9l%C3%A8ves/Suivi%20des%20%C3%A9l%C3%A8ves.html"></iframe></section>
   <section class="vue vue--cadre" id="vue-presences" hidden aria-label="Présences"><iframe title="Présences" data-src="06.%20Pr%C3%A9sences/Pr%C3%A9sences.html"></iframe></section>
+  <nav class="onglets" aria-label="Outils (navigation rapide)">
+    <a href="#accueil" data-vue="accueil"><svg class="ico" aria-hidden="true"><use href="#i-accueil"/></svg>Accueil</a>
+    <a href="#horaire" data-vue="horaire"><svg class="ico" aria-hidden="true"><use href="#i-horaire"/></svg>Horaire</a>
+    <a href="#suivi" data-vue="suivi"><svg class="ico" aria-hidden="true"><use href="#i-suivi"/></svg>Suivi</a>
+    <a href="#presences" data-vue="presences"><svg class="ico" aria-hidden="true"><use href="#i-presence"/></svg>Présences</a>
+  </nav>
 </div>
 <div class="toast copie" role="status" hidden id="copie">Chemin copié. Windows + R, coller, Entrée.</div>
 
@@ -141,7 +152,7 @@ svg.ico--petit{width:14px;height:14px}
       var s = document.getElementById('vue-' + n); s.hidden = n !== v;
       var f = s.querySelector('iframe'); if (n === v && f && !f.getAttribute('src')) f.src = f.dataset.src;
     });
-    document.querySelectorAll('.cote-nav a[data-vue]').forEach(function (a) {
+    document.querySelectorAll('.cote-nav a[data-vue], .onglets a[data-vue]').forEach(function (a) {
       if (a.dataset.vue === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
   }
@@ -153,6 +164,8 @@ svg.ico--petit{width:14px;height:14px}
   var auj = new Date();
   document.getElementById('date-jour').textContent = JOURS[auj.getDay()] + ' ' + auj.getDate() + ' ' + MOIS[auj.getMonth()] + ' ' + auj.getFullYear();
 
+  function h(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function entier(v) { var n = parseInt(v, 10); return isFinite(n) && n > 0 ? n : 0; }
   function lireDate(iso) { var m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?/); return m ? {d: new Date(+m[1], m[2] - 1, +m[3], +(m[4] || 0), +(m[5] || 0)), texte: m[3] + '/' + m[2] + '/' + m[1] + (m[4] ? ' à ' + m[4] + ':' + m[5] : '')} : null; }
   function jours(d) { return Math.floor((new Date(auj.getFullYear(), auj.getMonth(), auj.getDate()) - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 864e5); }
   function ilya(n) { return n <= 0 ? 'aujourd’hui' : n === 1 ? 'hier' : 'il y a ' + n + ' jours'; }
@@ -188,15 +201,16 @@ svg.ico--petit{width:14px;height:14px}
     var lu = r && !r.demo && lireDate(r.le);
     if (!lu) etat('etat-presences', 'Pas encore ouvert sur ce poste');
     else {
+      var manq = entier(r.manquantes), ret = entier(r.retard), ver = entier(r.verifier), cod = entier(r.codes);
       var vieux = jours(lu.d) > 0 ? ' (chiffres du ' + lu.texte.slice(0, 10) + ', ouvrir pour actualiser)' : '';
-      etat('etat-presences', r.manquantes + ' liste' + (r.manquantes > 1 ? 's' : '') + ' non encodée' + (r.manquantes > 1 ? 's' : '') + ', dont ' + r.retard + ' en retard' + vieux);
+      etat('etat-presences', manq + ' liste' + (manq > 1 ? 's' : '') + ' non encodée' + (manq > 1 ? 's' : '') + ', dont ' + ret + ' en retard' + vieux);
       var lien = '<a class="btn" href="#presences">Ouvrir</a>';
-      if (r.retard) taches.push({ordre: 3, titre: 'Présences : listes en retard', badge: 'warn', etat: r.retard + ' en retard de plus de 7 jours',
-        detail: r.manquantes + ' non encodée' + (r.manquantes > 1 ? 's' : '') + ' en tout' + vieux, bouton: lien});
-      if (r.verifier || r.codes) taches.push({ordre: 4, titre: 'Présences : à vérifier', badge: 'warn',
-        etat: (r.verifier ? r.verifier + ' séance' + (r.verifier > 1 ? 's' : '') + ' déplacée' + (r.verifier > 1 ? 's' : '') : '') + (r.verifier && r.codes ? ' · ' : '') + (r.codes ? r.codes + ' code' + (r.codes > 1 ? 's' : '') + ' sans UE' : ''),
+      if (ret) taches.push({ordre: 3, titre: 'Présences : listes en retard', badge: 'warn', etat: ret + ' en retard de plus de 7 jours',
+        detail: manq + ' non encodée' + (manq > 1 ? 's' : '') + ' en tout' + vieux, bouton: lien});
+      if (ver || cod) taches.push({ordre: 4, titre: 'Présences : à vérifier', badge: 'warn',
+        etat: (ver ? ver + ' séance' + (ver > 1 ? 's' : '') + ' déplacée' + (ver > 1 ? 's' : '') : '') + (ver && cod ? ' · ' : '') + (cod ? cod + ' code' + (cod > 1 ? 's' : '') + ' sans UE' : ''),
         detail: 'dans Présences', bouton: lien});
-      if (!r.retard && !r.verifier && !r.codes) taches.push({ordre: 9, titre: 'Présences', badge: 'ok', etat: r.manquantes ? r.manquantes + ' dans le délai des profs' : 'Tout est encodé', detail: 'lu le ' + lu.texte});
+      if (!ret && !ver && !cod) taches.push({ordre: 9, titre: 'Présences', badge: 'ok', etat: manq ? manq + ' dans le délai des profs' : 'Tout est encodé', detail: 'lu le ' + lu.texte});
     }
     taches.sort(function (a, b) { return a.ordre - b.ordre; });
     var aFaire = taches.filter(function (t) { return t.badge === 'warn'; }).length;
@@ -206,12 +220,19 @@ svg.ico--petit{width:14px;height:14px}
       var bouton = t.bouton || '';
       var aide = '';
       if (t.gips && !gipsFait) { gipsFait = true; bouton = '<button type="button" class="btn" data-copier>Copier le lanceur</button>';
-        aide = '<div class="aide">Un seul lanceur pour l’Évaluation et le Suivi : <code>Donnees\\gips\\Actualiser GIPS.bat</code>. Copie-le, puis Windows + R, coller, Entrée.</div>'; }
-      return '<div class="tache"><div><div class="titre">' + t.titre + '</div><div class="detail"><span class="badge badge--' + t.badge + '">' + t.etat + '</span><span>' + t.detail + '</span></div></div>' + bouton + aide + '</div>';
+        aide = '<div class="aide">Un seul lanceur pour l’Évaluation et le Suivi : <code>Donnees\\gips\\Actualiser GIPS.bat</code>. Copiez-le, puis Windows + R, coller, Entrée.</div>'; }
+      return '<div class="tache"><div><div class="titre">' + h(t.titre) + '</div><div class="detail"><span class="badge badge--' + h(t.badge) + '">' + h(t.etat) + '</span><span>' + h(t.detail) + '</span></div></div>' + bouton + aide + '</div>';
     }).join('') + (aFaire ? '' : '<p class="vide">Tout est à jour.</p>');
     var b = document.querySelector('[data-copier]');
     if (b) b.addEventListener('click', function () {
-      navigator.clipboard.writeText(GIPS_BAT).then(function () { var c = document.getElementById('copie'); c.hidden = false; setTimeout(function () { c.hidden = true; }, 5000); });
+      var c = document.getElementById('copie');
+      navigator.clipboard.writeText(GIPS_BAT).then(function () {
+        c.textContent = 'Chemin copié. Windows + R, coller, Entrée.';
+        c.hidden = false; setTimeout(function () { c.hidden = true; }, 5000);
+      }, function () {
+        c.textContent = 'Copie impossible dans ce navigateur. Ouvrez Donnees\\gips\\Actualiser GIPS.bat.';
+        c.hidden = false; setTimeout(function () { c.hidden = true; }, 6000);
+      });
     });
   });
 })();

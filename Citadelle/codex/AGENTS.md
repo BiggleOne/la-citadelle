@@ -304,7 +304,10 @@ Envoyer les travaux sur GitHub (depot prive `BiggleOne/la-citadelle`).
 - D'abord `sauvegarder.ps1 -Essai` : montrer a l'utilisateur, par dossier, ce qui a change (ajouts, retraits, taille).
 - Puis `sauvegarder.ps1 -Message "..."` avec un message court en francais qui dit ce qui a change (ex. `Horaire : export PDF profs`).
 - Confirmer en une ligne : envoye, nombre de changements, dossiers touches. Signaler toute source absente (disque E: non branche).
-- Jamais dans le depot : `registre_comptes.csv`, fichiers de connexion, `_archives`. Le script bloque l'envoi s'il en trouve.
+- Principe : GitHub garde uniquement ce qui sert a tout reinstaller (code, scripts, configs, design system, polices, maquettes, tests, documentation, `Citadelle\`). Les donnees restent sur `T:` / `W:`.
+- Jamais dans le depot : donnees nominatives (eleves, profs, RH), exports GIPS et autres exports recalculables (pages et JSON generes), donnees vivantes et sauvegardes automatiques (`donnees.js`, `sauvegardes\`), cles et fichiers de connexion (`registre_comptes.csv`), `_archives`, artefacts jetables (`output`, `previews`, `.zip`, `.lock`). La liste exacte est dans `sauvegarder.ps1` (`$exclDossiers`, `$exclFichiers`), recopiee dans `depot\.gitignore`.
+- Le script retire ces fichiers de la copie `depot\` (jamais des sources) et bloque l'envoi s'il en reste un. L'essai a blanc les compte (ligne `EXCLUSIONS`, detail dans `journal\exclusions.txt`).
+- Nouveau fichier nominatif ou recalculable dans un projet sauvegarde : l'ajouter aux deux listes (script et `.gitignore`) avant d'envoyer. En cas de doute, demander.
 - Git portable : `Citadelle\Travaux\outils-git\PortableGit`. Si GitHub redemande la connexion, une fenetre s'ouvre : l'utilisateur se connecte.
 
 Dossiers qui changent (l'essai a blanc les signale ; traiter avant d'envoyer) :

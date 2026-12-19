@@ -22,7 +22,8 @@
   const CYCLE = ['', 'P', 'A', 'CM'];
   const DEMO = new URLSearchParams(location.search).has('demo');
   const APERCU = new URLSearchParams(location.search).has('apercu');
-  const COPIE = Boolean(window.IFC_COPIE_TRAVAIL) && !DEMO;   // posé par ../Donnees/copie-travail.js   // feuilles A4 montrées à l’écran (maquette, contrôle)
+  const COPIE = Boolean(window.IFC_COPIE_TRAVAIL) && !DEMO;   // posé par ../Donnees/copie-travail.js
+  if (window.self !== window.top) document.body.classList.add('dans-portail');
 
   /* ---------- réglages et site ---------- */
   const CLE_REGLAGES = 'ifc-evaluations-direction';   // partagé avec IFC Évaluations : une seule clé à coller
@@ -38,7 +39,7 @@
     const url = new URL(reglages.site || SITE_DEFAUT);
     const local = ['127.0.0.1', 'localhost'].includes(url.hostname);
     if ((url.protocol !== 'https:' && !(local && url.protocol === 'http:')) || url.username || url.password || url.search || url.hash) {
-      throw new Error('Indique l’adresse HTTPS du site dans Réglages.');
+      throw new Error('Indiquez l’adresse HTTPS du site dans Réglages.');
     }
     url.pathname = url.pathname.replace(/\/+$/, '') + '/';
     url.searchParams.set('rest_route', '/ifc-campus/v1/presences-t');
@@ -46,18 +47,18 @@
   }
   async function envoyer(action, params = {}) {
     if (DEMO) return window.IFCPresencesDemo.envoyer(action, JSON.parse(JSON.stringify(params)));
-    if (!aCle()) throw Object.assign(new Error('Renseigne la clé Direction dans Réglages (la même que pour IFC Évaluations).'), {reglages: true});
+    if (!aCle()) throw Object.assign(new Error('Renseignez la clé Direction dans Réglages (la même que pour IFC Évaluations).'), {reglages: true});
     const texte = JSON.stringify({cle: reglages.cle, action, ...params});
     let r;
     try {
       r = await fetch(adresse(), {method: 'POST', headers: {'Content-Type': 'text/plain'}, credentials: 'omit', body: texte, signal: AbortSignal.timeout(30000)});
     } catch (e) {
       if (window.IFC_COPIE_TRAVAIL) throw new Error('Copie de travail : rien n’est envoyé au site depuis ce dossier.');
-      throw new Error('Le site ne répond pas. Vérifie la connexion internet puis réessaie.');
+      throw new Error('Le site ne répond pas. Vérifiez la connexion internet puis réessayez.');
     }
     const d = await r.json().catch(() => ({}));
     if (!r.ok) {
-      if (r.status === 403) throw Object.assign(new Error('Clé Direction refusée par le site. Vérifie-la dans Réglages.'), {reglages: true});
+      if (r.status === 403) throw Object.assign(new Error('Clé Direction refusée par le site. Vérifiez-la dans Réglages.'), {reglages: true});
       throw new Error(d.message || 'Le site a refusé la demande (erreur ' + r.status + ').');
     }
     return d;
@@ -164,7 +165,7 @@
     }
     if (!ues.length) html += '<tr><td colspan="7" class="note">Aucune UE ne correspond aux filtres.</td></tr>';
     html += '</tbody></table></section><section aria-labelledby="t-profs"><h2 class="section-titre" id="t-profs">Par prof</h2>'
-      + '<p class="note">Le prof voit ses listes à encoder sur son accueil. Pour le prévenir, ouvre son nom et copie la liste.</p><div class="par-prof">';
+      + '<p class="note">Le prof voit ses listes à encoder sur son accueil. Pour le prévenir, ouvrez son nom et copiez la liste.</p><div class="par-prof">';
     const parProf = suivi.profs.filter(p => p.manquantes && (!filtres.prof || p.nom === filtres.prof));
     for (const p of parProf) {
       html += '<details' + (filtres.prof === p.nom ? ' open' : '') + '><summary><span class="p-nom">' + h(p.nom) + '</span><span class="badge badge--warn">' + p.manquantes + ' à encoder</span>'
@@ -184,11 +185,11 @@
     const p = suivi.profs.find(x => x.nom === nom);
     if (!p) return '';
     const lignes = (p.seances || []).map(s => '- ' + jourLong(s.date) + ' à ' + s.debut + ' : ' + s.cours + ' (' + s.titre + (s.sections.length ? ', ' + s.sections.join(', ') : '') + ')'
-      + (s.retard ? ' : délai passé, à voir avec le secrétariat' : ' : à encoder dans IFC Campus avant le ' + court(s.limite)));
+      + (s.retard ? ' : délai passé, à voir avec le secrétariat' : ' : à encoder dans IFC Campus jusqu’au ' + court(s.limite)));
     return 'Bonjour,\n\n' + (lignes.length > 1 ? 'Ces listes de présence ne sont pas encore encodées :' : 'Cette liste de présence n’est pas encore encodée :') + '\n\n' + lignes.join('\n') + '\n\nMerci,\nLe secrétariat de l’IFC\n';
   }
   function copierProf(nom) {
-    navigator.clipboard.writeText(texteProf(nom)).then(() => toast('Liste copiée : colle-la dans ton message à ' + nom + '.'), () => toast('Copie impossible dans ce navigateur.'));
+    navigator.clipboard.writeText(texteProf(nom)).then(() => toast('Liste copiée : collez-la dans votre message à ' + nom + '.'), () => toast('Copie impossible dans ce navigateur.'));
   }
   window.IFCPresencesTexteProf = texteProf;   // pour les tests
 
@@ -455,7 +456,7 @@
     const groupes = [...suivi.groupes].sort((a, b) => a.titre.localeCompare(b.titre, 'fr') || a.id.localeCompare(b.id));
     const manuelles = Object.entries(suivi.correspondances || {});
     let html = '<div class="page-tete"><div><div class="fil">Codes de l’horaire ↔ groupes GIPS</div><h1 class="page-titre">Correspondances</h1></div></div><div class="zone">'
-      + '<p class="aide">Le lien se fait tout seul quand le code de l’horaire suit la règle (<span class="mono">4EAC1-1-A</span> = groupe GIPS <span class="mono">014EAC1A</span>). Les codes ci-dessous ne la suivent pas, ou leur groupe n’existe pas encore dans GIPS. Choisis le groupe, ou « Pas de liste de présence ».</p>';
+      + '<p class="aide">Le lien se fait tout seul quand le code de l’horaire suit la règle (<span class="mono">4EAC1-1-A</span> = groupe GIPS <span class="mono">014EAC1A</span>). Les codes ci-dessous ne la suivent pas, ou leur groupe n’existe pas encore dans GIPS. Choisissez le groupe, ou « Pas de liste de présence ».</p>';
     if (!suivi.sansGroupe.length) html += '<p class="bandeau">Tous les codes de l’horaire sont reliés.</p>';
     else {
       html += '<table class="tableau"><thead><tr><th>Code dans l’horaire</th><th>UE (horaire)</th><th>Sections</th><th class="n">Séances</th><th>Groupe GIPS</th></tr></thead><tbody>';
@@ -527,12 +528,12 @@
     else if (a === 'enregistrer-corr') {
       const choix = {};
       for (const s of contenu.querySelectorAll('select[data-corr]')) if (s.value) choix[s.dataset.corr] = s.value;
-      if (!Object.keys(choix).length) { toast('Choisis au moins un groupe.'); return; }
+      if (!Object.keys(choix).length) { toast('Choisissez au moins un groupe.'); return; }
       enregistrerCorrespondances(choix);
     } else if (a === 'oublier-corr') enregistrerCorrespondances({[b.dataset.code]: ''});
     else if (a === 'rattacher') {
       const vers = contenu.querySelector('select[data-orph="' + CSS.escape(b.dataset.orph) + '"]').value;
-      if (!vers) { toast('Choisis la séance de l’horaire.'); return; }
+      if (!vers) { toast('Choisissez la séance de l’horaire.'); return; }
       envoyer('rattacher', {groupe, de: b.dataset.orph, vers}).then(r => { remplacerTableau(r.tableau, true); toast('Séance rattachée'); }).catch(x => toast(x.message));
     }
   });
@@ -622,8 +623,8 @@
   // On le dit simplement et on propose la même page avec des données fictives.
   function afficherCopie() {
     contenu.innerHTML = '<div class="page-tete"><div><div class="fil">Copie de travail</div><h1 class="page-titre">Présences</h1></div></div><div class="zone etroite">'
-      + '<p class="bandeau" role="status">Cette page n’est pas encore en service. Elle lira les listes encodées par les profs quand l’extension IFC Campus 1.2.0 sera installée sur le site, après la bascule. D’ici là, rien n’est lu ni envoyé.</p>'
-      + '<p>Pour voir comment elle fonctionne, ouvre-la avec des données fictives : tu peux cliquer, corriger et imprimer, rien n’est gardé.</p>'
+      + '<p class="bandeau" role="status">Cette page n’est pas encore en service. Elle lira les listes encodées par les profs quand l’extension IFC Campus 1.3.2 sera installée sur le site, après la bascule. D’ici là, rien n’est lu ni envoyé.</p>'
+      + '<p>Pour voir comment elle fonctionne, ouvrez-la avec des données fictives : vous pouvez cliquer, corriger et imprimer, rien n’est gardé.</p>'
       + '<p class="actions-copie"><a class="btn btn--primaire" href="?demo">Voir avec des données fictives</a>'
       + '<a class="btn" href="Donnees/maquettes/Pr%C3%A9sences%20-%20maquette.html" target="_blank" rel="noopener">Voir la maquette complète (prof et secrétariat)</a></p></div>';
   }

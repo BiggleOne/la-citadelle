@@ -36,6 +36,18 @@ Demande de Bilal : d'abord vérifier que la liaison avec GitHub marche, avant de
 - Envoi d'un seul bloc refusé par le proxy (HTTP 502) : premier envoi refait en 11 lots de 40 Mo. Le script réessaie désormais 3 fois.
 - Raccourci `SAUVEGARDE` + rappel en `FIN SESSION` ajoutés dans INSTRUCTIONS.md, recopié dans CLAUDE.md et AGENTS.md (ancienne version : `Citadelle\archives\2026-12-10_raccourci-sauvegarde`).
 
+### Assainissement (11 et 12/12/2026) : OK
+
+Nouvelle règle décidée par Bilal : GitHub ne garde que ce qui sert à tout réinstaller. Aucune donnée nominative (élèves, profs, RH), aucun export recalculable, aucun fichier jetable : tout cela reste sur T: / W:.
+
+- Exclusions ajoutées dans `sauvegarder.ps1` et `depot\.gitignore` : exports GIPS (`bases`, `archives`, `ec??????.js`, `etudiants.js`...), données vivantes (`donnees.js` avec la clé de publication WordPress, `sauvegardes`), exports avec noms de profs (Horaire, CET, Gips Dir), documents nominatifs, `output`, `previews`, `.zip`, `.lock`. 1 593 fichiers, 334 Mo.
+- Le script retire ces fichiers de la copie `depot\` (robocopy /MIR ne le fait pas pour un fichier exclu) et bloque l'envoi s'il en reste un.
+- Historique repris à zéro : dépôt GitHub supprimé puis recréé par Bilal, un seul commit « Commit initial propre », 2 132 fichiers, 63 Mo, envoyé d'un bloc sans 502. Vérifié : aucun fichier interdit, clé WordPress absente.
+- Ancien historique local : supprimé le 12/12/2026 à la demande de Bilal. Il ne reste aucune copie de l'ancien historique, ni sur GitHub ni sur le PC.
+- Restent volontairement, avec 1 à 3 noms : exemples dans les scripts et docs de Mail Office, `Ephemerides.xlsx`, `inventaire-teams.json`, quelques `CONTEXTE.md`. À anonymiser à la source un jour.
+- À faire par Bilal : renouveler le mot de passe d'application WordPress (resté un jour sur GitHub).
+- 12/12/2026 : l'ancien chantier MDP (noms et matricules du personnel) était dans `Citadelle\CONTEXTE.md`, donc dans le commit initial. Il a été déplacé dans le `CONTEXTE.md` du dossier MDP sur I:. Choix de Bilal : ne pas recréer le dépôt. Ces données restent donc dans le premier commit sur GitHub (dépôt privé), mais plus dans la version courante.
+
 ## PHASE 2 (après feu vert) : le plan complet ci-dessous
 
 ## Analyse : ce qui part sur GitHub
@@ -101,9 +113,10 @@ Récupéré depuis GitHub (état de la **dernière** SAUVEGARDE) : tous les fich
 Pas dans GitHub, à savoir :
 - ce qui a été modifié **après** la dernière SAUVEGARDE ;
 - `registre_comptes.csv` (mots de passe élèves) : reste uniquement sur T: ;
+- toutes les données (exports GIPS, données de l'horaire et leurs sauvegardes, pages et JSON générés, ZIP des extensions) : restent sur T: / W:. Les ZIP se refont avec `construire_extension.py` / `construire_zip.py`, les pages CET avec `analyser_cet.py` ;
 - les `_archives/` : restent sur T: (serveur de la commune, sauvegardé par l'informatique communale) ;
 - l'historique des conversations avec Claude/Codex, les connexions (à refaire), les outils installés (Node, Playwright, Python : à réinstaller, la marche à suivre est dans la mémoire) ;
-- le site WordPress lui-même (il vit sur le serveur du site ; les ZIP de l'extension sont bien dans IFC Campus).
+- le site WordPress lui-même (il vit sur le serveur du site ; le code de l'extension est dans IFC Campus).
 
 ## Rythme
 
@@ -111,13 +124,13 @@ C'est Bilal qui dit SAUVEGARDE, quand il veut. Filet de sécurité : à chaque `
 
 ## Points d'attention
 
-- Données élèves sur GitHub (choix de Bilal) : dépôt à garder **Private**, ne jamais ajouter de collaborateur sans réfléchir. À signaler au délégué RGPD de la commune si un jour la question se pose.
+- Plus de données élèves sur GitHub depuis le 11/12/2026 (choix de Bilal, voir « Assainissement »). Le dépôt reste **Private**, sans collaborateur ajouté sans réfléchir. Tout nouveau fichier nominatif ou recalculable doit être ajouté aux exclusions avant d'envoyer.
 - Le Hub EPEP n'existe que sur E: (« Sauvegarde PC 2026-12-01 ») : si E: est un disque externe, il doit être branché lors de SAUVEGARDE ; le script signale une source absente sans bloquer les autres.
 - T: lent : la première copie peut prendre plusieurs minutes, les suivantes ne copient que les changements.
 
 ## Vérification
 
-- `git ls-files` ne contient ni `registre_comptes.csv`, ni `.credentials.json`, ni `_archives/`.
+- `git ls-files` ne contient aucun fichier exclu par `sauvegarder.ps1` (le script le contrôle avant chaque `git add`).
 - Sur github.com : le dépôt affiche le badge **Private** et les 4 dossiers.
 - Clone de test dans le scratchpad : ouvrir `Hub IFC.html` et une page du Hub EPEP, elles s'affichent.
 - Modifier un MD, lancer SAUVEGARDE : un seul fichier dans le commit.

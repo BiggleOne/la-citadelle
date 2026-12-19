@@ -252,7 +252,7 @@ function ifce_conseil_bilan(array $ref, string $etudiant, int $session): array {
         }
         $etats[$a['id']] = in_array('NA', $valeurs, true) ? 'NA' : ($valeurs && !array_diff($valeurs, ['A']) ? 'A' : 'incomplet');
     }
-    $resultat = in_array('NA', $etats, true) ? 'NA' : (!array_diff($etats, ['A']) ? 'A' : 'incomplet');
+    $resultat = in_array('NA', $etats, true) ? 'NA' : ($etats && !array_diff($etats, ['A']) ? 'A' : 'incomplet');
     $dimensions = $ref['dimensions'] ?? [];
     $ponderations = $ref['ponderations'] ?? null;
     $ponderee = is_array($ponderations) && count($ponderations) === count($dimensions);
@@ -273,7 +273,7 @@ function ifce_conseil_bilan(array $ref, string $etudiant, int $session): array {
             $total += $p * ($somme > 0 ? $brut[$j] / $somme : 1 / count($evaluateurs));
         }
     }
-    $validees = !array_filter($evaluateurs, static fn($c) => !$fiches[$c['id']]['valide']);
+    $validees = (bool) $evaluateurs && !array_filter($evaluateurs, static fn($c) => !$fiches[$c['id']]['valide']);
     return ['resultat'=>$resultat, 'acquis'=>$etats, 'maitrise'=>$maitrise, 'total'=>$maitrise ? $total : null, 'validees'=>$validees];
 }
 
@@ -302,6 +302,9 @@ function ifce_conseil_decider(array $lot, int $auteur) {
         return $scope;
     }
     $fixture = ifce_fixture();
+    if ((int) ($fixture['referentiel']['version'] ?? 0) <= 0) {
+        return ifce_erreur('La grille d’évaluation n’est pas encore publiée pour ce groupe.', 409);
+    }
     $etudiant = $lot['etudiant'] ?? '';
     $session = ifce_conseil_session($lot['session'] ?? null);
     $decision = $lot['decision'] ?? '';

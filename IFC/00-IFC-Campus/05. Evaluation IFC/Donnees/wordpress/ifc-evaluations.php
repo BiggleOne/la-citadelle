@@ -8,6 +8,9 @@
  */
 
 defined('ABSPATH') || exit;
+if (defined('IFCE_VERSION')) {
+    return;
+}
 define('IFCE_VERSION', '1.7.4');
 define('IFCE_SCHEMA', '5');
 define('IFCE_DIR', plugin_dir_path(__FILE__));

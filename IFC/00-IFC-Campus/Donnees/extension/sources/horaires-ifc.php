@@ -2,7 +2,7 @@
 /**
  * Plugin Name: IFC Campus
  * Description: Appli des enseignants de l’IFC (page [ifc_campus]) : accueil personnel, Mes horaires, Mes évaluations et Présences, une seule connexion Microsoft de l’école. Remplace « Horaires IFC » (même dossier, mêmes codes courts, même adresse de publication) et « IFC Évaluations » (mêmes tables, mêmes réglages).
- * Version: 1.3.0
+ * Version: 1.3.2
  * Requires at least: 6.5
  * Requires PHP: 8.1
  * Author: IFC
@@ -10,7 +10,7 @@
 
 defined('ABSPATH') || exit;
 
-define('IFCC_VERSION', '1.3.0');
+define('IFCC_VERSION', '1.3.2');
 define('IFCC_DIR', plugin_dir_path(__FILE__));
 // Fichier principal : les adresses app/… des horaires (dont la redirection déclarée chez Microsoft) et leur activation s’y rattachent.
 define('HIFC_PRINCIPAL', __FILE__);
@@ -24,7 +24,7 @@ function ifcc_ancienne_evaluations_active(): bool {
     return is_multisite() && isset(((array) get_site_option('active_sitewide_plugins', []))[IFCC_ANCIENNE_EVALUATIONS]);
 }
 
-// Module Horaires : le code de « Horaires IFC » 0.7.6, sans changement de comportement.
+// Module Horaires : le code de « Horaires IFC » 0.7.7, sans changement de comportement.
 require_once IFCC_DIR . 'modules/horaires/horaires.php';
 
 // Module Évaluations : le code de « IFC Évaluations », mêmes tables (ifce_*) et mêmes réglages.

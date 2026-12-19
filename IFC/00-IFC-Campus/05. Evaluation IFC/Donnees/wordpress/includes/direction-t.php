@@ -2,7 +2,7 @@
 defined('ABSPATH') || exit;
 
 add_filter('rest_pre_serve_request', static function ($servi, $reponse, $requete) {
-    if ($requete->get_route() === '/ifc-evaluations/v1/direction-t') {
+    if (in_array($requete->get_route(), ['/ifc-evaluations/v1/direction-t', '/ifc-evaluations/v1/publier-grille'], true)) {
         header('Access-Control-Allow-Origin: *');
         header('Cache-Control: private, no-store');
     }

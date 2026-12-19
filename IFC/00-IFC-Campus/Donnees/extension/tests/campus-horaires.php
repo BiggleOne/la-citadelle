@@ -118,6 +118,9 @@ $auto = ifcc_correspondances_auto($enseignants, $noms);
 ok($auto === ['E1' => 'DUMONT C.', 'E2' => 'DESMET J-P.', 'E5' => 'LEROY'], 'Correspondances automatiques sûres seulement (deux Martin A. : aucun) : ' . wp_json_encode($auto));
 ok(ifcc_enregistrer_correspondances(['E3' => 'MARTIN A.', 'E4' => 'FAUX', 'ZZ' => 'DUMONT C.', 'E5' => '-'], $enseignants, $noms) === ['E3' => 'MARTIN A.', 'E5' => '-'],
     'Réglage : seuls les choix valables sont gardés.');
+$doublons = [];
+ok(ifcc_enregistrer_correspondances(['E3' => 'MARTIN A.', 'E4' => 'MARTIN A.', 'E5' => '-'], $enseignants, $noms, $doublons) === ['E3' => 'MARTIN A.', 'E5' => '-']
+    && isset($doublons['MARTIN A.']), 'Réglage : un même nom d’horaire ne peut pas être attribué à deux enseignants.');
 ok(ifcc_correspondances($enseignants, $noms) === ['E3' => 'MARTIN A.', 'E1' => 'DUMONT C.', 'E2' => 'DESMET J-P.'], 'Le choix de la direction passe avant l’automatique.');
 
 $adresse = home_url('/ifc-campus/');
@@ -139,9 +142,10 @@ ok(!preg_match('/pr[ée]sence/i', $claire), 'Présences : rien pour un prof dont
 // 5 bis. Vitrine (1.3.0) : page d’arrivée à son nom, avant l’appli ; état des espaces réglé par la direction
 ok(file_exists(IFCC_DIR . 'modules/campus/vitrine.css') && file_exists(IFCC_DIR . 'modules/campus/fonts/bricolage-grotesque-latin.woff2'), 'Vitrine et polices installées.');
 ok(contient($claire, '<body data-ecran="vitrine">') && contient($claire, 'id="ecran-vitrine"') && !contient($claire, 'id="ecran-passage"'), 'Connectée : la vitrine s’affiche d’abord.');
+ok(contient($claire, 'Institut Fernand Cocq') && !contient($claire, 'Formation Continue'), 'Vitrine : nom officiel « Institut Fernand Cocq ».');
 ok(contient($claire, '<b>Claire Dumont</b>') && contient($claire, 'Entrer dans IFC Campus') && contient($claire, 'data-entrer="accueil"')
-    && contient($claire, 'Ton prochain cours') && contient($claire, '<span class="v-lieu">B204</span>') && contient($claire, '>demain<'), 'Vitrine : nom, prochain cours, bouton Entrer.');
-ok(contient($claire, 'fiches d’évaluation à compléter') && contient($claire, 'jours avant : Congé fictif') && contient($claire, 'On y va, Claire ?'), 'Vitrine : à faire, prochain congé, appel final.');
+    && contient($claire, 'Votre prochain cours') && contient($claire, '<span class="v-lieu">B204</span>') && contient($claire, '>demain<'), 'Vitrine : nom, prochain cours, bouton Entrer.');
+ok(contient($claire, 'fiches d’évaluation à compléter') && contient($claire, 'jours avant : Congé fictif') && contient($claire, 'Prêt à commencer, Claire ?'), 'Vitrine : à faire, prochain congé, appel final.');
 ok(contient($claire, 'v-t-horaires') && contient($claire, 'v-t-evaluations') && substr_count($claire, '<span class="v-statut">En service</span>') === 2
     && !contient($claire, 'En développement') && !contient($claire, 'bandeau-dev'), 'Vitrine : ses espaces, en service.');
 update_option('ifce_autorisations_' . strtolower($reglages['tenant']), ['adresses' => ['claire.dumont@ecole.test' => 'E1'], 'refus' => []], false);
@@ -166,15 +170,15 @@ ok(contient($horaires_seuls, 'v-t-horaires') && contient($horaires_seuls, 'id="v
 preg_match_all('/.{0,60}(?:[ée]valuation|pr[ée]sence|À faire|À traiter|Groupe fictif|v-t-faire|Bêta|bandeau-dev).{0,30}/iu', $horaires_seuls, $traces);
 ok(!contient($horaires_seuls, 'v-t-evaluations') && !contient($horaires_seuls, 'id="vue-evaluations"') && !contient($horaires_seuls, 'data-vue="evaluations"') && !$traces[0],
     'Bêta, pas testeur : aucune trace des Évaluations ni des Présences, ni « À faire », ni badge. ' . implode(' | ', $traces[0]));
-ok(contient($horaires_seuls, 'Ton prochain cours, ton local, les prochains congés.') && contient($horaires_seuls, 'Tu t’organises')
-    && contient($horaires_seuls, 'Ton accueil t’attend avec tes prochains cours et les congés.'), 'Bêta, pas testeur : textes de la vitrine sur l’horaire seulement.');
+ok(contient($horaires_seuls, 'Votre prochain cours, votre local, les prochains congés.') && contient($horaires_seuls, 'Vous vous organisez')
+    && contient($horaires_seuls, 'Votre accueil vous attend avec vos prochains cours et les congés.'), 'Bêta, pas testeur : textes de la vitrine sur l’horaire seulement.');
 ok(!ifcc_acces('evaluations', $e1) && !ifcc_acces('presences', $e1) && ifcc_acces('horaires', $e1), 'Bêta, pas testeur : accès refusé côté serveur.');
 file_put_contents('/kontrole/vitrine-horaires.html', $horaires_seuls);
 ok(ifcc_enregistrer_testeurs(['E1', 'ZZ', 'E1', ''], $enseignants) === ['E1'] && ifcc_testeurs() === ['E1'], 'Testeurs : seules les fiches GIPS de l’année sont gardées, sans doublon.');
 $testeuse = ifcc_rendu($e1, $adresse);
 ok(contient($testeuse, 'v-t-evaluations') && contient($testeuse, 'id="vue-evaluations"') && contient($testeuse, '<span class="v-statut v-statut--dev">Bêta</span>')
     && contient($testeuse, '<span class="marque-dev">bêta</span>') && contient($testeuse, 'class="bandeau-dev" data-dev="evaluations"')
-    && contient($testeuse, 'Tu fais partie des testeurs') && contient($testeuse, 'fiches d’évaluation à compléter') && contient($testeuse, 'Groupe fictif A'),
+    && contient($testeuse, 'Vous faites partie des testeurs') && contient($testeuse, 'fiches d’évaluation à compléter') && contient($testeuse, 'Groupe fictif A'),
     'Bêta, testeuse : Évaluations avec le badge « Bêta », à faire, à traiter.');
 ok(ifcc_acces('evaluations', $e1) && ifcc_acces('presences', ['mode' => 'direction']) && !ifcc_acces('presences', ['mode' => 'invite'])
     && !ifcc_acces('evaluations', ['mode' => 'prof', 'gips' => 'E3']), 'Accès : testeuse et direction oui, visiteur et autre prof non.');
@@ -193,18 +197,18 @@ ifcc_enregistrer_testeurs([], $enseignants);
 // Suite des contrôles : appli complète.
 ifcc_enregistrer_statuts(['horaires' => 'service', 'evaluations' => 'service', 'presences' => 'dev']);
 $alain = ifcc_rendu(['mode' => 'prof', 'gips' => 'E4', 'prenom' => 'Alain', 'nom' => 'Alain Martin'], $adresse);
-ok(contient($alain, 'pas encore relié à ta fiche GIPS') && !contient($alain, 'Communication fictive') && contient($alain, 'Rien à compléter'), 'Prof sans nom dans l’horaire : message, aucun cours d’un autre.');
+ok(contient($alain, 'pas encore relié à votre fiche GIPS') && !contient($alain, 'Communication fictive') && contient($alain, 'Rien à compléter'), 'Prof sans nom dans l’horaire : message, aucun cours d’un autre.');
 $invite = ifcc_rendu(['mode' => 'invite'], $adresse);
 ok((contient($invite, 'id="entrer-ms"') || contient($invite, 'pas encore réglée')) && !contient($invite, 'Communication fictive') && !contient($invite, 'Bonjour')
     && !contient($invite, 'id="vue-evaluations"'), 'Sans connexion : écran de connexion, aucune donnée, pas d’évaluations.');
-ok(contient($invite, 'id="ecran-vitrine"') && contient($invite, 'Connecte-toi') && !contient($invite, 'Claire') && !contient($invite, 'v-t-conge')
+ok(contient($invite, 'id="ecran-vitrine"') && contient($invite, 'Connectez-vous') && !contient($invite, 'Claire') && !contient($invite, 'v-t-conge')
     && !contient($invite, 'v-t-jour') && !contient($invite, 'data-entrer'), 'Vitrine sans connexion : présentation et connexion seulement, aucun nom ni horaire.');
-// Connexion Microsoft prête (réglages fictifs, site local) : écran de passage puis vitrine ; après « Sortir », pas de reconnexion automatique.
+// Connexion Microsoft prête (réglages fictifs, site local) : écran de passage puis vitrine ; après « Se déconnecter », pas de reconnexion automatique.
 $invite_ms = $invite;
 $invite_sortie = ifcc_rendu(['mode' => 'invite', 'sortie' => true], $adresse);
 ok(contient($invite_ms, 'id="entrer-ms"'), 'Réglages fictifs : la connexion Microsoft est prête.');
 if (contient($invite_ms, 'id="entrer-ms"')) {
-    ok(contient($invite_ms, '<body data-ecran="passage">') && contient($invite_ms, 'On te reconnaît') && contient($invite_ms, 'data-auto="1"')
+    ok(contient($invite_ms, '<body data-ecran="passage">') && contient($invite_ms, 'Connexion en cours') && contient($invite_ms, 'data-auto="1"')
         && contient($invite_ms, 'data-page="' . esc_url($adresse) . '"') && contient($invite_ms, '/plugins/horaires-ifc/app/redirection.html'), 'Connexion automatique : passage, retour sur la page IFC Campus.');
     ok(contient($invite_sortie, '<body data-ecran="vitrine">') && contient($invite_sortie, 'data-auto="0"') && contient($invite_sortie, 'Déconnexion faite')
         && !contient($invite_sortie, 'id="ecran-passage"'), 'Après « Sortir » : vitrine et bouton, pas de reconnexion automatique.');
@@ -213,7 +217,17 @@ if (contient($invite_ms, 'id="entrer-ms"')) {
     file_put_contents('/kontrole/vitrine-invite.html', $invite);
 }
 ok(contient(ifcc_rendu(['mode' => 'direction', 'prenom' => 'Admin', 'nom' => 'Admin'], $adresse), 'Compte de la direction'), 'Compte direction : pas d’accueil personnel.');
-ok(contient(ifcc_rendu(['mode' => 'autre'], $adresse), 'Changer de compte'), 'Session sans Microsoft : changer de compte.');
+ok(contient(ifcc_rendu(['mode' => 'autre'], $adresse), 'Changer de compte')
+    && contient(ifcc_rendu(['mode' => 'autre'], $adresse), 'data-sortir'), 'Session sans Microsoft : changer de compte purge la session.');
+// Contrôles 1.3.1 : pas de mot de passe provisoire dans les pages publiques, grille vide non comptée « Acquis », double inclusion sans erreur fatale.
+foreach (['app/nouvelle.html', 'app/nouvelle-public.html', 'app/index.html', 'app/public.html'] as $page_h) {
+    $contenu_h = file_get_contents(IFCC_DIR . $page_h);
+    ok(!contient($contenu_h, 'IFC2026') && !contient($contenu_h, '7dc57b60'), 'Aucun mot de passe provisoire dans ' . $page_h);
+}
+$bilan_vide = ifce_conseil_bilan(['version' => 0, 'acquis' => [], 'criteres' => [], 'dimensions' => [], 'cours' => []], 'S1', 1);
+ok($bilan_vide['resultat'] === 'incomplet' && !$bilan_vide['validees'], 'Grille vide : jamais comptée Acquis.');
+include IFCC_DIR . 'modules/evaluations/ifc-evaluations.php';
+ok(defined('IFCE_VERSION'), 'Réinclusion de ifc-evaluations.php sans erreur fatale.');
 ok(ifcc_etat() === ['mode' => 'invite'], 'Personne connectée : invite.');
 wp_set_current_user(1);
 ok(ifcc_etat()['mode'] === 'direction', 'Administrateur : direction.');

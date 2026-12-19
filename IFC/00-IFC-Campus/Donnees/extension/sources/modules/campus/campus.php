@@ -91,9 +91,9 @@ function ifcc_bandeau_dev(string $id, array $statuts): string {
     }
     $beta = $statuts[$id] === 'beta';
     return '<div class="bandeau-dev" data-dev="' . esc_attr($id) . '" role="status"><span class="dev">' . ifcc_libelle_test($statuts[$id]) . '</span>'
-        . '<span><b>' . ($beta ? 'Tu fais partie des testeurs.' : 'Cet espace est encore en rodage.') . '</b> '
-        . ($beta ? 'Cet espace n’est pas encore ouvert à tous : il fonctionne, mais il peut encore changer. Ton avis compte : un souci, préviens le secrétariat.'
-            : 'Il fonctionne, mais il peut encore changer. Un souci : préviens le secrétariat.') . '</span>'
+        . '<span><b>' . ($beta ? 'Vous faites partie des testeurs.' : 'Cet espace est encore en rodage.') . '</b> '
+        . ($beta ? 'Cet espace n’est pas encore ouvert à tous : il fonctionne, mais il peut encore changer. Votre avis compte : en cas de souci, prévenez le secrétariat.'
+            : 'Il fonctionne, mais il peut encore changer. En cas de souci : prévenez le secrétariat.') . '</span>'
         . '<button type="button" class="btn btn--lien" data-masquer-dev>Masquer</button></div>';
 }
 
@@ -392,6 +392,9 @@ add_action('template_redirect', function () {
     header('Cache-Control: private, no-store, max-age=0');
     header('X-Robots-Tag: noindex, nofollow, noarchive');
     header('Referrer-Policy: same-origin');
+    header('X-Frame-Options: SAMEORIGIN');
+    header("Content-Security-Policy: frame-ancestors 'self'");
+    header('X-Content-Type-Options: nosniff');
     header('Content-Type: text/html; charset=UTF-8');
     // « ?sortie » : on vient de se déconnecter, la page ne reconnecte pas toute seule le même compte Microsoft.
     echo ifcc_rendu(ifcc_etat() + ['sortie' => isset($_GET['sortie'])], (string) get_permalink(get_queried_object()));
@@ -467,7 +470,7 @@ function ifcc_bloc_cours(array $etat, DateTimeImmutable $maintenant): string {
     $organisation = ifce_organisation();
     $nom = ifcc_correspondances($organisation['enseignants'] ?? [], ifcc_noms_horaire($horaire))[$etat['gips']] ?? '';
     if ($nom === '') {
-        return $tete . '<p class="vide">Ton horaire n’est pas encore relié à ta fiche GIPS. La direction s’en occupe.</p>';
+        return $tete . '<p class="vide">Votre horaire n’est pas encore relié à votre fiche GIPS. La direction s’en occupe.</p>';
     }
     $cours = ifcc_prochains_cours($horaire, $nom, $maintenant);
     if (!$cours) {
@@ -524,7 +527,7 @@ function ifcc_bloc_a_traiter(array $etat): string {
     if (!$a['groupes']) {
         $html .= '<p class="vide">Rien à compléter pour le moment.</p>';
     } elseif ($a['complets']) {
-        $html .= '<p class="vide">Tes autres groupes sont complets.</p>';
+        $html .= '<p class="vide">Vos autres groupes sont complets.</p>';
     }
     return $html;
 }
@@ -551,10 +554,12 @@ function ifcc_bloc_rappels(?array $presences, DateTimeImmutable $maintenant): st
         return '';
     }
     $jours = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+    $du_jour_seuls = array_values(array_filter($du_jour, static fn($s) => !in_array($s['cle'], array_column($presences['aEncoder'], 'cle'), true)));
+    $total = count($presences['aEncoder']) + count($du_jour_seuls);
     $html = '<div class="rappels" role="region" aria-labelledby="t-rappels"><h2 class="section-titre" id="t-rappels">Présences à encoder <span class="fil num">'
-        . count($presences['aEncoder']) . '</span></h2>';
+        . $total . '</span></h2>';
     // Cours du jour (pas encore encodé) : l’appel en un toucher, depuis le téléphone.
-    foreach (array_filter($du_jour, static fn($s) => !in_array($s['cle'], array_column($presences['aEncoder'], 'cle'), true)) as $s) {
+    foreach ($du_jour_seuls as $s) {
         $html .= '<div class="a-traiter a-traiter--jour"><div><div class="titre">Aujourd’hui · <span class="mono">' . esc_html($s['debut'] . '-' . $s['fin']) . '</span> · ' . esc_html($s['cours']) . '</div>'
             . '<div class="detail"><span>' . esc_html($s['titre']) . '</span>' . ($s['sections'] !== '' ? '<span>' . esc_html($s['sections']) . '</span>' : '')
             . ($s['local'] !== '' ? '<span>local <span class="mono">' . esc_html($s['local']) . '</span></span>' : '') . '</div></div>'
@@ -564,10 +569,10 @@ function ifcc_bloc_rappels(?array $presences, DateTimeImmutable $maintenant): st
         $d = DateTimeImmutable::createFromFormat('!Y-m-d', $a['date'], wp_timezone());
         $quand = $a['date'] === $maintenant->format('Y-m-d') ? 'd’aujourd’hui' : 'du ' . $jours[(int) $d->format('w')] . ' ' . $d->format('d/m');
         $delai = $a['verrouillee']
-            ? '<span class="badge badge--ko">Verrouillée</span><span>Délai passé : préviens le secrétariat.</span>'
+            ? '<span class="badge badge--ko">Verrouillée</span><span>Délai passé : prévenez le secrétariat.</span>'
             : '<span class="badge badge--warn">À encoder</span><span>' . ($a['jours'] <= 0 ? 'Dernier jour pour l’encoder.'
                 : 'Encore <span class="num">' . $a['jours'] . '</span> jour' . ($a['jours'] > 1 ? 's' : '') . ' pour l’encoder.') . '</span>';
-        $html .= '<div class="a-traiter"><div><div class="titre">Ta liste de présence ' . esc_html($quand) . ' n’est pas encore encodée.</div>'
+        $html .= '<div class="a-traiter"><div><div class="titre">Votre liste de présence ' . esc_html($quand) . ' n’est pas encore encodée.</div>'
             . '<div class="detail"><span class="mono">' . esc_html($a['debut']) . '</span><span>' . esc_html($a['cours'] . ' · ' . $a['titre'])
             . '</span>' . ($a['sections'] !== '' ? '<span>' . esc_html($a['sections']) . '</span>' : '') . '</div>'
             . '<div class="detail">' . $delai . '</div></div>'
@@ -648,9 +653,9 @@ function ifcc_svg_fleche(): string {
 /** Les espaces à présenter : ceux du menu pour une personne connectée, ceux du site sinon. Jamais un espace masqué. */
 function ifcc_espaces_vitrine(array $menu, bool $entre, array $statuts): array {
     $textes = [
-        'horaires' => ['Horaires', 'Tes cours semaine par semaine, tes locaux, les congés de l’année. Toujours à jour.', 'ton horaire', 'Mes horaires'],
-        'evaluations' => ['Évaluations', 'Les fiches de tes groupes : acquis, non acquis, commentaires. Tout s’enregistre au fur et à mesure.', 'tes évaluations', 'Mes évaluations'],
-        'presences' => ['Présences', 'L’appel en classe, d’une main, depuis ton téléphone. Jusqu’à 7 jours après la séance pour encoder.', 'tes listes de présence', 'Mes présences'],
+        'horaires' => ['Horaires', 'Vos cours semaine par semaine, vos locaux, les congés de l’année. Toujours à jour.', 'votre horaire', 'Mes horaires'],
+        'evaluations' => ['Évaluations', 'Les fiches de vos groupes : acquis, non acquis, commentaires. Tout s’enregistre au fur et à mesure.', 'vos évaluations', 'Mes évaluations'],
+        'presences' => ['Présences', 'L’appel en classe, d’une main, depuis votre téléphone. Jusqu’à 7 jours après la séance pour encoder.', 'vos listes de présence', 'Mes présences'],
     ];
     $ids = $entre ? array_keys(array_diff_key($menu, ['accueil' => 1])) : array_keys(array_filter([
         'horaires' => isset($menu['horaires']),
@@ -712,18 +717,18 @@ function ifcc_vitrine(array $etat, array $menu, ?array $presences, array $statut
         } else {
             $lignes .= '<dt>Compte</dt><dd>Compte de la direction : l’accueil personnel est réservé aux enseignants.</dd>';
         }
-        $carte = '<aside class="v-carte" aria-label="Ton compte"><span class="v-tampon">Bienvenue</span>'
+        $carte = '<aside class="v-carte" aria-label="Votre compte"><span class="v-tampon">Bienvenue</span>'
             . '<div class="v-carte-haut"><span class="v-avatar">' . $e(ifcc_initiales($nom)) . '</span>'
             . '<div class="v-qui"><small>Bonjour,</small><b>' . $e($nom) . '</b>'
             . (($etat['courriel'] ?? '') !== '' ? '<span>' . $e($etat['courriel']) . '</span>' : '') . '</div></div>'
             . '<dl>' . $lignes . '</dl>'
             . '<a class="v-btn" href="#accueil" data-entrer="accueil">Entrer dans IFC Campus' . ifcc_svg_fleche() . '</a>'
-            . '<p class="v-note">Ce n’est pas toi ? <a href="' . esc_url($sortie) . '" data-sortir>Changer de compte</a></p></aside>';
+            . '<p class="v-note">Ce n’est pas vous ? <a href="' . esc_url($sortie) . '" data-sortir>Changer de compte</a></p></aside>';
     } elseif ($mode === 'autre') {
         $carte = '<aside class="v-carte" aria-label="Connexion"><span class="v-tampon">Personnel IFC</span>'
             . '<div class="v-carte-haut"><span class="v-avatar">?</span><div class="v-qui"><small>Bienvenue</small><b>Mauvais compte</b></div></div>'
             . '<p class="v-message" role="status">Cette session ne vient pas de la connexion Microsoft de l’école.</p>'
-            . '<a class="v-btn" href="' . esc_url($sortie) . '">Changer de compte' . ifcc_svg_fleche() . '</a></aside>';
+            . '<a class="v-btn" href="' . esc_url($sortie) . '" data-sortir>Changer de compte' . ifcc_svg_fleche() . '</a></aside>';
     } else {
         $controle = $config
             ? '<button type="button" class="v-btn" id="entrer-ms" disabled data-client="' . esc_attr($config['client']) . '" data-tenant="' . esc_attr($config['tenant']) . '"'
@@ -732,22 +737,22 @@ function ifcc_vitrine(array $etat, array $menu, ?array $presences, array $statut
                 . ' data-ouvrir="' . esc_url(admin_url('admin-post.php?action=ifce_ms_session')) . '">Se connecter avec Microsoft' . ifcc_svg_fleche() . '</button>'
                 . '<p class="v-etat" id="etat-ms" role="status">' . (($etat['sortie'] ?? false) ? 'Déconnexion faite. À bientôt !' : '') . '</p>'
                 . (isset($menu['horaires']) ? '<button type="button" class="v-btn v-btn--clair" id="horaire-seul" hidden>Ouvrir seulement mon horaire</button>' : '')
-                . '<noscript><p class="v-message">Active JavaScript pour te connecter.</p></noscript>'
-            : '<p class="v-message" role="status">La connexion Microsoft n’est pas encore réglée sur ce site. Préviens la direction.</p>';
+                . '<noscript><p class="v-message">Activez JavaScript pour vous connecter.</p></noscript>'
+            : '<p class="v-message" role="status">La connexion Microsoft n’est pas encore réglée sur ce site. Prévenez la direction.</p>';
         $carte = '<aside class="v-carte" aria-label="Connexion"><span class="v-tampon">Personnel IFC</span>'
-            . '<div class="v-carte-haut"><span class="v-avatar">?</span><div class="v-qui"><small>Bienvenue</small><b>Connecte-toi</b>'
-            . '<span>avec ton compte Microsoft de l’école</span></div></div>'
-            . '<dl><dt>Aujourd’hui</dt><dd>' . $e($date) . '</dd><dt>Compte</dt><dd>Le même que pour Teams et ta messagerie</dd></dl>'
+            . '<div class="v-carte-haut"><span class="v-avatar">?</span><div class="v-qui"><small>Bienvenue</small><b>Connectez-vous</b>'
+            . '<span>avec votre compte Microsoft de l’école</span></div></div>'
+            . '<dl><dt>Aujourd’hui</dt><dd>' . $e($date) . '</dd><dt>Compte</dt><dd>Le même que pour Teams et votre messagerie</dd></dl>'
             . $controle . '<p class="v-note">Une seule connexion pour tous les espaces.</p></aside>';
     }
 
     /* explication */
     $quoi = array_column($espaces, 2);
     $phrase = $quoi ? ucfirst(ifcc_enumerer($quoi)) . '. ' : '';
-    $encodables = array_values(array_filter([isset($espaces['evaluations']) ? 'tes évaluations' : '', isset($espaces['presences']) ? 'tes présences' : '']));
+    $encodables = array_values(array_filter([isset($espaces['evaluations']) ? 'vos évaluations' : '', isset($espaces['presences']) ? 'vos présences' : '']));
     $etape3 = $encodables
-        ? ['Tu encodes', ucfirst(ifcc_enumerer($encodables)) . ', sur ordinateur ou au téléphone. Tout s’enregistre au fur et à mesure.']
-        : ['Tu t’organises', 'Ton horaire à jour, sur ordinateur ou au téléphone, où que tu sois.'];
+        ? ['Vous encodez', ucfirst(ifcc_enumerer($encodables)) . ', sur ordinateur ou sur téléphone. Tout s’enregistre au fur et à mesure.']
+        : ['Vous vous organisez', 'Votre horaire à jour, sur ordinateur ou sur téléphone, où que vous soyez.'];
 
     /* bandeau défilant */
     $defile = '';
@@ -778,18 +783,19 @@ function ifcc_vitrine(array $etat, array $menu, ?array $presences, array $statut
     $infos = [];
     if ($mode === 'prof') {
         $infos[] = $prochain
-            ? '<div class="v-tuile v-t-jour {LARGEUR} v-apparait"><span class="v-num">Ton prochain cours</span><p class="v-heure-xl">' . $e($prochain['debut']) . '</p>'
+            ? '<div class="v-tuile v-t-jour {LARGEUR} v-apparait"><span class="v-num">Votre prochain cours</span><p class="v-heure-xl">' . $e($prochain['debut']) . '</p>'
                 . '<p class="v-cours">' . $e($prochain['nom']) . '</p>' . ($prochain['local'] !== '' ? '<span class="v-lieu">' . $e($prochain['local']) . '</span>' : '')
                 . '<span class="v-dans">' . $e(ifcc_quand($prochain, $maintenant)) . '</span></div>'
-            : '<div class="v-tuile v-t-jour {LARGEUR} v-apparait"><span class="v-num">Ton prochain cours</span><p class="v-cours">Aucun cours prévu pour le moment.</p></div>';
+            : '<div class="v-tuile v-t-jour {LARGEUR} v-apparait"><span class="v-num">Votre prochain cours</span><p class="v-cours">Aucun cours prévu pour le moment.</p></div>';
         if ($a_faire) {
             $infos[] = '<div class="v-tuile v-t-faire {LARGEUR} v-apparait"><span class="v-gros">' . $nb_taches . '</span><div><b>'
                 . ($nb_taches ? ($nb_taches > 1 ? 'choses à faire' : 'chose à faire') : 'Tout est à jour') . '</b><span>' . $e($taches) . '</span></div></div>';
         }
     }
     if ($conge) {
-        $du = DateTimeImmutable::createFromFormat('!Y-m-d', (string) ($conge['du'] ?? ''), wp_timezone());
-        $jours = $du ? (int) $maintenant->setTime(0, 0)->diff($du)->format('%r%a') : 0;
+        $du = DateTimeImmutable::createFromFormat('!Y-m-d', (string) ($conge['du'] ?? ''), new DateTimeZone('UTC'));
+        $auj_utc = DateTimeImmutable::createFromFormat('!Y-m-d', $maintenant->format('Y-m-d'), new DateTimeZone('UTC'));
+        $jours = $du && $auj_utc ? (int) $auj_utc->diff($du)->format('%r%a') : 0;
         $label = (string) ($conge['label'] ?? 'Congé');
         $periode = 'du ' . ifcc_jour_court((string) ($conge['du'] ?? '')) . ' au ' . ifcc_jour_court((string) ($conge['au'] ?? ''));
         $infos[] = $jours > 0
@@ -823,9 +829,9 @@ function ifcc_vitrine(array $etat, array $menu, ?array $presences, array $statut
       <div class="v-forme v-etoile"><svg viewBox="0 0 100 100"><path d="M50 0 61 39 100 50 61 61 50 100 39 61 0 50 39 39Z" fill="#0E0E0E"/></svg></div>
     </div>
     <div class="v-heros-texte">
-      <span class="v-surtitre"><i></i>Institut de Formation Continue d’Ixelles<?php echo $annee !== '' ? ' · ' . $e($annee) : ''; ?></span>
+      <span class="v-surtitre"><i></i>Institut Fernand Cocq<?php echo $annee !== '' ? ' · ' . $e($annee) : ''; ?></span>
       <h1 class="v-geant" id="v-titre"><span>IFC</span><span>Campus</span></h1>
-      <p>L’espace des enseignants de l’IFC. Tout ce qu’il te faut pour tes cours, réuni au même endroit.</p>
+      <p>L’espace des enseignants de l’IFC. Tout ce qu’il vous faut pour vos cours, réuni au même endroit.</p>
     </div>
     <?php echo $carte; ?>
   </section>
@@ -833,11 +839,11 @@ function ifcc_vitrine(array $etat, array $menu, ?array $presences, array $statut
   <div class="v-defile" aria-hidden="true"><div><?php echo $defile . $defile . $defile; ?></div></div>
 
   <section class="v-section" aria-labelledby="v-quoi">
-    <span class="v-etiquette v-apparait"><b>01</b> · C’est quoi, IFC Campus ?</span>
+    <span class="v-etiquette v-apparait"><b>01</b> · Qu’est-ce qu’IFC Campus ?</span>
     <h2 class="v-grand-texte v-apparait" id="v-quoi"><?php echo $e($phrase); ?><em>Un seul endroit</em>, une <span class="v-rond">seule</span> connexion.</h2>
     <div class="v-etapes">
-      <article class="v-etape v-apparait"><span class="v-chiffre">1</span><h3>Tu te connectes</h3><p>Avec ton compte Microsoft de l’école. Pas de nouveau mot de passe à retenir.</p></article>
-      <article class="v-etape v-apparait"><span class="v-chiffre">2</span><h3>Tu vois ta journée</h3><p><?php echo $encodables ? 'Ton prochain cours, ton local, ce qu’il reste à faire.' : 'Ton prochain cours, ton local, les prochains congés.'; ?> Rien que tes cours à toi.</p></article>
+      <article class="v-etape v-apparait"><span class="v-chiffre">1</span><h3>Vous vous connectez</h3><p>Avec votre compte Microsoft de l’école. Pas de nouveau mot de passe à retenir.</p></article>
+      <article class="v-etape v-apparait"><span class="v-chiffre">2</span><h3>Vous voyez votre journée</h3><p><?php echo $encodables ? 'Votre prochain cours, votre local, ce qu’il reste à faire.' : 'Votre prochain cours, votre local, les prochains congés.'; ?> Uniquement vos cours.</p></article>
       <article class="v-etape v-apparait"><span class="v-chiffre">3</span><h3><?php echo $e($etape3[0]); ?></h3><p><?php echo $e($etape3[1]); ?></p></article>
     </div>
   </section>
@@ -845,11 +851,11 @@ function ifcc_vitrine(array $etat, array $menu, ?array $presences, array $statut
   <?php if ($tuiles !== ''): ?>
   <section class="v-section v-espaces" aria-labelledby="v-espaces">
     <div class="v-espaces-tete">
-      <div><span class="v-etiquette v-apparait"><b>02</b> · Ce que tu trouves à l’intérieur</span><h2 class="v-apparait" id="v-espaces">Tes espaces</h2></div>
+      <div><span class="v-etiquette v-apparait"><b>02</b> · Ce que vous trouvez à l’intérieur</span><h2 class="v-apparait" id="v-espaces">Vos espaces</h2></div>
       <?php if (in_array('beta', array_column($espaces, 'statut'), true)): ?>
-        <p class="v-apparait">Tu fais partie des testeurs : les espaces marqués « Bêta » ne sont pas encore ouverts à tous. Ils fonctionnent, mais ils peuvent encore changer. Ton avis aide à les améliorer.</p>
+        <p class="v-apparait">Vous faites partie des testeurs : les espaces marqués « Bêta » ne sont pas encore ouverts à tous. Ils fonctionnent, mais ils peuvent encore changer. Votre avis aide à les améliorer.</p>
       <?php elseif (in_array('dev', array_column($espaces, 'statut'), true)): ?>
-        <p class="v-apparait">Un espace marqué « en développement » fonctionne déjà. Il peut encore changer : ton avis aide à l’améliorer.</p>
+        <p class="v-apparait">Un espace marqué « en développement » fonctionne déjà. Il peut encore changer : votre avis aide à l’améliorer.</p>
       <?php endif; ?>
     </div>
     <div class="v-bento"><?php echo $tuiles; ?></div>
@@ -858,14 +864,14 @@ function ifcc_vitrine(array $etat, array $menu, ?array $presences, array $statut
 
   <?php if ($entrer !== ''): ?>
   <section class="v-final v-apparait" aria-labelledby="v-final">
-    <h2 id="v-final"><?php echo $e($entre && $prenom !== '' ? 'On y va, ' . $prenom . ' ?' : 'On y va ?'); ?></h2>
-    <p><?php echo $entre ? ($encodables ? 'Ton accueil t’attend avec ton prochain cours et ce qu’il reste à faire.' : 'Ton accueil t’attend avec tes prochains cours et les congés.') : 'Connecte-toi avec ton compte Microsoft de l’école, et entre.'; ?></p>
+    <h2 id="v-final"><?php echo $e($entre && $prenom !== '' ? 'Prêt à commencer, ' . $prenom . ' ?' : 'Prêt à commencer ?'); ?></h2>
+    <p><?php echo $entre ? ($encodables ? 'Votre accueil vous attend avec votre prochain cours et ce qu’il reste à faire.' : 'Votre accueil vous attend avec vos prochains cours et les congés.') : 'Connectez-vous avec votre compte Microsoft de l’école pour entrer.'; ?></p>
     <?php echo $entrer; ?>
   </section>
   <?php endif; ?>
 
   <footer class="v-pied">
-    <span>IFC Campus · Institut de Formation Continue d’Ixelles · réservé au personnel</span>
+    <span>IFC Campus · Institut Fernand Cocq · réservé au personnel</span>
     <span>Une question, un souci : le secrétariat de l’IFC.</span>
   </footer>
 </div>
@@ -877,7 +883,7 @@ function ifcc_vitrine(array $etat, array $menu, ?array $presences, array $statut
 function ifcc_passage(): string {
     return '<div class="v-passage" id="ecran-passage" role="status"><div class="v-formes" aria-hidden="true"><div class="v-forme v-soleil"></div>'
         . '<div class="v-forme v-carre"></div><div class="v-forme v-anneau"></div></div><div class="v-passage-texte"><span class="v-pastille">IFC</span>'
-        . '<p class="v-passage-titre">On te reconnaît…</p><p>Connexion avec ton compte Microsoft de l’école.</p></div></div>';
+        . '<p class="v-passage-titre">Connexion en cours…</p><p>Identification avec votre compte Microsoft de l’école.</p></div></div>';
 }
 
 /** Page complète. $etat : voir ifcc_etat(). $adresse : adresse de la page IFC Campus (retour après déconnexion). */
@@ -955,7 +961,7 @@ function ifcc_rendu(array $etat, string $adresse, ?DateTimeImmutable $maintenant
 <div class="appli" id="ecran-appli" data-vue="accueil" data-client="<?php echo esc_attr($client); ?>"
   data-sortie="<?php echo esc_url($sortie); ?>"<?php echo $entre ? '' : ' hidden'; ?>>
   <nav class="cote-nav" aria-label="Espaces">
-    <button type="button" class="ifc-marque marque-bouton" data-vitrine title="Revenir à la page d’arrivée">IFC</button>
+    <button type="button" class="ifc-marque marque-bouton" data-vitrine title="Revenir à la page d’arrivée" aria-label="Revenir à la page d’arrivée">IFC</button>
     <?php foreach ($menu as $id => $titre): ?>
       <a href="#<?php echo esc_attr($id); ?>" data-vue="<?php echo esc_attr($id); ?>"><?php echo ifcc_icone($id) . esc_html($titre)
           . (ifcc_en_test($statuts[$id] ?? '') ? '<span class="marque-dev">' . ($statuts[$id] === 'beta' ? 'bêta' : 'en dév.') . '</span>' : '') . ifcc_compteur($id, $compteur); ?></a>
@@ -963,13 +969,13 @@ function ifcc_rendu(array $etat, string $adresse, ?DateTimeImmutable $maintenant
     <div class="bas">
       <?php if ($entre): ?>
         <span class="initiales" title="<?php echo esc_attr($nom); ?>"><?php echo esc_html(ifcc_initiales($nom)); ?></span>
-        <button type="button" class="btn btn--lien" data-sortir>Sortir</button>
+        <button type="button" class="btn btn--lien" data-sortir>Se déconnecter</button>
       <?php endif; ?>
     </div>
   </nav>
 
   <header class="ifc-entete">
-    <button type="button" class="ifc-marque marque-bouton" data-vitrine title="Revenir à la page d’arrivée">IFC</button><span class="ifc-app">IFC Campus</span>
+    <button type="button" class="ifc-marque marque-bouton" data-vitrine title="Revenir à la page d’arrivée" aria-label="Revenir à la page d’arrivée">IFC</button><span class="ifc-app">IFC Campus</span>
     <?php if ($entre): ?>
       <div class="compte"><span class="initiales" aria-label="<?php echo esc_attr($nom); ?>"><?php echo esc_html(ifcc_initiales($nom)); ?></span>
         <button type="button" class="btn btn--lien" data-sortir>Se déconnecter</button></div>
@@ -998,7 +1004,7 @@ function ifcc_rendu(array $etat, string $adresse, ?DateTimeImmutable $maintenant
             <?php if ($mode === 'direction'): ?>
               <p class="bandeau" role="status">Compte de la direction : l’accueil personnel est réservé aux enseignants. Les espaces s’ouvrent normalement.</p>
             <?php else: ?>
-              <p class="bandeau bandeau--attention" role="status">Ton compte Microsoft n’est pas encore relié à ta fiche GIPS. Tu peux ouvrir ton horaire ; la direction s’occupe du reste.</p>
+              <p class="bandeau bandeau--attention" role="status">Votre compte Microsoft n’est pas encore relié à votre fiche GIPS. Vous pouvez ouvrir votre horaire ; la direction s’occupe du reste.</p>
             <?php endif; ?>
           </div>
           <div class="cote"><?php $conges = ifcc_bloc_conges($maintenant); if ($conges !== ''): ?><div class="bloc" aria-labelledby="t-conges"><?php echo $conges; ?></div><?php endif; ?></div>
@@ -1021,7 +1027,7 @@ function ifcc_rendu(array $etat, string $adresse, ?DateTimeImmutable $maintenant
   <nav class="onglets" aria-label="Espaces" style="--n:<?php echo count($menu); ?>">
     <?php foreach ($menu as $id => $titre): ?>
       <a href="#<?php echo esc_attr($id); ?>" data-vue="<?php echo esc_attr($id); ?>"><?php echo ifcc_icone($id) . esc_html($titre) . ifcc_compteur($id, $compteur)
-          . (ifcc_en_test($statuts[$id] ?? '') ? '<span class="point-dev" aria-hidden="true"></span><span class="cache">, ' . mb_strtolower(ifcc_libelle_test($statuts[$id])) . '</span>' : ''); ?></a>
+          . (ifcc_en_test($statuts[$id] ?? '') ? '<span class="point-dev" aria-hidden="true"></span><span class="cache">, ' . ($statuts[$id] === 'beta' ? 'bêta' : 'en développement') . '</span>' : ''); ?></a>
     <?php endforeach; ?>
   </nav>
 </div>
@@ -1037,13 +1043,27 @@ add_action('admin_menu', function () {
     add_options_page('IFC Campus', 'IFC Campus', 'manage_options', 'ifc-campus', 'ifcc_ecran_reglages');
 });
 
-/** Garde les choix valables : « » = automatique (rien d’enregistré), « - » = pas dans l’horaire, sinon un nom de l’horaire. */
-function ifcc_enregistrer_correspondances(array $choix, array $enseignants, array $noms): array {
+/** Garde les choix valables : « » = automatique (rien d’enregistré), « - » = pas dans l’horaire, sinon un nom de l’horaire (unique). */
+function ifcc_enregistrer_correspondances(array $choix, array $enseignants, array $noms, ?array &$doublons = null): array {
     $garde = [];
+    $pris = [];
+    $doublons = [];
     foreach ($choix as $id => $nom) {
         $id = (string) $id;
         $nom = is_string($nom) ? $nom : '';
-        if (isset($enseignants[$id]) && ($nom === '-' || in_array($nom, $noms, true))) {
+        if (!isset($enseignants[$id])) {
+            continue;
+        }
+        if ($nom === '-') {
+            $garde[$id] = '-';
+            continue;
+        }
+        if (in_array($nom, $noms, true)) {
+            if (isset($pris[$nom])) {
+                $doublons[$nom] = true;
+                continue;
+            }
+            $pris[$nom] = $id;
             $garde[$id] = $nom;
         }
     }
@@ -1127,8 +1147,13 @@ function ifcc_ecran_reglages(): void {
         return;
     }
     if (isset($_POST['ifcc_nonce']) && wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['ifcc_nonce'])), 'ifcc_correspondances')) {
-        ifcc_enregistrer_correspondances((array) wp_unslash($_POST['corr'] ?? []), $enseignants, $noms);
+        $doublons = [];
+        ifcc_enregistrer_correspondances((array) wp_unslash($_POST['corr'] ?? []), $enseignants, $noms, $doublons);
         echo '<div class="notice notice-success"><p>Correspondances enregistrées.</p></div>';
+        if ($doublons) {
+            echo '<div class="notice notice-warning"><p>Un même nom d’horaire ne peut pas être attribué à deux enseignants : doublon ignoré pour <strong>'
+                . esc_html(implode(', ', array_keys($doublons))) . '</strong>.</p></div>';
+        }
     }
     $manuelles = (array) get_option(IFCC_CORRESPONDANCES, []);
     $auto = ifcc_correspondances_auto($enseignants, $noms);

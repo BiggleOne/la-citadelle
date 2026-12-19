@@ -73,6 +73,11 @@ function ifcp_installer(): void {
         PRIMARY KEY  (id),
         KEY ue (annee, groupe)
     ) $charset;");
+    foreach ([$seances, $marques, $journal] as $t) {
+        if ($wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $t)) !== $t) {
+            return;
+        }
+    }
     update_option('ifcp_schema', IFCP_SCHEMA, false);
 }
 
@@ -188,9 +193,21 @@ function ifcp_index(bool $relire = false): array {
         }
         $court = $code_seance !== '' && ifcp_code_gips($code_seance) === '' ? $code_seance : '';
         $profs = array_values(array_filter(array_map('strval', (array) ($s['profs'] ?? [])), static fn($p) => trim($p) !== ''));
-        $cle = $id_cours . '|' . $s['date'] . '|' . (string) ($s['debut'] ?? '');
+        $cle_base = $id_cours . '|' . $s['date'] . '|' . (string) ($s['debut'] ?? '');
         $ue = &$index['ues'][$groupe];
         $ue ??= ['groupe' => $groupe, 'code' => $net, 'seances' => [], 'cours' => [], 'sections' => []];
+        $cle = $cle_base;
+        if (isset($ue['seances'][$cle])) {
+            $disc = trim((string) ($s['id'] ?? ''));
+            $n = 2;
+            $cle = $disc !== '' ? $cle_base . '|' . $disc : $cle_base . '|' . $n;
+            while (isset($ue['seances'][$cle])) {
+                $cle = $cle_base . '|' . (++$n);
+            }
+            if (strlen($cle) > 160) {
+                $cle = substr($cle_base, 0, 147) . '|' . substr(sha1($cle), 0, 12);
+            }
+        }
         $ue['seances'][$cle] = [
             'cle' => $cle, 'date' => $s['date'], 'debut' => (string) ($s['debut'] ?? ''), 'fin' => (string) ($s['fin'] ?? ''),
             'cours' => $id_cours, 'nom' => (string) (($c['nom'] ?? '') ?: $id_cours), 'court' => $court,
@@ -288,7 +305,7 @@ function ifcp_orphelines(array $ue, array $lu): array {
         if (!$n && $etat === '') {
             continue;
         }
-        [$cours, $date, $debut] = array_pad(explode('|', (string) $cle, 3), 3, '');
+        [$cours, $date, $debut] = array_pad(explode('|', (string) $cle, 4), 3, '');
         $orphelines[] = ['cle' => (string) $cle, 'cours' => $cours, 'date' => $date, 'debut' => $debut, 'marques' => $n,
             'etat' => $etat, 'valeurs' => array_map(static fn($m) => $m['v'], $lu['marques'][$cle] ?? [])];
     }
@@ -296,8 +313,8 @@ function ifcp_orphelines(array $ue, array $lu): array {
     return $orphelines;
 }
 
-/** Écrit les marques d’une séance et en garde la trace. $marques : [étudiant => valeur, « » = effacer]. Renvoie le nombre de changements. */
-function ifcp_ecrire_marques(string $annee, string $groupe, string $seance, array $marques, int $auteur, string $role): int {
+/** Écrit les marques d’une séance et en garde la trace. $marques : [étudiant => valeur, « » = effacer]. Renvoie le nombre de changements, ou null en cas d’erreur SQL. */
+function ifcp_ecrire_marques(string $annee, string $groupe, string $seance, array $marques, int $auteur, string $role): ?int {
     global $wpdb;
     $table = ifcp_table('marques');
     $avant = ifcp_lire_ue($annee, $groupe)['marques'][$seance] ?? [];
@@ -311,10 +328,13 @@ function ifcp_ecrire_marques(string $annee, string $groupe, string $seance, arra
         }
         $cle = sha1($annee . "\n" . $groupe . "\n" . $seance . "\n" . $etudiant);
         if ($valeur === '') {
-            $wpdb->delete($table, ['cle' => $cle]);
+            $ok = $wpdb->delete($table, ['cle' => $cle]);
         } else {
-            $wpdb->replace($table, ['cle' => $cle, 'annee' => $annee, 'groupe' => $groupe, 'seance' => $seance, 'etudiant' => $etudiant,
+            $ok = $wpdb->replace($table, ['cle' => $cle, 'annee' => $annee, 'groupe' => $groupe, 'seance' => $seance, 'etudiant' => $etudiant,
                 'valeur' => $valeur, 'auteur' => $auteur, 'role' => $role, 'modifie' => $maintenant]);
+        }
+        if ($ok === false) {
+            return null;
         }
         if ($ancien !== $valeur) {
             ifcp_journaliser($annee, $groupe, $seance, $etudiant, $ancien, $valeur, $auteur, $role);
@@ -324,14 +344,18 @@ function ifcp_ecrire_marques(string $annee, string $groupe, string $seance, arra
     return $changes;
 }
 
-function ifcp_ecrire_seance(string $annee, string $groupe, string $seance, string $etat, int $auteur, string $role): void {
+function ifcp_ecrire_seance(string $annee, string $groupe, string $seance, string $etat, int $auteur, string $role): bool {
     global $wpdb;
     $avant = (string) (ifcp_lire_ue($annee, $groupe)['seances'][$seance]['etat'] ?? '');
-    $wpdb->replace(ifcp_table('seances'), ['cle' => sha1($annee . "\n" . $groupe . "\n" . $seance), 'annee' => $annee, 'groupe' => $groupe,
+    $ok = $wpdb->replace(ifcp_table('seances'), ['cle' => sha1($annee . "\n" . $groupe . "\n" . $seance), 'annee' => $annee, 'groupe' => $groupe,
         'seance' => $seance, 'etat' => $etat, 'auteur' => $auteur, 'role' => $role, 'modifie' => current_time('mysql')]);
+    if ($ok === false) {
+        return false;
+    }
     if ($avant !== $etat) {
         ifcp_journaliser($annee, $groupe, $seance, '', $avant ?: 'normal', $etat ?: 'normal', $auteur, $role);
     }
+    return true;
 }
 
 function ifcp_journaliser(string $annee, string $groupe, string $seance, string $etudiant, string $avant, string $apres, int $auteur, string $role): void {
@@ -341,6 +365,11 @@ function ifcp_journaliser(string $annee, string $groupe, string $seance, string 
 }
 
 /* ---------- le prof connecté ---------- */
+
+/** Session d’essai ouverte par la direction (lecture seule) ? */
+function ifcp_est_essai(): bool {
+    return function_exists('ifce_essai_session') && ifce_essai_session() !== '';
+}
 
 /** ['gips', 'nom' (nom dans l’horaire)] du prof connecté par Microsoft, ou null. */
 function ifcp_prof(): ?array {
@@ -421,7 +450,7 @@ function ifcp_resume_prof(string $nom, ?DateTimeImmutable $maintenant = null): a
                 $a_encoder[] = ['groupe' => $groupe, 'titre' => (string) $g['titre'], 'cle' => $s['cle'], 'date' => $s['date'], 'debut' => $s['debut'],
                     'fin' => $s['fin'], 'cours' => $s['nom'], 'sections' => implode(', ', $ue['sections']), 'limite' => $st['limite'],
                     'verrouillee' => $st['retard'],
-                    'jours' => (int) (new DateTimeImmutable($jour, wp_timezone()))->diff(new DateTimeImmutable($st['limite'], wp_timezone()))->format('%r%a')];
+                    'jours' => (int) (new DateTimeImmutable($jour, new DateTimeZone('UTC')))->diff(new DateTimeImmutable($st['limite'], new DateTimeZone('UTC')))->format('%r%a')];
             }
         }
         $ues[] = ['groupe' => $groupe, 'titre' => (string) $g['titre'], 'sections' => implode(', ', $ue['sections']),
@@ -452,6 +481,7 @@ function ifcp_tableau(string $groupe, ?string $prof = null, ?DateTimeImmutable $
     $annee = (string) $organisation['annee'];
     $etudiants = ifcp_etudiants($g, $organisation);
     $lu = ifcp_lire_ue($annee, $groupe);
+    $essai = $prof !== null && ifcp_est_essai();
     $seances = [];
     $visibles = [];
     foreach ($ue['seances'] as $s) {
@@ -463,7 +493,7 @@ function ifcp_tableau(string $groupe, ?string $prof = null, ?DateTimeImmutable $
         $info = $lu['seances'][$s['cle']] ?? [];
         $seances[] = $s + $st + [
             'mienne' => $prof !== null && in_array($prof, $s['profs'], true),
-            'modifiable' => $prof === null ? true : ifcp_prof_peut($s, $prof, $maintenant),
+            'modifiable' => $prof === null ? true : (!$essai && ifcp_prof_peut($s, $prof, $maintenant)),
             'par' => ($info['role'] ?? '') !== '' ? ['role' => $info['role'], 'le' => $info['le']] : null,
         ];
     }
@@ -477,7 +507,7 @@ function ifcp_tableau(string $groupe, ?string $prof = null, ?DateTimeImmutable $
         }
     }
     return [
-        'annee' => $annee, 'aujourdhui' => $maintenant->format('Y-m-d'), 'delai' => IFCP_DELAI,
+        'annee' => $annee, 'aujourdhui' => $maintenant->format('Y-m-d'), 'delai' => IFCP_DELAI, 'essai' => $essai,
         'groupe' => ['id' => $groupe, 'titre' => (string) $g['titre'], 'classe' => (string) $g['classe'], 'code' => $ue['code'],
             'sections' => $ue['sections'], 'debut' => $g['debut'] ?? null, 'fin' => $g['fin'] ?? null],
         'cours' => $prof === null ? $ue['cours'] : array_values(array_filter($ue['cours'], static fn($c) => in_array($prof, $c['profs'], true))),
@@ -577,26 +607,29 @@ function ifcp_route_encoder(WP_REST_Request $requete) {
 /** Tableau d’une UE pour un prof (['nom' => nom dans l’horaire]) : seulement une UE où il a des séances. */
 function ifcp_ue_prof(array $prof, string $groupe, ?DateTimeImmutable $maintenant = null) {
     if (!isset(ifcp_ues_du_prof($prof['nom'])[$groupe])) {
-        return ifcp_erreur('Cette UE ne fait pas partie de tes cours.', 403);
+        return ifcp_erreur('Cette UE ne fait pas partie de vos cours.', 403);
     }
     return ifcp_reponse(ifcp_tableau($groupe, $prof['nom'], $maintenant));
 }
 
 /** Encodage d’une séance par un prof : toutes les vérifications sont ici (séance à son nom, date, délai, état, chaque étudiant). */
 function ifcp_encoder(array $prof, array $data, ?DateTimeImmutable $maintenant = null) {
+    if (ifcp_est_essai()) {
+        return ifcp_erreur('Compte d’essai : consultation seulement, rien n’est enregistré.', 403);
+    }
     $groupe = (string) ($data['groupe'] ?? '');
     $cle = (string) ($data['seance'] ?? '');
     $envoi = $data['marques'] ?? null;
     $maintenant ??= ifcp_maintenant();
     $s = ifcp_index()['ues'][$groupe]['seances'][$cle] ?? null;
     if (!$s || !in_array($prof['nom'], $s['profs'], true)) {
-        return ifcp_erreur('Cette séance n’est pas à ton nom dans l’horaire.', 403);
+        return ifcp_erreur('Cette séance n’est pas à votre nom dans l’horaire.', 403);
     }
     if ($s['date'] > $maintenant->format('Y-m-d')) {
-        return ifcp_erreur('Cette séance n’a pas encore eu lieu : tu pourras l’encoder le jour même.', 403);
+        return ifcp_erreur('Cette séance n’a pas encore eu lieu : vous pourrez l’encoder le jour même.', 403);
     }
     if (!ifcp_prof_peut($s, $prof['nom'], $maintenant)) {
-        return ifcp_erreur('Le délai de ' . IFCP_DELAI . ' jours est passé : préviens le secrétariat pour toute correction.', 403);
+        return ifcp_erreur('Le délai de ' . IFCP_DELAI . ' jours est passé : prévenez le secrétariat pour toute correction.', 403);
     }
     if (!is_array($envoi)) {
         return ifcp_erreur('Liste de présence invalide.');
@@ -606,7 +639,7 @@ function ifcp_encoder(array $prof, array $data, ?DateTimeImmutable $maintenant =
     $lu = ifcp_lire_ue($annee, $groupe);
     $etat = (string) ($lu['seances'][$cle]['etat'] ?? '');
     if ($etat !== '') {
-        return ifcp_erreur('Le secrétariat a noté cette séance « ' . IFCP_LIBELLES_ETATS[$etat] . ' ». Contacte-le si ce n’est pas juste.', 409);
+        return ifcp_erreur('Le secrétariat a noté cette séance « ' . IFCP_LIBELLES_ETATS[$etat] . ' ». Contactez-le si ce n’est pas exact.', 409);
     }
     $existantes = $lu['marques'][$cle] ?? [];
     $a_ecrire = [];
@@ -620,12 +653,14 @@ function ifcp_encoder(array $prof, array $data, ?DateTimeImmutable $maintenant =
         }
         $v = $envoi[$e['id']] ?? null;
         if (!in_array($v, ['P', 'A'], true)) {
-            return ifcp_erreur('Indique présent ou absent pour chaque étudiant.');
+            return ifcp_erreur('Indiquez présent ou absent pour chaque étudiant.');
         }
         $a_ecrire[$e['id']] = $v;
     }
-    ifcp_ecrire_marques($annee, $groupe, $cle, $a_ecrire, get_current_user_id(), 'prof');
-    ifcp_ecrire_seance($annee, $groupe, $cle, '', get_current_user_id(), 'prof');
+    if (ifcp_ecrire_marques($annee, $groupe, $cle, $a_ecrire, get_current_user_id(), 'prof') === null
+        || !ifcp_ecrire_seance($annee, $groupe, $cle, '', get_current_user_id(), 'prof')) {
+        return ifcp_erreur('Enregistrement impossible sur le serveur. Réessayez ou prévenez le secrétariat.', 500);
+    }
     return ifcp_reponse(['ok' => true, 'tableau' => ifcp_tableau($groupe, $prof['nom'], $maintenant)]);
 }
 
@@ -678,7 +713,11 @@ function ifcp_route_t(WP_REST_Request $requete) {
             }
             $changes = 0;
             foreach ($par_seance as $cle => $marques) {
-                $changes += ifcp_ecrire_marques($annee, $groupe, $cle, $marques, $auteur, 'secretariat');
+                $n = ifcp_ecrire_marques($annee, $groupe, $cle, $marques, $auteur, 'secretariat');
+                if ($n === null) {
+                    return ifcp_erreur('Enregistrement impossible sur le serveur.', 500);
+                }
+                $changes += $n;
             }
             return ifcp_reponse(['ok' => true, 'changes' => $changes, 'tableau' => ifcp_tableau($groupe)]);
         case 'seance':
@@ -687,7 +726,9 @@ function ifcp_route_t(WP_REST_Request $requete) {
             if (!$ue || !isset($ue['seances'][$cle]) || !in_array($etat, IFCP_ETATS, true)) {
                 return ifcp_erreur('Séance ou état invalide.');
             }
-            ifcp_ecrire_seance($annee, $groupe, $cle, $etat, $auteur, 'secretariat');
+            if (!ifcp_ecrire_seance($annee, $groupe, $cle, $etat, $auteur, 'secretariat')) {
+                return ifcp_erreur('Enregistrement impossible sur le serveur.', 500);
+            }
             return ifcp_reponse(['ok' => true, 'tableau' => ifcp_tableau($groupe)]);
         case 'rattacher':
             return ifcp_rattacher($annee, $groupe, $ue, (string) ($lot['de'] ?? ''), (string) ($lot['vers'] ?? ''), $auteur);
@@ -723,19 +764,23 @@ function ifcp_route_t(WP_REST_Request $requete) {
 function ifcp_rattacher(string $annee, string $groupe, ?array $ue, string $de, string $vers, int $auteur) {
     global $wpdb;
     if (!$ue || isset($ue['seances'][$de]) || !isset($ue['seances'][$vers])) {
-        return ifcp_erreur('Choisis une séance à vérifier et une séance de l’horaire.');
+        return ifcp_erreur('Choisissez une séance à vérifier et une séance de l’horaire.');
     }
     $lu = ifcp_lire_ue($annee, $groupe);
     if (!empty($lu['marques'][$vers]) || ($lu['seances'][$vers]['etat'] ?? '') !== '') {
         return ifcp_erreur('La séance choisie est déjà encodée : corrige-la directement.', 409);
     }
     $anciennes = $lu['marques'][$de] ?? [];
-    ifcp_ecrire_marques($annee, $groupe, $vers, array_map(static fn($m) => $m['v'], $anciennes), $auteur, 'secretariat');
-    if (($lu['seances'][$de]['etat'] ?? '') !== '') {
-        ifcp_ecrire_seance($annee, $groupe, $vers, $lu['seances'][$de]['etat'], $auteur, 'secretariat');
+    if (ifcp_ecrire_marques($annee, $groupe, $vers, array_map(static fn($m) => $m['v'], $anciennes), $auteur, 'secretariat') === null) {
+        return ifcp_erreur('Enregistrement impossible sur le serveur.', 500);
+    }
+    if (($lu['seances'][$de]['etat'] ?? '') !== '' && !ifcp_ecrire_seance($annee, $groupe, $vers, $lu['seances'][$de]['etat'], $auteur, 'secretariat')) {
+        return ifcp_erreur('Enregistrement impossible sur le serveur.', 500);
     }
     // L’ancienne séance quitte la liste « À vérifier » ; ses lignes restent dans le journal.
-    ifcp_ecrire_marques($annee, $groupe, $de, array_fill_keys(array_keys($anciennes), ''), $auteur, 'secretariat');
+    if (ifcp_ecrire_marques($annee, $groupe, $de, array_fill_keys(array_keys($anciennes), ''), $auteur, 'secretariat') === null) {
+        return ifcp_erreur('Enregistrement impossible sur le serveur.', 500);
+    }
     $wpdb->delete(ifcp_table('seances'), ['cle' => sha1($annee . "\n" . $groupe . "\n" . $de)]);
     ifcp_journaliser($annee, $groupe, $de, '', 'rattachée', $vers, $auteur, 'secretariat');
     return ifcp_reponse(['ok' => true, 'tableau' => ifcp_tableau($groupe)]);

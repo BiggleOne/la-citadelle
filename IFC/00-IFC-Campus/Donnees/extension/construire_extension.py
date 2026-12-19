@@ -23,7 +23,7 @@ EVALUATION = CAMPUS / "05. Evaluation IFC" / "Donnees" / "scripts" / "construire
 SOURCES = ICI / "sources"
 DA = CAMPUS / "Donnees" / "assets" / "design-systeme" / "design_system_ifc"
 FONTS = CAMPUS / "05. Evaluation IFC" / "Donnees" / "assets" / "fonts"
-POLICES = ("bricolage-grotesque-latin.woff2", "bricolage-grotesque-latin-ext.woff2", "jetbrains-mono-latin.woff2")
+POLICES = ("bricolage-grotesque-latin.woff2", "bricolage-grotesque-latin-ext.woff2", "jetbrains-mono-latin.woff2", "jetbrains-mono-latin-ext.woff2")
 DOSSIER = "horaires-ifc"
 
 

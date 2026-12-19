@@ -2,7 +2,7 @@
 
 Sauvegarde de mes travaux EPEP et IFC : outils HTML, scripts, extensions WordPress, consignes et mémoire des agents.
 
-Dépôt **privé**. Il contient des données d'élèves : ne pas le rendre public, ne pas ajouter de collaborateur.
+Dépôt **privé** : ne pas le rendre public, ne pas ajouter de collaborateur. Il ne contient que ce qui sert à tout réinstaller (code, scripts, configs, design, documentation). Aucune donnée d'élève, de prof ou RH : elles restent sur T: / W:.
 
 ## Où va chaque dossier
 
@@ -28,6 +28,9 @@ La liste qui fait foi est `Citadelle/Travaux/github-sauvegarde/projets.txt`.
 ## Ce qui n'est pas ici
 
 - `registre_comptes.csv` (mots de passe des élèves) : uniquement sur T:.
+- Les données : exports GIPS, données de l'horaire et leurs sauvegardes automatiques, listes d'élèves, exports avec des noms de profs. Elles restent sur T: / W:.
+- Ce qui se refait : pages et JSON générés, ZIP des extensions (`construire_extension.py`, `construire_zip.py`), pages CET (`analyser_cet.py`), captures de tests. La liste exacte des exclusions est dans `sauvegarder.ps1` et `.gitignore`.
+- Après une réinstallation, relancer les extractions GIPS et les scripts de construction pour retrouver les données.
 - Les dossiers `_archives` : ils restent sur T:. Pour les versions récentes, l'historique Git suffit.
 - Les conversations avec les agents, les connexions, les outils installés (Git, Node, Python, Playwright).
 

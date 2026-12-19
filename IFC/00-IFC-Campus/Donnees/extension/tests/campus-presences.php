@@ -215,7 +215,7 @@ ok(!contient($cache, 'v-t-presences') && !contient($cache, 'id="vue-presences"')
 ifcc_enregistrer_testeurs(['E5'], ifce_organisation()['enseignants']);
 $page = ifcc_rendu($paul, $adresse);
 ok(ifcc_acces('presences', $paul) && contient($page, 'id="vue-presences"') && contient($page, '<span class="v-statut v-statut--dev">Bêta</span>')
-    && contient($page, 'Tu fais partie des testeurs') && contient($page, '<span class="marque-dev">bêta</span>') && contient($page, 'Présences à encoder'),
+    && contient($page, 'Vous faites partie des testeurs') && contient($page, '<span class="marque-dev">bêta</span>') && contient($page, 'Présences à encoder'),
     'Bêta, Paul testeur : Présences avec le badge « Bêta ».');
 file_put_contents('/kontrole/vitrine-paul.html', $page);
 ifcc_enregistrer_testeurs([], ifce_organisation()['enseignants']);
@@ -237,6 +237,56 @@ ok(count($rj['jour']) === 1 && $rj['jour'][0]['cle'] === 'E1A#2|' . $j(0) . '|09
 ok(ifcp_resume_prof('LEROY', $matin)['jour'] === [], 'Paul n’a pas de cours ce jour-là : rien.');
 $bloc = ifcc_bloc_rappels($rj, $matin);
 ok(contient($bloc, 'Faire l’appel') && contient($bloc, 'data-seance="E1A#2|' . $j(0) . '|09:00"'), 'Accueil : carte « Aujourd’hui » avec « Faire l’appel ».');
+// Compteur du bloc « Présences à encoder » : jamais 0 quand un cours du jour est affiché.
+$rj_jour_seul = $rj;
+$rj_jour_seul['aEncoder'] = [];
+$bloc_seul = ifcc_bloc_rappels($rj_jour_seul, $matin);
+ok(contient($bloc_seul, 'Présences à encoder <span class="fil num">1</span>'), 'Compteur du jour : affiche 1 (jamais 0) quand seul un cours du jour est présent.');
+
+// 10 ter. Compte d’essai Direction (ifce_essai) via la vraie route REST : lecture OK, écriture refusée en 403.
+update_option('horaires_ifc_reglages', ['tenant' => 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'client' => 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb',
+    'groupe' => 'cccccccc-cccc-cccc-cccc-cccccccccccc'] + hifc_reglages(), false);
+$essai_info = ['adresse' => 'direction.essai@exemple.test', 'enseignant' => 'E1', 'expire' => time() + 3600, 'auteur' => 1, 'date' => gmdate('c')];
+update_option('ifce_essai', $essai_info, false);
+$essai_uid = wp_insert_user(['user_login' => 'ifce_essai_test_presences', 'user_pass' => wp_generate_password(32), 'role' => 'subscriber']);
+$essai_preuve = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa:11111111-1111-1111-1111-111111111111';
+update_user_meta($essai_uid, 'ifce_essai', $essai_preuve);
+$tok = WP_Session_Tokens::get_instance($essai_uid)->create(time() + 3600);
+$sess = WP_Session_Tokens::get_instance($essai_uid)->get($tok);
+$sess['ifce_entra'] = $essai_preuve;
+$sess['ifce_essai'] = ifce_essai_empreinte($essai_info);
+WP_Session_Tokens::get_instance($essai_uid)->update($tok, $sess);
+$_COOKIE[LOGGED_IN_COOKIE] = wp_generate_auth_cookie($essai_uid, time() + 3600, 'logged_in', $tok);
+wp_set_current_user($essai_uid);
+ok(ifce_essai_session() === 'E1' && ifcp_est_essai(), 'Session d’essai Direction active pour E1.');
+$req_ue_essai = new WP_REST_Request('GET', '/ifc-campus/v1/presences/ue');
+$req_ue_essai->set_param('groupe', '014EAC1A');
+$res_ue_essai = rest_do_request($req_ue_essai);
+ok($res_ue_essai->get_status() === 200 && !empty($res_ue_essai->get_data()['essai'])
+    && count(array_filter($res_ue_essai->get_data()['seances'], fn($s) => !empty($s['modifiable']))) === 0,
+    'Compte d’essai : lecture UE OK, aucune séance modifiable.');
+$avant_essai = (int) $wpdb->get_var('SELECT COUNT(*) FROM ' . ifcp_table('marques'));
+$req_enc_essai = new WP_REST_Request('POST', '/ifc-campus/v1/presences/encoder');
+$req_enc_essai->set_header('Content-Type', 'application/json');
+$req_enc_essai->set_body(wp_json_encode(['groupe' => '014EAC1A', 'seance' => 'E1A#2|' . $j(0) . '|09:00', 'marques' => ['S1' => 'P', 'S2' => 'P', 'S3' => 'A']]));
+$res_enc_essai = rest_do_request($req_enc_essai);
+ok($res_enc_essai->get_status() === 403 && (int) $wpdb->get_var('SELECT COUNT(*) FROM ' . ifcp_table('marques')) === $avant_essai,
+    'Compte d’essai : POST /presences/encoder refusé en 403, aucune écriture DB (status=' . $res_enc_essai->get_status() . ').');
+unset($_COOKIE[LOGGED_IN_COOKIE]);
+wp_set_current_user(0);
+delete_option('ifce_essai');
+
+// 10 quater. Deux séances simultanées du même cours : clés distinctes, première clé rétrocompatible, encodage séparé.
+$sim = $avec_jour;
+$sim['seances'][] = $seance('10b', 0, '09:00', '12:00', 'E1A#2', 'C1 Psycho', ['DUMONT C.']);
+$publier($sim);
+$cles_jour = array_values(array_filter(array_keys(ifcp_index()['ues']['014EAC1A']['seances']), fn($k) => strpos($k, 'E1A#2|' . $j(0) . '|09:00') === 0));
+ok(count($cles_jour) === 2 && in_array('E1A#2|' . $j(0) . '|09:00', $cles_jour, true) && in_array('E1A#2|' . $j(0) . '|09:00|10b', $cles_jour, true),
+    'Deux séances simultanées gardent des clés distinctes (première rétrocompatible) : ' . wp_json_encode($cles_jour));
+$enc_sim = donnees(ifcp_encoder($claire, ['groupe' => '014EAC1A', 'seance' => 'E1A#2|' . $j(0) . '|09:00|10b', 'marques' => ['S1' => 'A', 'S2' => 'P', 'S3' => 'P']]));
+ok(!empty($enc_sim['ok']), 'Seconde séance simultanée encodée indépendamment.');
+$publier($avec_jour);
+
 $enc_jour = donnees(ifcp_encoder($claire, ['groupe' => '014EAC1A', 'seance' => 'E1A#2|' . $j(0) . '|09:00', 'marques' => ['S1' => 'P', 'S2' => 'P', 'S3' => 'A']]));
 ok(!empty($enc_jour['ok']), 'L’appel du jour s’enregistre pendant le cours.');
 ok(ifcp_resume_prof('DUMONT C.', $matin)['jour'][0]['encodee'] && !contient(ifcc_bloc_rappels(ifcp_resume_prof('DUMONT C.', $matin), $matin), 'Faire l’appel'),

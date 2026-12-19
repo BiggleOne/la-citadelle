@@ -113,7 +113,22 @@ Le secrétariat a proposé des dates de CET dans `T:\Ecole_IFC_Direction\Horaire
   - Archive d'avant ce changement : `_archives\2026-12-08_suivi-cess\`.
 - 08/12/2026, épreuve AUXI OLD BF (4AEEI-2-A) : le tableau des épreuves, modifié le 07/12 à 14h58, ne donne plus que le jeudi 16/09/2027 pour la 1re session. Le Directeur garde les jeudi 23 et vendredi 24/09/2027, et le lundi 25/10/2027 pour la 2e session. Correction appliquée par `corrections_ei` (à retirer quand le tableau sera corrigé). Archive : `_archives\2026-12-08_ei-auxi-old-bf\`.
 - 08/12/2026 : texte pour Outlook refait dans la conversation (34 CET avec les convoqués dans la description, 29 jours d'épreuves intégrées).
+- 19/12/2026, tableau Excel `Points et CET par section 2026-2027.xlsx` (18 onglets : Accueil + 17 sections, 132 UE) :
+  - Épreuves intégrées : les points sont remis le **jour même** de la dernière date d'épreuve (et non J+3 ouvrables). Les 8 lignes d'épreuves intégrées (`Educ 2`, `TBJ 2`, `CESS 1`, `CESS 2`, `CESS soir`) sont alignées sur les dernières dates de `Épreuves intégrées 2026-2027 - professeurs.html`, y compris `CESS soir` ligne 7 (`4EICL-1-A`) passée au 30/06/2027.
+  - Onglet `Accueil` allégé : retrait des 3 lignes superflues (`CET = ...`, `Jury = ...`, `Les points peuvent être remis avant la date limite.`), conservation uniquement de `Entretien = pas de CET, le professeur voit le Directeur.` et `Dates au 19 décembre 2026.`.
+  - Archives : `_archives\2026-12-19_points-ei-jour-meme\`, `_archives\2026-12-19_cess-soir-ei-30-juin\`, `_archives\2026-12-19_accueil-allege\`.
+- 19/12/2026, page interactive `CET - Remise des notes - EI.html` (destinée à être diffusée sur Microsoft Teams) :
+  - Part de la mise en page épurée fidèle à l'Excel (`#E6F2F1`, `#FAF5EA`, Expletus Sans / Montserrat).
+  - Ajouts : affichage des CET de suivi des élèves (par section et par prof), vue et rappel des épreuves intégrées (avec mention `Titulaire` ou `Jury potentiel`), intitulés d'UE allégés (`u.title`, libellé GIPS en infobulle), fiches empilées sous 680 px pour smartphone.
+  - Compatibilité Microsoft Teams / SharePoint : remplacement de tous les `<a href="#...">` par des `<button data-route="...">` pilotés en JavaScript (l'aperçu Teams neutralisant les liens `#hash`).
+  - Détail des cours par professeur ajouté sur les **19 UE multi-cours** (croisement `donnees.js` de l'Horaire + `gips_cet.json`) : chaque prof voit exactement les cours qu'il doit coter dans l'UE, et chaque section affiche la répartition `Cours — Professeur`.
+  - Note : `Donnees\scripts\generer_portail_points_cet.py` a été créé lors des essais précédents (V1/V2 archivées dans `_archives\2026-12-19_portail-v1-ixelles\`) ; à aligner sur `CET - Remise des notes - EI.html` ou à archiver si inutile.
+  - Archives : `_archives\2026-12-19_cet-remise-notes-v1\`, `_archives\2026-12-19_cet-remise-notes-v2-hash\`, `_archives\2026-12-19_cet-remise-notes-v3-sans-cours\`.
 - À faire :
+  - re-déposer la dernière version de `CET - Remise des notes - EI.html` sur Teams et confirmer que les clics fonctionnent dans l'aperçu Teams ;
+  - compléter le professeur manquant en `Actiris informatique` ligne 4 (`Tableur - niveau élémentaire`, 1re série) dans l'Excel et le HTML ;
+  - décider si les dates de 2e session des épreuves intégrées (`09/03`, `10/03`, `11/03`, `07/09`) doivent figurer dans l'Excel ;
+  - aligner `Donnees\scripts\generer_portail_points_cet.py` sur `CET - Remise des notes - EI.html` (ou l'archiver) ;
   - signaler au secrétariat l'erreur de date d'AUXI OLD BF dans le tableau des épreuves (16/09 au lieu des 23 et 24/09) ;
   - réponse du Directeur : garder 12h15 le 13/05 pour CESS 2, ou revenir à 12h30 ;
   - ajouter les 3 CET de suivi CESS dans Outlook (lignes données dans la conversation du 08/12) ;

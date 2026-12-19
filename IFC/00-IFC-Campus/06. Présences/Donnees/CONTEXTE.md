@@ -46,11 +46,18 @@ Demande du directeur : un vrai écran pour le téléphone, pas seulement une pag
 - Archives : `..\_archives\2026-12-07_avant-mobile\` (fichiers du prof avant ce travail) et `..\..\_archives\2026-12-07_zip-1.2.0-avant-mobile\` (ZIP précédent, jamais installé).
 - Corrigé pendant les tests : le message « Pas de réseau » s'effaçait aussitôt affiché.
 
+## État au 12/12/2026 (IFC Campus 1.3.2)
+
+- La `1.2.0` a été installée sur le site le 07/12 ; la **`1.3.2`** (`..\..\Donnees\exports\ifc-campus-1.3.2.zip`) est prête à la remplacer au feu vert du Directeur (retour arrière : `1.2.0`).
+- Sécurité & fiabilité (`presences.php`, `presences.js`) : compte d'essai Direction (`ifce_essai`) bloqué en écriture (`403`) et affiché en lecture seule ; existence des 3 tables vérifiée avant `ifcp_schema` ; erreurs SQL `$wpdb` renvoyées en `500` ; clés distinctes rétrocompatibles en cas de séances simultanées (`cle_base|id`) ; brouillon `ifcp-brouillon` conservé par séance (aucun nom) + tickets de requête monotones ; `aria-live="polite"` déplacé de `.p-encodage` vers `#p-etat` (`tabindex="-1"` sur `.p-encodage`) ; calcul des jours robuste au changement d'heure (UTC).
+- Finitions & vouvoiement (`presences-t.js`, `presences-t.css`, `presences.js`) : vouvoiement harmonisé partout, texte copié aux profs corrigé en « jusqu'au » (délai inclusif), double pastille `IFC` masquée dans le portail (`body.dans-portail`), `print-color-adjust: exact` sur `.i-hors` et `.i-etat`.
+- Tests au vert (12/12/2026) : `wordpress-campus.cjs` 5/5 (dont REST compte d'essai `403`, séances simultanées, compteur du jour) et `presences-ecrans.cjs` 68/68.
+
 ## Points ouverts
 
-- Installation de la 1.2.0 sur le site : pas faite, au choix du directeur.
+- Mise en ligne de la `1.3.2` sur le site (remplace la `1.2.0` installée le 07/12) : au feu vert du Directeur.
 - Téléphone : testé dans Edge en mode téléphone, pas encore sur un vrai iPhone ou Android. À essayer après l'installation, avec un prof.
-- Installation expliquée au directeur le 07/12 : un seul ZIP (`ifc-campus-1.2.0.zip`, remplace Horaires IFC), désactiver l'ancienne IFC Évaluations, créer la page `/ifc-campus/` avec `[ifc_campus]`, relier les profs dans Réglages > IFC Campus. La page T: du secrétariat ne marchera qu'après la bascule de la copie. Proposé, pas encore demandé : une fiche d'installation imprimable, la préparation de la bascule.
+- Installation de la `1.3.2` : un seul ZIP (`ifc-campus-1.3.2.zip`, remplace l'extension en place), vérifier que l'ancienne IFC Évaluations est désactivée, cocher les testeurs dans Réglages > IFC Campus. La page T: du secrétariat ne marchera qu'après la bascule de la copie.
 - Cours annulés dans l'horaire : pas filtrés aujourd'hui. Proposé : les reprendre automatiquement si l'horaire note déjà les annulations.
 - Postes du secrétariat : vérifier que la page T: joint le site (comme IFC Évaluations).
 - Organisation de l'année : cocher « Listes présence » quand une UE est complète, plus tard si utile.

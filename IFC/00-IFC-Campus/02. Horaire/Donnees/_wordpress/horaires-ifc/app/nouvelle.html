@@ -269,8 +269,7 @@ nettoyerNomsProfs();
 const PUBLIC = D.publique === true;
 const SITE = D.site === true;
 const DA_SITE = SITE || D.enseignants === true;   // pages du site : case = cours, local, code, prof ; l'appli admin garde sa présentation   // page publique du site : horaires des sections seulement, sans aucun nom de prof   // copie du dossier public : consultation seule, pas d'accès admin
-/* mot de passe admin : seule son empreinte (SHA-256) est stockée ; provisoire « IFC2026 » */
-const EMPREINTE_DEFAUT = '7dc57b60d452c0e1577997194256d6ba4f4ad5973ece608d92d4caf984b13c1b';
+const EMPREINTE_DEFAUT = '';
 async function empreinte(mdp){
   const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('horaires-ifc|' + mdp));
   return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2,'0')).join('');

@@ -41,6 +41,7 @@ $exclFichiers = @(
     # Exports avec noms de profs ou d'eleves, recalculables (GIPS, Horaire, CET, tests, audit)
     'UE_IFC_*.xlsx', 'ue-calendrier.xlsx', 'controle-sorties.xlsx', 'excel_ue.json',
     'gips_cet.json', 'analyse_cet.json', 'CET 20??-20??.html', 'R*capitulatif CET par UE*.html', '*preuves int*gr*es*professeurs.html',
+    'Points et CET par section *.xlsx', 'CET - Remise des notes - EI.html',
     'donnees-enseignants.json', 'donnees-public.json', 'donnees-20??-20??.json', 'rapport-import.md',
     'parcours-*.json', 'ecrans-*.json',
     # Jetables / reconstructibles (construire_extension.py, construire_zip.py)

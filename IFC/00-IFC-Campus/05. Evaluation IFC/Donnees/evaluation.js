@@ -13,7 +13,7 @@
     const acquis = Object.fromEntries(ref.acquis.map(({id}) =>
       [id,consolider(ref.criteres.filter(c => c.acquis === id),lireEtat)]));
     const etats = Object.values(acquis);
-    const resultat = etats.includes('NA') ? 'NA' : etats.every(e => e === 'A') ? 'A' : 'incomplet';
+    const resultat = etats.includes('NA') ? 'NA' : (etats.length && etats.every(e => e === 'A')) ? 'A' : 'incomplet';
     const compte = {A:0,NA:0,manquants:0};
     for (const c of ref.criteres) {
       const etat = lireEtat(c);

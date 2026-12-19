@@ -121,11 +121,47 @@ Fichiers d'avant : `_archives\2026-12-02_corrections-copie\`.
 - Correction : le chiffre « choses à faire » compte maintenant les fiches et les listes (avant : les groupes, d'où « 1 chose à faire / 2 fiches »).
 - Le premier ZIP 1.3.0 (sans bêta, jamais installé) est dans `_archives\2026-12-07_beta\`. Le nouveau garde le même numéro.
 - Tests : `wordpress-campus.cjs` 5/5 (section 5 ter : non testeur, testeuse, visiteur, accès serveur, écran des testeurs ; Paul testeur ou non dans Présences), `presences-ecrans.cjs` 68/68, captures Edge des vitrines « Horaires seuls » et « testeuse ».
-- Attention : la **1.2.0 installée** montre aujourd'hui tous les espaces à tout prof qui ouvre `/ifc-campus/`. La 1.3.0 corrige cela dès son installation.
+- Attention : la **1.2.0 installée** montre aujourd'hui tous les espaces à tout prof qui ouvre `/ifc-campus/`. La 1.3.1 corrige cela dès son installation.
+
+## Correctifs, sécurité et fiabilité 1.3.1 (12/12/2026)
+
+- Archive avant modification : `_archives\2026-12-12_correctifs-1.3.1\` (23 fichiers + `LISEZ-MOI.md`). Les originaux `02` à `05` en service sur T: n'ont pas été touchés.
+- **Présences** (`presences.php`, `presences.js`) :
+  - compte d'essai Direction (`ifce_essai`) bloqué en écriture (`403`) côté serveur et affiché en lecture seule dans l'interface ;
+  - `ifcp_installer()` vérifie l'existence réelle des 3 tables avant de poser `ifcp_schema` ; chaque écriture `$wpdb` contrôle les erreurs et renvoie `500` si échec ;
+  - séances simultanées du même cours : clés distinctes (`cle_base|id` en cas de collision seulement, 100 % rétrocompatible avec les clés existantes) ;
+  - brouillon `sessionStorage` (`ifcp-brouillon`) conservé par séance (aucun nom), requêtes protégées par tickets monotones contre les clics rapides, `aria-live="polite"` retiré de `.p-encodage` (placé sur `#p-etat`, `tabindex="-1"` ajouté sur `.p-encodage`), calcul des jours rendu robuste au changement d'heure (UTC).
+- **Campus & Vitrine** (`campus.php`, `campus.js`, maquettes) :
+  - nom officiel corrigé en **« Institut Fernand Cocq »** sur la vitrine et les maquettes (à la place de « Institut de Formation Continue d'Ixelles ») ;
+  - déconnexion (`oublierMicrosoft`) purge aussi `sessionStorage` (brouillons Présences, Évaluations, MSAL) sur poste partagé ; `data-sortir` ajouté en `mode === 'autre'` ; `setActiveAccount()` appelé après validation serveur ;
+  - en-têtes HTTP de sécurité ajoutés sur `/ifc-campus/` et `ifce_workspace()` (`X-Frame-Options: SAMEORIGIN`, `Content-Security-Policy: frame-ancestors 'self'`, `X-Content-Type-Options: nosniff`) ;
+  - doublons de nom d'horaire refusés dans `ifcc_enregistrer_correspondances()` avec avis dans Réglages ; `mb_strtolower()` supprimé ; compteur « Présences à encoder » inclut les cours du jour non encore encodés (jamais `0`) ; calcul des congés robuste au changement d'heure.
+- **Horaires** (`02. Horaire\Donnees\_wordpress\`) :
+  - commentaire `IFC2026` et `EMPREINTE_DEFAUT` retirés des pages web (`construire_app_nouvelle.py`, `construire_app.py`, pages reconstruites `nouvelle.html`, `nouvelle-public.html`, `index.html`, `public.html`) ;
+  - `horaires-ifc.php` : sauts de ligne bruts remplacés par `"\n"`, garde HTTPS `hifc_secure()` (localhost autorisé), cooldown 5 min sur le rafraîchissement JWKS, `gzdecode` borné à `HIFC_MAX_OCTETS`, fichiers `.tmp` uniques.
+- **Évaluations** (`05. Evaluation IFC\Donnees\`) :
+  - garde `if (defined('IFCE_VERSION')) return;` dans `ifc-evaluations.php` contre toute erreur fatale de réactivation ;
+  - CORS étendu à `/ifc-evaluations/v1/publier-grille` (`direction-t.php`) ;
+  - grille vide (`version === 0` / `acquis` vide) jamais comptée « Acquis » (`conseil.php`, `evaluation.js`) et bloquée en `409` dans `ifce_conseil_decider()` ;
+  - téléphone dans l'iframe IFC Campus (`interface.js`, `interface.css`) : `body.dans-campus` place la barre des 4 écrans (`Groupes`, `Étudiants`, `Encoder`, `Aide`) en haut collée (52 px) pour supprimer la double barre basse tout en gardant les 4 commandes accessibles (page autonome `/evaluation-ifc/` inchangée).
+- **Fichiers web `02`/`05` modifiés uniquement dans la copie** (à garder en tête lors de la bascule) : `02. Horaire\Donnees\_wordpress\{horaires-ifc\horaires-ifc.php, construire_app_nouvelle.py, construire_app.py, horaires-ifc\app\*.html}` et `05. Evaluation IFC\Donnees\{wordpress\ifc-evaluations.php, wordpress\includes\{application.php, direction-t.php, conseil.php}, evaluation.js, interface.js, interface.css}`.
+- **Export** : `Donnees\exports\ifc-campus-1.3.1.zip` (55 fichiers, Horaires `0.7.7`, **Évaluations `1.7.4`** + Horaire `09/12`, `testzip()` OK, `ifc-campus-1.3.0.zip` conservé intact). Non installé.
+- **Tests rejoués au vert (12/12/2026)** : syntaxe PHP `21/21` (PHP 8.3), `wordpress-campus.cjs` `5/5` (dont nouveaux tests REST compte d'essai `403`, séances simultanées, nom Institut Fernand Cocq, doublons, grille vide, absence `IFC2026`, double inclusion), `presences-ecrans.cjs` `68/68`, `barre-telephone.cjs` OK, `sessions.cjs` OK, `site-nouvelle-da.cjs` `96/96`, vérifications Edge mobile `390 px` et `320 px` de l'iframe Évaluations + purge déconnexion `16/16`.
+- Décision confirmée : pour la bascule `T:`, on conserve le nom `00. IFC Campus`.
+
+## Passe DA, accessibilité et vouvoiement 1.3.2 (12/12/2026)
+
+- Archive avant modification : `_archives\2026-12-12_passe-da-vouvoiement-1.3.2\` (20 fichiers + `LISEZ-MOI.md`). Originaux `02` à `05` non touchés.
+- **Polices 100 % locales** : les 4 fichiers `.woff2` (+ licences OFL) sont copiés dans `Donnees\assets\design-systeme\fonts\` ; `design_system_ifc\composants.css` charge `../fonts/*.woff2` (plus aucun `@import` Google Fonts, fonctionne hors-ligne sur `T:` et sur WordPress) ; `construire_extension.py` inclut aussi `jetbrains-mono-latin-ext.woff2`.
+- **Contrastes WCAG AA** : `--bord` renforcé à `#8F8A7E` (`≥ 3:1`) dans `design_system_ifc\tokens.css` et `05. Evaluation IFC\Donnees\tokens.css` ; vitrine (`vitrine.css`) passée sur `--v-rouge-fond:#C92B20` (`5.14:1`) et `--v-rouge-texte:#9E2218` (`6.36:1`) ; couleurs illisibles corrigées dans `03. Organisation\Suivi IFC.html` (`--ambre:#8A5300`) et `04. Suivi des élèves\Suivi des élèves.html` (`#5C6275`).
+- **Finitions portail, iframes et impression** : double pastille rouge `IFC` masquée dans les iframes (`body.dans-portail` pour Présences T:, `body.dans-campus` pour Évaluations) ; barre basse de navigation ajoutée à `IFC Campus.html` sous `720 px` + échappement HTML des données `localStorage` + `.catch()` presse-papiers + icône Présences alignée sur Campus + `aria-hidden="true"` sur les SVG ; `@media print` ajouté sur `campus.css` et `vitrine.css` ; `print-color-adjust:exact` sur `presences-t.css` ; libellé « Se déconnecter » unifié ; « jusqu'au » au lieu de « avant le » dans le message copié aux profs (`presences-t.js`).
+- **Vouvoiement partout** (décision utilisateur 12/12/2026) : harmonisé sur `IFC Campus.html`, `campus.php`, `campus.js`, `presences.php`, `presences.js` et `presences-t.js`.
+- **Export** : `Donnees\exports\ifc-campus-1.3.2.zip` (`56 fichiers`, 4 polices locales, zéro Google Fonts, `1.3.0.zip` et `1.3.1.zip` conservés intacts). Non installé.
+- **Tests rejoués au vert (12/12/2026)** : syntaxe PHP, `wordpress-campus.cjs` `5/5`, `presences-ecrans.cjs` `68/68`, `barre-telephone.cjs` OK, vérifications Edge mobile iframe + déconnexion `16/16`, captures `10-portail.png` et `1-suivi.png` vérifiées.
 
 ## Points ouverts
 
-- **EN ATTENTE (décision du Directeur, 07/12/2026)** : la 1.3.0 (vitrine + bêta) est prête mais ne s'installe pas tant que le Directeur n'a pas donné son feu vert. Au feu vert : installer `Donnees\exports\ifc-campus-1.3.0.zip` (retour arrière : 1.2.0), cocher les testeurs dans Réglages > IFC Campus (liste à préparer avec lui), puis les essais de connexion ci-dessous. Ne pas reconstruire ni renuméroter la 1.3.0 d'ici là sans son accord.
+- **EN ATTENTE (validation mise en ligne par le Directeur)** : la **1.3.2** (vitrine + bêta + Évaluations 1.7.4 + Horaire 09/12 + correctifs sécurité/mobile + passe DA & vouvoiement) est prête dans `Donnees\exports\ifc-campus-1.3.2.zip` (retour arrière : `1.2.0`). Ne pas installer la `1.3.0` ni la `1.3.1` (remplacées par la `1.3.2`). Au feu vert : installer `ifc-campus-1.3.2.zip`, cocher les testeurs dans Réglages > IFC Campus, puis faire les essais Microsoft en ligne.
 
 Décision du 02/12/2026 (Directeur) : tout est préparé sur la copie. L'installation (extension sur le site, bascule de T:) se fera plus tard, à une date qu'il choisira.
 
